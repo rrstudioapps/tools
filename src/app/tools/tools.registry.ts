@@ -2018,4 +2018,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.evd.title', descriptionKey: 'seo.evd.desc' },
     loadComponent: () => import('./env-diff/env-diff.page').then((m) => m.EnvDiffPage),
   },
+  {
+    id: 'pdf-bookmarks',
+    path: 'pdf-bookmarks',
+    icon: 'layers',
+    category: 'media',
+    added: '2026-11-26',
+    keywords: {
+      it: 'pdf segnalibri indice outline sommario capitoli navigazione aggiungi modifica riordina',
+      en: 'pdf bookmarks outline table of contents chapters navigation add edit reorder',
+    },
+    titleKey: 'tool.pbk.title',
+    descriptionKey: 'tool.pbk.desc',
+    seo: { titleKey: 'seo.pbk.title', descriptionKey: 'seo.pbk.desc' },
+    loadComponent: () => import('./pdf-bookmarks/pdf-bookmarks.page').then((m) => m.PdfBookmarksPage),
+  },
 ];

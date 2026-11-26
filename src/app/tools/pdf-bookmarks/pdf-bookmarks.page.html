@@ -1,0 +1,99 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.pbk.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('pbk.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-pdf-source toolId="pdf-bookmarks" (loaded)="onLoaded($event)" (cleared)="onCleared()">
+    @if (pdf(); as p) {
+      <section class="panel" [attr.aria-label]="i18n.t('pbk.existing')">
+        <h2 class="eyebrow">{{ i18n.t('pbk.existing') }}</h2>
+        <p class="hint" data-testid="pbk-existing">
+          {{ existing().has ? i18n.t('pbk.existing.has', { n: existing().count }) : i18n.t('pbk.existing.none') }}
+        </p>
+        @if (existing().skipped > 0) {
+          <p class="tool-warn" role="note" data-testid="pbk-skipped">{{ i18n.t('pbk.skipped', { n: existing().skipped }) }}</p>
+        }
+        @if (existing().count > 0) {
+          <div class="row">
+            <button type="button" class="btn small" data-testid="pbk-import" (click)="importExisting()">{{ i18n.t('pbk.import') }}</button>
+          </div>
+        }
+      </section>
+
+      <section class="panel" [attr.aria-label]="i18n.t('pbk.add')">
+        <h2 class="eyebrow">{{ i18n.t('pbk.add') }}</h2>
+        <form class="add" (submit)="$event.preventDefault(); add()">
+          <label class="fld grow" for="pbk-title">
+            <span>{{ i18n.t('pbk.title') }}</span>
+            <input id="pbk-title" data-testid="pbk-title" type="text" autocomplete="off" [attr.maxlength]="maxTitle" [value]="newTitle()" [attr.aria-invalid]="addError() === 'title' ? 'true' : null" [attr.aria-describedby]="addError() ? 'pbk-add-err' : null" (input)="newTitle.set($any($event.target).value)" />
+          </label>
+          <label class="fld num" for="pbk-page">
+            <span>{{ i18n.t('pbk.page', { pages: p.pages }) }}</span>
+            <input id="pbk-page" data-testid="pbk-page" type="number" inputmode="numeric" min="1" [attr.max]="p.pages" [value]="newPage()" [attr.aria-invalid]="addError() === 'page' ? 'true' : null" [attr.aria-describedby]="addError() ? 'pbk-add-err' : null" (input)="newPage.set($any($event.target).valueAsNumber)" />
+          </label>
+          <label class="fld num" for="pbk-level">
+            <span>{{ i18n.t('pbk.level') }}</span>
+            <select id="pbk-level" data-testid="pbk-level" (change)="newLevel.set(+$any($event.target).value)">
+              @for (l of levelOptions(); track l) {
+                <option [value]="l" [selected]="newLevel() === l">{{ l + 1 }}</option>
+              }
+            </select>
+          </label>
+          <button type="submit" class="btn primary" data-testid="pbk-add"><app-icon name="plus" /> {{ i18n.t('pbk.addBtn') }}</button>
+        </form>
+        @if (addError()) {
+          <p class="tool-error" role="alert" id="pbk-add-err" data-testid="pbk-add-error">{{ i18n.t('pbk.adderr.' + addError(), { pages: p.pages, max: maxTitle }) }}</p>
+        }
+      </section>
+
+      <section class="panel" [attr.aria-label]="i18n.t('pbk.list')">
+        <h2 class="eyebrow">{{ i18n.t('pbk.list') }} ({{ rows().length }})</h2>
+        @if (rows().length === 0) {
+          <p class="hint" data-testid="pbk-empty">{{ i18n.t('pbk.empty') }}</p>
+        } @else {
+          <ol class="list" data-testid="pbk-list">
+            @for (r of rows(); track r.id; let i = $index) {
+              <li class="item" [style.--lvl]="r.level" [attr.data-testid]="'pbk-row-' + (i + 1)">
+                <span class="lvl" aria-hidden="true">{{ r.level + 1 }}</span>
+                <label class="visually-hidden" [for]="'pbk-t-' + i">{{ i18n.t('pbk.row.title', { n: i + 1 }) }}</label>
+                <input class="t" [id]="'pbk-t-' + i" type="text" autocomplete="off" [attr.maxlength]="maxTitle" [value]="r.title" [attr.aria-invalid]="listError()?.index === i && listError()?.kind === 'title' ? 'true' : null" (input)="setTitle(i, $event)" />
+                <label class="visually-hidden" [for]="'pbk-p-' + i">{{ i18n.t('pbk.row.page', { n: i + 1 }) }}</label>
+                <input class="p" [id]="'pbk-p-' + i" type="number" inputmode="numeric" min="1" [attr.max]="p.pages" [value]="r.page" [attr.aria-invalid]="listError()?.index === i && listError()?.kind === 'page' ? 'true' : null" (input)="setPage(i, $event)" />
+                <span class="acts">
+                  <button type="button" class="btn small" [attr.aria-label]="i18n.t('pbk.up') + ' (' + (i + 1) + ')'" [attr.title]="i18n.t('pbk.up')" (click)="move(i, -1)"><app-icon name="up" /></button>
+                  <button type="button" class="btn small" [attr.aria-label]="i18n.t('pbk.down') + ' (' + (i + 1) + ')'" [attr.title]="i18n.t('pbk.down')" (click)="move(i, 1)"><app-icon name="down" /></button>
+                  <button type="button" class="btn small" [disabled]="r.level === 0" [attr.aria-label]="i18n.t('pbk.outdent') + ' (' + (i + 1) + ')'" [attr.title]="i18n.t('pbk.outdent')" (click)="shift(i, -1)"><app-icon name="left" /></button>
+                  <button type="button" class="btn small" [disabled]="!canIndent(i)" [attr.aria-label]="i18n.t('pbk.indent') + ' (' + (i + 1) + ')'" [attr.title]="i18n.t('pbk.indent')" (click)="shift(i, 1)"><app-icon name="right" /></button>
+                  <button type="button" class="btn small" [attr.aria-label]="i18n.t('pbk.remove') + ' (' + (i + 1) + ')'" [attr.title]="i18n.t('pbk.remove')" (click)="remove(i)"><app-icon name="trash" /></button>
+                </span>
+              </li>
+            }
+          </ol>
+        }
+        @if (listError()) {
+          <p class="tool-error" role="alert" data-testid="pbk-error">{{ errorText() }}</p>
+        }
+        @if (needsConfirm()) {
+          <label class="check"><input type="checkbox" data-testid="pbk-confirm" [checked]="confirm()" (change)="confirm.set($any($event.target).checked)" /> {{ i18n.t('pbk.confirm', { n: existing().skipped }) }}</label>
+        }
+        <div class="row">
+          <button type="button" class="btn primary" data-shortcut="download" data-testid="pbk-download" [disabled]="!canSave()" (click)="save()">
+            <app-icon name="download" /> {{ busy() ? i18n.t('pc.working') : rows().length || !existing().has ? i18n.t('pbk.save') : i18n.t('pbk.save.none') }}
+          </button>
+          <button type="button" class="btn" data-shortcut="clear" data-testid="pbk-clear" [disabled]="rows().length === 0" (click)="clearAll()"><app-icon name="trash" /> {{ i18n.t('pbk.clear') }}</button>
+        </div>
+      </section>
+    }
+    <div class="tool-status" role="status" aria-live="polite">
+      @if (failed()) {
+        <p class="tool-error" role="alert" data-testid="pbk-fail">{{ i18n.t('pc.err.build') }}</p>
+      } @else if (done()) {
+        <p class="tool-ok" data-testid="pbk-done">{{ done() }}</p>
+      }
+    </div>
+  </app-pdf-source>
+</div>

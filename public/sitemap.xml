@@ -1864,6 +1864,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/env-diff"/>
   </url>
   <url>
+    <loc>https://tools.rrstudio.app/pdf-bookmarks</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/pdf-bookmarks"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/pdf-bookmarks"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/pdf-bookmarks"/>
+  </url>
+  <url>
+    <loc>https://tools.rrstudio.app/en/pdf-bookmarks</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/pdf-bookmarks"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/pdf-bookmarks"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/pdf-bookmarks"/>
+  </url>
+  <url>
     <loc>https://tools.rrstudio.app/privacy</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/privacy"/>

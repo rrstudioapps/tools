@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento «Segnalibri PDF»: aggiungi, modifica e riordina l\'indice di un PDF (titolo, pagina, livello), importa i segnalibri esistenti e scarica il file nuovo.',
+        en: 'New tool "PDF bookmarks": add, edit and reorder the outline of a PDF (title, page, level), import the existing bookmarks and download the new file.',
+        toolIds: ['pdf-bookmarks'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: confronto di file .env, .properties e .ini, con chiavi aggiunte, rimosse e cambiate e valori mascherati di default.',
         en: 'New tool: .env, .properties and .ini file diff, with added, removed and changed keys and values masked by default.',
         toolIds: ['env-diff'],
