@@ -1836,6 +1836,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/robots-txt-generator"/>
   </url>
   <url>
+    <loc>https://tools.rrstudio.app/access-log-analyzer</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/access-log-analyzer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/access-log-analyzer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/access-log-analyzer"/>
+  </url>
+  <url>
+    <loc>https://tools.rrstudio.app/en/access-log-analyzer</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/access-log-analyzer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/access-log-analyzer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/access-log-analyzer"/>
+  </url>
+  <url>
     <loc>https://tools.rrstudio.app/privacy</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/privacy"/>

@@ -1,0 +1,265 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.alg.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('alg.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="access-log-analyzer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <app-file-drop [hint]="i18n.t('alg.drop')" (fileSelected)="onFile($event)">
+    <div class="field">
+      <label for="alg-in">{{ i18n.t('alg.in') }}</label>
+      <textarea
+        id="alg-in"
+        class="io-textarea log-box"
+        rows="8"
+        spellcheck="false"
+        autocomplete="off"
+        wrap="off"
+        [placeholder]="i18n.t('alg.in.ph')"
+        [value]="boxText()"
+        data-testid="alg-input"
+        (input)="onText($any($event.target).value)"
+      ></textarea>
+      @if (fileName()) {
+        <p class="hint" data-testid="alg-file">{{ i18n.t('alg.file', { name: fileName(), size: size(fileSize()) }) }}</p>
+      }
+    </div>
+
+    <fieldset class="filters">
+      <legend class="eyebrow">{{ i18n.t('alg.filters') }}</legend>
+      <div class="field">
+        <label for="alg-status">{{ i18n.t('alg.f.status') }}</label>
+        <input
+          id="alg-status"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          [placeholder]="i18n.t('alg.f.status.ph')"
+          [value]="fStatus()"
+          [attr.aria-invalid]="badStatus().length > 0"
+          [attr.aria-describedby]="badStatus().length > 0 ? 'alg-status-err' : 'alg-status-hint'"
+          data-testid="alg-status"
+          (input)="fStatus.set($any($event.target).value)"
+          (change)="applyFilters()"
+        />
+        @if (badStatus().length > 0) {
+          <p id="alg-status-err" class="tool-error" data-testid="alg-status-error">{{ i18n.t('alg.f.status.bad', { tokens: badStatus().join(', ') }) }}</p>
+        } @else {
+          <p id="alg-status-hint" class="hint">{{ i18n.t('alg.f.status.hint') }}</p>
+        }
+      </div>
+      <div class="field">
+        <label for="alg-ip">{{ i18n.t('alg.f.ip') }}</label>
+        <input
+          id="alg-ip"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          [placeholder]="i18n.t('alg.f.ip.ph')"
+          [value]="fIp()"
+          data-testid="alg-ip"
+          (input)="fIp.set($any($event.target).value)"
+          (change)="applyFilters()"
+        />
+      </div>
+      <div class="field">
+        <label for="alg-path">{{ i18n.t('alg.f.path') }}</label>
+        <input
+          id="alg-path"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          [placeholder]="i18n.t('alg.f.path.ph')"
+          [value]="fPath()"
+          data-testid="alg-path"
+          (input)="fPath.set($any($event.target).value)"
+          (change)="applyFilters()"
+        />
+      </div>
+      <div class="field">
+        <label for="alg-topn">{{ i18n.t('alg.topN') }}</label>
+        <select id="alg-topn" [value]="topN()" data-testid="alg-topn" (change)="topN.set(+$any($event.target).value); applyFilters()">
+          @for (n of topOptions; track n) {
+            <option [value]="n" [selected]="n === topN()">{{ n }}</option>
+          }
+        </select>
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" class="btn primary" data-shortcut="run" data-testid="alg-run" [disabled]="running()" (click)="run()">{{ i18n.t('alg.run') }}</button>
+      <button type="button" class="btn" data-shortcut="clear" data-testid="alg-clear" (click)="clear()">{{ i18n.t('alg.clear') }}</button>
+      @if (summary()) {
+        <app-copy-button shortcut="copy" [label]="i18n.t('alg.copy')" [text]="reportText()" />
+      }
+    </div>
+  </app-file-drop>
+
+  <div class="tool-status" aria-live="polite">
+    @if (running()) {
+      <p class="hint" data-testid="alg-progress">{{ i18n.t('alg.running', { n: progress() }) }}</p>
+    }
+    @if (truncated()) {
+      <p class="notice" data-testid="alg-truncated">{{ i18n.t('alg.truncated', { limit: limitText, size: size(readBytes()) }) }}</p>
+    }
+    @if (summary(); as s) {
+      @if (s.valid === 0) {
+        <p class="tool-error" data-testid="alg-novalid">{{ i18n.t('alg.noValid') }}</p>
+      } @else if (s.matched === 0) {
+        <p class="hint" data-testid="alg-nomatch">{{ i18n.t('alg.none') }}</p>
+      }
+    }
+  </div>
+
+  @if (summary(); as s) {
+    <section class="results" aria-labelledby="alg-sum-h">
+      <h2 id="alg-sum-h" class="eyebrow">{{ i18n.t('alg.sum') }}</h2>
+      <dl class="cards">
+        <div class="card">
+          <dt>{{ i18n.t('alg.sum.matched') }}</dt>
+          <dd data-testid="alg-total">{{ num(s.matched) }}</dd>
+          <dd class="hint">{{ i18n.t('alg.sum.of', { n: num(s.matched), total: num(s.valid) }) }}</dd>
+        </div>
+        <div class="card">
+          <dt>{{ i18n.t('alg.sum.ips') }}</dt>
+          <dd data-testid="alg-unique-ips">{{ num(s.uniqueIps) }}</dd>
+        </div>
+        <div class="card">
+          <dt>{{ i18n.t('alg.sum.bytes') }}</dt>
+          <dd data-testid="alg-bytes">{{ size(s.bytes) }}</dd>
+        </div>
+        <div class="card">
+          <dt>{{ i18n.t('alg.sum.bots') }}</dt>
+          <dd data-testid="alg-bots">{{ num(s.botRequests) }}</dd>
+        </div>
+        <div class="card">
+          <dt>{{ i18n.t('alg.sum.format') }}</dt>
+          <dd data-testid="alg-format">{{ formatLabel() }}</dd>
+        </div>
+        <div class="card" [class.warn]="s.invalid > 0">
+          <dt>{{ i18n.t('alg.sum.invalid') }}</dt>
+          <dd data-testid="alg-invalid">{{ num(s.invalid) }}</dd>
+        </div>
+      </dl>
+
+      @if (s.capped) {
+        <p class="notice">{{ i18n.t('alg.capped') }}</p>
+      }
+
+      @if (s.invalid > 0) {
+        <details class="invalid" data-testid="alg-invalid-list">
+          <summary>{{ i18n.t('alg.invalid.title', { n: num(s.invalid) }) }}</summary>
+          <ul>
+            @for (r of s.invalidSamples; track r.line) {
+              <li><span class="ln">{{ i18n.t('alg.invalid.row', { n: r.line }) }}</span> <code>{{ r.text }}</code></li>
+            }
+          </ul>
+          @if (s.invalid > s.invalidSamples.length) {
+            <p class="hint">{{ i18n.t('alg.invalid.more', { shown: s.invalidSamples.length }) }}</p>
+          }
+        </details>
+      }
+
+      @if (s.matched > 0) {
+        <div class="grid">
+          <section aria-labelledby="alg-h-classes">
+            <h3 id="alg-h-classes">{{ i18n.t('alg.t.classes') }}</h3>
+            <div class="table-wrap">
+              <table data-testid="alg-classes">
+                <thead><tr><th scope="col">{{ i18n.t('alg.col.item') }}</th><th scope="col" class="num">{{ i18n.t('alg.col.count') }}</th><th scope="col" class="num">{{ i18n.t('alg.col.share') }}</th></tr></thead>
+                <tbody>
+                  @for (r of classRows(); track r.key) {
+                    <tr><td>{{ r.key }}</td><td class="num">{{ num(r.count) }}</td><td class="num">{{ r.share }}</td></tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section aria-labelledby="alg-h-status">
+            <h3 id="alg-h-status">{{ i18n.t('alg.t.status') }}</h3>
+            <div class="table-wrap">
+              <table data-testid="alg-status-table">
+                <thead><tr><th scope="col">{{ i18n.t('alg.col.item') }}</th><th scope="col" class="num">{{ i18n.t('alg.col.count') }}</th><th scope="col" class="num">{{ i18n.t('alg.col.share') }}</th></tr></thead>
+                <tbody>
+                  @for (r of statusRows(); track r.key) {
+                    <tr><td>{{ r.key }}</td><td class="num">{{ num(r.count) }}</td><td class="num">{{ r.share }}</td></tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section aria-labelledby="alg-h-methods">
+            <h3 id="alg-h-methods">{{ i18n.t('alg.t.methods') }}</h3>
+            <div class="table-wrap">
+              <table data-testid="alg-methods">
+                <thead><tr><th scope="col">{{ i18n.t('alg.col.item') }}</th><th scope="col" class="num">{{ i18n.t('alg.col.count') }}</th><th scope="col" class="num">{{ i18n.t('alg.col.share') }}</th></tr></thead>
+                <tbody>
+                  @for (r of methodRows(); track r.key) {
+                    <tr><td>{{ r.key }}</td><td class="num">{{ num(r.count) }}</td><td class="num">{{ r.share }}</td></tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section aria-labelledby="alg-h-agents">
+            <h3 id="alg-h-agents">{{ i18n.t('alg.t.agents') }}</h3>
+            <div class="table-wrap">
+              <table data-testid="alg-agents">
+                <thead><tr><th scope="col">{{ i18n.t('alg.col.item') }}</th><th scope="col">{{ i18n.t('alg.col.kind') }}</th><th scope="col" class="num">{{ i18n.t('alg.col.count') }}</th><th scope="col" class="num">{{ i18n.t('alg.col.share') }}</th></tr></thead>
+                <tbody>
+                  @for (r of agentRows(); track r.key) {
+                    <tr><td>{{ r.key }}</td><td>{{ i18n.t('alg.kind.' + r.kind) }}</td><td class="num">{{ num(r.count) }}</td><td class="num">{{ r.share }}</td></tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section aria-labelledby="alg-h-urls" class="wide">
+            <h3 id="alg-h-urls">{{ i18n.t('alg.t.urls') }}</h3>
+            <div class="table-wrap">
+              <table data-testid="alg-urls">
+                <thead><tr><th scope="col">{{ i18n.t('alg.col.item') }}</th><th scope="col" class="num">{{ i18n.t('alg.col.count') }}</th><th scope="col" class="num">{{ i18n.t('alg.col.share') }}</th></tr></thead>
+                <tbody>
+                  @for (r of urlRows(); track r.key) {
+                    <tr><td class="wrap">{{ r.key }}</td><td class="num">{{ num(r.count) }}</td><td class="num">{{ r.share }}</td></tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section aria-labelledby="alg-h-ips" class="wide">
+            <h3 id="alg-h-ips">{{ i18n.t('alg.t.ips') }}</h3>
+            <div class="table-wrap">
+              <table data-testid="alg-ips">
+                <thead><tr><th scope="col">{{ i18n.t('alg.col.item') }}</th><th scope="col" class="num">{{ i18n.t('alg.col.count') }}</th><th scope="col" class="num">{{ i18n.t('alg.col.share') }}</th></tr></thead>
+                <tbody>
+                  @for (r of ipRows(); track r.key) {
+                    <tr><td class="wrap">{{ r.key }}</td><td class="num">{{ num(r.count) }}</td><td class="num">{{ r.share }}</td></tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <section aria-labelledby="alg-h-hours">
+          <h3 id="alg-h-hours">{{ i18n.t('alg.t.hours') }}</h3>
+          <p class="hint">{{ i18n.t('alg.hours.note') }}</p>
+          <ol class="hours" data-testid="alg-hours">
+            @for (h of hourRows(); track h.hour) {
+              <li>
+                <span class="h">{{ h.hour }}</span>
+                <span class="track" aria-hidden="true"><span class="fill" [style.width.%]="(h.count / maxHour()) * 100"></span></span>
+                <span class="n">{{ num(h.count) }}</span>
+              </li>
+            }
+          </ol>
+        </section>
+      }
+    </section>
+  }
+</div>

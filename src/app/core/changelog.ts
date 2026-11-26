@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: analizzatore di log di accesso nginx e Apache, con richieste, IP, URL principali, codici di stato, bot e traffico per ora, tutto nel browser.',
+        en: 'New tool: nginx and Apache access log analyzer, with requests, IPs, top URLs, status codes, bots and hourly traffic, all in your browser.',
+        toolIds: ['access-log-analyzer'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: generatore di robots.txt e sitemap.xml, con il blocco dei crawler di addestramento AI e il controllo degli errori comuni.',
         en: 'New tool: robots.txt and sitemap.xml generator, with AI training crawler blocking and checks for common mistakes.',
         toolIds: ['robots-txt-generator'],

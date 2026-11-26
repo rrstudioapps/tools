@@ -1988,4 +1988,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.rbt.title', descriptionKey: 'seo.rbt.desc' },
     loadComponent: () => import('./robots-txt-generator/robots-txt-generator.page').then((m) => m.RobotsTxtGeneratorPage),
   },
+  {
+    id: 'access-log-analyzer',
+    path: 'access-log-analyzer',
+    icon: 'terminal',
+    category: 'dev',
+    added: '2026-11-26',
+    keywords: {
+      it: 'log accesso nginx apache analizzatore statistiche richieste ip url codici stato 404 500 bot googlebot user-agent combined common access.log traffico ore',
+      en: 'access log nginx apache analyzer statistics requests ip url status codes 404 500 bot googlebot user agent combined common access.log traffic hours',
+    },
+    titleKey: 'tool.alg.title',
+    descriptionKey: 'tool.alg.desc',
+    seo: { titleKey: 'seo.alg.title', descriptionKey: 'seo.alg.desc' },
+    loadComponent: () => import('./access-log-analyzer/access-log-analyzer.page').then((m) => m.AccessLogAnalyzerPage),
+  },
 ];
