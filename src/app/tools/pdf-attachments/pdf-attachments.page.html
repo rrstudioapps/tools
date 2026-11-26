@@ -1,0 +1,93 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.pat.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('pat.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-pdf-source toolId="pdf-attachments" (loaded)="onLoaded($event)" (cleared)="onCleared()">
+    @if (pdf(); as p) {
+      <section class="panel" [attr.aria-label]="i18n.t('pat.existing')">
+        <h2 class="eyebrow">{{ i18n.t('pat.existing') }} ({{ existing().length }})</h2>
+        @if (existing().length === 0) {
+          <p class="hint" data-testid="pat-none">{{ i18n.t('pat.none') }}</p>
+        } @else {
+          <ul class="list" data-testid="pat-existing">
+            @for (a of existing(); track a.index) {
+              <li class="item" [class.gone]="isRemoved(a.index)" [attr.data-testid]="'pat-existing-' + (a.index + 1)">
+                <div class="info">
+                  <strong class="name">{{ a.name }}</strong>
+                  <span class="meta">{{ size(a.size) }} · {{ a.mime }}</span>
+                  @if (a.description) {
+                    <span class="meta">{{ a.description }}</span>
+                  }
+                  @if (isRemoved(a.index)) {
+                    <span class="meta flag">{{ i18n.t('pat.willRemove') }}</span>
+                  }
+                </div>
+                <span class="acts">
+                  <button type="button" class="btn small" [attr.data-testid]="'pat-extract-' + (a.index + 1)" [attr.aria-label]="i18n.t('pat.extract') + ': ' + a.name" (click)="extract(a)"><app-icon name="download" /> {{ i18n.t('pat.extract') }}</button>
+                  <button type="button" class="btn small" [attr.data-testid]="'pat-remove-' + (a.index + 1)" [attr.aria-pressed]="isRemoved(a.index)" [attr.aria-label]="(isRemoved(a.index) ? i18n.t('pat.keep') : i18n.t('pat.remove')) + ': ' + a.name" (click)="toggleRemove(a.index)">
+                    <app-icon [name]="isRemoved(a.index) ? 'rotateCcw' : 'trash'" /> {{ isRemoved(a.index) ? i18n.t('pat.keep') : i18n.t('pat.remove') }}
+                  </button>
+                </span>
+              </li>
+            }
+          </ul>
+        }
+        <p class="hint">{{ i18n.t('pat.annots') }}</p>
+      </section>
+
+      <section class="panel" [attr.aria-label]="i18n.t('pat.add')">
+        <h2 class="eyebrow">{{ i18n.t('pat.add') }} ({{ pending().length }})</h2>
+        <p class="hint">{{ i18n.t('pat.limits', { file: limits.file, total: limits.total, count: limits.count }) }}</p>
+        <div class="row">
+          <label class="btn" for="pat-files"><app-icon name="plus" /> {{ i18n.t('pat.pick') }}</label>
+          <input id="pat-files" class="visually-hidden" type="file" multiple data-testid="pat-files" (change)="onFiles($event)" />
+        </div>
+        @if (pickError(); as pe) {
+          <p class="tool-error" role="alert" data-testid="pat-pick-error">{{ i18n.t('pat.pickerr.' + pe.kind, { name: pe.name, file: limits.file, count: limits.count }) }}</p>
+        }
+        @if (pending().length > 0) {
+          <ul class="list" data-testid="pat-pending">
+            @for (f of pending(); track f.id; let i = $index) {
+              <li class="item pend" [attr.data-testid]="'pat-pending-' + (i + 1)">
+                <div class="fields">
+                  <label class="fld" [for]="'pat-n-' + f.id">
+                    <span>{{ i18n.t('pat.f.name') }}</span>
+                    <input [id]="'pat-n-' + f.id" type="text" autocomplete="off" [attr.maxlength]="maxName" [value]="f.name" (input)="setPending(f.id, 'name', $event)" />
+                  </label>
+                  <label class="fld" [for]="'pat-d-' + f.id">
+                    <span>{{ i18n.t('pat.f.desc') }}</span>
+                    <input [id]="'pat-d-' + f.id" type="text" autocomplete="off" [attr.maxlength]="maxDesc" [value]="f.description" (input)="setPending(f.id, 'description', $event)" />
+                  </label>
+                  <span class="meta">{{ size(f.bytes.length) }} · {{ f.mime }}</span>
+                </div>
+                <button type="button" class="btn small" [attr.aria-label]="i18n.t('pat.drop') + ': ' + f.name" (click)="removePending(f.id)"><app-icon name="trash" /> {{ i18n.t('pat.drop') }}</button>
+              </li>
+            }
+          </ul>
+          <p class="hint" data-testid="pat-total">{{ i18n.t('pat.total', { size: size(pendingBytes()) }) }}</p>
+        }
+        @if (checkError(); as ce) {
+          <p class="tool-error" role="alert" data-testid="pat-error">{{ i18n.t('pat.err.' + ce, { max: maxName, file: limits.file, total: limits.total, count: limits.count }) }}</p>
+        }
+      </section>
+
+      <div class="row">
+        <button type="button" class="btn primary" data-shortcut="download" data-testid="pat-download" [disabled]="!canSave()" (click)="save()">
+          <app-icon name="download" /> {{ busy() ? i18n.t('pc.working') : i18n.t('pat.save') }}
+        </button>
+      </div>
+    }
+    <div class="tool-status" role="status" aria-live="polite">
+      @if (failed()) {
+        <p class="tool-error" role="alert" data-testid="pat-fail">{{ i18n.t('pc.err.build') }}</p>
+      } @else if (done()) {
+        <p class="tool-ok" data-testid="pat-done">{{ done() }}</p>
+      }
+    </div>
+  </app-pdf-source>
+</div>

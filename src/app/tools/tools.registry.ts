@@ -2033,4 +2033,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.pbk.title', descriptionKey: 'seo.pbk.desc' },
     loadComponent: () => import('./pdf-bookmarks/pdf-bookmarks.page').then((m) => m.PdfBookmarksPage),
   },
+  {
+    id: 'pdf-attachments',
+    path: 'pdf-attachments',
+    icon: 'upload',
+    category: 'media',
+    added: '2026-11-26',
+    keywords: {
+      it: 'pdf allegati allega file incorporati estrai rimuovi embedded attachment fattura xml',
+      en: 'pdf attachments attach files embedded extract remove embedded attachment invoice xml',
+    },
+    titleKey: 'tool.pat.title',
+    descriptionKey: 'tool.pat.desc',
+    seo: { titleKey: 'seo.pat.title', descriptionKey: 'seo.pat.desc' },
+    loadComponent: () => import('./pdf-attachments/pdf-attachments.page').then((m) => m.PdfAttachmentsPage),
+  },
 ];

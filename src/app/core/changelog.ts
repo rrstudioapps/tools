@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento «Allegati PDF»: allega file a un PDF e guarda, estrai o rimuovi gli allegati che contiene già.',
+        en: 'New tool "PDF attachments": attach files to a PDF and view, extract or remove the attachments it already holds.',
+        toolIds: ['pdf-attachments'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento «Segnalibri PDF»: aggiungi, modifica e riordina l\'indice di un PDF (titolo, pagina, livello), importa i segnalibri esistenti e scarica il file nuovo.',
         en: 'New tool "PDF bookmarks": add, edit and reorder the outline of a PDF (title, page, level), import the existing bookmarks and download the new file.',
         toolIds: ['pdf-bookmarks'],
