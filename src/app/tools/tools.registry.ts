@@ -1973,4 +1973,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.gig.title', descriptionKey: 'seo.gig.desc' },
     loadComponent: () => import('./gitignore-generator/gitignore-generator.page').then((m) => m.GitignoreGeneratorPage),
   },
+  {
+    id: 'robots-txt-generator',
+    path: 'robots-txt-generator',
+    icon: 'globe',
+    category: 'web',
+    added: '2026-11-26',
+    keywords: {
+      it: 'robots.txt robots sitemap sitemap.xml crawler seo user-agent disallow allow crawl-delay gptbot ai addestramento motori di ricerca indicizzazione',
+      en: 'robots.txt robots sitemap sitemap.xml crawler seo user-agent disallow allow crawl-delay gptbot ai training search engines indexing',
+    },
+    titleKey: 'tool.rbt.title',
+    descriptionKey: 'tool.rbt.desc',
+    seo: { titleKey: 'seo.rbt.title', descriptionKey: 'seo.rbt.desc' },
+    loadComponent: () => import('./robots-txt-generator/robots-txt-generator.page').then((m) => m.RobotsTxtGeneratorPage),
+  },
 ];

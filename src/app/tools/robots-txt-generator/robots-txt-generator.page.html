@@ -1,0 +1,162 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.rbt.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('rbt.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="robots-txt-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('rbt.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  <div class="rbt-layout">
+    @if (mode() === 'robots') {
+      <div class="controls">
+        <label class="check">
+          <input type="checkbox" [checked]="aiOn()" data-testid="rbt-ai" (change)="toggleAi($any($event.target).checked)" />
+          {{ i18n.t('rbt.ai', { n: aiCount }) }}
+        </label>
+        <p class="hint">{{ i18n.t('rbt.ai.hint') }}</p>
+
+        @for (g of groups(); track $index) {
+          <fieldset class="group">
+            <legend class="eyebrow">{{ i18n.t('rbt.group', { n: $index + 1 }) }}</legend>
+            <div class="field">
+              <label [for]="'rbt-agents-' + $index">{{ i18n.t('rbt.agents') }}</label>
+              <textarea [id]="'rbt-agents-' + $index" rows="2" spellcheck="false" [value]="g.agents" [attr.data-testid]="'rbt-agents-' + $index" (input)="setField($index, 'agents', $any($event.target).value)"></textarea>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label [for]="'rbt-disallow-' + $index">Disallow</label>
+                <textarea [id]="'rbt-disallow-' + $index" rows="3" spellcheck="false" placeholder="/admin/" [value]="g.disallow" [attr.data-testid]="'rbt-disallow-' + $index" (input)="setField($index, 'disallow', $any($event.target).value)"></textarea>
+              </div>
+              <div class="field">
+                <label [for]="'rbt-allow-' + $index">Allow</label>
+                <textarea [id]="'rbt-allow-' + $index" rows="3" spellcheck="false" placeholder="/admin/public/" [value]="g.allow" [attr.data-testid]="'rbt-allow-' + $index" (input)="setField($index, 'allow', $any($event.target).value)"></textarea>
+              </div>
+            </div>
+            <div class="field narrow">
+              <label [for]="'rbt-delay-' + $index">Crawl-delay ({{ i18n.t('rbt.seconds') }})</label>
+              <input [id]="'rbt-delay-' + $index" type="text" inputmode="decimal" autocomplete="off" [value]="g.crawlDelay" [attr.data-testid]="'rbt-delay-' + $index" (input)="setField($index, 'crawlDelay', $any($event.target).value)" />
+            </div>
+            @if (groups().length > 1) {
+              <div class="actions">
+                <button type="button" class="btn small" [attr.aria-label]="i18n.t('rbt.remove') + ' ' + i18n.t('rbt.group', { n: $index + 1 })" (click)="removeGroup($index)">{{ i18n.t('rbt.remove') }}</button>
+              </div>
+            }
+          </fieldset>
+        }
+        <div class="actions">
+          <button type="button" class="btn small" data-testid="rbt-add" [disabled]="groups().length >= maxGroups" (click)="addGroup()">{{ i18n.t('rbt.add') }}</button>
+        </div>
+
+        <div class="field">
+          <label for="rbt-sitemaps">{{ i18n.t('rbt.sitemaps') }}</label>
+          <textarea id="rbt-sitemaps" rows="2" spellcheck="false" placeholder="https://example.com/sitemap.xml" [value]="sitemaps()" data-testid="rbt-sitemaps" (input)="sitemaps.set($any($event.target).value)"></textarea>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" data-shortcut="clear" data-testid="rbt-clear" (click)="clear()">{{ i18n.t('rbt.clear') }}</button>
+        </div>
+      </div>
+
+      <div class="outputs" aria-live="polite">
+        <section class="result" aria-label="robots.txt">
+          <div class="result-head">
+            <h2 class="eyebrow">robots.txt</h2>
+            @if (robots()) {
+              <div class="actions tight">
+                <app-copy-button shortcut="copy" [text]="robots()" />
+                <button type="button" class="btn small" data-shortcut="download" data-testid="rbt-download" (click)="download()">{{ i18n.t('rbt.download') }}</button>
+              </div>
+            }
+          </div>
+          @if (robots()) {
+            <pre class="code" data-testid="rbt-out" tabindex="0">{{ robots() }}</pre>
+          } @else {
+            <p class="hint" data-testid="rbt-empty">{{ i18n.t('rbt.empty') }}</p>
+          }
+        </section>
+        <section class="result" [attr.aria-label]="i18n.t('rbt.checks')">
+          <h2 class="eyebrow">{{ i18n.t('rbt.checks') }}</h2>
+          @if (issues().length === 0) {
+            <p class="hint" data-testid="rbt-ok">{{ i18n.t('rbt.ok') }}</p>
+          } @else {
+            <ul class="issues" data-testid="rbt-issues">
+              @for (i of issues(); track $index) {
+                <li [class.err]="i.level === 'error'">
+                  <strong>{{ i18n.t('rbt.level.' + i.level) }}:</strong> {{ issueText(i) }}
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      </div>
+    } @else {
+      <div class="controls">
+        <div class="field">
+          <label for="rbt-urls">{{ i18n.t('rbt.urls') }}</label>
+          <textarea id="rbt-urls" rows="10" spellcheck="false" placeholder="https://example.com/&#10;https://example.com/about" [value]="urls()" data-testid="rbt-urls" (input)="urls.set($any($event.target).value)"></textarea>
+          <p class="hint">{{ i18n.t('rbt.urls.hint') }}</p>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="rbt-lastmod">lastmod</label>
+            <input id="rbt-lastmod" type="text" autocomplete="off" placeholder="2026-01-31" [value]="lastmod()" data-testid="rbt-lastmod" (input)="lastmod.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="rbt-priority">priority</label>
+            <input id="rbt-priority" type="text" inputmode="decimal" autocomplete="off" placeholder="0.5" [value]="priority()" data-testid="rbt-priority" (input)="priority.set($any($event.target).value)" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="rbt-freq">changefreq</label>
+          <select id="rbt-freq" data-testid="rbt-freq" (change)="changefreq.set($any($event.target).value)">
+            @for (f of freqs; track f) {
+              <option [value]="f" [selected]="f === changefreq()">{{ f === '' ? i18n.t('rbt.none') : f }}</option>
+            }
+          </select>
+        </div>
+        <p class="hint">{{ i18n.t('rbt.sm.note') }}</p>
+        <div class="actions">
+          <button type="button" class="btn" data-shortcut="clear" data-testid="rbt-clear" (click)="clear()">{{ i18n.t('rbt.clear') }}</button>
+        </div>
+      </div>
+
+      <div class="outputs" aria-live="polite">
+        <section class="result" aria-label="sitemap.xml">
+          <div class="result-head">
+            <h2 class="eyebrow">sitemap.xml</h2>
+            @if (sitemap().xml) {
+              <div class="actions tight">
+                <app-copy-button shortcut="copy" [text]="sitemap().xml" />
+                <button type="button" class="btn small" data-shortcut="download" data-testid="rbt-download" (click)="download()">{{ i18n.t('rbt.download') }}</button>
+              </div>
+            }
+          </div>
+          @if (sitemap().xml) {
+            <p class="hint" data-testid="rbt-sm-stats">{{ i18n.t('rbt.sm.stats', { n: sitemap().count, kb: sitemapKb() }) }}</p>
+            <pre class="code" data-testid="rbt-sm-out" tabindex="0">{{ sitemap().xml }}</pre>
+          } @else {
+            <p class="hint" data-testid="rbt-empty">{{ i18n.t('rbt.sm.empty') }}</p>
+          }
+        </section>
+        @if (sitemap().issues.length > 0) {
+          <section class="result" [attr.aria-label]="i18n.t('rbt.checks')">
+            <h2 class="eyebrow">{{ i18n.t('rbt.checks') }}</h2>
+            <ul class="issues" data-testid="rbt-sm-issues">
+              @for (i of sitemap().issues; track $index) {
+                <li [class.err]="i.level === 'error'">
+                  <strong>{{ i18n.t('rbt.level.' + i.level) }}:</strong> {{ urlIssueText(i) }}
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      </div>
+    }
+  </div>
+</div>

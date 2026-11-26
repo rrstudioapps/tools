@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: generatore di robots.txt e sitemap.xml, con il blocco dei crawler di addestramento AI e il controllo degli errori comuni.',
+        en: 'New tool: robots.txt and sitemap.xml generator, with AI training crawler blocking and checks for common mistakes.',
+        toolIds: ['robots-txt-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: generatore di .gitignore e .editorconfig, con modelli per i linguaggi, i framework, gli editor e i sistemi più usati, uniti senza righe doppie.',
         en: 'New tool: .gitignore and .editorconfig generator, with templates for the most used languages, frameworks, editors and systems, merged without duplicate lines.',
         toolIds: ['gitignore-generator'],
