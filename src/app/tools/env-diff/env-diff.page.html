@@ -1,0 +1,163 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.evd.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('evd.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="env-diff" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="inputs">
+    <app-file-drop [hint]="i18n.t('evd.drop.a')" (fileSelected)="onFile('a', $event)">
+      <div class="field">
+        <label for="evd-a">{{ i18n.t('evd.a') }}</label>
+        <textarea
+          id="evd-a"
+          class="io-textarea env-box"
+          rows="9"
+          spellcheck="false"
+          autocomplete="off"
+          wrap="off"
+          [placeholder]="i18n.t('evd.ph')"
+          [value]="textA()"
+          data-testid="evd-a"
+          (input)="onText('a', $any($event.target).value)"
+        ></textarea>
+        @if (fileA()) {
+          <p class="hint">{{ i18n.t('evd.file', { name: fileA() }) }}</p>
+        }
+        @if (bigA()) {
+          <p class="hint">{{ i18n.t('evd.tooBig') }}</p>
+        }
+      </div>
+    </app-file-drop>
+    <app-file-drop [hint]="i18n.t('evd.drop.b')" (fileSelected)="onFile('b', $event)">
+      <div class="field">
+        <label for="evd-b">{{ i18n.t('evd.b') }}</label>
+        <textarea
+          id="evd-b"
+          class="io-textarea env-box"
+          rows="9"
+          spellcheck="false"
+          autocomplete="off"
+          wrap="off"
+          [placeholder]="i18n.t('evd.ph')"
+          [value]="textB()"
+          data-testid="evd-b"
+          (input)="onText('b', $any($event.target).value)"
+        ></textarea>
+        @if (fileB()) {
+          <p class="hint">{{ i18n.t('evd.file', { name: fileB() }) }}</p>
+        }
+        @if (bigB()) {
+          <p class="hint">{{ i18n.t('evd.tooBig') }}</p>
+        }
+      </div>
+    </app-file-drop>
+  </div>
+
+  <fieldset class="options">
+    <legend class="eyebrow">{{ i18n.t('evd.opt') }}</legend>
+    <label class="check">
+      <input type="checkbox" [checked]="mask()" aria-describedby="evd-mask-hint" data-testid="evd-mask" (change)="mask.set($any($event.target).checked)" />
+      {{ i18n.t('evd.opt.mask') }}
+    </label>
+    <label class="check">
+      <input type="checkbox" [checked]="ignoreWs()" data-testid="evd-ws" (change)="ignoreWs.set($any($event.target).checked)" />
+      {{ i18n.t('evd.opt.ws') }}
+    </label>
+    <label class="check">
+      <input type="checkbox" [checked]="showSame()" data-testid="evd-same" (change)="showSame.set($any($event.target).checked)" />
+      {{ i18n.t('evd.opt.same') }}
+    </label>
+    <p id="evd-mask-hint" class="hint">{{ i18n.t('evd.opt.mask.hint') }}</p>
+  </fieldset>
+
+  <div class="actions">
+    <button type="button" class="btn" data-testid="evd-swap" (click)="swap()">{{ i18n.t('evd.swap') }}</button>
+    <button type="button" class="btn" data-shortcut="clear" data-testid="evd-clear" (click)="clear()">{{ i18n.t('evd.clear') }}</button>
+    @if (hasInput()) {
+      <app-copy-button shortcut="copy" [label]="i18n.t('evd.copy')" [text]="report()" />
+      <button type="button" class="btn small" data-shortcut="download" data-testid="evd-download" (click)="download()">{{ i18n.t('evd.download') }}</button>
+    }
+  </div>
+
+  <div class="tool-status" aria-live="polite">
+    @if (!hasInput()) {
+      <p class="hint" data-testid="evd-empty">{{ i18n.t('evd.noInput') }}</p>
+    } @else {
+      @if (warnings().length > 0) {
+        <section class="warnings" data-testid="evd-warnings" aria-labelledby="evd-warn-h">
+          <h2 id="evd-warn-h" class="eyebrow">{{ i18n.t('evd.warn') }}</h2>
+          <ul>
+            @for (w of warnings(); track $index) {
+              <li>{{ w }}</li>
+            }
+          </ul>
+        </section>
+      }
+    }
+  </div>
+
+  @if (hasInput()) {
+    <section class="results" aria-labelledby="evd-sum-h">
+      <h2 id="evd-sum-h" class="eyebrow">{{ i18n.t('evd.sum') }}</h2>
+      <dl class="cards">
+        @for (s of statuses; track s) {
+          <div class="card" [attr.data-status]="s">
+            <dt>{{ i18n.t('evd.count.' + s) }}</dt>
+            <dd [attr.data-testid]="'evd-count-' + s">{{ result().counts[s] }}</dd>
+          </div>
+        }
+      </dl>
+
+      @if (visibleRows().total === 0) {
+        <p class="hint" data-testid="evd-identical">{{ i18n.t('evd.none') }}</p>
+      } @else {
+        <div class="table-wrap">
+          <table data-testid="evd-table">
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('evd.col.status') }}</th>
+                <th scope="col">{{ i18n.t('evd.col.key') }}</th>
+                <th scope="col">{{ i18n.t('evd.col.a') }}</th>
+                <th scope="col">{{ i18n.t('evd.col.b') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of visibleRows().rows; track r.key) {
+                <tr [attr.data-status]="r.status">
+                  <td class="st">{{ i18n.t('evd.status.' + r.status) }}</td>
+                  <td class="key">{{ r.key }}</td>
+                  <td class="val">
+                    @if (r.a === null) {
+                      <span class="none" aria-hidden="true">—</span>
+                    } @else if (r.a === '') {
+                      <em>{{ i18n.t('evd.empty.value') }}</em>
+                    } @else {
+                      {{ r.a }}
+                    }
+                  </td>
+                  <td class="val">
+                    @if (r.b === null) {
+                      <span class="none" aria-hidden="true">—</span>
+                    } @else if (r.b === '') {
+                      <em>{{ i18n.t('evd.empty.value') }}</em>
+                    } @else {
+                      {{ r.b }}
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (visibleRows().total > visibleRows().rows.length) {
+          <p class="hint">{{ i18n.t('evd.more', { shown: visibleRows().rows.length, total: visibleRows().total }) }}</p>
+        }
+      }
+    </section>
+  }
+</div>

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: confronto di file .env, .properties e .ini, con chiavi aggiunte, rimosse e cambiate e valori mascherati di default.',
+        en: 'New tool: .env, .properties and .ini file diff, with added, removed and changed keys and values masked by default.',
+        toolIds: ['env-diff'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: analizzatore di log di accesso nginx e Apache, con richieste, IP, URL principali, codici di stato, bot e traffico per ora, tutto nel browser.',
         en: 'New tool: nginx and Apache access log analyzer, with requests, IPs, top URLs, status codes, bots and hourly traffic, all in your browser.',
         toolIds: ['access-log-analyzer'],

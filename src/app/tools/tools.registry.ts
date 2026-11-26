@@ -2003,4 +2003,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.alg.title', descriptionKey: 'seo.alg.desc' },
     loadComponent: () => import('./access-log-analyzer/access-log-analyzer.page').then((m) => m.AccessLogAnalyzerPage),
   },
+  {
+    id: 'env-diff',
+    path: 'env-diff',
+    icon: 'columns',
+    category: 'dev',
+    added: '2026-11-26',
+    keywords: {
+      it: 'env dotenv confronto diff properties ini configurazione variabili ambiente chiavi differenze segreti mascherare file .env',
+      en: 'env dotenv compare diff properties ini configuration environment variables keys differences secrets mask .env file',
+    },
+    titleKey: 'tool.evd.title',
+    descriptionKey: 'tool.evd.desc',
+    seo: { titleKey: 'seo.evd.title', descriptionKey: 'seo.evd.desc' },
+    loadComponent: () => import('./env-diff/env-diff.page').then((m) => m.EnvDiffPage),
+  },
 ];
