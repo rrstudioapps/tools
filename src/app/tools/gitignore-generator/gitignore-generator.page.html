@@ -1,0 +1,129 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.gig.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('gig.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="gitignore-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="gig-layout">
+    <div class="controls">
+      <div class="field">
+        <label for="gig-search">{{ i18n.t('gig.search') }}</label>
+        <input id="gig-search" type="text" autocomplete="off" [value]="search()" data-testid="gig-search" (input)="search.set($any($event.target).value)" />
+      </div>
+
+      @for (g of groups(); track g.group) {
+        <fieldset class="group">
+          <legend class="eyebrow">{{ groupLabel(g.group) }}</legend>
+          <div class="options">
+            @for (tpl of g.items; track tpl.id) {
+              <label class="check">
+                <input type="checkbox" [checked]="isOn(tpl)" [attr.data-testid]="'gig-t-' + tpl.id" (change)="toggle(tpl, $any($event.target).checked)" />
+                {{ tpl.name }}
+              </label>
+            }
+          </div>
+        </fieldset>
+      } @empty {
+        <p class="hint">{{ i18n.t('gig.nomatch') }}</p>
+      }
+
+      <div class="field">
+        <label for="gig-extra">{{ i18n.t('gig.extra') }}</label>
+        <textarea id="gig-extra" rows="3" spellcheck="false" [placeholder]="i18n.t('gig.extra.ph')" [value]="extra()" data-testid="gig-extra" (input)="extra.set($any($event.target).value)"></textarea>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" [checked]="withEc()" data-testid="gig-ec-on" (change)="withEc.set($any($event.target).checked)" />
+        {{ i18n.t('gig.ec.on') }}
+      </label>
+
+      @if (withEc()) {
+        <fieldset class="group">
+          <legend class="eyebrow">{{ i18n.t('gig.ec') }}</legend>
+          <div class="row">
+            <div class="field">
+              <label for="gig-style">{{ i18n.t('gig.ec.style') }}</label>
+              <select id="gig-style" data-testid="gig-style" (change)="indentStyle.set($any($event.target).value)">
+                <option value="space" [selected]="indentStyle() === 'space'">{{ i18n.t('gig.ec.space') }}</option>
+                <option value="tab" [selected]="indentStyle() === 'tab'">{{ i18n.t('gig.ec.tab') }}</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="gig-size">{{ i18n.t('gig.ec.size') }}</label>
+              <select id="gig-size" data-testid="gig-size" (change)="setSize($any($event.target).value)">
+                @for (n of sizes; track n) {
+                  <option [value]="n" [selected]="n === indentSize()">{{ n }}</option>
+                }
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="gig-eol">{{ i18n.t('gig.ec.eol') }}</label>
+              <select id="gig-eol" data-testid="gig-eol" (change)="endOfLine.set($any($event.target).value)">
+                @for (e of eols; track e) {
+                  <option [value]="e" [selected]="e === endOfLine()">{{ i18n.t('gig.ec.eol.' + e) }}</option>
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label for="gig-charset">{{ i18n.t('gig.ec.charset') }}</label>
+              <select id="gig-charset" data-testid="gig-charset" (change)="charset.set($any($event.target).value)">
+                @for (c of charsets; track c) {
+                  <option [value]="c" [selected]="c === charset()">{{ c }}</option>
+                }
+              </select>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" [checked]="trimTrailing()" (change)="trimTrailing.set($any($event.target).checked)" /> {{ i18n.t('gig.ec.trim') }}</label>
+          <label class="check"><input type="checkbox" [checked]="finalNewline()" (change)="finalNewline.set($any($event.target).checked)" /> {{ i18n.t('gig.ec.final') }}</label>
+          <label class="check"><input type="checkbox" [checked]="markdownKeepSpaces()" (change)="markdownKeepSpaces.set($any($event.target).checked)" /> {{ i18n.t('gig.ec.md') }}</label>
+          <label class="check"><input type="checkbox" [checked]="makefileTabs()" (change)="makefileTabs.set($any($event.target).checked)" /> {{ i18n.t('gig.ec.make') }}</label>
+          <label class="check"><input type="checkbox" [checked]="root()" (change)="root.set($any($event.target).checked)" /> {{ i18n.t('gig.ec.root') }}</label>
+        </fieldset>
+      }
+
+      <div class="actions">
+        <button type="button" class="btn" data-shortcut="clear" data-testid="gig-clear" (click)="clear()">{{ i18n.t('gig.clear') }}</button>
+      </div>
+    </div>
+
+    <div class="outputs" aria-live="polite">
+      <section class="result" [attr.aria-label]="'.gitignore'">
+        <div class="result-head">
+          <h2 class="eyebrow">.gitignore</h2>
+          @if (gitignore()) {
+            <div class="actions tight">
+              <app-copy-button shortcut="copy" [text]="gitignore()" />
+              <button type="button" class="btn small" data-shortcut="download" data-testid="gig-download" (click)="downloadGitignore()">{{ i18n.t('gig.download') }}</button>
+            </div>
+          }
+        </div>
+        @if (gitignore()) {
+          <p class="hint" data-testid="gig-stats">{{ i18n.t('gig.stats', { lines: lineCount(), dup: duplicates() }) }}</p>
+          <pre class="code" data-testid="gig-out" tabindex="0">{{ gitignore() }}</pre>
+        } @else {
+          <p class="hint" data-testid="gig-empty">{{ i18n.t('gig.empty') }}</p>
+        }
+      </section>
+
+      @if (withEc()) {
+        <section class="result" [attr.aria-label]="'.editorconfig'">
+          <div class="result-head">
+            <h2 class="eyebrow">.editorconfig</h2>
+            <div class="actions tight">
+              <app-copy-button [text]="editorconfig()" [label]="i18n.t('gig.copy.ec')" />
+              <button type="button" class="btn small" data-testid="gig-download-ec" (click)="downloadEditorconfig()">{{ i18n.t('gig.download.ec') }}</button>
+            </div>
+          </div>
+          <pre class="code" data-testid="gig-ec-out" tabindex="0">{{ editorconfig() }}</pre>
+        </section>
+      }
+    </div>
+  </div>
+</div>

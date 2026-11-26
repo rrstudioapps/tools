@@ -1958,4 +1958,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.pbl.title', descriptionKey: 'seo.pbl.desc' },
     loadComponent: () => import('./pdf-blank-pages/pdf-blank-pages.page').then((m) => m.PdfBlankPagesPage),
   },
+  {
+    id: 'gitignore-generator',
+    path: 'gitignore-generator',
+    icon: 'braces',
+    category: 'dev',
+    added: '2026-11-26',
+    keywords: {
+      it: 'gitignore genera git ignora file node python java go rust php macos windows jetbrains vscode editorconfig modelli template repository',
+      en: 'gitignore generate git ignore files node python java go rust php macos windows jetbrains vscode editorconfig templates repository',
+    },
+    titleKey: 'tool.gig.title',
+    descriptionKey: 'tool.gig.desc',
+    seo: { titleKey: 'seo.gig.title', descriptionKey: 'seo.gig.desc' },
+    loadComponent: () => import('./gitignore-generator/gitignore-generator.page').then((m) => m.GitignoreGeneratorPage),
+  },
 ];

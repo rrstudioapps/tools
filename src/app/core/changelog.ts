@@ -24,6 +24,18 @@ export interface ChangelogVersion {
 /** Novità del sito, dalla più recente. Testi per gli utenti, non per gli sviluppatori. */
 export const CHANGELOG: readonly ChangelogVersion[] = [
   {
+    date: '2026-11-26',
+    title: { it: 'Nuovi strumenti per sviluppatori e PDF', en: 'New tools for developers and PDF' },
+    entries: [
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: generatore di .gitignore e .editorconfig, con modelli per i linguaggi, i framework, gli editor e i sistemi più usati, uniti senza righe doppie.',
+        en: 'New tool: .gitignore and .editorconfig generator, with templates for the most used languages, frameworks, editors and systems, merged without duplicate lines.',
+        toolIds: ['gitignore-generator'],
+      },
+    ],
+  },
+  {
     date: '2026-11-23',
     title: { it: 'Strumenti per l\'Italia anche in inglese', en: 'Tools for Italy, now in English' },
     entries: [
