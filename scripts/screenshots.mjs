@@ -2370,7 +2370,7 @@ try {
       // ricerca: il testo «Pagina 3» si copre dove compare
       await page.fill('#prd-q', 'Pagina 3');
       await page.getByTestId('prd-find').click();
-      await page.waitForFunction(() => document.querySelector('[data-testid=prd-search-note]')?.textContent.includes('1 occorrenze'));
+      await page.waitForFunction(() => document.querySelector('[data-testid=prd-search-note]')?.textContent.includes('1 occorrenza'));
       const out = await downloadBuffer(page, () => page.getByTestId('prd-go').click());
       const d = await PDFDocument.load(out.buffer);
       const pages = d.getPages();
