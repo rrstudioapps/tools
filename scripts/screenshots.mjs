@@ -2366,7 +2366,7 @@ try {
       await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.2, { steps: 5 });
       await page.mouse.up();
       await page.waitForSelector('[data-testid=prd-area]');
-      need((await page.getByTestId('prd-total').innerText()).includes('1 aree'), 'totale: ' + (await page.getByTestId('prd-total').innerText()));
+      need((await page.getByTestId('prd-total').innerText()).includes('1 area '), 'totale: ' + (await page.getByTestId('prd-total').innerText()));
       // ricerca: il testo «Pagina 3» si copre dove compare
       await page.fill('#prd-q', 'Pagina 3');
       await page.getByTestId('prd-find').click();
