@@ -18,7 +18,7 @@ const it = {
   'uuid.copyAll': 'Copia tutto',
   'uuid.download': 'Scarica .txt',
   'uuid.out': 'Identificativi generati',
-  'uuid.out.meta': '{n} generati',
+  'uuid.out.meta': '{n} {n|generato|generati}',
   'uuid.shortcut': 'Scorciatoia: Ctrl + Invio (⌘ + Invio su Mac).',
   'uuid.check.title': 'Validatore',
   'uuid.check.desc': 'Incolla un UUID (anche con graffe o senza trattini) o un ULID.',

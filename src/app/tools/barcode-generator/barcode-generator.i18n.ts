@@ -51,12 +51,12 @@ const it = {
   'bc.bulk.list': 'Un contenuto per riga',
   'bc.bulk.ph': '5901234123457\n4006381333931\n…',
   'bc.bulk.kind': 'File da creare',
-  'bc.bulk.summary': '{ok} validi, {bad} con errori',
+  'bc.bulk.summary': '{ok} {ok|valido|validi}, {bad} con errori',
   'bc.bulk.tooMany': 'Solo le prime {max} righe vengono generate.',
   'bc.bulk.line': 'Riga {line}',
   'bc.bulk.run': 'Genera lo ZIP',
   'bc.bulk.busy': 'Genero {n} di {total}…',
-  'bc.bulk.done': 'ZIP scaricato: {n} codici.',
+  'bc.bulk.done': 'ZIP scaricato: {n} {n|codice|codici}.',
   'bc.bulk.none': 'Nessuna riga valida da generare.',
   'bc.info.formats.title': 'Quale formato scegliere',
   'bc.info.formats.desc':
@@ -123,7 +123,7 @@ const en: typeof it = {
   'bc.bulk.line': 'Line {line}',
   'bc.bulk.run': 'Generate the ZIP',
   'bc.bulk.busy': 'Generating {n} of {total}…',
-  'bc.bulk.done': 'ZIP downloaded: {n} barcodes.',
+  'bc.bulk.done': 'ZIP downloaded: {n} {n|barcode|barcodes}.',
   'bc.bulk.none': 'No valid line to generate.',
   'bc.info.formats.title': 'Which format to choose',
   'bc.info.formats.desc':

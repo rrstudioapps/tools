@@ -197,7 +197,7 @@ const en: typeof it = {
   'qr.preview': 'Preview',
   'qr.preview.alt': 'Generated QR code',
   'qr.empty': 'Fill in the fields to see the QR code.',
-  'qr.info': 'Version {version} · {modules}×{modules} modules · {ecl} correction · {bytes} bytes',
+  'qr.info': 'Version {version} · {modules}×{modules} modules · {ecl} correction · {bytes} {bytes|byte|bytes}',
   'qr.png': 'Download PNG',
   'qr.svg': 'Download SVG',
   'qr.copyImage': 'Copy image',

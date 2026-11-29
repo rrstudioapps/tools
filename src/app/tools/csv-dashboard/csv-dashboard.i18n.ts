@@ -26,7 +26,7 @@ const csvIt = {
   'csv.err.failed': 'Impossibile leggere il file. Controlla che non sia danneggiato.',
 
   'csv.new': 'Nuovo file',
-  'csv.file.info': '{rows} righe · {cols} colonne',
+  'csv.file.info': '{rows} {rows|riga|righe} · {cols} {cols|colonna|colonne}',
 
   'csv.cust.title': 'Personalizza',
   'csv.cust.titleField': 'Titolo della dashboard',
@@ -117,7 +117,7 @@ const csvEn: CsvDict = {
   'csv.err.failed': 'Could not read the file. Check that it is not corrupted.',
 
   'csv.new': 'New file',
-  'csv.file.info': '{rows} rows · {cols} columns',
+  'csv.file.info': '{rows} {rows|row|rows} · {cols} {cols|column|columns}',
 
   'csv.cust.title': 'Customise',
   'csv.cust.titleField': 'Dashboard title',

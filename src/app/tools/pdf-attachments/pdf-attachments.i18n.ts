@@ -28,7 +28,7 @@ const it = {
   'pat.err.count': 'Troppi file: il massimo è {count}.',
   'pat.err.range': 'Allegato non trovato.',
   'pat.save': 'Scarica il PDF',
-  'pat.done': 'File creato: {added} aggiunti, {removed} rimossi ({size}).',
+  'pat.done': 'File creato: {added} {added|aggiunto|aggiunti}, {removed} {removed|rimosso|rimossi} ({size}).',
   'guide.pdf-attachments.step.1': 'Carica il PDF: gli allegati che ha già compaiono con nome, dimensione e tipo.',
   'guide.pdf-attachments.step.2': 'Estrai quelli che ti servono, segna da togliere quelli che non vuoi e scegli i file da allegare (puoi cambiarne il nome e aggiungere una descrizione).',
   'guide.pdf-attachments.step.3': 'Scarica il PDF nuovo: le pagine non cambiano.',

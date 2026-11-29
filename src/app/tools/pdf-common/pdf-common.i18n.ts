@@ -6,7 +6,7 @@ import type { ToolDictionaries } from '../../core/i18n/i18n.service';
 const it = {
   'pc.drop': 'Trascina un PDF su questa area (massimo 100 MB), oppure',
   'pc.loading': 'Lettura del PDF…',
-  'pc.info': '{name} · {pages} pagine · {size}',
+  'pc.info': '{name} · {pages} {pages|pagina|pagine} · {size}',
   'pc.err.type': 'Il file non è un PDF.',
   'pc.err.size': 'Il file è troppo grande (massimo 100 MB).',
   'pc.err.password': 'Il PDF è protetto da password: questo strumento non può aprirlo.',
@@ -21,7 +21,7 @@ const it = {
 const en: Record<keyof typeof it, string> = {
   'pc.drop': 'Drop a PDF on this area (100 MB max), or',
   'pc.loading': 'Reading the PDF…',
-  'pc.info': '{name} · {pages} pages · {size}',
+  'pc.info': '{name} · {pages} {pages|page|pages} · {size}',
   'pc.err.type': 'The file is not a PDF.',
   'pc.err.size': 'The file is too large (100 MB max).',
   'pc.err.password': 'The PDF is password-protected: this tool cannot open it.',

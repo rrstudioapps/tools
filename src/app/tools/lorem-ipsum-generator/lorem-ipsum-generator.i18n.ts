@@ -23,7 +23,7 @@ const it = {
   'lorem.generate': 'Genera',
   'lorem.download': 'Scarica',
   'lorem.out': 'Testo generato',
-  'lorem.meta': '{words} parole · {chars} caratteri',
+  'lorem.meta': '{words} {words|parola|parole} · {chars} {chars|carattere|caratteri}',
   'lorem.shortcut': 'Scorciatoia: Ctrl + Invio (⌘ + Invio su Mac).',
   'lorem.info.what.title': 'Che testo è',
   'lorem.info.what.desc':
@@ -57,7 +57,7 @@ const en: typeof it = {
   'lorem.generate': 'Generate',
   'lorem.download': 'Download',
   'lorem.out': 'Generated text',
-  'lorem.meta': '{words} words · {chars} characters',
+  'lorem.meta': '{words} {words|word|words} · {chars} {chars|character|characters}',
   'lorem.shortcut': 'Shortcut: Ctrl + Enter (⌘ + Enter on Mac).',
   'lorem.info.what.title': 'What text it is',
   'lorem.info.what.desc':

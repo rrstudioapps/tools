@@ -66,10 +66,15 @@ export class I18nService {
   /**
    * Traduce una chiave, con segnaposto {nome}. Legge i signal: reattivo nei template.
    * Singolare: se `params.n` vale 1 ed esiste la chiave `<chiave>.one`, usa quella ("1 pagina" invece di "1 pagine").
+   * Dentro il testo, `{nome|singolare|plurale}` sceglie la forma in base al parametro `nome` (singolare solo se vale 1):
+   * `'{n} {n|file ignorato|file ignorati}'`.
    */
   t(key: string, params?: Record<string, string | number>): string {
     let text = (Number(params?.['n']) === 1 ? this.lookup(key + '.one') : undefined) ?? this.lookup(key) ?? key;
     if (params) {
+      text = text.replace(/\{(\w+)\|([^|{}]*)\|([^|{}]*)\}/g, (all, k: string, one: string, other: string) =>
+        k in params ? (Number(params[k]) === 1 ? one : other) : all,
+      );
       for (const [k, v] of Object.entries(params)) text = text.replaceAll(`{${k}}`, String(v));
     }
     return text;

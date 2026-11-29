@@ -37,7 +37,7 @@ const it = {
   'hash.cmp.match': 'Corrisponde a {algo}.',
   'hash.cmp.none': 'Nessuna corrispondenza.',
   'hash.cmp.badge': 'Corrisponde',
-  'hash.stats': '{chars} caratteri · {bytes} byte',
+  'hash.stats': '{chars} {chars|carattere|caratteri} · {bytes} byte',
   'hash.how.title': 'Come funziona',
   'hash.how.desc':
     'SHA-1, SHA-256, SHA-384 e SHA-512 usano Web Crypto del browser; MD5 e, per i file molto grandi, SHA-256 sono calcolati a blocchi in TypeScript puro (verificati con i vettori ufficiali e con Web Crypto). Un file fino a 500 MB si legge a blocchi con barra di avanzamento e si può annullare.',
@@ -78,7 +78,7 @@ const en: typeof it = {
   'hash.cmp.match': 'Matches {algo}.',
   'hash.cmp.none': 'No match.',
   'hash.cmp.badge': 'Match',
-  'hash.stats': '{chars} characters · {bytes} bytes',
+  'hash.stats': '{chars} {chars|character|characters} · {bytes} {bytes|byte|bytes}',
   'hash.how.title': 'How it works',
   'hash.how.desc':
     'SHA-1, SHA-256, SHA-384 and SHA-512 use the browser\'s Web Crypto; MD5 and, for very large files, SHA-256 are computed block by block in plain TypeScript (checked against the official test vectors and Web Crypto). A file up to 500 MB is read in blocks with a progress bar and can be cancelled.',

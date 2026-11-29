@@ -104,7 +104,7 @@ const it = {
   'ip.create': 'Crea il PDF e scarica',
   'ip.clear': 'Ricomincia',
   'ip.working': 'Creo il PDF: immagine {done} di {total}…',
-  'ip.done.pdf': 'Creato {name}: {pages} pagine, {size}.',
+  'ip.done.pdf': 'Creato {name}: {pages} {pages|pagina|pagine}, {size}.',
   'ip.default.pdf': 'immagini',
   'ip.err.heic': '{name}: i file HEIC non sono supportati dal browser. Esporta la foto in JPG e riprova.',
   'ip.err.type': '{name}: non è un\'immagine JPG, PNG o WebP. Saltata.',
@@ -112,9 +112,9 @@ const it = {
   'ip.err.count': '{name}: raggiunto il massimo di {max} immagini. Saltata.',
   'ip.err.decode': '{name}: l\'immagine non si legge o è danneggiata. Saltata.',
   'ip.err.build': 'Impossibile creare il PDF. Prova con meno immagini o con una qualità più bassa.',
-  'ip.say.added': '{n} immagini aggiunte. In totale {total}.',
+  'ip.say.added': '{n} {n|immagine aggiunta|immagini aggiunte}. In totale {total}.',
   'ip.say.moved': 'Immagine spostata in posizione {pos} di {total}.',
-  'ip.say.removed': 'Immagine rimossa. Restano {total} immagini.',
+  'ip.say.removed': 'Immagine rimossa. {total|Resta|Restano} {total} {total|immagine|immagini}.',
   'ip.say.cleared': 'Tutto azzerato.',
 
   // PDF -> immagini
@@ -159,7 +159,7 @@ const it = {
   'ip.err.tooMany': 'Si possono convertire al massimo {max} pagine per volta: ne hai scelte {n}.',
   'ip.err.render': 'La pagina {n} non si riesce a convertire.',
   'ip.err.zip': 'Impossibile creare lo ZIP.',
-  'ip.say.pdfLoaded': 'PDF caricato: {n} pagine.',
+  'ip.say.pdfLoaded': 'PDF caricato: {n} {n|pagina|pagine}.',
 };
 
 const en: typeof it = {
@@ -205,7 +205,7 @@ const en: typeof it = {
   'ip.create': 'Create PDF and download',
   'ip.clear': 'Start over',
   'ip.working': 'Creating the PDF: image {done} of {total}…',
-  'ip.done.pdf': 'Created {name}: {pages} pages, {size}.',
+  'ip.done.pdf': 'Created {name}: {pages} {pages|page|pages}, {size}.',
   'ip.default.pdf': 'images',
   'ip.err.heic': '{name}: HEIC files are not supported by the browser. Export the photo as JPG and try again.',
   'ip.err.type': '{name}: not a JPG, PNG or WebP image. Skipped.',
@@ -213,9 +213,9 @@ const en: typeof it = {
   'ip.err.count': '{name}: reached the limit of {max} images. Skipped.',
   'ip.err.decode': '{name}: the image cannot be read or is damaged. Skipped.',
   'ip.err.build': 'Cannot create the PDF. Try with fewer images or a lower quality.',
-  'ip.say.added': '{n} images added. {total} in total.',
+  'ip.say.added': '{n} {n|image added|images added}. {total} in total.',
   'ip.say.moved': 'Image moved to position {pos} of {total}.',
-  'ip.say.removed': 'Image removed. {total} images left.',
+  'ip.say.removed': 'Image removed. {total} {total|image|images} left.',
   'ip.say.cleared': 'Everything cleared.',
 
   'ip.drop.pdf': 'Drop a PDF here (up to 100 MB), or',
@@ -259,7 +259,7 @@ const en: typeof it = {
   'ip.err.tooMany': 'At most {max} pages can be converted at a time: you chose {n}.',
   'ip.err.render': 'Page {n} cannot be converted.',
   'ip.err.zip': 'Cannot create the ZIP.',
-  'ip.say.pdfLoaded': 'PDF loaded: {n} pages.',
+  'ip.say.pdfLoaded': 'PDF loaded: {n} {n|page|pages}.',
 };
 
 export const IMAGES_PDF_DICTIONARIES: ToolDictionaries = { it, en };
