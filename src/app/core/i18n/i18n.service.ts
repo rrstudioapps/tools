@@ -63,24 +63,27 @@ export class I18nService {
     return this.extra().some((d) => d[lang][key] !== undefined);
   }
 
-  /** Traduce una chiave, con segnaposto {nome}. Legge i signal: reattivo nei template. */
+  /**
+   * Traduce una chiave, con segnaposto {nome}. Legge i signal: reattivo nei template.
+   * Singolare: se `params.n` vale 1 ed esiste la chiave `<chiave>.one`, usa quella ("1 pagina" invece di "1 pagine").
+   */
   t(key: string, params?: Record<string, string | number>): string {
-    const lang = this.lang();
-    const base: Dictionary = lang === 'it' ? it : en;
-    let text = base[key];
-    if (text === undefined) {
-      for (const d of this.extra()) {
-        const v = d[lang][key];
-        if (v !== undefined) {
-          text = v;
-          break;
-        }
-      }
-    }
-    text ??= key;
+    let text = (Number(params?.['n']) === 1 ? this.lookup(key + '.one') : undefined) ?? this.lookup(key) ?? key;
     if (params) {
       for (const [k, v] of Object.entries(params)) text = text.replaceAll(`{${k}}`, String(v));
     }
     return text;
+  }
+
+  /** Testo della chiave nella lingua corrente (dizionario principale, poi quelli dei tool), o undefined. */
+  private lookup(key: string): string | undefined {
+    const lang = this.lang();
+    const base: Dictionary = lang === 'it' ? it : en;
+    if (base[key] !== undefined) return base[key];
+    for (const d of this.extra()) {
+      const v = d[lang][key];
+      if (v !== undefined) return v;
+    }
+    return undefined;
   }
 }
