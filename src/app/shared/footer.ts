@@ -6,7 +6,7 @@ import { CHANGELOG_SLUG } from '../core/i18n/lang-routing';
 import { I18nService } from '../core/i18n/i18n.service';
 import { PwaService } from '../core/pwa/pwa.service';
 import { OfflineDialog } from './offline-dialog';
-import { APPS_URL, GITHUB_PROFILE_URL, KOFI_URL, LICENSE_URL, PREMIUM_URL, REPO_URL } from '../core/links';
+import { GITHUB_PROFILE_URL, KOFI_URL, LICENSE_URL, PREMIUM_URL, REPO_URL } from '../core/links';
 import { feedbackUrl } from './tool-feedback-url';
 
 @Component({
@@ -21,7 +21,6 @@ export class Footer {
   protected readonly pwa = inject(PwaService);
   protected readonly kofi = KOFI_URL;
   protected readonly premium = PREMIUM_URL;
-  protected readonly apps = APPS_URL;
   protected readonly github = GITHUB_PROFILE_URL;
   protected readonly license = LICENSE_URL;
   // il link al codice sorgente resta sempre visibile: la AGPL chiede di offrirlo a chi usa il sito

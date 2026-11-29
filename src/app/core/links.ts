@@ -5,8 +5,6 @@
 export const KOFI_URL = 'https://ko-fi.com/rrstudioapps';
 /** Catalogo delle dashboard rrstudio: schede, demo live e download su Polar. */
 export const PREMIUM_URL = 'https://rrstudio.app';
-/** Catalogo delle app rrstudio. */
-export const APPS_URL = 'https://apps.rr-dev.eu';
 /** Profilo GitHub di rrstudio. */
 export const GITHUB_PROFILE_URL = 'https://github.com/rrstudioapps';
 export const REPO_URL = 'https://github.com/rrstudioapps/tools';
