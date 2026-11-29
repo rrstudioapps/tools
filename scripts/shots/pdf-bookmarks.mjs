@@ -31,7 +31,8 @@ export default async function ({ shot }) {
       const add = async (title, pageNo, level) => {
         await page.fill('#pbk-title', title);
         await page.fill('#pbk-page', String(pageNo));
-        if (level !== undefined) await page.selectOption('#pbk-level', String(level));
+        // per valore: con una stringa Playwright cerca anche l'etichetta, e l'opzione di valore 0 ha etichetta «1»
+        if (level !== undefined) await page.selectOption('#pbk-level', { value: String(level) });
         await page.getByTestId('pbk-add').click();
       };
       await add('Introduzione', 1);

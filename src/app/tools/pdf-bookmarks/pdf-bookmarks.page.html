@@ -26,7 +26,7 @@
 
       <section class="panel" [attr.aria-label]="i18n.t('pbk.add')">
         <h2 class="eyebrow">{{ i18n.t('pbk.add') }}</h2>
-        <form class="add" (submit)="$event.preventDefault(); add()">
+        <form class="add" novalidate (submit)="$event.preventDefault(); add()">
           <label class="fld grow" for="pbk-title">
             <span>{{ i18n.t('pbk.title') }}</span>
             <input id="pbk-title" data-testid="pbk-title" type="text" autocomplete="off" [attr.maxlength]="maxTitle" [value]="newTitle()" [attr.aria-invalid]="addError() === 'title' ? 'true' : null" [attr.aria-describedby]="addError() ? 'pbk-add-err' : null" (input)="newTitle.set($any($event.target).value)" />
