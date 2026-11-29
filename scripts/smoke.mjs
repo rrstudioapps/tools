@@ -216,10 +216,12 @@ try {
         issues.push(...(await checkJsonLd(page, p)));
         await page.addScriptTag({ content: axeSrc });
         issues.push(...(await runAxe(page, p, 'chiaro')));
-        // tema scuro: attributo sul <html> più preferenza del sistema
+        // tema scuro: attributo sul <html> più preferenza del sistema. Transizioni spente prima del cambio:
+        // molti elementi hanno `transition: all` e su una macchina lenta axe misurava i colori a metà passaggio
+        await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
         await page.emulateMedia({ colorScheme: 'dark' });
         await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
-        await page.waitForTimeout(150);
+        await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
         issues.push(...(await runAxe(page, p, 'scuro')));
       } catch (e) {
         issues.push('errore: ' + e.message.split('\n')[0]);
