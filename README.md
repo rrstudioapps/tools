@@ -116,6 +116,8 @@ Images, PDFs, QR codes and barcodes.
 | [**PDF pages per sheet and booklet**](https://tools.rrstudio.app/pdf-nup) | Put 2, 4, 6 or 9 pages of a PDF on each A4 or Letter sheet, or prepare a booklet to print double-sided and fold in half. |
 | [**PDF inspector**](https://tools.rrstudio.app/pdf-inspector) | Look inside a PDF: version, pages and sizes, fonts, encryption and permissions, metadata, annotations, forms and attachments. JSON report. |
 | [**Remove blank pages**](https://tools.rrstudio.app/pdf-blank-pages) | Find the blank pages of a PDF, scans included, check them as thumbnails and download the file without them. |
+| [**PDF bookmarks**](https://tools.rrstudio.app/pdf-bookmarks) | Add, edit and reorder the bookmarks of a PDF: title, page and level. Import the existing ones and download the new file. |
+| [**PDF attachments**](https://tools.rrstudio.app/pdf-attachments) | Attach files to a PDF, or view, extract and remove the attachments it already holds, with size and type. |
 
 ### Calculators
 
@@ -165,6 +167,9 @@ Encode, decode and compute.
 | [**Text ↔ hex, binary, decimal**](https://tools.rrstudio.app/text-binary-converter) | Converts text to its bytes (UTF-8, UTF-16, Latin-1, Windows-1252, ASCII) as hex, binary, decimal, octal or Base64, and back, with precise decoding errors. |
 | [**IP subnet calculator (CIDR)**](https://tools.rrstudio.app/subnet-calculator) | IPv4 address with prefix or mask: network, broadcast, first and last host, host count, mask and wildcard, class and type (RFC 1918, loopback, link-local, CGNAT, multicast, documentation), highlighted binary; split into N subnets, by host count or with VLSM; "does this IP belong to this network?". IPv6 expansion and RFC 5952 compression, range and type (BigInt). |
 | [**docker run to docker-compose**](https://tools.rrstudio.app/docker-run-to-compose) | Paste one or more `docker run` commands and get a `docker-compose.yml` (no obsolete `version:`): ports, volumes (named volumes in the top-level section), env, restart, networks (external, with a note), healthcheck, limits, logging and many other options; warnings for what cannot be mapped. Hand-written shell tokenizer, nothing is run. |
+| [**.gitignore and .editorconfig generator**](https://tools.rrstudio.app/gitignore-generator) | Pick languages, frameworks, editors and operating systems: get a single .gitignore with no duplicate lines, in sections, and optionally an .editorconfig. |
+| [**Access log analyzer**](https://tools.rrstudio.app/access-log-analyzer) | Paste or drop an nginx/Apache log to get requests, unique IPs, top URLs and IPs, status codes, methods, bots and traffic per hour. |
+| [**.env file diff**](https://tools.rrstudio.app/env-diff) | Compare two .env, .properties or .ini files: added, removed, changed and unchanged keys, with values masked by default. |
 
 ### Web & design
 
@@ -183,6 +188,7 @@ Colors, CSS, SVG and icons.
 | [**Favicon generator**](https://tools.rrstudio.app/favicon-generator) | From an image (PNG, JPG, SVG) or a letter or emoji, with colors, shape, padding and crop: `favicon.ico` (16, 32, 48 PNG-in-ICO), PNGs at 16, 32, 180 (apple-touch-icon), 192 and 512, `site.webmanifest` and the HTML snippet, all in a ZIP. |
 | [**UTM link builder**](https://tools.rrstudio.app/utm-link-builder) | Build links with UTM parameters for Google Analytics: one source at a time or many at once, with warnings about case and spaces and a .csv file. |
 | [**CSS clamp() fluid typography generator**](https://tools.rrstudio.app/css-clamp-calculator) | `clamp(min, intercept + slope vw, max)` in rem between a minimum and maximum viewport, configurable root size, fluid type scale (steps -2 to +5) exported as CSS variables, preview with a simulated width slider and a WCAG 1.4.4 warning when max/min exceeds 2.5. |
+| [**robots.txt and sitemap.xml generator**](https://tools.rrstudio.app/robots-txt-generator) | Write robots.txt with per-user-agent rules, block AI crawlers and build sitemap.xml from a list of addresses, with error checks. |
 
 ### Security
 
@@ -224,13 +230,6 @@ More tools are coming, with the same rule: nothing leaves your browser.
 
 ![CSV → Dashboard, light theme](docs/screenshots/dashboard-light.png)
 
-<details>
-<summary>Dark theme and mobile</summary>
-
-![CSV → Dashboard, dark theme](docs/screenshots/dashboard-dark.png)
-<img src="docs/screenshots/dashboard-mobile.png" width="320" alt="CSV → Dashboard on mobile">
-</details>
-
 - CSV (any delimiter, UTF-8 or Windows-1252) and XLSX/XLS files, via drag & drop or file picker.
 - Automatic column type detection: date, number (Italian and English formats, currency, %), category, text.
 - KPI cards: total, average, row count, change versus the previous period when there is a date column.
@@ -241,15 +240,11 @@ More tools are coming, with the same rule: nothing leaves your browser.
 
 ### Base64 Encode/Decode
 
-![Base64 Encode/Decode](docs/screenshots/base64.png)
-
 - Live encode/decode with correct UTF-8 (accents, emoji), URL-safe option, whitespace and padding tolerant decoding.
 - Files up to 25 MB by drag & drop, optionally as a data URL, with an image preview.
 - Decoding a data URL or binary Base64 offers "Download file" (MIME from the data URL or magic bytes: png, jpg, gif, webp, pdf, zip).
 
 ### QR code generator
-
-![QR code generator](docs/screenshots/qr-code-generator.png)
 
 - Route `/qr-code-generator` (also `/en/qr-code-generator`). Types: text, URL (`https://` added when missing), WiFi (`WIFI:T:…;S:…;P:…;H:…;;` with `\ ; , : "` escaped), contact (vCard 3.0), email (`mailto:` with subject and body), SMS (`sms:` with body) and location (`geo:`).
 - The encoder is written in plain TypeScript (ISO/IEC 18004, no library): numeric, alphanumeric and byte (UTF-8) modes, versions 1-40, error correction L/M/Q/H with Reed-Solomon, the four mask penalties. Tests check known codewords from the standard, the capacity tables and a round trip through a test-only decoder with Reed-Solomon correction for all 160 version/level combinations.
@@ -257,8 +252,6 @@ More tools are coming, with the same rule: nothing leaves your browser.
 - QR codes are static: they never go through a server and never expire.
 
 ### Image compressor & converter
-
-![Image compressor & converter](docs/screenshots/image-compressor.png)
 
 - Up to 50 images (JPG, PNG, WebP, AVIF, GIF first frame, BMP), 50 MB each, by drag & drop or file picker.
 - Output: original format, JPEG, WebP, PNG or AVIF (only the formats your browser can actually encode are offered); quality 1-100; resize by max width, max height or percentage (never enlarges); background colour for transparency in JPEG.
@@ -276,8 +269,6 @@ More tools are coming, with the same rule: nothing leaves your browser.
 
 ### Images to PDF
 
-![Images to PDF](docs/screenshots/images-to-pdf.png)
-
 - Route `/images-to-pdf`. Up to 100 images (JPG, PNG, WebP, 50 MB each) as thumbnails that can be reordered by drag & drop, with buttons or with Alt + arrow keys (screen-reader announcements). HEIC is not supported by browsers: a clear message explains how to export a JPG.
 - Page: A4, Letter or "fit to image" (the page has the image's proportions at 150 dpi), orientation automatic/portrait/landscape, margins none/5/10/20 mm, 1, 2 or 4 images per page.
 - Quality 100 keeps JPG and PNG files byte for byte (lossless); lower values re-encode them as JPEG. EXIF orientation is respected. The PDF is built with pdf-lib (MIT); pages are laid out by a pure, unit-tested function.
@@ -285,14 +276,10 @@ More tools are coming, with the same rule: nothing leaves your browser.
 
 ### PDF to images
 
-![PDF to images](docs/screenshots/pdf-to-images.png)
-
 - Route `/pdf-to-images`. One PDF (100 MB; password-protected files are refused with a clear message), pages all or by range (same parser as the PDF tools, with clear errors), PNG or JPEG, 72, 150 or 300 dpi, up to 50 pages per run.
 - Pages are drawn with pdf.js (Apache-2.0), whose worker comes from the same origin; very large pages are scaled down to 50 megapixels. Previews, single download or a ZIP (fflate).
 
 ### EXIF viewer & remover
-
-![EXIF viewer & remover](docs/screenshots/exif-viewer.png)
 
 - JPEG, PNG and WebP (HEIC is reported as unsupported). A purpose-written, bounds-checked parser reads EXIF/TIFF (JPEG APP1, PNG `eXIf`, WebP `EXIF`), XMP and IPTC, PNG text chunks and the embedded thumbnail, grouped as camera, date and time, shooting settings, software, author and copyright.
 - Warnings for GPS, serial numbers and owner or author names. GPS shows coordinates, altitude and accuracy plus a plain text link "Open on OpenStreetMap": no map or external request is made unless you click it.
@@ -300,8 +287,6 @@ More tools are coming, with the same rule: nothing leaves your browser.
 - Before/after field counts and bytes saved; single download or ZIP.
 
 ### CSV, JSON & Excel converter
-
-![CSV, JSON & Excel converter](docs/screenshots/csv-json-converter.png)
 
 - Route `/csv-json-converter`. Input from pasted text or a file (CSV, TSV, JSON, XLSX, XLS); output as CSV, JSON or a downloadable `.xlsx`. PapaParse and SheetJS are loaded only when needed.
 - CSV options: delimiter (automatic, comma, semicolon, tab), header row on or off, quote every value, UTF-8 BOM for Excel. Numbers and booleans are recognised only when the conversion is exact, so `007` or `1.50` stay text.
@@ -319,22 +304,16 @@ More tools are coming, with the same rule: nothing leaves your browser.
 
 ### JWT decoder
 
-![JWT decoder](docs/screenshots/jwt-decoder.png)
-
 - Route `/jwt-decoder` (also `/en/jwt-decoder`). Accepts a leading `Bearer `, quotes and line breaks; decodes as you type.
 - Header and payload as highlighted JSON with copy buttons; standard dates (`exp`, `iat`, `nbf`, `auth_time`) in the browser's time zone and in UTC, with a live distance from now. The status (expired, not yet valid) is only deduced from the dates.
 - The signature is never verified and a prominent notice says so, with the advice not to paste production tokens into third-party sites. Nothing is stored or sent.
 
 ### UUID generator
 
-![UUID generator](docs/screenshots/uuid-generator.png)
-
 - Route `/uuid-generator`. UUID v4, UUID v7 (48-bit millisecond timestamp, 12-bit counter, so ids stay sorted within the same millisecond) and ULID (Crockford Base32, monotonic).
 - Tests check format, version, variant, ordering of v7 and ULID, and known vectors. The validator reports version, variant and the embedded date.
 
 ### Fake data generator
-
-![Fake data generator](docs/screenshots/fake-data-generator.png)
 
 - Route `/fake-data-generator` (also `/en/fake-data-generator`). Everything is invented: names from short lists, emails only on reserved domains (`example.com`, `.test`), Italian-looking phone numbers, a small built-in list of cities with made-up ZIP codes. The page says clearly that the data is fake and for testing only.
 - The tax code is computed with the real rules (reusing the Codice fiscale tool) on the fake data of the same row; the VAT number and the Italian IBAN reuse the validators' check-digit code, with invented ABI/CAB. Tests validate every generated value with the existing analyzers.
@@ -342,77 +321,53 @@ More tools are coming, with the same rule: nothing leaves your browser.
 
 ### JSONPath, JSON → TypeScript, JSON Schema
 
-![JSONPath, JSON → TypeScript, JSON Schema](docs/screenshots/json-query.png)
-
 - Route `/json-query` (also `/en/json-query`). The JSONPath engine is a hand-written parser and interpreter (no `eval`, no `new Function`): selectors `$ . [] ['key'] * ..`, negative indexes, slices `[a:b:c]` (RFC 9535 algorithm), unions, filters with `== != < <= > >= && || !`, existence tests, `=~ /regex/flags` and the functions `length`, `count`, `match`, `search`, `value`. Script expressions like `[(@.length-1)]` are not supported (use `[-1]`).
 - Safety: regexes are length-limited and nested quantifiers are rejected, a step budget stops explosive queries, results are capped at 5,000, and own properties only are read (no prototype lookups). Errors report the position in the expression; JSON errors report line and column.
 - Tests follow the examples of Goessner's article and RFC 9535 (slice table, filter semantics), plus the TypeScript generator (PascalCase names, optional keys, unions, name collisions) and the JSON Schema generator.
 
 ### YAML / JSON / TOML converter
 
-![YAML / JSON / TOML converter](docs/screenshots/yaml-json-converter.png)
-
 - Route `/yaml-json-converter`. Multi-document YAML becomes an array in JSON; TOML dates become ISO strings; TOML needs an object at the root and no `null` (the error says where). Tests cover all directions, error positions and `__proto__` keys.
 
 ### XML formatter
-
-![XML formatter](docs/screenshots/xml-formatter.png)
 
 - Route `/xml-formatter`. Own tokenizer for formatting and well-formedness (exact line/column), DOMParser for the JSON conversion and as a second check. Entities are never expanded.
 
 ### SQL formatter
 
-![SQL formatter](docs/screenshots/sql-formatter.png)
-
 - Route `/sql-formatter`. Formatting by `sql-formatter`; the minifier is our own tokenizer aware of strings, quoted identifiers, comments, `$$` quoting and dialect specifics.
 
 ### HTML entities & escaping
-
-![HTML entities & escaping](docs/screenshots/html-entities.png)
 
 - Route `/html-entities`. HTML 4 entity table plus common HTML5 names; numeric references follow HTML5 (Windows-1252 for 128-159). Round-trip tests for every scope and format.
 
 ### Text case converter
 
-![Text case converter](docs/screenshots/case-converter.png)
-
 - Route `/case-converter`. Word splitting handles camelCase, acronyms (`XMLHttp`), digits, apostrophes and accents; Title Case has separate English and Italian rules.
 
 ### Slug generator
-
-![Slug generator](docs/screenshots/slug-generator.png)
 
 - Route `/slug-generator`. Shared transliteration helper in `src/app/shared/translit.ts`; the output is always `[a-z0-9]` words joined by the separator.
 
 ### Lorem ipsum generator
 
-![Lorem ipsum generator](docs/screenshots/lorem-ipsum-generator.png)
-
 - Route `/lorem-ipsum-generator`. mulberry32 PRNG seeded by an xmur3 hash: same seed and options, same text in any browser.
 
 ### Cron expressions
 
-![Cron expressions](docs/screenshots/cron-expression.png)
-
 - Route `/cron-expression`. Next runs are computed by our own field-skipping algorithm over wall-clock time and mapped to instants with `Intl`; spring-forward gaps slip to the first valid instant, repeated hours run once. Tested on Europe/Rome and America/New_York.
 
 ### Unix timestamp converter
-
-![Unix timestamp converter](docs/screenshots/timestamp-converter.png)
 
 - Route `/timestamp-converter`. The unit is recognised from the magnitude (below 10^11 seconds, 10^14 milliseconds, 10^17 microseconds, otherwise nanoseconds) and can be forced; nanoseconds use BigInt.
 - Time zones come from `Intl`; a local time that does not exist (clock jumps forward) or happens twice (clock goes back) is reported. Tests cover the 2026 changes in Europe/Rome and America/New_York. Supported years: 1 to 9999.
 
 ### Color contrast checker
 
-![Color contrast checker](docs/screenshots/color-contrast-checker.png)
-
 - Route `/color-contrast-checker`. WCAG 2.x relative luminance and ratio, compared with the exact value (the displayed ratio is truncated, not rounded). A transparent background is composited on white, a transparent text on the background.
 - The suggestion changes only the OKLCH lightness of the chosen color (chroma is reduced only to stay in the sRGB gamut) and checks the 8-bit result.
 
 ### Markdown editor
-
-![Markdown editor](docs/screenshots/markdown-editor.png)
 
 - Route `/markdown-editor` (also `/en/markdown-editor`). Own parser (CommonMark + GFM essentials), tested on representative cases and fuzzed.
 - Safety: raw HTML is shown as text, links are limited to http, https, mailto and relative, external images are shown as a clickable placeholder and never loaded automatically.
@@ -420,29 +375,21 @@ More tools are coming, with the same rule: nothing leaves your browser.
 
 ### Word & character counter
 
-![Word & character counter](docs/screenshots/word-counter.png)
-
 - Route `/word-counter` (also `/en/word-counter`). Characters are grapheme clusters (`Intl.Segmenter` where available), so emoji and accents count 1.
 - Frequent words with automatic or chosen Italian/English stopword exclusion; limits show how many characters are left or over; case conversions with undo.
 
 ### Regex tester
-
-![Regex tester](docs/screenshots/regex-tester.png)
 
 - Route `/regex-tester` (also `/en/regex-tester`). Matching runs in a Web Worker that is terminated after 1 second, with a clear message; syntax errors show the engine message.
 - Matches with index and groups (named too), replacement preview, token explanation (Italian/English) and examples: email, URL, date, Italian postal code, codice fiscale, IBAN.
 
 ### Text compare (diff)
 
-![Text compare (diff)](docs/screenshots/text-diff.png)
-
 - Route `/text-diff` (also `/en/text-diff`). Two text areas (or open two files), comparison by lines with the Myers O(ND) algorithm in its linear-space form, run in a Web Worker so two 5,000-line texts do not freeze the page.
 - Changed lines are refined by word or by character; side-by-side or inline view, unchanged lines collapsed with a three-line context, counts of additions and removals, previous/next difference navigation.
 - Options: ignore whitespace, case and blank lines. Export as a unified diff (`.patch`) or copy it.
 
 ### Hash & checksum
-
-![Hash & checksum](docs/screenshots/hash-generator.png)
 
 - MD5, SHA-1, SHA-256, SHA-384, SHA-512 of a text (live) or a file up to 2 GB read in blocks with `file.stream()`, with a progress bar and cancel; hex (optionally uppercase) and Base64, each copyable.
 - SHA-1/256/384/512 use Web Crypto, which needs the whole buffer: up to 500 MB the file is assembled in memory. Above that, a warning appears and only MD5 and SHA-256 are computed, incrementally, by pure TypeScript implementations tested against the official vectors and Web Crypto.
@@ -451,22 +398,16 @@ More tools are coming, with the same rule: nothing leaves your browser.
 
 ### URL Encode/Decode
 
-![URL Encode/Decode](docs/screenshots/url-encode.png)
-
 - `encodeURIComponent` (component) or `encodeURI` (full URL), with "space as +" for form-urlencoded data.
 - Clear errors on invalid `%` sequences; a table with protocol, host, path, hash and each decoded query parameter.
 
 ### JSON Viewer & Editor
-
-![JSON Viewer & Editor](docs/screenshots/json-viewer.png)
 
 - Tree view with lazy rendering and 100-children pages, so files up to 50 MB open without freezing the page; ARIA tree keyboard navigation.
 - Search by key or value with next/previous, path as `$.users[0].name` and as JSON Pointer `/users/0/name`.
 - Inline editing with type validation, key rename, add, delete, duplicate, move, change type; undo/redo (Ctrl/Cmd+Z); Tree and Text views.
 
 ### JSON diff (structural compare)
-
-![JSON diff (structural compare)](docs/screenshots/json-diff.png)
 
 - Route `/json-diff` (also `/en/json-diff`). Two panels (paste, open a file, load an example, swap), JSON or YAML (read with the `yaml` library already used by the YAML ⇄ JSON converter; a text starting with `{` or `[` is always JSON, so its errors are reported with line and column).
 - Pure recursive comparison (no new dependency): differences with JSON Pointer (RFC 6901, `~0` and `~1` escaped) and readable path, type and old/new value. Object key order is always ignored.
@@ -476,106 +417,76 @@ More tools are coming, with the same rule: nothing leaves your browser.
 
 ### JSON Formatter and Validator
 
-![JSON Formatter and Validator](docs/screenshots/json-formatter.png)
-
 - Format, minify, sort keys recursively; copy, download as `.json` or load a `.json` file by drag & drop.
 - Line numbers with the error line marked; line and column are worked out for V8/Chromium, Firefox and Safari messages.
 - Hand-made syntax highlighting (no editor library, no `innerHTML`).
 
 ### Percentage calculator
 
-![Percentage calculator](docs/screenshots/percentage-calculator.png)
-
 - Route `/percentage-calculator` (also `/en/percentage-calculator`). Five cards, each with its own two fields and a live sentence as the result. Both decimal conventions are accepted ("12,5" and "12.5").
 - Percentage change uses the absolute value of the starting value, so going from -50 to -25 is an increase. Percentages above 100%, negative numbers and the impossible cases (division by zero, reversing a 100% discount) are covered by tests.
 
 ### Unit converter
-
-![Unit converter](docs/screenshots/unit-converter.png)
 
 - Route `/unit-converter` (also `/en/unit-converter`). Ten categories with exact definitions (international yard and pound, NIST volumes). Digital data lists SI units (kB, MB, GB…) and binary ones (KiB, MiB, GiB…) side by side. Month and year are averages.
 - The search box matches symbols, names in the current language and common aliases (`mq`, `kmh`, `inch`) in every category and jumps to the unit. The table shows the value in all units of the category, each with a copy button. Tests check every pair of units of every category for a round trip.
 
 ### Date and age calculator
 
-![Date and age calculator](docs/screenshots/date-calculator.png)
-
 - Route `/date-calculator` (also `/en/date-calculator`). Dates are plain year-month-day values counted with a day number: no time zone or daylight saving can shift a result.
 - Month-end rule: adding months clamps to the last day (31 January + 1 month = 28/29 February); the difference counts whole months that fit, then the remaining days (31 January to 1 March = 1 month and 1 day). Born on 29 February: the birthday is celebrated on the 28th in non-leap years.
 
 ### Time zone converter
-
-![Time zone converter](docs/screenshots/timezone-converter.png)
 
 - Route `/timezone-converter` (also `/en/timezone-converter`). No time zone database is bundled: the list comes from `Intl.supportedValuesOf('timeZone')` and offsets from `Intl.DateTimeFormat`, so results follow the browser's own tz data.
 - Several zones are shown together; any card can become the source (the instant stays the same). Local times that do not exist (spring forward) or happen twice (fall back) are detected and reported. Search matches IANA city names, a few Italian and English common names and the localized zone names.
 
 ### Number base converter
 
-![Number base converter](docs/screenshots/number-base-converter.png)
-
 - Route `/number-base-converter` (also `/en/number-base-converter`). BigInt conversion between any bases 2-36 (prefixes `0x`, `0b`, `0o`, separators and negatives accepted), copy per row.
 - Two's complement at 8, 16, 32 and 64 bits shows the pattern, hex and both readings (signed/unsigned) with a bit view split by byte. IEEE-754 float32/float64: type a number to encode it or a `0x…`/`0b…` pattern to decode it; sign, exponent and mantissa fields, class (normal, subnormal, zero, infinity, NaN) and the exact decimal value of the stored number, computed with BigInt.
 
 ### chmod calculator
-
-![chmod calculator](docs/screenshots/chmod-calculator.png)
 
 - Route `/chmod-calculator` (also `/en/chmod-calculator`). The permission is a number 0-07777; checkboxes, octal, symbolic and the command are views of it. Symbolic input accepts 9 characters or 10 with the file type (`-rwxr-xr-x`), with `s`/`S`/`t`/`T`.
 - Expressions follow `chmod`: `ugoa`, `+ - =`, `rwxXst`, copying a class (`g=u`), several clauses with commas; `=` also clears setuid/setgid. No umask is applied. Tests round-trip all 4096 permissions.
 
 ### CSS unit converter
 
-![CSS unit converter](docs/screenshots/css-unit-converter.png)
-
 - Route `/css-unit-converter` (also `/en/css-unit-converter`). 1 in = 96 px, 1 pt = 1/72 in; rem uses the root font size, em and % the parent's, vw/vh the viewport you set.
 - The bulk converter rewrites `px` (or `rem`/`em`) values in pasted CSS, skipping comments, strings, `url()` and `@media` conditions (optional), with an option to keep `1px` hairlines.
 
 ### CSS generator
-
-![CSS generator](docs/screenshots/css-generator.png)
 
 - Route `/css-generator` (also `/en/css-generator`). Two tabs: gradient (linear/radial/conic, up to 12 stops dragged on a bar with pointer or arrow keys, or typed, opacity, angle, center, repeating) and box-shadow (up to 8 layers, inset).
 - Colors become `#rrggbb`, or `rgba()` when not opaque. The preview is a styled element built from validated numbers and hex colors.
 
 ### SVG optimizer
 
-![SVG optimizer](docs/screenshots/svg-optimizer.png)
-
 - Route `/svg-optimizer` (also `/en/svg-optimizer`). Runs [SVGO](https://github.com/svg/svgo) (browser build, lazy-loaded) with its default preset and `multipass`; the viewBox, title and ids are kept unless you opt out.
 - The preview uses `<img>` with a `data:` URL, so scripts inside an SVG never run and nothing is injected into the DOM. Several files are listed with before/after sizes and can be downloaded one by one or as a ZIP ([fflate](https://github.com/101arrowz/fflate)).
 
 ### Favicon generator
-
-![Favicon generator](docs/screenshots/favicon-generator.png)
 
 - Route `/favicon-generator` (also `/en/favicon-generator`). Source: an image (square crop or fit, padding, zoom) or 1-3 characters/emoji. Shapes: square, rounded, circle; transparent or solid background.
 - `favicon.ico` is written by a small encoder (ICO container with embedded 16/32/48 PNGs); the ZIP also holds the PNGs, `site.webmanifest` and a README with the HTML lines.
 
 ### .htpasswd generator
 
-![.htpasswd generator](docs/screenshots/htpasswd-generator.png)
-
 - Route `/htpasswd-generator` (also `/en/htpasswd-generator`). bcrypt via [bcryptjs](https://github.com/dcodeIO/bcrypt.js) (`$2y$` prefix, cost 4-14) in a Web Worker; APR1-MD5 implemented here (MD5 from the hash tool) and `{SHA}` via Web Crypto.
 - Tests compare APR1 with `openssl passwd -apr1 -salt …` vectors and bcrypt with an hash produced by another implementation. The checker reads bcrypt, APR1 and `{SHA}` lines.
 
 ### Certificate decoder
-
-![Certificate decoder](docs/screenshots/certificate-decoder.png)
 
 - Route `/certificate-decoder` (also `/en/certificate-decoder`). Built on [PKI.js](https://pkijs.org) and [ASN1.js](https://github.com/PeculiarVentures/ASN1.js), loaded on demand. Reads PEM (one or many blocks), base64 without headers, or DER files; private keys are refused with a warning.
 - Tests use fixtures generated with OpenSSL (RSA and EC chains, Ed25519, expired, CSR) and compare serials, SKI/AKI and fingerprints with OpenSSL's output. It does not validate the chain or revocation.
 
 ### Meta tag preview
 
-![Meta tag preview](docs/screenshots/meta-tag-preview.png)
-
 - Route `/meta-tag-preview` (also `/en/meta-tag-preview`). The pasted HTML is parsed with `DOMParser`: the resulting document has no browsing context, so no script runs and no image, stylesheet or link is loaded (the e2e test pastes HTML full of external URLs and fails on any network request). Remote `og:image` URLs are never downloaded: the previews show a placeholder with the URL, and a local image can be loaded just for the preview.
 - Previews are generic and approximate (Google result desktop/phone, Facebook/LinkedIn, X summary and large card, WhatsApp/Telegram) and use the same fallbacks the services use (`og:title` → `title`, `twitter:*` → `og:*`). Checks: recommended lengths, missing title/description/`og:image`/canonical, relative or `http://` image URLs, invalid `twitter:card`, `noindex`, duplicate tags, invalid hreflang and missing `x-default`. The snippet generator escapes attribute values and round-trips through the parser (tested). The share link keeps the fields, not the pasted HTML.
 
 ### cURL converter
-
-![cURL converter](docs/screenshots/curl-converter.png)
 
 - Route `/curl-converter` (also `/en/curl-converter`). The command is parsed by hand (no library): POSIX quoting, `$'...'`, `\` and `^` line continuations (Chrome's "Copy as cURL (cmd)"), grouped short options (`-sSL`), and the common options (`-X`, `-H`, `-d`/`--data-raw`/`--data-binary`/`--data-urlencode`, `--json`, `-F`, `-u`, `-b`, `-A`, `-e`, `-L`, `-k`, `-G`, `--compressed`). Nothing is executed and no variable or command is expanded.
 - Unknown or untranslatable options are reported, as are language limits (for example `-k` in browser `fetch`, forbidden headers such as `Cookie`, a body on a GET). Like curl, redirects are not followed without `-L`, and the generated code says so explicitly.
@@ -583,21 +494,15 @@ More tools are coming, with the same rule: nothing leaves your browser.
 
 ### URL parser
 
-![URL parser](docs/screenshots/url-parser.png)
-
 - Route `/url-parser` (also `/en/url-parser`). Uses the browser `URL` API; punycode names are decoded with a small decoder. The subdomain/domain split is a declared heuristic (last label, or the last two for `co.uk`-like cases): there is no Public Suffix List.
 - The query table keeps the original encoding of untouched rows and re-encodes only the ones you edit. Tracking parameters (`utm_*`, `fbclid`, `gclid`, `msclkid`, `mc_cid`, `_ga` and similar) are recognised by name.
 
 ### Compound interest calculator
 
-![Compound interest calculator](docs/screenshots/compound-interest.png)
-
 - Route `/compound-interest` (also `/en/compound-interest`). The nominal rate and the compounding give the effective annual rate and the simulation runs month by month, so with monthly compounding it matches the textbook closed formulas (the unit tests check them). No tax rules are built in: the optional tax field has no default and is applied once to the interest at the end.
 - The chart is a hand-written SVG (stacked bars of paid-in and interest); the year-by-year table has the same data.
 
 ### PDF to text
-
-![PDF to text](docs/screenshots/pdf-to-text.png)
 
 - Route `/pdf-to-text` (also `/en/pdf-to-text`). Text items come from pdf.js `getTextContent` (same lazy loader and local worker as the other PDF tools; the password is only passed to `getDocument`, never stored or put in the share link). All reconstruction is pure, unit-tested logic in `pdf-to-text.ts` working on fake `(str, x, y, width)` items.
 - Lines: items are grouped by baseline with a tolerance of half the font size, sorted by x, and a space is inserted where the gap is over 15% of the font size. Paragraph break where the vertical jump exceeds 1.4 times the typical leading (or after a short line ending with a full stop). Keep-layout mode pads with spaces according to the distance from the left margin.
@@ -608,42 +513,30 @@ More tools are coming, with the same rule: nothing leaves your browser.
 
 ### Sign a PDF
 
-![Sign a PDF](docs/screenshots/pdf-sign.png)
-
 - Route `/pdf-sign` (also `/en/pdf-sign`). Pages are rendered with pdf.js (same loader as the PDF tools); the signature is embedded with `pdf-lib` as a transparent PNG. Placements are stored as fractions of the page as seen on screen and converted to PDF coordinates taking the page rotation and CropBox origin into account (unit-tested for the four rotations). Signatures are made by drawing (pointer events, pen pressure, undo), typing (system italic fonts, nothing downloaded) or from an image (optional white-to-transparent threshold, auto-trim).
 - Several signatures and dates on several pages, drag and corner handle or keyboard (arrows, `+`/`-`, `Delete`), "copy to all pages". Password-protected or encrypted PDFs are refused with a clear message. A prominent notice says this is a graphic signature, not a digital or qualified one. The e2e test reads the produced PDF with `pdf-lib` and checks the image is on the right page.
 
 ### Watermark images and PDFs
-
-![Watermark images and PDFs](docs/screenshots/image-watermark.png)
 
 - Route `/image-watermark` (also `/en/image-watermark`). Text or logo watermark; every size (text height, margin, tile gap, logo width) is a percentage of the shorter side, so preview and full-resolution export match. Placement is pure, unit-tested logic: nine anchor points that keep the rotated box inside the margins, or a staggered tile pattern (capped at about 2000 repeats).
 - Images go through `createImageBitmap` (EXIF orientation applied) and a canvas, so metadata is dropped. PDFs are written with `pdf-lib` on all pages or a range, using the standard Helvetica, Times and Courier fonts (characters outside WinAnsi become `?`, with a notice); rotated pages and CropBox are handled. The share link carries only the text options, never images, the logo or PDFs.
 
 ### Image color picker and palette
 
-![Image color picker and palette](docs/screenshots/image-color-picker.png)
-
 - Route `/image-color-picker` (also `/en/image-color-picker`). The pixel is read from the canvas (images over 4096 px are shown reduced); the crosshair moves with the pointer or, from the keyboard, with the arrow keys (Shift for ten pixels, Enter adds to the history). The history lives in memory only.
 - The palette samples up to 40,000 non-transparent pixels, splits them with median cut and refines the centres with a few k-means steps: same image, same palette. Percentages always add up to 100. "Open in the colour converter" passes the colour through the converter's share link.
 
 ### SVG to PNG
-
-![SVG to PNG](docs/screenshots/svg-to-png.png)
 
 - Route `/svg-to-png` (also `/en/svg-to-png`). The SVG is drawn through an `<img>` with a blob URL (no script runs, no external resource is requested) and encoded from a canvas. Size comes from `width`/`height`, else from the `viewBox`, else 300×150 with a warning; the output is limited to 16384 px per side and 100 megapixels.
 - The SVG is parsed with `DOMParser`, given an `xmlns` and `viewBox` if missing, and stripped of scripts, `foreignObject` and event handlers before drawing. It receives text and `.svg` files from "Send to…" and the SVG optimizer can send its output here.
 
 ### Crop images
 
-![Crop images](docs/screenshots/image-crop.png)
-
 - Route `/image-crop` (also `/en/image-crop`). Crop rectangle with eight draggable handles and keyboard control (arrows to move, Alt+arrows or `+`/`-` to resize) plus numeric fields; fixed aspect ratios keep the shape from every handle (unit-tested). Rotation is the 90° steps plus a free angle (-45° to 45°) and flips; the enclosing box keeps the whole image, empty corners are transparent (white in JPEG).
 - EXIF orientation is applied on decode and no metadata is copied: the output is redrawn from scratch and exported as PNG, JPEG or WebP (an error is shown if the browser cannot encode WebP). Resizing locks the proportions of the crop. The e2e test checks the dimensions of the downloaded PNG.
 
 ### Password strength checker
-
-![Password strength checker](docs/screenshots/password-strength-checker.png)
 
 - Route `/password-strength-checker` (also `/en/password-strength-checker`). `@zxcvbn-ts/core` with the common, English and Italian dictionaries, all loaded with a dynamic import only on this page; the Levenshtein matcher is off to keep the check fast.
 - Score 0-4, estimated entropy (log2 of the guesses) next to the theoretical one, estimated guesses and the time to crack in four scenarios (online throttled, online unthrottled, slow and fast offline hash). Warnings and suggestions are translated into Italian and English from the library keys.
@@ -651,85 +544,61 @@ More tools are coming, with the same rule: nothing leaves your browser.
 
 ### TOTP generator
 
-![TOTP generator](docs/screenshots/totp-generator.png)
-
 - Route `/totp-generator` (also `/en/totp-generator`). Paste a Base32 secret or an `otpauth://totp/` URI (settings, label and issuer are filled in), or generate a random 160-bit secret.
 - SHA-1, SHA-256, SHA-512, 6-8 digits, period 5-300 s. Shows the current code with a countdown and the previous and next ones; verifies a typed code with a window of ±0-5 periods and says which period it belongs to.
 - The otpauth URI and its QR (using the QR encoder of the QR generator) can be copied or downloaded. HMAC is computed with WebCrypto; the tests use the RFC 4226 and RFC 6238 vectors.
 
 ### HMAC generator
 
-![HMAC generator](docs/screenshots/hmac-generator.png)
-
 - Route `/hmac-generator` (also `/en/hmac-generator`). Message as text or file, key as text, hex or Base64 (an empty key is allowed), SHA-1/256/384/512, output in hex, Base64 or Base64url. Text can arrive from other tools through "Send to".
 - A pasted expected signature (hex, Base64, Base64url, optionally with a prefix such as `sha256=`) is compared in constant time. Key and message never go into share links. Tests use the RFC 4231 vectors (SHA-256/384/512) and RFC 2202 (SHA-1).
 
 ### SSH key generator
-
-![SSH key generator](docs/screenshots/ssh-key-generator.png)
 
 - Route `/ssh-key-generator` (also `/en/ssh-key-generator`). Ed25519 is offered only if WebCrypto can generate it (feature detection); otherwise a notice appears and only RSA 2048/3072/4096 is available.
 - Outputs: the public key line (`ssh-ed25519 AAAA… comment`), the private key as `-----BEGIN OPENSSH PRIVATE KEY-----` (unencrypted, with a warning) and as PKCS#8, and the `SHA256:…` fingerprint. Passphrase protection is not offered: the encrypted OpenSSH format needs bcrypt_pbkdf, not available in WebCrypto, and no dependency was added (use `ssh-keygen -p`). Output was checked against `ssh-keygen` (`-l` and `-y` read the generated files).
 
 ### CSR generator
 
-![CSR generator](docs/screenshots/csr-generator.png)
-
 - Route `/csr-generator` (also `/en/csr-generator`). Subject fields, SANs (DNS names incl. wildcards, IPv4 and IPv6), a new RSA/ECDSA key or a pasted unencrypted PKCS#8 key. The request is built with `pkijs` (one RDN per subject field) and verified with `openssl req -verify` during development.
 - The generated CSR is decoded again with the certificate decoder's code and shown below, with its signature check.
 
 ### Shamir secret sharing
-
-![Shamir secret sharing](docs/screenshots/shamir-secret-sharing.png)
 
 - Route `/shamir-secret-sharing` (also `/en/shamir-secret-sharing`). Shamir's scheme over GF(256) (AES polynomial), N from 2 to 255, threshold K from 2 to N, secret up to 16 KiB as UTF-8. A CRC-32 is appended before splitting so wrong or mixed shares are detected when rebuilding.
 - Shares look like `S1H-3-5-2-…` (`S1B-` for Base64): format, threshold, total and index. They can be copied, downloaded as one file each or printed (the page prints only the shares). The tests rebuild the secret from every combination of K shares.
 
 ### Statistics calculator
 
-![Statistics calculator](docs/screenshots/statistics-calculator.png)
-
 - Route `/statistics-calculator` (also `/en/statistics-calculator`). Paste numbers separated by spaces, new lines or semicolons (in Italian the comma is the decimal separator) or pick a column of a CSV. The page gives count, sum, min, max, range, mean, median, mode, sample and population variance and standard deviation, quartiles, IQR, any percentile and the outliers outside 1.5 IQR.
 - Quartiles and percentiles use the inclusive linear-interpolation method (like Excel's QUARTILE.INC and R's type 7), and the page says so, since other programs give slightly different values. The histogram is a hand-written SVG with an adjustable number of classes.
 
 ### Aspect ratio calculator
-
-![Aspect ratio calculator](docs/screenshots/aspect-ratio-calculator.png)
 
 - Route `/aspect-ratio-calculator` (also `/en/aspect-ratio-calculator`). Find the reduced ratio (GCD) and the decimal value from width and height, compute the missing side from a ratio (presets 16:9, 4:3, 21:9, 1:1, 9:16, 3:2, A4) and resize proportionally.
 - Rounding can be to the nearest integer, to even numbers or to multiples of 8 (useful for video codecs). It also gives the CSS `aspect-ratio` rule and the `padding-top` fallback, with a preview of the rectangle.
 
 ### Unicode inspector
 
-![Unicode inspector](docs/screenshots/unicode-inspector.png)
-
 - Route `/unicode-inspector` (also `/en/unicode-inspector`). Every character of a text, by grapheme, with U+ code point, category, block, UTF-8 and UTF-16 bytes, HTML entity and JavaScript/CSS escapes. A summary counts graphemes, code points and bytes.
 - It flags invisible characters (zero-width, bidi, odd spaces), common Cyrillic/Greek homoglyphs and words that mix scripts, and cleans the text (remove invisibles, NFC/NFKC). Character names are shown only where they can be derived without big tables (ASCII, invisibles, CJK, Hangul).
 
 ### Roman numerals converter
-
-![Roman numerals converter](docs/screenshots/roman-numerals.png)
 
 - Route `/roman-numerals` (also `/en/roman-numerals`). Numbers to Roman numerals and back, from 1 to 3,999 (up to 3,999,999 with the overline).
 - A Roman numeral is accepted only in canonical form: wrong ones (IIII, VX, IC...) get an explanation and, when possible, the correct form. Quick-year buttons and a table of letters and rules are on the page.
 
 ### Morse code translator
 
-![Morse code translator](docs/screenshots/morse-code.png)
-
 - Route `/morse-code` (also `/en/morse-code`). Text to Morse and back, with letters, numbers, punctuation and accented letters; symbols and separators are configurable and reading accepts the other common forms too.
 - You can listen to the code (Web Audio, speed in words per minute with the PARIS rule, pitch) or watch it flash; the flash respects `prefers-reduced-motion`. The full alphabet is shown below.
 
 ### Classic ciphers
 
-![Classic ciphers](docs/screenshots/classic-ciphers.png)
-
 - Route `/classic-ciphers` (also `/en/classic-ciphers`). ROT13, ROT47, Caesar, Atbash and Vigenere, to encrypt or decrypt, with a clear warning that they are not secure.
 - For Caesar the page lists all 25 shifts (brute force) and a button applies the one that makes sense. Accented letters, digits and symbols are left unchanged.
 
 ### Lire to euro converter
-
-![Lire to euro converter](docs/screenshots/convertitore-lire-euro.png)
 
 - Route `/convertitore-lire-euro`, with no `/en/` version. Fixed rate 1 euro = 1,936.27 lire (Reg. EC 2866/98), both directions, with exact integer arithmetic.
 - Results are rounded to the cent (euro) or to the lira, as the regulations require, and the exact value is shown too. A table lists the historical banknote and coin denominations with their value in euro.
@@ -768,15 +637,11 @@ More tools are coming, with the same rule: nothing leaves your browser.
 
 ### Encrypt and decrypt files
 
-![Encrypt and decrypt files](docs/screenshots/file-encrypt.png)
-
 - Route `/file-encrypt` (also `/en/file-encrypt`). Files (up to 256 MB, the whole file is processed in memory by WebCrypto without freezing the page) or text, with a passphrase typed twice when encrypting.
 - AES-256-GCM with a key from PBKDF2-HMAC-SHA256 (600,000 iterations, 16-byte random salt) and a random 12-byte IV. Format `.rrenc`: `RRENC` (5 bytes), version (1), iterations (4, big-endian), salt (16), IV (12), ciphertext and 16-byte GCM tag; the 38-byte header is authenticated data. Text uses the same bytes as Base64.
 - A wrong passphrase and a tampered file give the same clear message (GCM cannot tell them apart); files declaring fewer than 600,000 iterations are refused. The passphrase is NFC-normalised. The file name is not stored: decrypting strips `.rrenc`.
 
 ### Barcode generator
-
-![Barcode generator](docs/screenshots/barcode-generator.png)
 
 - Route `/barcode-generator` (also `/en/barcode-generator`). `jsbarcode`, loaded on demand: EAN-13, EAN-8, UPC-A, Code 128, Code 39 (optional modulo 43), ITF-14, ITF, Codabar, MSI and Pharmacode.
 - Each format has its own validation; for EAN, UPC and ITF-14 the check digit is added when missing and verified when present (the error says which digit is expected). Options: bar width, height, text and size, margin, colours.
@@ -784,22 +649,16 @@ More tools are coming, with the same rule: nothing leaves your browser.
 
 ### QR code reader
 
-![QR code reader](docs/screenshots/qr-code-reader.png)
-
 - Route `/qr-code-reader` (also `/en/qr-code-reader`). Reads an image chosen, dropped or pasted (`Ctrl+V`) with `jsQR`, trying several sizes so small codes inside big photos can be found, or the camera (`getUserMedia`) in a light loop at about 8 frames per second.
 - The camera starts only after pressing the button and its tracks are stopped when a code is found, on Stop, when the tab goes to the background and when leaving the page.
 - The content is classified (URL, Wi-Fi, vCard, email, phone, SMS, location, otpauth, calendar event, text) and shown as text. URLs get warnings (http, user name before `@`, punycode, IP address, shortener, unusual port) and open only through an explicit button with `rel="noopener noreferrer nofollow"`; `javascript:`, `data:` and other schemes are never linkable. Wi-Fi passwords are hidden until revealed.
 
 ### Sort lines
 
-![Sort lines](docs/screenshots/sort-lines.png)
-
 - Route `/sort-lines` (also `/en/sort-lines`). Alphabetical (`Intl.Collator` with Italian or English rules, with or without case), natural (`file2` before `file10`), by length, by frequency, reverse, random (Fisher-Yates with `crypto.getRandomValues`) or no sorting.
 - Removes duplicates (identical, or ignoring case; spaces can be collapsed for the comparison), blank lines and spaces at the margins; counts occurrences (merging equal lines); adds prefix, suffix and numbering with a start and a separator. Shows how many lines were removed.
 
 ### Find and replace
-
-![Find and replace](docs/screenshots/find-replace.png)
 
 - Route `/find-replace` (also `/en/find-replace`). Plain-text mode (everything literal, `$` is not special) or regex mode (flags g, m, s, u; `$1`, `$<name>`, `$&`), case sensitivity and whole-word matching, up to 20 rules applied in sequence that can be turned off or reordered.
 - A preview highlights the matches of the chosen rule on the text it receives, with a count for every rule; the final result can be copied, downloaded or reused as the source.
@@ -807,14 +666,10 @@ More tools are coming, with the same rule: nothing leaves your browser.
 
 ### Text to speech
 
-![Text to speech](docs/screenshots/text-to-speech.png)
-
 - Route `/text-to-speech` (also `/en/text-to-speech`). Web Speech API (`speechSynthesis`): voice and language, speed, pitch, volume, pause, resume and stop, with the sentence being read highlighted.
 - Privacy: only voices with `localService === true` are listed and used (the utterance always gets an explicit local voice). Network voices, such as Chrome's "Google" ones, send the text to external servers and are hidden; if there is no local voice, or the API is missing, the page says so.
 
 ### Italian tax code (codice fiscale)
-
-![Italian tax code](docs/screenshots/codice-fiscale.png)
 
 - Calculation with the official rules (surname and name consonants, the 1st/3rd/4th consonant rule for names, month letters, day + 40 for women, cadastral code, check character); accents, apostrophes, spaces and compound surnames are handled.
 - Birth place: municipality with a type-ahead combobox (ARIA pattern), or the cadastral/Z code typed by hand.
@@ -824,8 +679,6 @@ More tools are coming, with the same rule: nothing leaves your browser.
 
 ### Italian e-invoice viewer (FatturaPA XML/P7M)
 
-![Italian e-invoice viewer](docs/screenshots/fattura-elettronica.png)
-
 - Route `/fattura-elettronica`. Opens `.xml`, `.p7m` (CAdES, DER or Base64) and `.zip` files with several invoices. For `.p7m` a small ASN.1/DER reader (definite and indefinite lengths, fragmented OCTET STRINGs) extracts the XML from the CMS SignedData. **The signature is not verified**, and the page says so.
 - Formats FPR12 (private parties), FPA12 (public bodies) and FSM10 (simplified), namespaces with or without prefix, several bodies per file. XML is read with `DOMParser` (no external stylesheets).
 - Shows parties, general data (document type TD01-TD29, number, date, currency, reason, withholding, stamp duty, social security fund), references (orders, contracts, DDT), lines (quantity, price, discounts, VAT rate, nature N1-N7), VAT summary, totals and payment (terms, method MP01-MP23, due dates, IBAN). Code tables in Italian and English follow the public FatturaPA technical specifications, version 1.9.
@@ -833,22 +686,16 @@ More tools are coming, with the same rule: nothing leaves your browser.
 
 ### VAT, VAT extraction & withholding tax (Italian)
 
-![Italian VAT calculator](docs/screenshots/calcolo-iva.png)
-
 - Route `/calcolo-iva` (also `/en/calcolo-iva`). Four modes: add VAT, extract VAT from a gross amount, freelancer invoice (notula), and the reverse (from the net you want to receive to the fee to invoice).
 - Invoice: 4% INPS surcharge, pension fund (2%, 4%, 5% or your own, with or without VAT), VAT 22/10/5/4/0% with the exemption nature code, 20% withholding on the fee or on fee plus fund, 2 € stamp duty above 77.47 € on operations without VAT, flat-rate regime (no VAT, no withholding, with the legal notes to print). A copyable invoice-style summary.
 - All amounts are integer cents and rates are in basis points: no floating-point errors, rounding to the cent. The tests include hand-checked cases. It is an indicative tool, not tax advice; rules and rates are those of 2026.
 
 ### Working days calculator (Italian)
 
-![Working days calculator](docs/screenshots/calcolo-giorni-lavorativi.png)
-
 - Route `/calcolo-giorni-lavorativi` (also `/en/calcolo-giorni-lavorativi`). Between two dates (end date included or not) or add/subtract N working days.
 - National holidays with Easter computed by the Gauss/Meeus algorithm (tested 2024-2030), optional patron saint of the regional capitals (indicative list, to be verified with the municipality) and one custom date.
 
 ### Withholding tax calculator (Italian)
-
-![Italian withholding tax calculator](docs/screenshots/calcolo-ritenuta-acconto.png)
 
 - Route `/calcolo-ritenuta-acconto` (also `/en/calcolo-ritenuta-acconto`). Two presets (occasional service, freelancer) that only pre-fill the fields, and two directions: from the gross fee to the net, or from the net you want to cash to the gross fee.
 - Withholding rate (default 20%), 4% INPS surcharge, pension fund (any percentage, never subject to withholding), VAT (0 for flat-rate and occasional work), 2 € stamp duty on operations without VAT above 77.47 € with the choice to charge it to the client. A copyable statement lists every line.
@@ -856,21 +703,15 @@ More tools are coming, with the same rule: nothing leaves your browser.
 
 ### Mortgage payment calculator (Italian)
 
-![Mortgage payment calculator](docs/screenshots/calcolo-rata-mutuo.png)
-
 - Route `/calcolo-rata-mutuo` (also `/en/calcolo-rata-mutuo`). French amortization (constant payment): periodic rate is the TAN divided by the payments per year (the banks' proportional rate), computed with `expm1`/`log1p` so tiny rates stay stable; TAN 0% gives equal payments.
 - Interest of each payment is rounded to the cent and the last payment absorbs the difference, so the balance ends at exactly zero. The schedule is paginated (24 rows) and exported as CSV (`;` and decimal comma in Italian, `,` and dot in English, UTF-8 BOM for Excel). It ignores fees, insurance and the APR (TAEG).
 
 ### Numbers in words (Italian)
 
-![Numbers in words](docs/screenshots/numeri-in-lettere.png)
-
 - Route `/numeri-in-lettere` (also `/en/numeri-in-lettere`). Integer part with BigInt up to 999,999,999,999; decimals read as a number after "virgola" (leading zeros one by one); negatives with "meno".
 - Spelling rules covered by tests: tens drop the vowel before uno/otto (ventuno, trentotto), cento drops its o before otto/ottanta (centottanta), the accent on tré only at the end (ventitré, ventitremila), mille/mila, "un milione" and "due miliardi" (or attached with an option). Cheque mode rounds to the cent and prints `/50`.
 
 ### IBAN & Italian VAT validator
-
-![IBAN and VAT validator](docs/screenshots/iban-partita-iva.png)
 
 - IBAN: normalisation, mod-97 (ISO 13616), length and BBAN format per country (about 77 countries, SWIFT registry), SEPA flag, grouping by four; Italian IBANs are split into CIN, ABI, CAB and account number and the CIN is verified. The tool never guesses a "corrected" IBAN.
 - Partita IVA: 11 digits, check digit, office code (digits 8-10) with the province for the historical codes 001-099; the IT prefix is accepted. A valid format does not mean the number is active (links to VIES and the Agenzia delle Entrate, no calls from the site).
@@ -879,8 +720,6 @@ More tools are coming, with the same rule: nothing leaves your browser.
 ## Favorites and custom menus
 
 Every tool page and every home card has a star button; starred tools appear in a "Your favorites" section at the top of the home page and in a "Favorites" dropdown in the header, together with the custom menus (groups) you create. The management page (`/preferiti`, `/en/favorites`, `noindex` and not in the sitemap) creates, renames, deletes and reorders menus (drag and drop, or up/down buttons from the keyboard), adds tools with a search box, exports and imports JSON (preview, "merge" or "replace") and creates a share link whose data lives in the URL hash (`#d=…`, base64url of a compact JSON): it is never sent to the server, and opening it only shows a preview and asks for confirmation. Everything is stored in `localStorage` under `rrtools.favorites` (`{ v: 1, favorites: [ids], groups: [{ id, name, tools }] }`, at most 20 menus, names up to 40 characters), read only in the browser after hydration, validated on every read (unknown ids dropped) and synced between tabs with the `storage` event. If the storage is missing or full the app still works. The pure logic is in `src/app/core/favorites/` with its own tests.
-
-![Favorites and custom menus](docs/screenshots/favorites.png)
 
 ## Keyboard shortcuts in the tools
 
