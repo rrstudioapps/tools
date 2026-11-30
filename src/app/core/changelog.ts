@@ -24,6 +24,18 @@ export interface ChangelogVersion {
 /** Novità del sito, dalla più recente. Testi per gli utenti, non per gli sviluppatori. */
 export const CHANGELOG: readonly ChangelogVersion[] = [
   {
+    date: '2026-11-30',
+    title: { it: 'Da app.config a appsettings.json', en: 'From app.config to appsettings.json' },
+    entries: [
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento «Da app.config a appsettings.json»: converti un app.config o web.config di .NET Framework per .NET moderno, con appSettings, stringhe di connessione (anche connections.config), CORS, posta e sezioni personalizzate, e l\'elenco di ciò che va migrato a mano.',
+        en: 'New tool "app.config to appsettings.json": convert a .NET Framework app.config or web.config for modern .NET, with appSettings, connection strings (connections.config too), CORS, mail and custom sections, and a list of what must be migrated by hand.',
+        toolIds: ['config-to-appsettings'],
+      },
+    ],
+  },
+  {
     date: '2026-11-26',
     title: { it: 'Nuovi strumenti per sviluppatori e PDF', en: 'New tools for developers and PDF' },
     entries: [

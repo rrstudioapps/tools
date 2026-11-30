@@ -2048,4 +2048,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.pat.title', descriptionKey: 'seo.pat.desc' },
     loadComponent: () => import('./pdf-attachments/pdf-attachments.page').then((m) => m.PdfAttachmentsPage),
   },
+  {
+    id: 'config-to-appsettings',
+    path: 'config-to-appsettings',
+    icon: 'braces',
+    category: 'dev',
+    added: '2026-11-30',
+    keywords: {
+      it: 'app.config web.config appsettings json dotnet .net framework core migrazione convertire appSettings connectionStrings connections.config stringhe di connessione cors smtp mailSettings posta configurazione xml',
+      en: 'app.config web.config appsettings json dotnet .net framework core migration convert appSettings connectionStrings connections.config connection strings cors smtp mailSettings mail configuration xml',
+    },
+    titleKey: 'tool.cfa.title',
+    descriptionKey: 'tool.cfa.desc',
+    seo: { titleKey: 'seo.cfa.title', descriptionKey: 'seo.cfa.desc' },
+    loadComponent: () => import('./config-to-appsettings/config-to-appsettings.page').then((m) => m.ConfigToAppsettingsPage),
+  },
 ];

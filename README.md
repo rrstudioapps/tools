@@ -170,6 +170,7 @@ Encode, decode and compute.
 | [**.gitignore and .editorconfig generator**](https://tools.rrstudio.app/gitignore-generator) | Pick languages, frameworks, editors and operating systems: get a single .gitignore with no duplicate lines, in sections, and optionally an .editorconfig. |
 | [**Access log analyzer**](https://tools.rrstudio.app/access-log-analyzer) | Paste or drop an nginx/Apache log to get requests, unique IPs, top URLs and IPs, status codes, methods, bots and traffic per hour. |
 | [**.env file diff**](https://tools.rrstudio.app/env-diff) | Compare two .env, .properties or .ini files: added, removed, changed and unchanged keys, with values masked by default. |
+| [**app.config to appsettings.json**](https://tools.rrstudio.app/config-to-appsettings) | Convert a .NET Framework app.config, web.config or a single fragment such as connections.config into appsettings.json: appSettings, connection strings, IIS CORS, SMTP mail settings, Visual Studio settings and custom sections, with a list of what must be migrated by hand. Passwords and keys are flagged and can be masked. |
 
 ### Web & design
 

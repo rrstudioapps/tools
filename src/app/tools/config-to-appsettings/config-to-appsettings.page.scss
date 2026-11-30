@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.io-textarea {
+  min-height: 380px;
+  white-space: pre;
+  overflow: auto;
+}
+.goto {
+  margin-inline-start: var(--space-2);
+}
+.report {
+  margin-top: var(--space-4);
+  display: grid;
+  gap: var(--space-4);
+}
+.report h2 {
+  margin: 0 0 var(--space-2);
+}
+.report ul {
+  margin: 0;
+  padding-inline-start: var(--space-4);
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+.report code {
+  font-family: var(--mono);
+  color: var(--ink);
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  strong {
+    color: var(--ink);
+  }
+}

@@ -3,10 +3,17 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="it">
   <id>https://tools.rrstudio.app/novita</id>
   <title>rrstudio tools: Novità</title>
-  <updated>2026-11-26T00:00:00Z</updated>
+  <updated>2026-11-30T00:00:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://tools.rrstudio.app/changelog.xml"/>
   <link rel="alternate" type="text/html" href="https://tools.rrstudio.app/novita"/>
   <author><name>rrstudio</name></author>
+  <entry>
+    <id>https://tools.rrstudio.app/novita#2026-11-30</id>
+    <title>Da app.config a appsettings.json</title>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://tools.rrstudio.app/novita#v-2026-11-30"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Nuovo strumento&lt;/strong&gt;: Nuovo strumento «Da app.config a appsettings.json»: converti un app.config o web.config di .NET Framework per .NET moderno, con appSettings, stringhe di connessione (anche connections.config), CORS, posta e sezioni personalizzate, e l'elenco di ciò che va migrato a mano.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://tools.rrstudio.app/novita#2026-11-26</id>
     <title>Nuovi strumenti per sviluppatori e PDF</title>
