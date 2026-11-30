@@ -1,39 +1,55 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio tools -->
 <footer class="foot">
   <div class="container">
-    <div class="row">
-      <p class="legal">
-        © 2026 rrstudio ·
-        <a [href]="license" target="_blank" rel="noopener">{{ i18n.t('footer.license') }}</a> ·
-        <a [href]="repo" target="_blank" rel="noopener">{{ i18n.t('footer.source') }}</a> ·
-        <a [routerLink]="i18n.link('privacy')">{{ i18n.t('footer.privacy') }}</a> ·
-        <a [routerLink]="i18n.link('tutorial')">{{ i18n.t('footer.tutorial') }}</a> ·
-        <a [routerLink]="i18n.link(changelogSlug())" data-testid="footer-changelog">{{ i18n.t('footer.changelog') }}</a>
-        @if (pwa.supported()) {
-          · <button type="button" class="linklike" (click)="offline.open()">{{ i18n.t('pwa.footer') }}</button>
-        }
-      </p>
-      <ul class="links">
-        <li class="family">rrstudio:</li>
-        <li><strong aria-current="page">{{ i18n.t('footer.tools') }}</strong></li>
-        <li>
-          <a [href]="premium" target="_blank" rel="noopener">{{ i18n.t('footer.dashboards') }}</a>
-        </li>
-        <li>
-          <a [href]="github" target="_blank" rel="noopener">{{ i18n.t('footer.github') }}</a>
-        </li>
-        <li>
-          <a [href]="suggest()" target="_blank" rel="noopener noreferrer">{{ i18n.t('footer.suggest') }}<span class="visually-hidden"> {{ i18n.t('feedback.newtab') }}</span></a>
-        </li>
-        <li>
-          <a [href]="kofi" target="_blank" rel="noopener">{{ i18n.t('footer.coffee') }}</a>
-        </li>
-      </ul>
+    <div class="main">
+      <div class="brand">
+        <a class="brand-link" [routerLink]="i18n.link('')" [attr.aria-label]="'rrstudio tools — ' + i18n.t('nav.home')">
+          <img src="favicon.svg" alt="" width="22" height="22" /><span>rrstudio tools</span>
+        </a>
+        <p>{{ i18n.t('footer.about', { n: toolCount }) }}</p>
+      </div>
+      <nav class="cols" [attr.aria-label]="i18n.t('footer.nav')">
+        <div>
+          <p class="h">rrstudio</p>
+          <ul>
+            <li><a [href]="site + '/apps/'" rel="noopener">{{ i18n.t('footer.apps') }} <span aria-hidden="true">↗</span></a></li>
+            <li><strong aria-current="page">{{ i18n.t('footer.tools') }}</strong></li>
+            <li><a [href]="site + '/templates/'" rel="noopener">{{ i18n.t('footer.templates') }} <span aria-hidden="true">↗</span></a></li>
+            <li><a [href]="site + '/libraries/'" rel="noopener">{{ i18n.t('footer.libraries') }} <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="h">{{ i18n.t('footer.col.site') }}</p>
+          <ul>
+            <li><a [routerLink]="i18n.link('tutorial')">{{ i18n.t('footer.tutorial') }}</a></li>
+            <li><a [routerLink]="i18n.link(changelogSlug())" data-testid="footer-changelog">{{ i18n.t('footer.changelog') }}</a></li>
+            <li>
+              <a [href]="suggest()" target="_blank" rel="noopener noreferrer">{{ i18n.t('footer.suggest') }} <span aria-hidden="true">↗</span><span class="visually-hidden"> {{ i18n.t('feedback.newtab') }}</span></a>
+            </li>
+            @if (pwa.supported()) {
+              <li><button type="button" class="linklike" (click)="offline.open()">{{ i18n.t('pwa.footer') }}</button></li>
+            }
+          </ul>
+        </div>
+        <div>
+          <p class="h">{{ i18n.t('footer.col.elsewhere') }}</p>
+          <ul>
+            <li><a [href]="github" target="_blank" rel="noopener">{{ i18n.t('footer.github') }} <span aria-hidden="true">↗</span></a></li>
+            <li><a [href]="repo" target="_blank" rel="noopener">{{ i18n.t('footer.source') }} <span aria-hidden="true">↗</span></a></li>
+            <li><a [href]="kofi" target="_blank" rel="noopener">{{ i18n.t('footer.coffee') }} <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="h">{{ i18n.t('footer.col.info') }}</p>
+          <ul>
+            <li><a [href]="'mailto:' + email">{{ email }}</a></li>
+            <li><a [routerLink]="i18n.link('privacy')">{{ i18n.t('footer.privacy') }}</a></li>
+            <li><a [href]="license" target="_blank" rel="noopener">{{ i18n.t('footer.license') }} <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </nav>
     </div>
-    <p class="note">
-      <strong>{{ i18n.t('privacy.headline') }}.</strong> {{ i18n.t('privacy.short') }}
-      {{ i18n.t('footer.noads') }}
-    </p>
+    <p class="legal"><span>© 2026 rrstudio</span><span>{{ i18n.t('footer.legal') }}</span></p>
   </div>
   <app-offline-dialog #offline />
 </footer>

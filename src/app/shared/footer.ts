@@ -6,7 +6,8 @@ import { CHANGELOG_SLUG } from '../core/i18n/lang-routing';
 import { I18nService } from '../core/i18n/i18n.service';
 import { PwaService } from '../core/pwa/pwa.service';
 import { OfflineDialog } from './offline-dialog';
-import { GITHUB_PROFILE_URL, KOFI_URL, LICENSE_URL, PREMIUM_URL, REPO_URL } from '../core/links';
+import { CONTACT_EMAIL, GITHUB_PROFILE_URL, KOFI_URL, LICENSE_URL, PREMIUM_URL, REPO_URL } from '../core/links';
+import { TOOLS } from '../tools/tools.registry';
 import { feedbackUrl } from './tool-feedback-url';
 
 @Component({
@@ -20,7 +21,10 @@ export class Footer {
   protected readonly i18n = inject(I18nService);
   protected readonly pwa = inject(PwaService);
   protected readonly kofi = KOFI_URL;
-  protected readonly premium = PREMIUM_URL;
+  protected readonly site = PREMIUM_URL;
+  protected readonly email = CONTACT_EMAIL;
+  /** Numero di strumenti arrotondato per difetto alla decina ("130+"). */
+  protected readonly toolCount = Math.floor(TOOLS.length / 10) * 10;
   protected readonly github = GITHUB_PROFILE_URL;
   protected readonly license = LICENSE_URL;
   // il link al codice sorgente resta sempre visibile: la AGPL chiede di offrirlo a chi usa il sito
