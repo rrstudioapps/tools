@@ -4,7 +4,7 @@
 // quali file sono pagine, quali asset, quali vanno precaricati all'installazione (SHELL) e quali
 // scaricati su richiesta per l'uso offline completo (ALL). Testata in sw-manifest.test.mjs.
 
-/** File con hash nel nome (stesso criterio di deploy/nginx.conf, più i chunk di esbuild con hash misto). */
+/** File con hash nel nome (anche i chunk di esbuild con hash misto). */
 export const HASHED_RE = /-[A-Za-z0-9]{8}\.(js|css)$/;
 
 /** Estensioni di testo: comprimibili con gzip, per la stima del peso da scaricare. */

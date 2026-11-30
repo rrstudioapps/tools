@@ -774,8 +774,7 @@ npm run build             # static build in dist/rrstudio-tools/browser
 
 The build is a set of static, prerendered files (`/index.html`, `/csv-dashboard/index.html`, `/base64/index.html`, JS, CSS, fonts):
 upload `dist/rrstudio-tools/browser` to any static host. Configure the host to serve `<path>/index.html`
-for `<path>` (most do by default). A ready-made Docker image (nginx, non-root, strict CSP) is in
-[`Dockerfile`](Dockerfile) and [`deploy/`](deploy/).
+for `<path>` (most do by default).
 
 ### Adding a tool
 

@@ -7,7 +7,7 @@
 //
 // Uso: node scripts/cloudflare-pages.mjs [--src <cartella>] [--out <cartella>] [--noindex]
 //
-// Cosa cambia rispetto a nginx (vedi deploy/nginx.conf):
+// Cosa cambia rispetto a un nginx con le stesse regole:
 // 1. Pages serve `cartella/index.html` su `/cartella/` e manda un 308 a `/cartella`, ma canonical e sitemap usano gli
 //    indirizzi senza barra finale: ogni `cartella/index.html` diventa `cartella.html`. Restano cartelle solo la home,
 //    `/en/` (canonical con barra) e le pagine di ricezione `/condividi/` e `/en/share/`.
