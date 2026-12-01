@@ -10,6 +10,7 @@ import { FavoritesService } from '../core/favorites/favorites.service';
 import { FAVORITES_SLUG } from '../core/i18n/lang-routing';
 import { I18nService } from '../core/i18n/i18n.service';
 import { FavoriteButton } from '../shared/favorite-button';
+import { PrivacyNote } from '../shared/privacy-note';
 import { SmartIntake } from '../shared/smart-intake';
 import { CATEGORIES, TOOLS, ToolCategory, ToolDefinition } from '../tools/tools.registry';
 import { FAV_FILTER_SLUG, HomeFilter, filterTools, groupByCategory, homeFilterFromUrl } from './tool-filter';
@@ -22,7 +23,7 @@ interface Pill {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, NgTemplateOutlet, FavoriteButton, SmartIntake],
+  imports: [RouterLink, NgTemplateOutlet, FavoriteButton, SmartIntake, PrivacyNote],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.html',
   styleUrl: './home.scss',
@@ -48,8 +49,6 @@ export class Home {
   protected readonly ordered = computed(() =>
     groupByCategory(this.shownTools(), this.shownCategories()).flatMap((g) => g.tools),
   );
-  protected readonly total = computed(() => this.ordered().length);
-  protected readonly numbers = computed(() => new Map(this.ordered().map((t, i) => [t.id, i + 1])));
 
   /** Il filtro si applica solo nel browser, dopo l'idratazione: il prerender mostra tutto (SEO). */
   private readonly ready = signal(false);

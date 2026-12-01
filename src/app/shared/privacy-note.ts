@@ -1,16 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { Icon } from './icon';
 import { I18nService } from '../core/i18n/i18n.service';
 
-/** Nota "I tuoi dati restano sul tuo computer" da usare nei tool. */
+/**
+ * Nota "I tuoi dati restano sul tuo computer" da usare nei tool: una riga sola, con il lucchetto.
+ * `detail` sostituisce la frase standard quando lo strumento ha da dire qualcosa di più preciso
+ * (es. dati personali), così non si accumulano più note di privacy una sotto l'altra.
+ */
 @Component({
   selector: 'app-privacy-note',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Icon],
   template: `
     <p class="note" role="note">
-      <span class="dot" aria-hidden="true"></span>
-      <span><strong>{{ i18n.t('privacy.headline') }}.</strong> {{ i18n.t('privacy.short') }}</span>
+      <app-icon name="lock" />
+      <span><strong>{{ i18n.t('privacy.headline') }}.</strong> {{ detail() ?? i18n.t('privacy.short') }}</span>
     </p>
   `,
   styles: `
@@ -19,17 +25,12 @@ import { I18nService } from '../core/i18n/i18n.service';
       align-items: center;
       gap: var(--space-3);
       margin: 0;
-      padding-block: var(--space-3);
-      border-block: 1px solid var(--line);
       color: var(--ink-2);
       font-size: var(--fs-sm);
     }
-    .dot {
+    app-icon {
       flex: none;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--ink);
+      font-size: 14px;
     }
     strong {
       color: var(--ink);
@@ -38,4 +39,6 @@ import { I18nService } from '../core/i18n/i18n.service';
 })
 export class PrivacyNote {
   protected readonly i18n = inject(I18nService);
+  /** Frase al posto di quella standard (già tradotta). */
+  readonly detail = input<string | null>(null);
 }

@@ -5,8 +5,7 @@
     <p class="tool-lead">{{ i18n.t('ibv.lead') }}</p>
   </header>
 
-  <app-privacy-note />
-  <p class="personal" data-testid="ibv-personal"><app-icon name="shield" /> {{ i18n.t('ibv.privacy.personal') }}</p>
+  <app-privacy-note data-testid="ibv-personal" [detail]="i18n.t('ibv.privacy.personal')" />
 
   <div class="tool-toolbar">
     <app-segmented [label]="i18n.t('ibv.tabs')" [options]="tabs()" [(value)]="tab" />

@@ -3,17 +3,6 @@
 :host {
   display: block;
 }
-.personal {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: calc(var(--space-3) * -1) 0 0;
-  font-size: var(--fs-sm);
-  color: var(--ink-2);
-  app-icon {
-    font-size: 14px;
-  }
-}
 .panel,
 .result {
   display: flex;

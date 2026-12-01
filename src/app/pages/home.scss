@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
+// Hero più basso: la ricerca deve stare nella prima schermata anche su desktop
 .hero {
-  padding-top: 128px;
-  padding-bottom: 104px;
+  padding-top: 72px;
+  padding-bottom: 40px;
   h1 {
     font-size: var(--fs-hero);
     line-height: 0.98;
@@ -21,24 +22,6 @@
   color: var(--ink-2);
   max-width: 40ch;
   margin: 0 0 var(--space-4);
-}
-.priv {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin: 0;
-  font-weight: var(--fw-medium);
-}
-.dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ink);
-}
-.hint {
-  margin: var(--space-1) 0 0 18px;
-  color: var(--muted);
-  font-size: var(--fs-sm);
 }
 .grid {
   display: grid;
@@ -116,6 +99,25 @@
     }
   }
 }
+// Card compatte: con 130+ strumenti la home non deve diventare un muro di titoli giganti
+.tools-grid .item {
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+  gap: var(--space-2);
+  h3 {
+    font-size: var(--fs-lg);
+    letter-spacing: -0.02em;
+  }
+  p {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: var(--fs-sm);
+    // Senza flex: 1 il paragrafo non si allunga e non mostra la terza riga sotto i puntini
+    flex: none;
+  }
+}
 // Card con link e stella affiancati (il pulsante sta fuori dall'<a>: niente elementi interattivi annidati)
 .card {
   position: relative;
@@ -133,29 +135,19 @@
 }
 .fav {
   position: absolute;
-  top: var(--space-5);
+  top: var(--space-3);
   right: var(--space-3);
 }
-.num {
-  font-family: var(--mono);
-  font-size: var(--fs-sm);
-  color: var(--muted);
-}
-.open {
-  font-weight: var(--fw-medium);
-}
-.arrow {
-  display: inline-block;
-  transition: transform var(--dur) var(--ease);
-}
-.link:hover .arrow,
-.link:focus-visible .arrow {
-  transform: translateX(4px);
+// Senza la riga «Apri lo strumento» il segnale del link è il titolo sottolineato al passaggio
+.card-link:hover h3,
+.card-link:focus-visible h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 2px;
 }
 .soon {
   h3,
-  p,
-  .num {
+  p {
     color: var(--muted);
   }
   h3 {
@@ -240,12 +232,15 @@
     opacity: 0.9;
   }
 }
+// Ricerca a tutta larghezza sopra le categorie: con 130+ strumenti è il modo principale per trovarne uno
 .search {
   position: relative;
-  flex: 0 1 280px;
+  flex: 1 1 100%;
   min-width: 0;
   input {
     width: 100%;
+    min-height: 52px;
+    font-size: var(--fs-lg);
   }
 }
 // Suggerimento della scorciatoia: solo con mouse/tastiera, non sui dispositivi touch
@@ -330,7 +325,7 @@
   }
   .filters-row {
     flex-wrap: nowrap;
-    flex-direction: column-reverse;
+    flex-direction: column;
     align-items: stretch;
   }
 }
@@ -382,13 +377,6 @@
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-    }
-    .num,
-    .open {
-      display: none; // ridondanti su mobile: il link ha già il titolo
-    }
-    &.soon .num {
-      display: none;
     }
   }
   .why .item {

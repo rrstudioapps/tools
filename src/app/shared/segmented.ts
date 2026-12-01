@@ -46,8 +46,8 @@ export interface SegmentOption<T extends string> {
       background: transparent;
       color: var(--muted);
       padding: 6px 14px;
-      font-family: var(--mono);
-      font-size: var(--fs-xs);
+      /* Pulsanti, non etichette: nel font del testo si leggono meglio del monospazio */
+      font-size: var(--fs-sm);
       cursor: pointer;
       transition:
         background-color var(--dur) var(--ease),

@@ -126,7 +126,6 @@ export const en: Dict = {
   'cat.italy.title': 'Italy: tax & banking',
   'cat.italy.short': 'Italy',
   'cat.italy.desc': 'Codice fiscale, IBAN, VAT number, VAT calculator, working days and e-invoices: calculate, verify and read.',
-  'home.open': 'Open the tool',
   'home.soon.badge': 'Coming soon',
   'home.soon.title': 'More tools coming soon',
   'home.soon.desc': 'More free and private tools are on the way.',

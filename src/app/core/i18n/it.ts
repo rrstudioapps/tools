@@ -125,7 +125,6 @@ export const it = {
   'cat.italy.title': 'Italia: fisco e banche',
   'cat.italy.short': 'Italia',
   'cat.italy.desc': 'Codice fiscale, IBAN, partita IVA, calcolo IVA, giorni lavorativi e fattura elettronica: calcolo, verifica e lettura.',
-  'home.open': 'Apri lo strumento',
   'home.soon.badge': 'In arrivo',
   'home.soon.title': 'Nuovi strumenti in arrivo',
   'home.soon.desc': 'Altri strumenti gratuiti e privati sono in preparazione.',

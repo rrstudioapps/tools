@@ -6,21 +6,11 @@
     <span class="faint">{{ i18n.t('home.h1b') }}</span>
   </h1>
   <p class="lead">{{ i18n.t('home.subtitle') }}</p>
-  <p class="priv"><span class="dot" aria-hidden="true"></span>{{ i18n.t('privacy.headline') }}</p>
-  <p class="hint">{{ i18n.t('privacy.short') }}</p>
+  <app-privacy-note />
 </section>
-
-<div class="container"><app-smart-intake /></div>
 
 <section class="container filters" [attr.aria-label]="i18n.t('home.filters.label')">
   <div class="filters-row">
-    <div class="pills" role="group" [attr.aria-label]="i18n.t('home.filters.label')">
-      @for (p of pills(); track p.id ?? 'all') {
-        <button type="button" class="pill" [attr.aria-pressed]="category() === p.id" (click)="select(p.id)">
-          {{ p.label }} <span class="n">{{ p.count }}</span>
-        </button>
-      }
-    </div>
     <div class="search">
       <label class="visually-hidden" for="tool-q">{{ i18n.t('home.search.label') }}</label>
       <input
@@ -37,9 +27,21 @@
       />
       <kbd class="kbd" aria-hidden="true">{{ modKey() }} K</kbd>
     </div>
+    <div class="pills" role="group" [attr.aria-label]="i18n.t('home.filters.label')">
+      @for (p of pills(); track p.id ?? 'all') {
+        <button type="button" class="pill" [attr.aria-pressed]="category() === p.id" (click)="select(p.id)">
+          {{ p.label }} <span class="n">{{ p.count }}</span>
+        </button>
+      }
+    </div>
   </div>
   <p class="results" role="status" aria-live="polite">{{ resultText() }}</p>
 </section>
+
+<!-- Mentre si cerca o si filtra il riquadro sparisce: i risultati seguono subito la ricerca -->
+@if (!filtering()) {
+  <div class="container"><app-smart-intake /></div>
+}
 
 @if (showFavs()) {
   @if (favList().length) {
@@ -82,7 +84,6 @@
 <ng-template #card let-tool>
   <div class="item card">
     <a class="card-link link" [routerLink]="i18n.link(tool.path)">
-      <span class="num">{{ numbers().get(tool.id)! < 10 ? '0' + numbers().get(tool.id) : numbers().get(tool.id) }}</span>
       <h3>
         {{ i18n.t(tool.titleKey) }}
         @if (newIds.has(tool.id)) {
@@ -90,7 +91,6 @@
         }
       </h3>
       <p>{{ i18n.t(tool.descriptionKey) }}</p>
-      <span class="open">{{ i18n.t('home.open') }}<span class="visually-hidden">: {{ i18n.t(tool.titleKey) }}</span> <span class="arrow" aria-hidden="true">→</span></span>
     </a>
     <app-favorite-button class="fav" [toolId]="tool.id" [toolTitle]="i18n.t(tool.titleKey)" />
   </div>
@@ -121,7 +121,6 @@
   <section class="container cat soon-wrap" aria-label="{{ i18n.t('home.soon.badge') }}">
     <div class="grid tools-grid">
       <div class="item soon" aria-disabled="true">
-        <span class="num">{{ total() + 1 < 10 ? '0' + (total() + 1) : total() + 1 }}</span>
         <h3>{{ i18n.t('home.soon.title') }}</h3>
         <p>{{ i18n.t('home.soon.desc') }}</p>
         <span class="chip">{{ i18n.t('home.soon.badge') }}</span>
@@ -134,17 +133,14 @@
   <h2 id="why-h" class="eyebrow">{{ i18n.t('home.why.title') }}</h2>
   <div class="grid">
     <div class="item">
-      <span class="num">01</span>
       <h3>{{ i18n.t('home.why.1.title') }}</h3>
       <p>{{ i18n.t('home.why.1.desc') }}</p>
     </div>
     <div class="item">
-      <span class="num">02</span>
       <h3>{{ i18n.t('home.why.2.title') }}</h3>
       <p>{{ i18n.t('home.why.2.desc') }}</p>
     </div>
     <div class="item">
-      <span class="num">03</span>
       <h3>{{ i18n.t('home.why.3.title') }}</h3>
       <p>{{ i18n.t('home.why.3.desc') }}</p>
     </div>

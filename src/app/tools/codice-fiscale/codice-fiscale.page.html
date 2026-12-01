@@ -5,8 +5,7 @@
     <p class="tool-lead">{{ i18n.t('cf.lead') }}</p>
   </header>
 
-  <app-privacy-note />
-  <p class="personal" data-testid="cf-personal"><app-icon name="shield" /> {{ i18n.t('cf.privacy.personal') }}</p>
+  <app-privacy-note data-testid="cf-personal" [detail]="i18n.t('cf.privacy.personal')" />
 
   <div class="tool-toolbar">
     <app-segmented [label]="i18n.t('cf.mode')" [options]="modes()" [(value)]="mode" />
