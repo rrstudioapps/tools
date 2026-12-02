@@ -72,10 +72,19 @@ export function publicUrl(slug: string, lang: Lang): string {
   return `${SITE_URL}/${EN_PREFIX}/${slug}`;
 }
 
+/**
+ * Slug dello strumento a cui appartiene una pagina: lo slug stesso oppure, per gli strumenti con pagine per anno
+ * (`yearPages`), quello senza l'anno finale (`ponti-e-festivita/2027` → `ponti-e-festivita`).
+ */
+export function toolPathOf(slug: string): string {
+  const m = /^(.+)\/\d{4}$/.exec(slug);
+  return m && TOOLS.some((t) => t.yearPages && t.path === m[1]) ? m[1] : slug;
+}
+
 /** Vero se la pagina esiste nella lingua data (la home, le pagine statiche e ogni strumento esistono in entrambe). */
 export function hasLang(slug: string, lang: Lang): boolean {
   if (slug === '' || STATIC_PAGES.includes(slug)) return true;
-  const tool = TOOLS.find((t) => t.path === slug);
+  const tool = TOOLS.find((t) => t.path === toolPathOf(slug));
   if (!tool) return false;
   return LANGS.includes(lang);
 }

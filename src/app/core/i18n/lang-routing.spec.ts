@@ -18,6 +18,7 @@ import {
   isShareSlug,
   slugFromPath,
   STATIC_PAGES,
+  toolPathOf,
 } from './lang-routing';
 
 describe('URL ↔ lingua', () => {
@@ -84,9 +85,34 @@ describe('URL ↔ lingua', () => {
       'generatore-codice-fiscale',
       'iban-partita-iva',
       'numeri-in-lettere',
+      'ponti-e-festivita',
       'scadenze-fatture',
     ]);
     expect(new Set(CATEGORIES.map((c) => c.slugEn)).size).toBe(CATEGORIES.length);
+  });
+});
+
+describe('pagine per anno', () => {
+  it('toolPathOf: «strumento/AAAA» appartiene allo strumento solo se ha yearPages', () => {
+    expect(toolPathOf('ponti-e-festivita/2027')).toBe('ponti-e-festivita');
+    expect(toolPathOf('ponti-e-festivita')).toBe('ponti-e-festivita');
+    expect(toolPathOf('pdf-tools/2027')).toBe('pdf-tools/2027');
+    expect(toolPathOf('ponti-e-festivita/27')).toBe('ponti-e-festivita/27');
+  });
+  it('hreflang, cambio lingua e immagine social dell’anno seguono lo strumento', () => {
+    expect(hasLang('ponti-e-festivita/2027', 'en')).toBe(true);
+    expect(hasLang('pdf-tools/2027', 'en')).toBe(false);
+    expect(alternatePath('/ponti-e-festivita/2027', 'en')).toBe('/en/ponti-e-festivita/2027');
+    expect(alternatePath('/en/ponti-e-festivita/2027', 'it')).toBe('/ponti-e-festivita/2027');
+    expect(hreflangLinks('ponti-e-festivita/2027')).toEqual([
+      { hreflang: 'it', href: 'https://tools.rrstudio.app/ponti-e-festivita/2027' },
+      { hreflang: 'en', href: 'https://tools.rrstudio.app/en/ponti-e-festivita/2027' },
+      { hreflang: 'x-default', href: 'https://tools.rrstudio.app/en/ponti-e-festivita/2027' },
+    ]);
+  });
+  it('la sitemap del repository ha solo l’indice: gli anni li aggiunge la build', () => {
+    expect(buildSitemap()).toContain('<loc>https://tools.rrstudio.app/ponti-e-festivita</loc>');
+    expect(buildSitemap()).not.toMatch(/ponti-e-festivita\/\d{4}/);
   });
 });
 

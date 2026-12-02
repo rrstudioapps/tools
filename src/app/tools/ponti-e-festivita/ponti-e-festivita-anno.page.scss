@@ -1,0 +1,180 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--fs-sm);
+}
+section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  h2 {
+    margin: 0;
+    font-size: var(--fs-lg);
+    &.eyebrow {
+      font-size: var(--fs-sm);
+    }
+  }
+}
+.brief {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  > div {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: var(--space-3) var(--space-4);
+  }
+  dt {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  dd {
+    margin: var(--space-1) 0 0;
+    font-weight: var(--fw-medium);
+  }
+}
+.answer {
+  margin: 0;
+  max-width: 70ch;
+  color: var(--ink-2);
+}
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  th,
+  td {
+    padding: var(--space-2) var(--space-3);
+    text-align: left;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+  }
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  thead th {
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: var(--muted);
+  }
+  tfoot th,
+  tfoot td {
+    font-weight: var(--fw-bold);
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+  }
+  // sul telefono la tabella scorre in orizzontale (la regione è raggiungibile da tastiera) invece di andare a capo riga per riga
+  &.wide {
+    min-width: 36rem;
+  }
+  &.num td:not(:first-child),
+  &.num th[scope='col']:not(:first-child) {
+    text-align: right;
+  }
+  th[scope='row'] {
+    font-weight: var(--fw-medium);
+    text-transform: capitalize;
+  }
+  tr.weekend td {
+    color: var(--muted);
+  }
+}
+.tag {
+  display: inline-block;
+  margin-left: var(--space-2);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+}
+.best {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+  }
+}
+
+// Stampa A4: il resto (intestazione del sito, pulsanti, note) lo nasconde lo stile globale
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  .pf {
+    gap: 8pt;
+    font-size: 9.5pt;
+  }
+  section {
+    gap: 4pt;
+    break-inside: avoid-page;
+    h2 {
+      font-size: 11.5pt;
+    }
+  }
+  .tool-lead,
+  .answer {
+    font-size: 9pt;
+  }
+  .brief {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4pt;
+    > div {
+      padding: 3pt 6pt;
+      border-color: #888;
+    }
+  }
+  .table-wrap {
+    border: 0;
+  }
+  .grid {
+    font-size: 8.5pt;
+    &.wide {
+      min-width: 0;
+    }
+    th,
+    td {
+      padding: 2pt 4pt;
+    }
+    tr.weekend td {
+      color: #444;
+    }
+  }
+  .tag {
+    border-color: #888;
+  }
+  .hint {
+    font-size: 8pt;
+  }
+}

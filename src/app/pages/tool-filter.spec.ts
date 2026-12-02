@@ -45,6 +45,7 @@ describe('filterTools', () => {
       'generatore-codice-fiscale',
       'iban-partita-iva',
       'numeri-in-lettere',
+      'ponti-e-festivita',
       'scadenze-fatture',
     ]);
   });

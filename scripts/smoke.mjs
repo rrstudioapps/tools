@@ -7,7 +7,8 @@
 // Uso: npm run build && npm run smoke   (serve Chromium di Playwright; CHROMIUM_PATH se non lo trova)
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { createRequire } from 'node:module';
 
 const HOST = '127.0.0.1';
@@ -40,6 +41,19 @@ const pagesEn = ['/en/', '/en/privacy/', '/en/favorites/', '/en/share/', '/en/ch
 for (const t of tools) {
   pages.push(`/${t.path}/`);
   pagesEn.push(`/en/${t.path}/`);
+}
+// Pagine per anno degli strumenti con `yearPages` (es. «Ponti e festività»): la prima trovata in dist, in italiano e in inglese
+for (const m of body.matchAll(/\n {2}\{\n([\s\S]*?)\n {2}\},/g)) {
+  if (!/\n {4}yearPages: true,/.test(m[1])) continue;
+  const slug = /\n {4}path: '([^']+)'/.exec(m[1])?.[1];
+  const dir = join('dist/rrstudio-tools/browser', slug);
+  const year = existsSync(dir) ? readdirSync(dir).filter((n) => /^\d{4}$/.test(n)).sort()[0] : undefined;
+  if (!year) {
+    console.error(`Nessuna pagina per anno di ${slug} in dist`);
+    process.exit(1);
+  }
+  pages.push(`/${slug}/${year}/`);
+  pagesEn.push(`/en/${slug}/${year}/`);
 }
 // SMOKE_ONLY=csv-dashboard,markdown limita le pagine a quelle il cui indirizzo contiene uno dei frammenti;
 // con il prefisso = l'indirizzo deve coincidere (SMOKE_ONLY==/,=/en/ solo le due home)
@@ -100,7 +114,7 @@ async function runAxe(page, p, label) {
 
 // JSON-LD della pagina viva: ogni script deve essere JSON valido e di un tipo solo una volta
 async function checkJsonLd(page, p) {
-  const isTool = toolPaths.has(p.replace(/^\/en\//, '').replace(/^\/|\/$/g, ''));
+  const isTool = toolPaths.has(p.replace(/^\/en\//, '').replace(/^\/|\/$/g, '').replace(/\/\d{4}$/, ''));
   const r = await page.evaluate(() => ({
     scripts: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent ?? ''),
     visible: [...document.querySelectorAll('app-tool-guide details')].map((d) => [

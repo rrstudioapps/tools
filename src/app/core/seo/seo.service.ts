@@ -5,7 +5,7 @@ import { Injectable, effect, inject, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
 import { I18nService, Lang } from '../i18n/i18n.service';
-import { Alternate, hasOgImage, hreflangLinks, publicUrl } from '../i18n/lang-routing';
+import { Alternate, hasOgImage, hreflangLinks, publicUrl, toolPathOf } from '../i18n/lang-routing';
 import { SITE_URL } from '../links';
 import { CATEGORIES, TOOLS } from '../../tools/tools.registry';
 
@@ -62,6 +62,7 @@ export class SeoService {
    */
   private applyAppData(toolId: string | null, seo: SeoData, slug: string, lang: Lang): void {
     const tool = toolId ? TOOLS.find((t) => t.id === toolId) : undefined;
+    const year = this.yearOf(slug);
     this.setJsonLd('site', slug === '' && !seo.noindex ? this.siteData(lang) : null);
     if (!tool) {
       this.setJsonLd('webapp', null);
@@ -72,8 +73,8 @@ export class SeoService {
     this.setJsonLd('webapp', {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: this.i18n.t(tool.titleKey),
-      description: this.i18n.t(seo.descriptionKey),
+      name: year ? `${this.i18n.t(tool.titleKey)} ${year}` : this.i18n.t(tool.titleKey),
+      description: this.i18n.t(seo.descriptionKey, this.yearParams(slug)),
       url: publicUrl(slug, lang),
       applicationCategory: category,
       operatingSystem: 'Any',
@@ -84,16 +85,29 @@ export class SeoService {
     });
     const cat = CATEGORIES.find((c) => c.id === tool.category);
     const home = publicUrl('', lang);
+    // pagina per anno (strumento con `yearPages`): Home › categoria › strumento › anno
     const crumbs = [
       { name: this.i18n.t('nav.home'), url: home },
       ...(cat ? [{ name: this.i18n.t(cat.titleKey), url: `${home}#${lang === 'it' ? cat.slug : cat.slugEn}` }] : []),
-      { name: this.i18n.t(tool.titleKey), url: publicUrl(slug, lang) },
+      { name: this.i18n.t(tool.titleKey), url: publicUrl(toolPathOf(slug), lang) },
+      ...(year ? [{ name: year, url: publicUrl(slug, lang) }] : []),
     ];
     this.setJsonLd('crumbs', {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
     });
+  }
+
+  /** Anno finale dello slug di una pagina per anno (`ponti-e-festivita/2027` → '2027'), altrimenti null. */
+  private yearOf(slug: string): string | null {
+    return toolPathOf(slug) !== slug ? /(\d{4})$/.exec(slug)![1] : null;
+  }
+
+  /** Segnaposto `{year}` dei testi SEO delle pagine per anno. */
+  private yearParams(slug: string): Record<string, string> | undefined {
+    const year = this.yearOf(slug);
+    return year ? { year } : undefined;
   }
 
   /** JSON-LD WebSite della home: nome, indirizzo, lingua, editore e ricerca (SearchAction). */
@@ -137,11 +151,12 @@ export class SeoService {
   }
 
   private apply(seo: SeoData, slug: string, lang: Lang): void {
-    const title = this.i18n.t(seo.titleKey);
-    const description = this.i18n.t(seo.descriptionKey);
+    const params = this.yearParams(slug);
+    const title = this.i18n.t(seo.titleKey, params);
+    const description = this.i18n.t(seo.descriptionKey, params);
     const url = publicUrl(slug, lang);
     // Immagine social della pagina corrente (scripts/og-images.mjs); la home e le pagine senza immagine usano quella generica
-    const image = hasOgImage(slug, lang) ? `${SITE_URL}/og/${lang}/${slug}.png` : `${SITE_URL}/og-image.png`;
+    const image = hasOgImage(slug, lang) ? `${SITE_URL}/og/${lang}/${toolPathOf(slug)}.png` : `${SITE_URL}/og-image.png`;
     this.title.setTitle(title);
     const tags: [string, string, 'name' | 'property'][] = [
       ['description', description, 'name'],

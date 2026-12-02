@@ -1,0 +1,196 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page pf">
+  <header class="tool-intro">
+    <h1 data-testid="pf-h1">{{ i18n.t('pf.h1', { year: year() }) }}</h1>
+    <p class="tool-lead">{{ i18n.t('pf.lead', { year: year() }) }}</p>
+  </header>
+
+  <div class="actions">
+    <button type="button" class="btn small no-print" data-shortcut="download" data-testid="pf-ics" (click)="downloadIcs()">
+      <app-icon name="download" /> {{ i18n.t('pf.export.ics') }}
+    </button>
+    <app-print-button [title]="i18n.t('pf.h1', { year: year() })" [params]="[]" />
+    <span class="hint no-print" role="status" aria-live="polite" data-testid="pf-ics-done">{{ exported() }}</span>
+  </div>
+
+  <app-privacy-note />
+
+  <nav class="years no-print" [attr.aria-label]="i18n.t('pf.nav.aria')" data-testid="pf-nav">
+    @if (prev(); as p) {
+      <a [routerLink]="link(p)">&larr; {{ i18n.t('pf.nav.prev', { year: p }) }}</a>
+    }
+    <a [routerLink]="indexLink()">{{ i18n.t('pf.nav.all') }}</a>
+    @if (next(); as n) {
+      <a [routerLink]="link(n)">{{ i18n.t('pf.nav.next', { year: n }) }} &rarr;</a>
+    }
+  </nav>
+
+  <section aria-labelledby="pf-brief">
+    <h2 id="pf-brief" class="eyebrow">{{ i18n.t('pf.brief.title') }}</h2>
+    <dl class="brief" data-testid="pf-brief">
+      <div>
+        <dt>{{ i18n.t('pf.brief.easter', { year: year() }) }}</dt>
+        <dd data-testid="pf-easter">{{ easter().easter }}</dd>
+      </div>
+      <div>
+        <dt>{{ i18n.t('pf.brief.holidays') }}</dt>
+        <dd>{{ brief().holidays }}</dd>
+      </div>
+      <div>
+        <dt>{{ i18n.t('pf.brief.workdays') }}</dt>
+        <dd>{{ brief().workdays }}</dd>
+      </div>
+      @if (brief().best) {
+        <div>
+          <dt>{{ i18n.t('pf.brief.best') }}</dt>
+          <dd>{{ brief().best }} <span class="hint">({{ brief().bestPeriod }})</span></dd>
+        </div>
+      }
+    </dl>
+    <p class="answer">
+      <strong>{{ i18n.t('pf.brief.easter.q', { year: year() }) }}</strong>
+      {{ i18n.t('pf.brief.easter.a', { year: year(), easter: easter().easter, monday: easter().monday }) }}
+    </p>
+  </section>
+
+  <section aria-labelledby="pf-holidays">
+    <h2 id="pf-holidays">{{ i18n.t('pf.holidays.title', { year: year() }) }}</h2>
+    <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('pf.holidays.title', { year: year() })">
+      <table class="grid wide" data-testid="pf-holidays">
+        <thead>
+          <tr>
+            <th scope="col">{{ i18n.t('pf.col.date') }}</th>
+            <th scope="col">{{ i18n.t('pf.col.weekday') }}</th>
+            <th scope="col">{{ i18n.t('pf.col.holiday') }}</th>
+            <th scope="col">{{ i18n.t('pf.col.note') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of holidayRows(); track r.iso) {
+            <tr [class.weekend]="r.weekend" [attr.data-key]="r.key">
+              <td>{{ r.date }}</td>
+              <td>
+                {{ r.weekday }}
+                @if (r.weekend) {
+                  <span class="tag">{{ i18n.t('pf.weekend.tag') }}</span>
+                }
+              </td>
+              <td>{{ r.name }}</td>
+              <td>{{ r.note }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">{{ i18n.t('pf.weekend.legend') }}</p>
+  </section>
+
+  <section aria-labelledby="pf-classic">
+    <h2 id="pf-classic">{{ i18n.t('pf.classic.title') }}</h2>
+    <p class="tool-lead">{{ i18n.t('pf.classic.lead') }}</p>
+    @if (classicRows().length) {
+      <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('pf.classic.title')">
+        <table class="grid" data-testid="pf-classic">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('pf.col.holiday') }}</th>
+              <th scope="col">{{ i18n.t('pf.col.leave') }}</th>
+              <th scope="col">{{ i18n.t('pf.col.free') }}</th>
+              <th scope="col">{{ i18n.t('pf.col.period') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of classicRows(); track r.id) {
+              <tr>
+                <td>{{ r.name }}</td>
+                <td>{{ r.leave }}</td>
+                <td>{{ r.free }}</td>
+                <td>{{ r.period }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="hint" data-testid="pf-classic-none">{{ i18n.t('pf.classic.none', { year: year() }) }}</p>
+    }
+  </section>
+
+  <section aria-labelledby="pf-best">
+    <h2 id="pf-best">{{ i18n.t('pf.best.title', { year: year() }) }}</h2>
+    <p class="tool-lead">{{ i18n.t('pf.best.lead') }}</p>
+    <ol class="best" data-testid="pf-best">
+      @for (r of bestRows(); track r.id) {
+        <li>
+          <strong>{{ i18n.t('pf.best.item', { leave: r.leave, free: r.free }) }}</strong>
+          <span>{{ r.period }}</span>
+          <span class="hint">{{ r.holidays }}</span>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section aria-labelledby="pf-combos">
+    <h2 id="pf-combos">{{ i18n.t('pf.combos.title') }}</h2>
+    <p class="tool-lead">{{ i18n.t('pf.combos.lead') }}</p>
+    <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('pf.combos.title')">
+      <table class="grid wide" data-testid="pf-combos">
+        <thead>
+          <tr>
+            <th scope="col">{{ i18n.t('pf.col.leaveCount') }}</th>
+            <th scope="col">{{ i18n.t('pf.col.free') }}</th>
+            <th scope="col">{{ i18n.t('pf.col.period') }}</th>
+            <th scope="col">{{ i18n.t('pf.col.leaveDays') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of comboRows(); track r.id) {
+            <tr>
+              <td>{{ r.leave }}</td>
+              <td>{{ r.free }}</td>
+              <td>{{ r.period }}</td>
+              <td>{{ r.leaveDays }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="pf-work">
+    <h2 id="pf-work">{{ i18n.t('pf.workdays.title', { year: year() }) }}</h2>
+    <p class="tool-lead">{{ i18n.t('pf.workdays.lead') }}</p>
+    <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('pf.workdays.title', { year: year() })">
+      <table class="grid num" data-testid="pf-workdays">
+        <thead>
+          <tr>
+            <th scope="col">{{ i18n.t('pf.col.month') }}</th>
+            <th scope="col">{{ i18n.t('pf.col.weekdays') }}</th>
+            <th scope="col">{{ i18n.t('pf.col.holidaysWk') }}</th>
+            <th scope="col">{{ i18n.t('pf.col.workdays') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of workRows(); track r.month) {
+            <tr>
+              <th scope="row">{{ r.month }}</th>
+              <td>{{ r.weekdays }}</td>
+              <td>{{ r.holidays }}</td>
+              <td>{{ r.workdays }}</td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">{{ i18n.t('pf.col.total', { year: year() }) }}</th>
+            <td>{{ workTotal().weekdays }}</td>
+            <td>{{ workTotal().holidaysOnWeekdays }}</td>
+            <td data-testid="pf-workdays-total">{{ workTotal().workdays }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <p class="hint source">{{ i18n.t('pf.source') }}</p>
+</div>

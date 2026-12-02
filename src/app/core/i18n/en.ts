@@ -496,6 +496,16 @@ export const en: Dict = {
   'seo.wd.desc':
     'Calculate working days between two dates or a deadline by adding working days: weekends, Italian national holidays, Easter and patron saint day.',
 
+  'tool.pf.title': 'Italian holidays and bridge days',
+  'tool.pf.desc':
+    'Italian public holidays of the year with the weekday, the best bridge days, leave combinations and working days per month. .ics calendar and print.',
+  'seo.pf.title': 'Italian holidays and bridge days calendar | rrstudio tools',
+  'seo.pf.desc':
+    'Italian public holidays and bridge days year by year: when Easter falls, which holidays land on a weekend, how many leave days you need for a longer break.',
+  'seo.pf.year.title': 'Italian holidays and bridge days {year}: calendar and working days | rrstudio tools',
+  'seo.pf.year.desc':
+    'Italian public holidays {year} with the weekday, when Easter falls, the best bridge days and the leave to take, working days per month. Download the .ics calendar or print.',
+
   'tool.cj.title': 'CSV, JSON & Excel converter',
   'tool.cj.desc':
     'Convert tables between CSV, JSON and Excel in any direction: delimiters, headers, nested objects, sheet choice and a preview.',

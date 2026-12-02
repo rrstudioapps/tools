@@ -49,6 +49,8 @@ export interface ToolDefinition {
   titleKey: DictKey;
   descriptionKey: DictKey;
   seo: { titleKey: DictKey; descriptionKey: DictKey };
+  /** Lo strumento ha una pagina per anno (`<path>/AAAA`, anni calcolati dalla build): stessi hreflang e immagine social dell'indice. */
+  yearPages?: boolean;
   /** Dati di route extra (es. la modalità preimpostata di un componente condiviso da più route). */
   routeData?: Record<string, unknown>;
   /** Caricamento lazy: o un singolo componente o un file di route. */
@@ -844,6 +846,22 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.wd.title', descriptionKey: 'seo.wd.desc' },
     loadComponent: () =>
       import('./calcolo-giorni-lavorativi/calcolo-giorni-lavorativi.page').then((m) => m.CalcoloGiorniLavorativiPage),
+  },
+  {
+    id: 'ponti-e-festivita',
+    path: 'ponti-e-festivita',
+    icon: 'calendar',
+    category: 'italy',
+    added: '2026-12-02',
+    yearPages: true,
+    keywords: {
+      it: 'ponti festività calendario festivo festività italiane ponte ferie pasqua quando cade pasqua giorni lavorativi mese anno 2027 2028 ics stampa 25 aprile 1 maggio 2 giugno natale epifania',
+      en: 'italian public holidays bridge days calendar long weekends leave easter date working days per month year ics print italy',
+    },
+    titleKey: 'tool.pf.title',
+    descriptionKey: 'tool.pf.desc',
+    seo: { titleKey: 'seo.pf.title', descriptionKey: 'seo.pf.desc' },
+    loadChildren: () => import('./ponti-e-festivita/ponti-e-festivita.routes').then((m) => m.PONTI_E_FESTIVITA_ROUTES),
   },
   {
     id: 'calcolo-ritenuta-acconto',

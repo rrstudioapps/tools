@@ -495,6 +495,16 @@ export const it = {
   'seo.wd.desc':
     'Calcola i giorni lavorativi tra due date o una scadenza aggiungendo giorni lavorativi: weekend, festività nazionali italiane, Pasqua, santo patrono.',
 
+  'tool.pf.title': 'Calendario festività e ponti',
+  'tool.pf.desc':
+    'Festività italiane dell\'anno con il giorno della settimana, i ponti migliori, le combinazioni di ferie e i giorni lavorativi per mese. Calendario .ics e stampa.',
+  'seo.pf.title': 'Calendario festività e ponti | rrstudio tools',
+  'seo.pf.desc':
+    'Calendario delle festività italiane e dei ponti anno per anno: quando cade Pasqua, quali feste sono di sabato o domenica, quante ferie servono per più giorni liberi.',
+  'seo.pf.year.title': 'Ponti e festività {year}: calendario e giorni lavorativi | rrstudio tools',
+  'seo.pf.year.desc':
+    'Festività {year} in Italia con giorno della settimana, quando cade Pasqua, i ponti migliori e le ferie da prendere, giorni lavorativi per mese. Scarica il calendario .ics o stampa.',
+
   'tool.cj.title': 'Convertitore CSV, JSON ed Excel',
   'tool.cj.desc':
     'Converti tabelle tra CSV, JSON ed Excel in ogni direzione: separatori, intestazioni, oggetti annidati, scelta del foglio e anteprima.',

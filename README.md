@@ -224,6 +224,7 @@ Codice fiscale, IBAN, VAT number and electronic invoices.
 | [**Lire to euro converter**](https://tools.rrstudio.app/convertitore-lire-euro) | Fixed rate 1 € = 1936.27 lire (Reg. EC 2866/98), both directions, exact integer arithmetic with rounding to the cent or the lira, and a table of historical banknote and coin denominations. |
 | [**Invoice due dates**](https://tools.rrstudio.app/scadenze-fatture) | Due dates from the invoice date with 30/60/90/120 or custom terms, "invoice date" or end of month (D.F.F.M. and end of month + N days), multiple installments with the amount split (rounding on the last one), optional move to the next business day using the computed Italian holidays, informational note on Italian payment-term law (no interest), CSV and `.ics` export. |
 | [**Fake tax code and VAT number generator**](https://tools.rrstudio.app/generatore-codice-fiscale) | Made-up but formally valid Italian tax codes (codice fiscale) and VAT numbers (partita IVA) for tests, 1 to 1000 at a time. Each tax code comes with a made-up first and last name, sex, birth date and birthplace that match the code, with optional filters (sex, exact date or range of years, comune or foreign state from the same list as the tax code tool) and an optional homocodia (digits replaced by letters, level 1 to 7 or random). VAT numbers have a correct check digit, an office code picked from the provincial list or random, and an optional `IT` prefix. Repeatable results with a seed, copy of a single value or of all, CSV and JSON download, "Send to" the validators. |
+| [**Italian holidays and bridge days**](https://tools.rrstudio.app/ponti-e-festivita) | Italian public holidays of the year with the weekday, the best bridge days, leave combinations and working days per month. .ics calendar and print. |
 
 More tools are coming, with the same rule: nothing leaves your browser.
 
@@ -694,7 +695,13 @@ More tools are coming, with the same rule: nothing leaves your browser.
 ### Working days calculator (Italian)
 
 - Route `/calcolo-giorni-lavorativi` (also `/en/calcolo-giorni-lavorativi`). Between two dates (end date included or not) or add/subtract N working days.
-- National holidays with Easter computed by the Gauss/Meeus algorithm (tested 2024-2030), optional patron saint of the regional capitals (indicative list, to be verified with the municipality) and one custom date.
+- National holidays with Easter computed by the Gauss/Meeus algorithm (tested 2024-2030), including 4 October (St Francis of Assisi) from 2026 (Law 151/2025), optional patron saint of the regional capitals (indicative list, to be verified with the municipality) and one custom date.
+
+### Italian holidays and bridge days
+
+- Routes `/ponti-e-festivita` (index) and `/ponti-e-festivita/<year>` (also under `/en/`): one prerendered page per year, for the year of the build, the two following ones and up to 2030. The years come from the build date, so a new year appears with the build alone and the build adds them to the sitemap.
+- Per year: the national holidays with their weekday (weekend ones marked), when Easter falls, 1-leave-day bridges (a Tuesday or Thursday holiday = 4 days off), "N leave days → M days off" combinations (also across the new year, e.g. Christmas to Epiphany), the best bridges of the year, and working days per month (Monday to Friday minus the holidays). Holiday names stay in Italian, with the English translation next to them.
+- Exports, all in the browser: an `.ics` file with all-day events and stable UIDs, and an A4 print layout through the browser's own print dialog (no PDF library).
 
 ### Withholding tax calculator (Italian)
 
@@ -844,6 +851,7 @@ a server esterni, nessun cookie, nessun tracciamento né script di analytics.
   [Confronto testi (diff)](https://tools.rrstudio.app/text-diff),
   [Editor Markdown](https://tools.rrstudio.app/markdown-editor), [Contatore di parole e caratteri](https://tools.rrstudio.app/word-counter),
   [Tester di espressioni regolari](https://tools.rrstudio.app/regex-tester), [Calcolo giorni lavorativi](https://tools.rrstudio.app/calcolo-giorni-lavorativi),
+  [Calendario festività e ponti](https://tools.rrstudio.app/ponti-e-festivita) (una pagina per anno, calendario .ics e stampa A4),
   [Calcolo ritenuta d'acconto](https://tools.rrstudio.app/calcolo-ritenuta-acconto) (lordo e netto, prestazione occasionale e parcella),
   [Calcolo rata del mutuo](https://tools.rrstudio.app/calcolo-rata-mutuo) (piano di ammortamento e CSV),
   [Numeri in lettere](https://tools.rrstudio.app/numeri-in-lettere) (anche in modalità assegno),

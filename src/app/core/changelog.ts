@@ -25,8 +25,14 @@ export interface ChangelogVersion {
 export const CHANGELOG: readonly ChangelogVersion[] = [
   {
     date: '2026-12-02',
-    title: { it: 'San Francesco, festa nazionale dal 2026', en: 'St Francis, a national holiday from 2026' },
+    title: { it: 'Ponti e festività, e San Francesco dal 2026', en: 'Bridge days and holidays, and St Francis from 2026' },
     entries: [
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento «Calendario festività e ponti»: una pagina per ogni anno (ponti e festività 2027, 2028…) con le festività italiane e il giorno della settimana, quando cade Pasqua, i ponti migliori, quanti giorni di ferie servono per più giorni liberi e i giorni lavorativi di ogni mese. Scarichi il calendario .ics o lo stampi su A4.',
+        en: 'New tool "Italian holidays and bridge days": a page for each year (2027, 2028…) with the Italian public holidays and their weekday, when Easter falls, the best bridge days, how many leave days you need for a longer break and the working days of each month. Download the .ics calendar or print it on A4.',
+        toolIds: ['ponti-e-festivita'],
+      },
       {
         kind: 'fix',
         it: 'Giorni lavorativi: dal 2026 il 4 ottobre (San Francesco d\'Assisi) è festa nazionale (Legge 151/2025) e non viene più contato come giorno lavorativo. Gli anni precedenti non cambiano.',
