@@ -5,6 +5,7 @@ import {
   DEFAULT_OPTIONS,
   DayOptions,
   PATRONS,
+  SAN_FRANCESCO_FROM_YEAR,
   addWorkdays,
   countRange,
   easter,
@@ -68,14 +69,32 @@ describe('Pasqua', () => {
 });
 
 describe('festività nazionali', () => {
-  it('12 festività con Pasqua e Lunedì dell’Angelo, in ordine', () => {
-    const h = nationalHolidays(2026);
+  it('12 festività fino al 2025, con Pasqua e Lunedì dell’Angelo, in ordine', () => {
+    const h = nationalHolidays(2025);
     expect(h).toHaveLength(12);
     expect(h.map((x) => toIso(x.day))).toEqual([
-      '2026-01-01', '2026-01-06', '2026-04-05', '2026-04-06', '2026-04-25', '2026-05-01',
-      '2026-06-02', '2026-08-15', '2026-11-01', '2026-12-08', '2026-12-25', '2026-12-26',
+      '2025-01-01', '2025-01-06', '2025-04-20', '2025-04-21', '2025-04-25', '2025-05-01',
+      '2025-06-02', '2025-08-15', '2025-11-01', '2025-12-08', '2025-12-25', '2025-12-26',
     ]);
     expect(h[3].name).toBe("Lunedì dell'Angelo");
+    expect(h.some((x) => fromDayNo(x.day).m === 10)).toBe(false); // nessun 4 ottobre prima del 2026
+  });
+  it('dal 2026 c’è anche il 4 ottobre (Legge 151/2025, in vigore dal 1° gennaio 2026)', () => {
+    expect(SAN_FRANCESCO_FROM_YEAR).toBe(2026);
+    const h = nationalHolidays(2026);
+    expect(h).toHaveLength(13);
+    expect(h.map((x) => toIso(x.day))).toEqual([
+      '2026-01-01', '2026-01-06', '2026-04-05', '2026-04-06', '2026-04-25', '2026-05-01',
+      '2026-06-02', '2026-08-15', '2026-10-04', '2026-11-01', '2026-12-08', '2026-12-25', '2026-12-26',
+    ]);
+    expect(nationalHolidays(2027).map((x) => toIso(x.day))).toContain('2027-10-04');
+    expect(weekday(day('2027-10-04'))).toBe(1); // nel 2027 è un lunedì
+  });
+  it('il 4 ottobre cambia il conteggio nel 2027 ma non nel 2025', () => {
+    const count = (y: number) =>
+      countRange(day(`${y}-10-01`), day(`${y}-10-08`), true, opts())!.holidays.length;
+    expect(count(2027)).toBe(1);
+    expect(count(2025)).toBe(0);
   });
   for (let y = 2024; y <= 2030; y++) {
     it(`Lunedì dell'Angelo ${y} è un lunedì`, () => {

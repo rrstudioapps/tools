@@ -53,7 +53,7 @@ const it = {
   'wd.summary.sub.sign': 'meno',
   'wd.easter': 'Pasqua {year}',
   'wd.source':
-    'Fonte delle festività: Legge 260/1949 e successive modifiche (Pasqua con l’algoritmo di Gauss nella forma di Meeus). Gli elenchi dei patroni sono indicativi.',
+    'Fonte delle festività: Legge 260/1949 e successive modifiche, compresa la Legge 151/2025 per il 4 ottobre dal 2026 (Pasqua con l’algoritmo di Gauss nella forma di Meeus). Gli elenchi dei patroni sono indicativi.',
 } as const;
 
 const en: Record<keyof typeof it, string> = {
@@ -103,7 +103,7 @@ const en: Record<keyof typeof it, string> = {
   'wd.summary.add.sign': 'plus',
   'wd.summary.sub.sign': 'minus',
   'wd.easter': 'Easter {year}',
-  'wd.source': 'Holiday source: Law 260/1949 and later amendments (Easter by Gauss’s algorithm in the Meeus form). Patron saint lists are indicative.',
+  'wd.source': 'Holiday source: Law 260/1949 and later amendments, including Law 151/2025 for 4 October from 2026 (Easter by Gauss’s algorithm in the Meeus form). Patron saint lists are indicative.',
 };
 
 export const WD_DICTIONARIES: ToolDictionaries = { it, en };

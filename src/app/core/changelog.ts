@@ -24,6 +24,18 @@ export interface ChangelogVersion {
 /** Novità del sito, dalla più recente. Testi per gli utenti, non per gli sviluppatori. */
 export const CHANGELOG: readonly ChangelogVersion[] = [
   {
+    date: '2026-12-02',
+    title: { it: 'San Francesco, festa nazionale dal 2026', en: 'St Francis, a national holiday from 2026' },
+    entries: [
+      {
+        kind: 'fix',
+        it: 'Giorni lavorativi: dal 2026 il 4 ottobre (San Francesco d\'Assisi) è festa nazionale (Legge 151/2025) e non viene più contato come giorno lavorativo. Gli anni precedenti non cambiano.',
+        en: 'Working days: from 2026, 4 October (St Francis of Assisi) is a national holiday (Law 151/2025) and is no longer counted as a working day. Earlier years are unchanged.',
+        toolIds: ['calcolo-giorni-lavorativi'],
+      },
+    ],
+  },
+  {
     date: '2026-11-30',
     title: { it: 'Da app.config a appsettings.json', en: 'From app.config to appsettings.json' },
     entries: [

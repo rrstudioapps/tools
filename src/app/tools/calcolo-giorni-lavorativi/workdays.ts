@@ -81,6 +81,9 @@ export interface Holiday {
   name: string;
 }
 
+/** Primo anno in cui il 4 ottobre (San Francesco d'Assisi) è festa nazionale: Legge 8 ottobre 2025, n. 151, in vigore dal 1° gennaio 2026. */
+export const SAN_FRANCESCO_FROM_YEAR = 2026;
+
 /** Festività nazionali italiane dell'anno (Legge 260/1949 e successive), con Pasqua e Lunedì dell'Angelo. */
 export function nationalHolidays(year: number): Holiday[] {
   const e = easter(year);
@@ -97,6 +100,7 @@ export function nationalHolidays(year: number): Holiday[] {
     [12, 25, 'Natale'],
     [12, 26, 'Santo Stefano'],
   ];
+  if (year >= SAN_FRANCESCO_FROM_YEAR) fixed.push([10, 4, "San Francesco d'Assisi"]);
   const list: Holiday[] = fixed.map(([m, d, name]) => ({ day: toDayNo(year, m, d), name }));
   list.push({ day: pasqua, name: 'Pasqua' }, { day: pasqua + 1, name: "Lunedì dell'Angelo" });
   return list.sort((a, b) => a.day - b.day);
