@@ -18,6 +18,7 @@
 // 4. Indirizzi sconosciuti: `404.html` (status 404), così non c'è una home duplicata a ogni indirizzo; nel browser
 //    Angular porta alla home della lingua giusta. Nessun `_redirects`: le sue regole hanno la precedenza sui file veri.
 // 5. Un POST su `/condividi/` (condivisione arrivata senza service worker) riceve un 303: Pages Function.
+// 6. `/.well-known/security.txt` con il contatto per le segnalazioni di sicurezza.
 
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, rmdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -104,6 +105,14 @@ const intestazioni = [
   '',
 ].join('\n');
 writeFileSync(join(SITE, '_headers'), intestazioni);
+
+// 6. /.well-known/security.txt (RFC 9116): scade un anno dopo il deploy, ogni deploy lo rinnova.
+const scadenza = new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10);
+mkdirSync(join(SITE, '.well-known'), { recursive: true });
+writeFileSync(
+  join(SITE, '.well-known', 'security.txt'),
+  `Contact: mailto:info@rrstudio.app\nExpires: ${scadenza}T00:00:00.000Z\nPreferred-Languages: en, it\nCanonical: https://tools.rrstudio.app/.well-known/security.txt\n`,
+);
 
 // 4. 404 vero: un indirizzo sconosciuto risponde 404 (senza 404.html Pages risponde 200 con la home a qualunque indirizzo).
 // Il contenuto è la home: nel browser Angular rimanda comunque alla pagina giusta con la route "**"; i motori di ricerca vedono un 404.
