@@ -8,9 +8,6 @@ const it = {
   'pf.lead':
     'Tutte le festività nazionali italiane del {year} con il giorno della settimana, i ponti, le ferie da prendere per fare più giorni liberi e i giorni lavorativi di ogni mese. Scarica il calendario o stampalo.',
   'pf.nav.aria': 'Altri anni',
-  'pf.nav.prev': 'Anno {year}',
-  'pf.nav.next': 'Anno {year}',
-  'pf.nav.all': 'Tutti gli anni',
 
   'pf.brief.title': 'In breve',
   'pf.brief.easter': 'Pasqua {year}',
@@ -75,11 +72,6 @@ const it = {
   'pf.source':
     'Fonte: Legge 260/1949 e successive modifiche, compresa la Legge 151/2025 che dal 2026 aggiunge il 4 ottobre (San Francesco d’Assisi). Pasqua calcolata con l’algoritmo di Gauss (forma di Meeus). Indicativo: ferie e chiusure dipendono dal contratto.',
 
-  'pf.index.lead': 'Un calendario per ogni anno: festività italiane, ponti, ferie da prendere e giorni lavorativi. Scegli l’anno.',
-  'pf.index.go': 'Vai al {year}',
-  'pf.index.now': 'Anno in corso',
-  'pf.index.years': 'Tutti gli anni',
-
   'pf.h.capodanno': 'Capodanno',
   'pf.h.epifania': 'Epifania',
   'pf.h.pasqua': 'Pasqua',
@@ -100,9 +92,6 @@ const en: typeof it = {
   'pf.lead':
     'All Italian public holidays in {year} with the weekday, the bridge days, the leave to take for a longer break and the working days of each month. Download the calendar or print it.',
   'pf.nav.aria': 'Other years',
-  'pf.nav.prev': 'Year {year}',
-  'pf.nav.next': 'Year {year}',
-  'pf.nav.all': 'All years',
 
   'pf.brief.title': 'At a glance',
   'pf.brief.easter': 'Easter {year}',
@@ -166,11 +155,6 @@ const en: typeof it = {
 
   'pf.source':
     'Source: Law 260/1949 and later amendments, including Law 151/2025, which adds 4 October (St Francis of Assisi) from 2026. Easter by Gauss’s algorithm (Meeus form). Indicative: leave and closures depend on your contract.',
-
-  'pf.index.lead': 'A calendar for each year: Italian public holidays, bridge days, leave to take and working days. Pick the year.',
-  'pf.index.go': 'Go to {year}',
-  'pf.index.now': 'Current year',
-  'pf.index.years': 'All years',
 
   'pf.h.capodanno': 'Capodanno (New Year’s Day)',
   'pf.h.epifania': 'Epifania (Epiphany)',

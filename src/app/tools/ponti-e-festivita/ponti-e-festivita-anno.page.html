@@ -16,12 +16,12 @@
   <app-privacy-note />
 
   <nav class="years no-print" [attr.aria-label]="i18n.t('pf.nav.aria')" data-testid="pf-nav">
-    @if (prev(); as p) {
-      <a [routerLink]="link(p)">&larr; {{ i18n.t('pf.nav.prev', { year: p }) }}</a>
-    }
-    <a [routerLink]="indexLink()">{{ i18n.t('pf.nav.all') }}</a>
-    @if (next(); as n) {
-      <a [routerLink]="link(n)">{{ i18n.t('pf.nav.next', { year: n }) }} &rarr;</a>
+    @for (y of yearList(); track y) {
+      @if (y === year()) {
+        <span class="current" aria-current="page">{{ y }}</span>
+      } @else {
+        <a [routerLink]="link(y)">{{ y }}</a>
+      }
     }
   </nav>
 

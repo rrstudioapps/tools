@@ -23,13 +23,13 @@ const yearGuard: CanActivateFn = (route, state) => {
 };
 
 /**
- * Route dello strumento: `''` = indice con gli anni, `:anno` = pagina dell'anno (prerenderizzata per ogni anno
- * disponibile, vedi app.routes.server.ts). I dati SEO dell'anno sostituiscono quelli dell'indice.
+ * Route dello strumento: `''` = pagina dell'anno in corso (senza clic), `:anno` = pagina dell'anno (prerenderizzata per ogni anno
+ * disponibile, vedi app.routes.server.ts). I dati SEO dell'anno sostituiscono quelli dello strumento.
  */
 export const PONTI_E_FESTIVITA_ROUTES: Routes = [
   {
     path: '',
-    loadComponent: () => import('./ponti-e-festivita-indice.page').then((m) => m.PontiEFestivitaIndicePage),
+    loadComponent: () => import('./ponti-e-festivita-anno.page').then((m) => m.PontiEFestivitaAnnoPage),
   },
   {
     path: ':anno',

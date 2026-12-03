@@ -43,13 +43,17 @@ export class PontiEFestivitaAnnoPage {
   /** Conferma accanto al pulsante dopo il download (la regione aria-live è nel template). */
   protected readonly exported = signal('');
 
-  protected readonly year = toSignal(this.route.paramMap.pipe(map((p) => Number(p.get('anno')))), {
-    initialValue: Number(this.route.snapshot.paramMap.get('anno')),
-  });
-
   private readonly years = computed(() => availableYears(this.buildDay.day));
-  protected readonly prev = computed(() => (this.years().includes(this.year() - 1) ? this.year() - 1 : null));
-  protected readonly next = computed(() => (this.years().includes(this.year() + 1) ? this.year() + 1 : null));
+  /** Anno della pagina; senza parametro (l'indirizzo dello strumento) è l'anno in corso al momento della build. */
+  private readonly yearParam = (): number => {
+    const p = this.route.snapshot.paramMap.get('anno');
+    return p ? Number(p) : this.years()[0];
+  };
+  protected readonly year = toSignal(this.route.paramMap.pipe(map((p) => (p.get('anno') ? Number(p.get('anno')) : this.years()[0]))), {
+    initialValue: this.yearParam(),
+  });
+  /** Tutti gli anni con pagina, per il selettore in cima. */
+  protected readonly yearList = this.years;
 
   private readonly holidays = computed(() => yearHolidays(this.year()));
   private readonly months = computed(() => workdaysByMonth(this.year()));
@@ -151,9 +155,6 @@ export class PontiEFestivitaAnnoPage {
 
   protected link(year: number): string {
     return this.i18n.link(`${PONTI_E_FESTIVITA_PATH}/${year}`);
-  }
-  protected indexLink(): string {
-    return this.i18n.link(PONTI_E_FESTIVITA_PATH);
   }
 
   /** Scarica le festività dell'anno come file .ics (eventi di un giorno intero). Tutto nel browser. */
