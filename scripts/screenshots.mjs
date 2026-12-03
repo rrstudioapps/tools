@@ -2936,7 +2936,7 @@ try {
       await page.goto(base + '/en/changelog/');
       await page.waitForSelector('[data-testid=changelog-version]');
       must((await page.locator('head link[rel=alternate][type="application/atom+xml"]').getAttribute('href')).endsWith('/changelog.en.xml'), 'feed inglese');
-      must((await page.locator('time').first().textContent()).includes('November'), 'data in inglese');
+      must(/January|February|March|April|May|June|July|August|September|October|November|December/.test(await page.locator('time').first().textContent()), 'data in inglese');
       // la home: badge Nuovo identici nell'HTML del server e nel DOM
       const raw = await (await page.request.get(base + '/')).text();
       const served = (raw.match(/data-testid="new-badge"/g) ?? []).length;
