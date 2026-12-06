@@ -2201,4 +2201,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.pal.title', descriptionKey: 'seo.pal.desc' },
     loadComponent: () => import('./color-palette-generator/color-palette-generator.page').then((m) => m.ColorPaletteGeneratorPage),
   },
+  {
+    id: 'random-id-generator',
+    path: 'random-id-generator',
+    icon: 'dice',
+    category: 'dev',
+    added: '2026-12-06',
+    keywords: {
+      it: 'id casuale nanoid generatore alfabeto lunghezza entropia bit collisione compleanno base58 esadecimale url-safe token identificativo random crypto',
+      en: 'random id nanoid generator alphabet length entropy bits collision birthday base58 hex url-safe token identifier crypto',
+    },
+    titleKey: 'tool.rid.title',
+    descriptionKey: 'tool.rid.desc',
+    seo: { titleKey: 'seo.rid.title', descriptionKey: 'seo.rid.desc' },
+    loadComponent: () => import('./random-id-generator/random-id-generator.page').then((m) => m.RandomIdGeneratorPage),
+  },
 ];

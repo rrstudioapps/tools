@@ -1,0 +1,148 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.rid.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('rid.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="random-id-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="rid-layout">
+    <div class="controls">
+      <div class="field">
+        <label for="rid-preset">{{ i18n.t('rid.preset') }}</label>
+        <select id="rid-preset" data-testid="rid-preset" [value]="preset()" (change)="setPreset($any($event.target).value)">
+          @for (p of presets; track p) {
+            <option [value]="p" [selected]="p === preset()">{{ i18n.t('rid.preset.' + p) }}</option>
+          }
+        </select>
+      </div>
+
+      @if (preset() === 'custom') {
+        <div class="field">
+          <label for="rid-custom">{{ i18n.t('rid.custom') }}</label>
+          <input
+            id="rid-custom"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            [placeholder]="i18n.t('rid.custom.ph')"
+            [value]="custom()"
+            data-testid="rid-custom"
+            [attr.aria-invalid]="alphabetError() ? 'true' : null"
+            aria-describedby="rid-custom-hint rid-custom-err"
+            (input)="custom.set($any($event.target).value)"
+          />
+          <p id="rid-custom-hint" class="hint">
+            {{ i18n.t('rid.custom.hint') }}
+            @if (duplicates() > 0) {
+              {{ i18n.t('rid.custom.dup', { n: duplicates() }) }}
+            }
+          </p>
+          @if (alphabetError()) {
+            <p id="rid-custom-err" class="tool-error" data-testid="rid-custom-error">{{ alphabetError() }}</p>
+          }
+        </div>
+      } @else {
+        <p class="alphabet" data-testid="rid-alphabet"><span class="eyebrow">{{ i18n.t('rid.alphabet') }}</span> <code>{{ alphabetShown() }}</code></p>
+      }
+
+      <div class="row">
+        <div class="field">
+          <label for="rid-length">{{ i18n.t('rid.length') }}</label>
+          <input
+            id="rid-length"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            [value]="length()"
+            data-testid="rid-length"
+            [attr.aria-invalid]="badField() === 'length' ? 'true' : null"
+            aria-describedby="rid-size-err"
+            (input)="length.set($any($event.target).value)"
+          />
+        </div>
+        <div class="field">
+          <label for="rid-count">{{ i18n.t('rid.count') }}</label>
+          <input
+            id="rid-count"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            [value]="count()"
+            data-testid="rid-count"
+            [attr.aria-invalid]="badField() === 'count' ? 'true' : null"
+            aria-describedby="rid-size-err"
+            (input)="count.set($any($event.target).value)"
+          />
+        </div>
+      </div>
+      <div class="field">
+        <label for="rid-pop">{{ i18n.t('rid.population') }}</label>
+        <input
+          id="rid-pop"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          [value]="population()"
+          data-testid="rid-population"
+          [attr.aria-invalid]="badField() === 'population' ? 'true' : null"
+          aria-describedby="rid-pop-hint rid-size-err"
+          (input)="population.set($any($event.target).value)"
+        />
+        <p id="rid-pop-hint" class="hint">{{ i18n.t('rid.population.hint') }}</p>
+      </div>
+      @if (sizeError()) {
+        <p id="rid-size-err" class="tool-error" data-testid="rid-size-error">{{ sizeError() }}</p>
+      }
+
+      <div class="actions">
+        <button type="button" class="btn primary" data-shortcut="run" data-testid="rid-go" (click)="generate()">{{ i18n.t('rid.go') }}</button>
+      </div>
+
+      <section class="strength" [attr.aria-label]="i18n.t('rid.strength')" aria-live="polite">
+        <h2 class="eyebrow">{{ i18n.t('rid.strength') }}</h2>
+        @if (entropy() === null) {
+          <p class="empty">{{ i18n.t('rid.strength.none') }}</p>
+        } @else {
+          <p class="big" data-testid="rid-entropy">{{ i18n.t('rid.entropy', { bits: entropyText() }) }}</p>
+          @let c = collision();
+          @if (c) {
+            <p class="label" data-testid="rid-collision">
+              @if (c.oneIn === '') {
+                {{ i18n.t('rid.col.never', { n: population() }) }}
+              } @else {
+                {{ i18n.t('rid.col.text', { n: population(), one: c.oneIn }) }}
+                @if (c.percent !== '') {
+                  ({{ c.percent }} %)
+                }
+              }
+            </p>
+            <p class="label" data-testid="rid-thresholds">{{ i18n.t('rid.col.for', { p1: c.for1, p50: c.for50 }) }}</p>
+          }
+        }
+      </section>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('rid.result')" aria-live="polite">
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('rid.result') }}</h2>
+        @if (ids().length > 0) {
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        }
+      </div>
+      @if (ids().length === 0) {
+        <p class="empty">{{ i18n.t('rid.empty') }}</p>
+      } @else {
+        <ul class="ids" data-testid="rid-ids">
+          @for (id of ids(); track $index) {
+            <li>{{ id }}</li>
+          }
+        </ul>
+      }
+      <p class="hint">{{ i18n.t('rid.note') }}</p>
+    </section>
+  </div>
+</div>

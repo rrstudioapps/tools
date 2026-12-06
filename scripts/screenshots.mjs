@@ -1695,6 +1695,36 @@ try {
         await page.waitForTimeout(200);
       },
     });
+  await shot('random-id-generator.png', {
+      width: 1280,
+      dark: false,
+      path: '/random-id-generator/',
+      setup: async (page) => {
+        await page.selectOption('#rid-preset', 'hex');
+        await page.fill('#rid-length', '32');
+        await page.fill('#rid-count', '3');
+        await page.fill('#rid-pop', '1000000');
+        await expectValue(page, '[data-testid=rid-entropy]', '128 bit di entropia', 'entropia');
+        await page.getByTestId('rid-go').click();
+        await page.waitForSelector('[data-testid=rid-ids] li');
+        const ids = await page.locator('[data-testid=rid-ids] li').allInnerTexts();
+        if (ids.length !== 3 || ids.some((s) => !/^[0-9a-f]{32}$/.test(s))) throw new Error('ID non validi: ' + ids);
+        // lunghezza non valida
+        await page.fill('#rid-length', '0');
+        await page.waitForSelector('[data-testid=rid-size-error]');
+        await page.fill('#rid-length', '32');
+        await page.waitForSelector('[data-testid=rid-entropy]');
+        // alfabeto personalizzato troppo piccolo
+        await page.selectOption('#rid-preset', 'custom');
+        await page.fill('#rid-custom', 'aaa');
+        await page.waitForSelector('[data-testid=rid-custom-error]');
+        await page.fill('#rid-custom', 'abcdef012345');
+        await page.selectOption('#rid-preset', 'hex');
+        await page.getByTestId('rid-go').click();
+        await page.waitForSelector('[data-testid=rid-ids] li');
+        await page.waitForTimeout(200);
+      },
+    });
   await shot('roman-numerals.png', {
     width: 1280,
     dark: false,

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: generatore di ID casuali in stile nanoid, con alfabeti pronti o personalizzati, entropia in bit e stima della probabilità di collisione.',
+        en: 'New tool: nanoid-style random ID generator with ready-made or custom alphabets, entropy in bits and an estimate of the collision probability.',
+        toolIds: ['random-id-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: generatore di palette con armonie, scala di sfumature 50-900, contrasto WCAG su bianco e nero ed esportazione in variabili CSS, JSON e Tailwind.',
         en: 'New tool: palette generator with harmonies, a 50-900 shade scale, WCAG contrast on white and black and export to CSS variables, JSON and Tailwind.',
         toolIds: ['color-palette-generator'],
