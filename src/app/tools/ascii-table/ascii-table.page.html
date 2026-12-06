@@ -26,7 +26,7 @@
           @if (t.items.length === 0) {
             <p class="empty">{{ i18n.t('asc.text.empty') }}</p>
           } @else {
-            <div class="scroll">
+            <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('asc.conv.title')">
               <table class="data" data-testid="asc-info">
                 <thead>
                   <tr>
@@ -108,7 +108,7 @@
     @if (rows().length === 0) {
       <p class="empty">{{ i18n.t('asc.none') }}</p>
     } @else {
-      <div class="scroll">
+      <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('asc.table.caption')">
         <table class="ascii" data-testid="asc-table">
           <caption class="visually-hidden">{{ i18n.t('asc.table.caption') }}</caption>
           <thead>

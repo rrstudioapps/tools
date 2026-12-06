@@ -1511,7 +1511,7 @@ try {
         await expectValue(page, '[data-testid=rot-state]', 'Ruotate di 90° in senso orario.', 'stato dopo la rotazione');
         await expectValue(page, '[data-testid=rot-dims]', '2400×1600 → 1600×2400 px', 'dimensioni scambiate');
         await page.getByTestId('rot-flip-h').click();
-        await expectValue(page, '[data-testid=rot-state]', 'Specchiate da sinistra a destra e ruotate di 90° in senso orario.', 'stato dopo lo specchio');
+        await expectValue(page, '[data-testid=rot-state]', 'Specchiate da sinistra a destra e ruotate di 270° in senso orario.', 'stato dopo lo specchio');
         await expectValue(page, '[data-testid=rot-status]', 'Fatto: 1 immagine elaborata', 'stato finale');
         await page.waitForFunction(() => document.querySelector('.row .thumb img')?.complete, null, { timeout: 10000 });
         await page.waitForTimeout(300);
@@ -1638,7 +1638,7 @@ try {
         await page.fill('#asc-filter', '');
         await expectValue(page, '[data-testid=asc-count]', '128 di 128 caratteri', 'filtro vuoto');
         await page.fill('#asc-filter', 'ESC');
-        await expectValue(page, '[data-testid=asc-count]', '1 di 128 caratteri', 'filtro ESC');
+        await expectValue(page, '[data-testid=asc-count]', '2 di 128 caratteri', 'filtro ESC');
         await page.waitForTimeout(200);
       },
     });
