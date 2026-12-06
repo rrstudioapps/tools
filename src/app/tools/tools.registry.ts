@@ -2096,4 +2096,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.rsz.title', descriptionKey: 'seo.rsz.desc' },
     loadComponent: () => import('./image-resizer/image-resizer.page').then((m) => m.ImageResizerPage),
   },
+  {
+    id: 'image-rotate-flip',
+    path: 'image-rotate-flip',
+    icon: 'swap',
+    category: 'media',
+    added: '2026-12-06',
+    keywords: {
+      it: 'ruota immagini foto 90 180 270 gradi specchia capovolgi orizzontale verticale rotazione orientamento storta jpg png webp zip',
+      en: 'rotate images photos 90 180 270 degrees flip mirror horizontal vertical orientation sideways jpg png webp zip',
+    },
+    titleKey: 'tool.rot.title',
+    descriptionKey: 'tool.rot.desc',
+    seo: { titleKey: 'seo.rot.title', descriptionKey: 'seo.rot.desc' },
+    loadComponent: () => import('./image-rotate-flip/image-rotate-flip.page').then((m) => m.ImageRotateFlipPage),
+  },
 ];

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: ruota e specchia più immagini in blocco, con anteprima, cambio di formato e download in ZIP.',
+        en: 'New tool: rotate and flip several images in bulk, with preview, format conversion and ZIP download.',
+        toolIds: ['image-rotate-flip'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: ridimensiona più immagini in pixel, percentuale o con preset per social e web, con anteprima e download in ZIP.',
         en: 'New tool: resize several images by pixels, percentage or social and web presets, with preview and ZIP download.',
         toolIds: ['image-resizer'],

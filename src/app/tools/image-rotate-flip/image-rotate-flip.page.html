@@ -1,0 +1,139 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.rot.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('rot.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+  <p class="exif-note" role="note"><app-icon name="shield" /> {{ i18n.t('rot.exif') }}</p>
+
+  <app-share-link toolId="image-rotate-flip" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <app-file-drop
+    [hint]="i18n.t('rot.drop', { max: maxFiles })"
+    [accept]="accept"
+    [multiple]="true"
+    (filesSelected)="onFiles($event)"
+  >
+    <section class="settings" [attr.aria-label]="i18n.t('rot.settings')">
+      <div class="field wide">
+        <span class="lab">{{ i18n.t('rot.transform') }}</span>
+        <div class="tf">
+          <div class="glyph" aria-hidden="true"><span [style.transform]="glyphTransform()">F</span></div>
+          <div class="btns" role="group" [attr.aria-label]="i18n.t('rot.transform')">
+            <button type="button" class="btn small" data-testid="rot-left" (click)="rotateLeft()">
+              <app-icon name="rotateCcw" /> {{ i18n.t('rot.left') }}
+            </button>
+            <button type="button" class="btn small" data-testid="rot-right" (click)="rotateRight()">
+              <app-icon name="rotateCw" /> {{ i18n.t('rot.right') }}
+            </button>
+            <button type="button" class="btn small" data-testid="rot-flip-h" (click)="flipHorizontal()">
+              <app-icon name="swap" /> {{ i18n.t('rot.flipH') }}
+            </button>
+            <button type="button" class="btn small" data-testid="rot-flip-v" (click)="flipVertical()">
+              <app-icon name="swap" /> {{ i18n.t('rot.flipV') }}
+            </button>
+            <button type="button" class="btn small" data-testid="rot-reset" [disabled]="isIdentity(settings().transform)" (click)="resetTransform()">
+              {{ i18n.t('rot.reset') }}
+            </button>
+          </div>
+        </div>
+        <p class="hint" role="status" aria-live="polite" data-testid="rot-state">{{ stateText() }}</p>
+      </div>
+
+      <div class="field">
+        <label for="rot-format">{{ i18n.t('rot.format') }}</label>
+        <select id="rot-format" data-testid="rot-format" [value]="settings().format" (change)="setFormat($any($event.target).value)">
+          @for (f of formats(); track f.value) {
+            <option [value]="f.value" [selected]="f.value === settings().format">{{ f.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="rot-quality">{{ i18n.t('rot.quality') }}</label>
+        <div class="range">
+          <input id="rot-quality" type="range" min="1" max="100" step="1" [value]="settings().quality"
+            [disabled]="qualityDisabled()" (input)="setQuality($any($event.target).value)" />
+          <output for="rot-quality" class="mono">{{ qualityDisabled() ? '—' : settings().quality }}</output>
+        </div>
+        @if (qualityDisabled()) {
+          <span class="hint">{{ i18n.t('rot.quality.png') }}</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="rot-bg">{{ i18n.t('rot.bg') }}</label>
+        <div class="inline">
+          <input id="rot-bg" type="color" class="color" [value]="settings().background" [disabled]="!backgroundUsed()"
+            (input)="setBackground($any($event.target).value)" />
+          <span class="mono unit">{{ settings().background }}</span>
+        </div>
+        <span class="hint">{{ i18n.t('rot.bg.hint') }}</span>
+      </div>
+    </section>
+
+    <div class="tool-status" aria-live="polite" role="status">
+      @if (notice()) {
+        <p class="tool-error" data-testid="rot-notice">{{ notice() }}</p>
+      }
+    </div>
+
+    @if (items().length > 0) {
+      <section class="results" [attr.aria-label]="i18n.t('rot.list')">
+        <div class="bar">
+          <p class="progress mono" role="status" aria-live="polite" data-testid="rot-status">{{ statusText() }}</p>
+          <span class="spacer"></span>
+          <button data-shortcut="download" data-testid="rot-zip" type="button" class="btn small primary" [disabled]="doneCount() === 0 || zipping()" (click)="downloadZip()">
+            <app-icon name="download" />
+            {{ zipping() ? i18n.t('rot.zip.busy') : i18n.t('rot.zip') }}
+          </button>
+          <app-send-to from="image-rotate-flip" kind="image" [files]="doneFiles" [disabled]="doneCount() === 0 || zipping()" />
+          <button data-shortcut="clear" type="button" class="btn small" (click)="clearAll()">
+            <app-icon name="trash" /> {{ i18n.t('rot.clear') }}
+          </button>
+        </div>
+
+        <ul class="list">
+          @for (item of items(); track item.id) {
+            <li class="row" [attr.data-status]="item.status" data-testid="rot-row">
+              <span class="thumb">
+                @if (item.resultUrl) {
+                  <img [src]="item.resultUrl" [alt]="i18n.t('rot.preview', { name: item.file.name })" />
+                } @else {
+                  <app-icon name="image" />
+                }
+              </span>
+              <div class="info">
+                <span class="name" [title]="item.file.name">{{ item.file.name }}</span>
+                @if (item.status === 'done') {
+                  <span class="meta mono" data-testid="rot-dims">{{ dims(item.srcWidth, item.srcHeight) }} → {{ dims(item.outWidth, item.outHeight) }} px</span>
+                  <span class="meta mono">{{ size(item.file.size) }} → {{ size(item.outBytes) }} · {{ formatLabel(item.outMime) }}</span>
+                } @else if (item.status === 'error') {
+                  <span class="meta err">{{ i18n.t(item.error) }}</span>
+                }
+              </div>
+              <span class="badge" [attr.data-status]="item.status">{{ statusLabel(item.status) }}</span>
+              <div class="actions">
+                <button type="button" class="btn small" [attr.aria-label]="i18n.t('rot.item.left', { name: item.file.name })" (click)="itemLeft(item)">
+                  <app-icon name="rotateCcw" />
+                </button>
+                <button type="button" class="btn small" [attr.aria-label]="i18n.t('rot.item.right', { name: item.file.name })" (click)="itemRight(item)">
+                  <app-icon name="rotateCw" />
+                </button>
+                <button type="button" class="btn small" [disabled]="item.status !== 'done'"
+                  [attr.aria-label]="i18n.t('rot.download.one', { name: item.outName })" (click)="download(item)">
+                  <app-icon name="download" /> <span class="lbl">{{ i18n.t('rot.download') }}</span>
+                </button>
+                <button type="button" class="btn small" [attr.aria-label]="i18n.t('rot.remove.one', { name: item.file.name })" (click)="remove(item)">
+                  <app-icon name="trash" />
+                </button>
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </app-file-drop>
+</div>
