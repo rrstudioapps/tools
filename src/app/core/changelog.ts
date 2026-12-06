@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: tabella ASCII con ricerca, copia di caratteri e valori e convertitore tra caratteri e codici Unicode con byte UTF-8.',
+        en: 'New tool: ASCII table with search, copy of characters and values, and a converter between characters and Unicode codes with UTF-8 bytes.',
+        toolIds: ['ascii-table'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: calcolatore BMI con classe OMS, peso nella norma e fabbisogno calorico giornaliero, in kg e cm o in libbre, piedi e pollici.',
         en: 'New tool: BMI calculator with the WHO class, healthy weight range and daily calorie needs, in kg and cm or in pounds, feet and inches.',
         toolIds: ['bmi-calculator'],

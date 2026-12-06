@@ -1,0 +1,150 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.asc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('asc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="ascii-table" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <section class="conv" [attr.aria-label]="i18n.t('asc.conv.title')">
+    <h2 class="eyebrow">{{ i18n.t('asc.conv.title') }}</h2>
+    <div class="conv-grid">
+      <div class="panel">
+        <div class="field">
+          <label for="asc-text">{{ i18n.t('asc.text') }}</label>
+          <input
+            id="asc-text" type="text" autocomplete="off" spellcheck="false" [placeholder]="i18n.t('asc.text.ph')"
+            [value]="text()" data-testid="asc-text" aria-describedby="asc-text-hint" (input)="text.set($any($event.target).value)"
+          />
+          <p id="asc-text-hint" class="hint">{{ i18n.t('asc.text.hint') }}</p>
+        </div>
+        <div aria-live="polite">
+          @let t = info();
+          @if (t.items.length === 0) {
+            <p class="empty">{{ i18n.t('asc.text.empty') }}</p>
+          } @else {
+            <div class="scroll">
+              <table class="data" data-testid="asc-info">
+                <thead>
+                  <tr>
+                    <th scope="col">{{ i18n.t('asc.col.char') }}</th>
+                    <th scope="col">{{ i18n.t('asc.col.unicode') }}</th>
+                    <th scope="col">{{ i18n.t('asc.col.dec') }}</th>
+                    <th scope="col">{{ i18n.t('asc.col.utf8') }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (c of t.items; track $index) {
+                    <tr>
+                      <td class="ch">{{ c.display }}</td>
+                      <td>{{ c.unicode }}</td>
+                      <td>{{ c.cp }}</td>
+                      <td>{{ c.utf8 }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            @if (t.truncated) {
+              <p class="hint">{{ i18n.t('asc.text.more', { n: maxText }) }}</p>
+            }
+          }
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="field">
+          <label for="asc-codes">{{ i18n.t('asc.codes') }}</label>
+          <input
+            id="asc-codes" type="text" autocomplete="off" spellcheck="false" [placeholder]="i18n.t('asc.codes.ph')"
+            [value]="codes()" data-testid="asc-codes" aria-describedby="asc-codes-hint"
+            [attr.aria-invalid]="codesError() ? 'true' : null" (input)="codes.set($any($event.target).value)"
+          />
+          <p id="asc-codes-hint" class="hint">{{ i18n.t('asc.codes.hint') }}</p>
+        </div>
+        <div class="field">
+          <label for="asc-base">{{ i18n.t('asc.base') }}</label>
+          <select id="asc-base" data-testid="asc-base" (change)="base.set($any($event.target).value)">
+            @for (b of bases; track b) {
+              <option [value]="b" [selected]="b === base()">{{ i18n.t('asc.base.' + b) }}</option>
+            }
+          </select>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="result-head">
+            <h3 class="eyebrow">{{ i18n.t('asc.codes.result') }}</h3>
+            @if (decodedText()) {
+              <app-copy-button shortcut="copy" [text]="decodedText()" />
+            }
+          </div>
+          @if (codesError()) {
+            <p class="tool-error" data-testid="asc-codes-error">{{ codesError() }}</p>
+          } @else if (codesEmpty()) {
+            <p class="empty">{{ i18n.t('asc.codes.empty') }}</p>
+          } @else {
+            <p class="out" data-testid="asc-codes-out">{{ decodedText() }}</p>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="table-section" [attr.aria-label]="i18n.t('asc.table.title')">
+    <h2 class="eyebrow">{{ i18n.t('asc.table.title') }}</h2>
+    <div class="field filter">
+      <label for="asc-filter">{{ i18n.t('asc.filter') }}</label>
+      <input
+        id="asc-filter" type="text" autocomplete="off" spellcheck="false" [placeholder]="i18n.t('asc.filter.ph')"
+        [value]="query()" data-testid="asc-filter" aria-describedby="asc-filter-hint" (input)="query.set($any($event.target).value)"
+      />
+      <p id="asc-filter-hint" class="hint">{{ i18n.t('asc.filter.hint') }} {{ i18n.t('asc.copy.hint') }}</p>
+    </div>
+    <p class="hint" aria-live="polite" data-testid="asc-count">{{ i18n.t('asc.count', { n: rows().length }) }}</p>
+    <p class="status" role="status" aria-live="polite" data-testid="asc-status">{{ status() }}</p>
+
+    @if (rows().length === 0) {
+      <p class="empty">{{ i18n.t('asc.none') }}</p>
+    } @else {
+      <div class="scroll">
+        <table class="ascii" data-testid="asc-table">
+          <caption class="visually-hidden">{{ i18n.t('asc.table.caption') }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('asc.col.dec') }}</th>
+              <th scope="col">{{ i18n.t('asc.col.hex') }}</th>
+              <th scope="col">{{ i18n.t('asc.col.oct') }}</th>
+              <th scope="col">{{ i18n.t('asc.col.bin') }}</th>
+              <th scope="col">{{ i18n.t('asc.col.char') }}</th>
+              <th scope="col">{{ i18n.t('asc.col.name') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of rows(); track r.code) {
+              <tr [class.ctl]="r.control" [attr.data-code]="r.code">
+                <td><button type="button" class="cell" [attr.aria-label]="i18n.t('asc.copy.value', { v: r.dec })" (click)="copy(r.dec, r.dec)">{{ r.dec }}</button></td>
+                <td><button type="button" class="cell" [attr.aria-label]="i18n.t('asc.copy.value', { v: r.hex })" (click)="copy(r.hex, r.hex)">{{ r.hex }}</button></td>
+                <td><button type="button" class="cell" [attr.aria-label]="i18n.t('asc.copy.value', { v: r.oct })" (click)="copy(r.oct, r.oct)">{{ r.oct }}</button></td>
+                <td><button type="button" class="cell" [attr.aria-label]="i18n.t('asc.copy.value', { v: r.bin })" (click)="copy(r.bin, r.bin)">{{ r.bin }}</button></td>
+                <td>
+                  <button
+                    type="button" class="cell ch" [attr.data-testid]="'asc-char-' + r.code"
+                    [attr.aria-label]="i18n.t('asc.copy.char', { c: r.name || r.char })" (click)="copy(r.char, r.name || r.char)"
+                  >{{ r.display }}</button>
+                </td>
+                <td class="name">
+                  @if (r.name) {
+                    <strong>{{ r.name }}</strong> <span>{{ describe(r.code) }}</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+    <p class="hint">{{ i18n.t('asc.note') }}</p>
+  </section>
+</div>

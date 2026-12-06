@@ -1610,6 +1610,38 @@ try {
         await page.waitForTimeout(200);
       },
     });
+  await shot('ascii-table.png', {
+      width: 1280,
+      dark: false,
+      path: '/ascii-table/',
+      setup: async (page) => {
+        await expectValue(page, '[data-testid=asc-count]', '128 di 128 caratteri', 'tutte le righe');
+        // convertitore carattere → codici
+        await page.fill('#asc-text', 'A€😀');
+        await page.waitForFunction(() => document.querySelectorAll('[data-testid=asc-info] tbody tr').length === 3);
+        const info = await page.getByTestId('asc-info').innerText();
+        if (!/U\+20AC/.test(info) || !/E2 82 AC/.test(info) || !/F0 9F 98 80/.test(info)) throw new Error('codici Unicode inattesi: ' + info);
+        // convertitore codici → testo
+        await page.fill('#asc-codes', '72 0x69 U+21');
+        await expectValue(page, '[data-testid=asc-codes-out]', 'Hi!', 'testo dai codici');
+        await page.fill('#asc-codes', '72 zz');
+        await page.waitForSelector('[data-testid=asc-codes-error]');
+        await page.fill('#asc-codes', '72 0x69 U+21');
+        await expectValue(page, '[data-testid=asc-codes-out]', 'Hi!', 'testo dai codici dopo la correzione');
+        // filtro
+        await page.fill('#asc-filter', 'LF');
+        await expectValue(page, '[data-testid=asc-count]', '1 di 128 caratteri', 'filtro LF');
+        await page.fill('#asc-filter', '0x41');
+        await expectValue(page, '[data-testid=asc-count]', '1 di 128 caratteri', 'filtro 0x41');
+        await page.fill('#asc-filter', 'DC');
+        await expectValue(page, '[data-testid=asc-count]', '4 di 128 caratteri', 'filtro DC');
+        await page.fill('#asc-filter', '');
+        await expectValue(page, '[data-testid=asc-count]', '128 di 128 caratteri', 'filtro vuoto');
+        await page.fill('#asc-filter', 'ESC');
+        await expectValue(page, '[data-testid=asc-count]', '1 di 128 caratteri', 'filtro ESC');
+        await page.waitForTimeout(200);
+      },
+    });
   await shot('roman-numerals.png', {
     width: 1280,
     dark: false,

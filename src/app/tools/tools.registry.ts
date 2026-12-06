@@ -2156,4 +2156,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.bmi.title', descriptionKey: 'seo.bmi.desc' },
     loadComponent: () => import('./bmi-calculator/bmi-calculator.page').then((m) => m.BmiCalculatorPage),
   },
+  {
+    id: 'ascii-table',
+    path: 'ascii-table',
+    icon: 'table',
+    category: 'text',
+    added: '2026-12-06',
+    keywords: {
+      it: 'ascii tabella codici caratteri decimale esadecimale ottale binario caratteri di controllo lf cr nul esc unicode utf-8 byte punto di codice convertitore carattere codice',
+      en: 'ascii table codes characters decimal hexadecimal octal binary control characters lf cr nul esc unicode utf-8 bytes code point converter character code',
+    },
+    titleKey: 'tool.asc.title',
+    descriptionKey: 'tool.asc.desc',
+    seo: { titleKey: 'seo.asc.title', descriptionKey: 'seo.asc.desc' },
+    loadComponent: () => import('./ascii-table/ascii-table.page').then((m) => m.AsciiTablePage),
+  },
 ];
