@@ -1542,6 +1542,44 @@ try {
         await page.waitForTimeout(200);
       },
     });
+  await shot('audio-trim-merge.png', {
+      width: 1280,
+      dark: false,
+      path: '/audio-trim-merge/',
+      setup: async (page) => {
+        // WAV mono a 8 kHz generato qui: onda sinusoidale di durata e frequenza date
+        const wav = (seconds, hz) => {
+          const rate = 8000;
+          const n = rate * seconds;
+          const b = Buffer.alloc(44 + n * 2);
+          b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8);
+          b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22);
+          b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34);
+          b.write('data', 36); b.writeUInt32LE(n * 2, 40);
+          for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(Math.sin((2 * Math.PI * hz * i) / rate) * 12000 * (0.4 + 0.6 * Math.abs(Math.sin(i / 3000)))), 44 + i * 2);
+          return b;
+        };
+        await page.setInputFiles('app-file-drop input[type=file]', [
+          { name: 'primo.wav', mimeType: 'audio/wav', buffer: wav(2, 440) },
+          { name: 'secondo.wav', mimeType: 'audio/wav', buffer: wav(2, 660) },
+        ]);
+        await page.waitForFunction(() => document.querySelectorAll('[data-testid=aud-clip]').length === 2);
+        // taglia il primo a 1 secondo
+        await page.locator('[data-testid=aud-end]').first().fill('1');
+        await expectValue(page, '[data-testid=aud-selected]', 'Durata scelta: 0:01.00', 'durata scelta del primo pezzo');
+        // intervallo non valido: errore, poi corretto
+        await page.locator('[data-testid=aud-start]').first().fill('5');
+        await page.waitForSelector('[data-testid=aud-range-error]');
+        if (!(await page.getByTestId('aud-run').isDisabled())) throw new Error('con tempi non validi «Unisci» dovrebbe essere disattivato');
+        await page.locator('[data-testid=aud-start]').first().fill('0');
+        await page.waitForFunction(() => document.querySelectorAll('[data-testid=aud-range-error]').length === 0);
+        await page.fill('#aud-fade-out', '0.5');
+        await page.getByTestId('aud-run').click();
+        await page.waitForSelector('[data-testid=aud-result]');
+        await page.waitForFunction(() => /^0:03\.00 · 8 kHz · Stereo/.test(document.querySelector('[data-testid=aud-result-info]')?.textContent?.trim() ?? ''));
+        await page.waitForTimeout(200);
+      },
+    });
   await shot('roman-numerals.png', {
     width: 1280,
     dark: false,

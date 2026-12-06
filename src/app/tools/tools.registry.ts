@@ -2126,4 +2126,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.i64.title', descriptionKey: 'seo.i64.desc' },
     loadComponent: () => import('./image-base64/image-base64.page').then((m) => m.ImageBase64Page),
   },
+  {
+    id: 'audio-trim-merge',
+    path: 'audio-trim-merge',
+    icon: 'speaker',
+    category: 'media',
+    added: '2026-12-06',
+    keywords: {
+      it: 'audio taglia ritaglia unisci unire mp3 wav forma d\'onda dissolvenza fade normalizza mono stereo suoneria registrazione',
+      en: 'audio trim cut merge join combine mp3 wav waveform fade normalize mono stereo ringtone recording',
+    },
+    titleKey: 'tool.aud.title',
+    descriptionKey: 'tool.aud.desc',
+    seo: { titleKey: 'seo.aud.title', descriptionKey: 'seo.aud.desc' },
+    loadComponent: () => import('./audio-trim-merge/audio-trim-merge.page').then((m) => m.AudioTrimMergePage),
+  },
 ];

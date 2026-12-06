@@ -1,0 +1,145 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.aud.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('aud.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="audio-trim-merge" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <app-file-drop
+    [hint]="i18n.t('aud.drop', { files: maxFiles, mb: maxFileMb, min: maxLoadedMin })"
+    accept="audio/*,.wav,.mp3,.ogg,.m4a,.aac,.flac,.opus,.webm"
+    [multiple]="true"
+    (filesSelected)="onFiles($event)"
+  />
+
+  <div class="live" aria-live="polite">
+    @if (loading()) {
+      <p class="hint" role="status" data-testid="aud-loading">{{ i18n.t('aud.loading') }}</p>
+    }
+    @for (e of loadErrors(); track $index) {
+      <p class="tool-error" data-testid="aud-load-error">{{ e }}</p>
+    }
+  </div>
+
+  @if (clips().length > 0) {
+    <ol class="clips" data-testid="aud-list">
+      @for (c of clips(); track c.id; let i = $index) {
+        <li class="clip" data-testid="aud-clip">
+          <div class="clip-head">
+            <strong class="name">{{ c.name }}</strong>
+            <span class="meta mono">{{ fmtTime(c.duration) }} · {{ fmtRate(c.pcm.sampleRate) }} · {{ c.pcm.channels.length === 1 ? i18n.t('aud.ch.mono') : i18n.t('aud.ch.stereo') }}</span>
+          </div>
+          <canvas
+            #wave
+            class="wave"
+            role="img"
+            [width]="waveW"
+            [height]="waveH"
+            [attr.data-index]="i"
+            [attr.aria-label]="i18n.t('aud.wave', { name: c.name })"
+          ></canvas>
+          <div class="times">
+            <div class="field">
+              <label [for]="'aud-start-' + c.id">{{ i18n.t('aud.start') }}</label>
+              <input
+                [id]="'aud-start-' + c.id"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                spellcheck="false"
+                [value]="c.startText"
+                [attr.aria-invalid]="ranges()[i] === null"
+                [attr.aria-describedby]="ranges()[i] === null ? 'aud-err-' + c.id : null"
+                data-testid="aud-start"
+                (input)="setTime(c.id, 'startText', $any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label [for]="'aud-end-' + c.id">{{ i18n.t('aud.end') }}</label>
+              <input
+                [id]="'aud-end-' + c.id"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                spellcheck="false"
+                [value]="c.endText"
+                [attr.aria-invalid]="ranges()[i] === null"
+                [attr.aria-describedby]="ranges()[i] === null ? 'aud-err-' + c.id : null"
+                data-testid="aud-end"
+                (input)="setTime(c.id, 'endText', $any($event.target).value)"
+              />
+            </div>
+            <div class="sel mono" data-testid="aud-selected">
+              @if (ranges()[i]; as r) {
+                {{ i18n.t('aud.selected', { t: fmtTime(r.seconds) }) }}
+              }
+            </div>
+          </div>
+          @if (ranges()[i] === null) {
+            <p class="tool-error" [id]="'aud-err-' + c.id" data-testid="aud-range-error">{{ i18n.t('aud.err.range') }}</p>
+          }
+          <div class="clip-actions">
+            <button type="button" class="btn small" [disabled]="ranges()[i] === null" data-testid="aud-play" (click)="togglePlay(i)">
+              {{ playingId() === c.id ? i18n.t('aud.stop') : i18n.t('aud.play') }}
+            </button>
+            <button type="button" class="btn small" [disabled]="i === 0" [attr.aria-label]="i18n.t('aud.up') + ': ' + c.name" (click)="move(i, -1)">{{ i18n.t('aud.up') }}</button>
+            <button type="button" class="btn small" [disabled]="i === clips().length - 1" [attr.aria-label]="i18n.t('aud.down') + ': ' + c.name" (click)="move(i, 1)">{{ i18n.t('aud.down') }}</button>
+            <button type="button" class="btn small" [attr.aria-label]="i18n.t('aud.remove') + ': ' + c.name" data-testid="aud-remove" (click)="remove(c.id)">{{ i18n.t('aud.remove') }}</button>
+          </div>
+        </li>
+      }
+    </ol>
+
+    <section class="panel" [attr.aria-label]="i18n.t('aud.options')">
+      <h2 class="eyebrow">{{ i18n.t('aud.options') }}</h2>
+      <div class="opts">
+        <app-segmented [label]="i18n.t('aud.channels')" [options]="channelOptions()" [value]="channels()" (valueChange)="channels.set($event); invalidate()" />
+        <div class="field">
+          <label for="aud-fade-in">{{ i18n.t('aud.fadeIn') }}</label>
+          <input id="aud-fade-in" type="text" inputmode="decimal" autocomplete="off" [value]="fadeIn()" [attr.aria-invalid]="!fadeValid()" data-testid="aud-fade-in" (input)="setFade('in', $any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="aud-fade-out">{{ i18n.t('aud.fadeOut') }}</label>
+          <input id="aud-fade-out" type="text" inputmode="decimal" autocomplete="off" [value]="fadeOut()" [attr.aria-invalid]="!fadeValid()" data-testid="aud-fade-out" (input)="setFade('out', $any($event.target).value)" />
+        </div>
+        <label class="check">
+          <input type="checkbox" [checked]="normalize()" data-testid="aud-normalize" (change)="normalize.set($any($event.target).checked); invalidate()" />
+          {{ i18n.t('aud.normalize') }}
+        </label>
+      </div>
+      @if (!fadeValid()) {
+        <p class="tool-error" data-testid="aud-fade-error">{{ i18n.t('aud.err.fade') }}</p>
+      }
+      <p class="hint" data-testid="aud-summary">{{ i18n.t('aud.summary', { t: fmtTime(outSeconds()), size: estimatedSize(), n: clips().length }) }}</p>
+      @if (tooLong()) {
+        <p class="tool-error" data-testid="aud-toolong">{{ i18n.t('aud.err.outTooLong', { min: maxOutMin }) }}</p>
+      }
+      <div class="actions">
+        <button type="button" class="btn primary" data-shortcut="run" data-testid="aud-run" [disabled]="busy() || !allValid() || tooLong() || !fadeValid()" (click)="build()">
+          {{ busy() ? i18n.t('aud.working') : clips().length > 1 ? i18n.t('aud.run.merge') : i18n.t('aud.run.trim') }}
+        </button>
+        <button type="button" class="btn" data-shortcut="clear" data-testid="aud-clear" (click)="clear()">{{ i18n.t('aud.clear') }}</button>
+      </div>
+      <div class="live" aria-live="polite">
+        @if (buildError()) {
+          <p class="tool-error" data-testid="aud-error">{{ buildError() }}</p>
+        }
+      </div>
+    </section>
+
+    @if (result(); as r) {
+      <section class="panel" [attr.aria-label]="i18n.t('aud.result')" aria-live="polite" data-testid="aud-result">
+        <h2 class="eyebrow">{{ i18n.t('aud.result') }}</h2>
+        <audio class="player" controls [src]="r.url" [attr.aria-label]="i18n.t('aud.player')"></audio>
+        <p class="mono" data-testid="aud-result-info">{{ resultTime() }} · {{ fmtRate(r.rate) }} · {{ r.channels === 1 ? i18n.t('aud.ch.mono') : i18n.t('aud.ch.stereo') }} · {{ resultSize() }}</p>
+        <div class="actions">
+          <button type="button" class="btn primary" data-shortcut="download" data-testid="aud-download" (click)="download()">{{ i18n.t('aud.download') }}</button>
+        </div>
+      </section>
+    }
+  }
+</div>

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: taglia e unisci file audio con forma d\'onda, anteprima, dissolvenze e normalizzazione; il risultato è un WAV a 16 bit, tutto nel browser.',
+        en: 'New tool: trim and merge audio files with waveform, preview, fades and normalization; the result is a 16-bit WAV, all in your browser.',
+        toolIds: ['audio-trim-merge'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: immagine in Base64 e data URL con snippet pronti per HTML, CSS e Markdown, e anche il percorso inverso con anteprima e download.',
         en: 'New tool: image to Base64 and data URL with ready-made HTML, CSS and Markdown snippets, plus the reverse direction with preview and download.',
         toolIds: ['image-base64'],
