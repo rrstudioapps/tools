@@ -3,10 +3,17 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="it">
   <id>https://tools.rrstudio.app/novita</id>
   <title>rrstudio tools: Novità</title>
-  <updated>2026-12-02T00:00:00Z</updated>
+  <updated>2026-12-06T00:00:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://tools.rrstudio.app/changelog.xml"/>
   <link rel="alternate" type="text/html" href="https://tools.rrstudio.app/novita"/>
   <author><name>rrstudio</name></author>
+  <entry>
+    <id>https://tools.rrstudio.app/novita#2026-12-06</id>
+    <title>Ponti sempre aperti sull’anno in corso e date più ordinate</title>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://tools.rrstudio.app/novita#v-2026-12-06"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Miglioramento&lt;/strong&gt;: Calendario festività e ponti: aprendo lo strumento si vede subito l'anno in corso, con l'elenco degli anni in cima, senza passare da una pagina intermedia.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Correzione&lt;/strong&gt;: Conto alla rovescia: aggiunte San Francesco (4 ottobre, festa nazionale dal 2026), Ognissanti e Immacolata. Nel file .ics il punto e virgola nei testi ora è protetto correttamente.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Miglioramento&lt;/strong&gt;: Campi data più coerenti nel tema scuro (giorni lavorativi, generatore di codice fiscale, dati finti): stessa altezza, bordo e icona degli altri campi, con il pulsante «Oggi» che va a capo sul telefono.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://tools.rrstudio.app/novita#2026-12-02</id>
     <title>Ponti e festività, e San Francesco dal 2026</title>

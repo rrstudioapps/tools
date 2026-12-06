@@ -24,6 +24,30 @@ export interface ChangelogVersion {
 /** Novità del sito, dalla più recente. Testi per gli utenti, non per gli sviluppatori. */
 export const CHANGELOG: readonly ChangelogVersion[] = [
   {
+    date: '2026-12-06',
+    title: { it: 'Ponti sempre aperti sull’anno in corso e date più ordinate', en: 'Bridge days open on the current year, and tidier dates' },
+    entries: [
+      {
+        kind: 'improvement',
+        it: 'Calendario festività e ponti: aprendo lo strumento si vede subito l\'anno in corso, con l\'elenco degli anni in cima, senza passare da una pagina intermedia.',
+        en: 'Italian holidays and bridge days: opening the tool shows the current year straight away, with the list of years at the top, with no page in between.',
+        toolIds: ['ponti-e-festivita'],
+      },
+      {
+        kind: 'fix',
+        it: 'Conto alla rovescia: aggiunte San Francesco (4 ottobre, festa nazionale dal 2026), Ognissanti e Immacolata. Nel file .ics il punto e virgola nei testi ora è protetto correttamente.',
+        en: 'Countdown: added St Francis (4 October, a national holiday from 2026), All Saints and the Immaculate Conception. In the .ics file the semicolon in texts is now escaped correctly.',
+        toolIds: ['countdown'],
+      },
+      {
+        kind: 'improvement',
+        it: 'Campi data più coerenti nel tema scuro (giorni lavorativi, generatore di codice fiscale, dati finti): stessa altezza, bordo e icona degli altri campi, con il pulsante «Oggi» che va a capo sul telefono.',
+        en: 'More consistent date fields in dark mode (working days, tax code generator, fake data): same height, border and icon as the other fields, with the "Today" button wrapping on phones.',
+        toolIds: ['calcolo-giorni-lavorativi'],
+      },
+    ],
+  },
+  {
     date: '2026-12-02',
     title: { it: 'Ponti e festività, e San Francesco dal 2026', en: 'Bridge days and holidays, and St Francis from 2026' },
     entries: [

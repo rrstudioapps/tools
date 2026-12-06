@@ -3,10 +3,17 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>https://tools.rrstudio.app/en/changelog</id>
   <title>rrstudio tools: What's new</title>
-  <updated>2026-12-02T00:00:00Z</updated>
+  <updated>2026-12-06T00:00:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://tools.rrstudio.app/changelog.en.xml"/>
   <link rel="alternate" type="text/html" href="https://tools.rrstudio.app/en/changelog"/>
   <author><name>rrstudio</name></author>
+  <entry>
+    <id>https://tools.rrstudio.app/en/changelog#2026-12-06</id>
+    <title>Bridge days open on the current year, and tidier dates</title>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://tools.rrstudio.app/en/changelog#v-2026-12-06"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Improvement&lt;/strong&gt;: Italian holidays and bridge days: opening the tool shows the current year straight away, with the list of years at the top, with no page in between.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Fix&lt;/strong&gt;: Countdown: added St Francis (4 October, a national holiday from 2026), All Saints and the Immaculate Conception. In the .ics file the semicolon in texts is now escaped correctly.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Improvement&lt;/strong&gt;: More consistent date fields in dark mode (working days, tax code generator, fake data): same height, border and icon as the other fields, with the &amp;quot;Today&amp;quot; button wrapping on phones.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://tools.rrstudio.app/en/changelog#2026-12-02</id>
     <title>Bridge days and holidays, and St Francis from 2026</title>
