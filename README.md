@@ -55,6 +55,7 @@ Write, compare, sort and clean up text.
 | [**List compare**](https://tools.rrstudio.app/list-compare) | Compare two lists, one item per line: union, items in common, only in one or the other, and duplicates, with counts. |
 | [**Text extractor**](https://tools.rrstudio.app/text-extractor) | Paste a text and get the list of emails, links, IPs, dates, phone numbers, IBANs, hashtags and more, with counts, without duplicates and ready to copy. |
 | [**List ↔ line**](https://tools.rrstudio.app/list-converter) | Turn a list into a single line with separators and quotes (SQL IN, JSON array, CSV, URL, shell) and a line back into a list, with correct escaping. |
+| [**ASCII table**](https://tools.rrstudio.app/ascii-table) | ASCII table 0-127 with decimal, hex, octal and binary codes, control character names and a character-to-code converter with UTF-8 bytes. |
 
 ### Data
 
@@ -118,6 +119,9 @@ Images, PDFs, QR codes and barcodes.
 | [**Remove blank pages**](https://tools.rrstudio.app/pdf-blank-pages) | Find the blank pages of a PDF, scans included, check them as thumbnails and download the file without them. |
 | [**PDF bookmarks**](https://tools.rrstudio.app/pdf-bookmarks) | Add, edit and reorder the bookmarks of a PDF: title, page and level. Import the existing ones and download the new file. |
 | [**PDF attachments**](https://tools.rrstudio.app/pdf-attachments) | Attach files to a PDF, or view, extract and remove the attachments it already holds, with size and type. |
+| [**Image resizer**](https://tools.rrstudio.app/image-resizer) | Resize several images by pixels, percentage or social and web presets, with a preview of sizes and file weight. Download as a ZIP too. |
+| [**Rotate and flip images**](https://tools.rrstudio.app/image-rotate-flip) | Rotate by 90, 180 or 270 degrees and flip several images together, with a preview. Change format too and download as a ZIP. |
+| [**Trim and merge audio**](https://tools.rrstudio.app/audio-trim-merge) | Trim one or more audio files with preview and waveform, merge them in order, add fades and download a 16-bit WAV. |
 
 ### Calculators
 
@@ -142,6 +146,7 @@ Percentages, units, dates, time zones and number bases.
 | [**Aspect ratio calculator**](https://tools.rrstudio.app/aspect-ratio-calculator) | Reduced ratio (GCD) and decimal from width and height, the other side from a ratio, presets (16:9, 4:3, 21:9, 1:1, 9:16, 3:2, A4), proportional resize with optional rounding to even numbers or multiples of 8, and CSS `aspect-ratio`. |
 | [**Roman numerals converter**](https://tools.rrstudio.app/roman-numerals) | Numbers to Roman numerals and back, 1 to 3,999 (up to 3,999,999 with the overline), with canonical-form validation and explained errors (IIII, VX, IC…). |
 | [**Time calculator (hours and minutes)**](https://tools.rrstudio.app/time-calculator) | Add and subtract durations in mixed formats (`1:30`, `1h 30m`, `90m`, `1,5h`), timesheet with start/end/break (night shifts across midnight), daily and weekly totals and overtime over a threshold, decimal hours and hours:minutes conversion, amount from an hourly rate. Receives text from other tools. |
+| [**BMI and calorie calculator**](https://tools.rrstudio.app/bmi-calculator) | Work out your BMI with the WHO class, the healthy weight range for your height and your daily calorie needs by activity and goal. |
 
 ### Developers
 
@@ -171,6 +176,9 @@ Encode, decode and compute.
 | [**Access log analyzer**](https://tools.rrstudio.app/access-log-analyzer) | Paste or drop an nginx/Apache log to get requests, unique IPs, top URLs and IPs, status codes, methods, bots and traffic per hour. |
 | [**.env file diff**](https://tools.rrstudio.app/env-diff) | Compare two .env, .properties or .ini files: added, removed, changed and unchanged keys, with values masked by default. |
 | [**app.config to appsettings.json**](https://tools.rrstudio.app/config-to-appsettings) | Convert a .NET Framework app.config, web.config or a single fragment such as connections.config into appsettings.json: appSettings, connection strings, IIS CORS, SMTP mail settings, Visual Studio settings and custom sections, with a list of what must be migrated by hand. Passwords and keys are flagged and can be masked. |
+| [**Image to Base64**](https://tools.rrstudio.app/image-base64) | Convert an image to Base64 or a data URL with HTML, CSS and Markdown snippets, or paste the text to see and download the image. |
+| [**JSON to TypeScript types**](https://tools.rrstudio.app/json-to-typescript) | Paste a JSON and get TypeScript interfaces or types, with optional fields, null, unions, readonly and export, without sending anything anywhere. |
+| [**Random ID generator**](https://tools.rrstudio.app/random-id-generator) | Nanoid-style random IDs with your choice of alphabet and length, bits of entropy and collision probability for the number of IDs you expect. |
 
 ### Web & design
 
@@ -190,6 +198,7 @@ Colors, CSS, SVG and icons.
 | [**UTM link builder**](https://tools.rrstudio.app/utm-link-builder) | Build links with UTM parameters for Google Analytics: one source at a time or many at once, with warnings about case and spaces and a .csv file. |
 | [**CSS clamp() fluid typography generator**](https://tools.rrstudio.app/css-clamp-calculator) | `clamp(min, intercept + slope vw, max)` in rem between a minimum and maximum viewport, configurable root size, fluid type scale (steps -2 to +5) exported as CSS variables, preview with a simulated width slider and a WCAG 1.4.4 warning when max/min exceeds 2.5. |
 | [**robots.txt and sitemap.xml generator**](https://tools.rrstudio.app/robots-txt-generator) | Write robots.txt with per-user-agent rules, block AI crawlers and build sitemap.xml from a list of addresses, with error checks. |
+| [**Color palette generator**](https://tools.rrstudio.app/color-palette-generator) | From a base color build harmonies and a 50-900 shade scale with WCAG contrast on white and black, ready to export as CSS, JSON or Tailwind. |
 
 ### Security
 
