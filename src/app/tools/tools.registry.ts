@@ -2141,4 +2141,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.aud.title', descriptionKey: 'seo.aud.desc' },
     loadComponent: () => import('./audio-trim-merge/audio-trim-merge.page').then((m) => m.AudioTrimMergePage),
   },
+  {
+    id: 'bmi-calculator',
+    path: 'bmi-calculator',
+    icon: 'percent',
+    category: 'calc',
+    added: '2026-12-06',
+    keywords: {
+      it: 'bmi indice massa corporea peso forma altezza obesità sottopeso normopeso sovrappeso oms calorie fabbisogno calorico metabolismo basale mifflin dieta kcal libbre',
+      en: 'bmi body mass index weight height obesity underweight overweight who calories calorie needs basal metabolic rate mifflin diet kcal pounds',
+    },
+    titleKey: 'tool.bmi.title',
+    descriptionKey: 'tool.bmi.desc',
+    seo: { titleKey: 'seo.bmi.title', descriptionKey: 'seo.bmi.desc' },
+    loadComponent: () => import('./bmi-calculator/bmi-calculator.page').then((m) => m.BmiCalculatorPage),
+  },
 ];

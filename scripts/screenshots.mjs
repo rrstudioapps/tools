@@ -1580,6 +1580,36 @@ try {
         await page.waitForTimeout(200);
       },
     });
+  await shot('bmi-calculator.png', {
+      width: 1280,
+      dark: false,
+      path: '/bmi-calculator/',
+      setup: async (page) => {
+        await page.fill('#bmi-weight', '82,5');
+        await page.fill('#bmi-height', '178');
+        await page.fill('#bmi-age', '35');
+        await page.getByRole('button', { name: 'Donna', exact: true }).click();
+        await page.selectOption('#bmi-activity', 'moderate');
+        await expectValue(page, '[data-testid=bmi-value]', '26', 'BMI');
+        const cls = await page.getByTestId('bmi-class').innerText();
+        if (!/sovrappeso/i.test(cls)) throw new Error('classe BMI inattesa: ' + cls);
+        await expectValue(page, '[data-testid=bmi-range]', '58,6 – 78,9 kg', 'peso nella norma');
+        await expectValue(page, '[data-testid=bmi-bmr]', '1.602 kcal', 'metabolismo basale');
+        await expectValue(page, '[data-testid=bmi-tdee]', '2.482 kcal', 'fabbisogno giornaliero');
+        await expectValue(page, '[data-testid=bmi-goal-lose20]', '1.986 kcal', 'obiettivo -20%');
+        // età sotto i 18 anni: niente classe né calorie
+        await page.fill('#bmi-age', '16');
+        await page.waitForSelector('[data-testid=bmi-minor]');
+        await page.fill('#bmi-age', '35');
+        await page.waitForSelector('[data-testid=bmi-class]');
+        // altezza non valida
+        await page.fill('#bmi-height', '50');
+        await page.waitForSelector('[data-testid=bmi-height-error]');
+        await page.fill('#bmi-height', '178');
+        await expectValue(page, '[data-testid=bmi-value]', '26', 'BMI dopo la correzione');
+        await page.waitForTimeout(200);
+      },
+    });
   await shot('roman-numerals.png', {
     width: 1280,
     dark: false,

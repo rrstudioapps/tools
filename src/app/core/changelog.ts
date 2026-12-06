@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: calcolatore BMI con classe OMS, peso nella norma e fabbisogno calorico giornaliero, in kg e cm o in libbre, piedi e pollici.',
+        en: 'New tool: BMI calculator with the WHO class, healthy weight range and daily calorie needs, in kg and cm or in pounds, feet and inches.',
+        toolIds: ['bmi-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: taglia e unisci file audio con forma d\'onda, anteprima, dissolvenze e normalizzazione; il risultato è un WAV a 16 bit, tutto nel browser.',
         en: 'New tool: trim and merge audio files with waveform, preview, fades and normalization; the result is a 16-bit WAV, all in your browser.',
         toolIds: ['audio-trim-merge'],

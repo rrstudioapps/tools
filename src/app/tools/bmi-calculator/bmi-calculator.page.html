@@ -1,0 +1,134 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.bmi.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('bmi.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="bmi-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="bmi-layout">
+    <div class="controls">
+      <app-segmented [label]="i18n.t('bmi.unit')" [options]="units()" [value]="unit()" (valueChange)="setUnit($event)" />
+
+      <div class="row">
+        <div class="field">
+          <label for="bmi-weight">{{ i18n.t(unit() === 'metric' ? 'bmi.weight.kg' : 'bmi.weight.lb') }}</label>
+          <input
+            id="bmi-weight" type="text" inputmode="decimal" autocomplete="off" [value]="weight()" data-testid="bmi-weight"
+            [attr.aria-invalid]="weightError() ? 'true' : null" [attr.aria-describedby]="weightError() ? 'bmi-weight-err' : null"
+            (input)="weight.set($any($event.target).value)"
+          />
+          @if (weightError()) {
+            <p id="bmi-weight-err" class="tool-error" data-testid="bmi-weight-error">{{ i18n.t('bmi.err.weight') }}</p>
+          }
+        </div>
+        @if (unit() === 'metric') {
+          <div class="field">
+            <label for="bmi-height">{{ i18n.t('bmi.height.cm') }}</label>
+            <input
+              id="bmi-height" type="text" inputmode="decimal" autocomplete="off" [value]="height()" data-testid="bmi-height"
+              [attr.aria-invalid]="heightError() ? 'true' : null" [attr.aria-describedby]="heightError() ? 'bmi-height-err' : null"
+              (input)="height.set($any($event.target).value)"
+            />
+            @if (heightError()) {
+              <p id="bmi-height-err" class="tool-error" data-testid="bmi-height-error">{{ i18n.t('bmi.err.height') }}</p>
+            }
+          </div>
+        } @else {
+          <div class="field">
+            <label for="bmi-feet">{{ i18n.t('bmi.height.ft') }}</label>
+            <input
+              id="bmi-feet" type="text" inputmode="numeric" autocomplete="off" [value]="feet()" data-testid="bmi-feet"
+              [attr.aria-invalid]="heightError() ? 'true' : null" [attr.aria-describedby]="heightError() ? 'bmi-height-err' : null"
+              (input)="feet.set($any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label for="bmi-inches">{{ i18n.t('bmi.height.in') }}</label>
+            <input
+              id="bmi-inches" type="text" inputmode="decimal" autocomplete="off" [value]="inches()" data-testid="bmi-inches"
+              [attr.aria-invalid]="heightError() ? 'true' : null" [attr.aria-describedby]="heightError() ? 'bmi-height-err' : null"
+              (input)="inches.set($any($event.target).value)"
+            />
+          </div>
+          @if (heightError()) {
+            <p id="bmi-height-err" class="tool-error span" data-testid="bmi-height-error">{{ i18n.t('bmi.err.height.imperial') }}</p>
+          }
+        }
+      </div>
+
+      <h2 class="eyebrow">{{ i18n.t('bmi.energy.title') }}</h2>
+      <app-segmented [label]="i18n.t('bmi.sex')" [options]="sexes()" [(value)]="sex" />
+      <div class="row">
+        <div class="field">
+          <label for="bmi-age">{{ i18n.t('bmi.age') }}</label>
+          <input
+            id="bmi-age" type="text" inputmode="numeric" autocomplete="off" [value]="age()" data-testid="bmi-age"
+            [attr.aria-invalid]="ageError() ? 'true' : null" [attr.aria-describedby]="ageError() ? 'bmi-age-err' : null"
+            (input)="age.set($any($event.target).value)"
+          />
+          @if (ageError()) {
+            <p id="bmi-age-err" class="tool-error" data-testid="bmi-age-error">{{ i18n.t('bmi.err.age') }}</p>
+          }
+        </div>
+        <div class="field">
+          <label for="bmi-activity">{{ i18n.t('bmi.activity') }}</label>
+          <select id="bmi-activity" data-testid="bmi-activity" (change)="activity.set($any($event.target).value)">
+            @for (a of activities; track a) {
+              <option [value]="a" [selected]="a === activity()">{{ i18n.t('bmi.activity.' + a) }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      <p class="hint">{{ i18n.t('bmi.disclaimer') }}</p>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('bmi.result')" aria-live="polite">
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('bmi.result') }}</h2>
+        @if (bmiView()) {
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        }
+      </div>
+      @let b = bmiView();
+      @if (!b) {
+        <p class="empty">{{ i18n.t('bmi.empty') }}</p>
+      } @else {
+        <p class="label">{{ i18n.t('bmi.bmi') }}</p>
+        <p class="big" data-testid="bmi-value">{{ b.value }}</p>
+        @if (minor()) {
+          <p class="notice" data-testid="bmi-minor">{{ i18n.t('bmi.minor') }}</p>
+        } @else {
+          <p class="cls" [attr.data-cls]="b.cls" data-testid="bmi-class">{{ i18n.t('bmi.class.' + b.cls) }}</p>
+        }
+        <p class="label">{{ i18n.t('bmi.range') }}: <strong data-testid="bmi-range">{{ b.range }}</strong></p>
+
+        @let e = energyView();
+        @if (e) {
+          <h3 class="eyebrow">{{ i18n.t('bmi.energy.title') }}</h3>
+          <dl class="kv">
+            <dt>{{ i18n.t('bmi.bmr') }}</dt>
+            <dd data-testid="bmi-bmr">{{ e.bmr }} kcal</dd>
+            <dt>{{ i18n.t('bmi.tdee') }}</dt>
+            <dd data-testid="bmi-tdee">{{ e.tdee }} kcal</dd>
+          </dl>
+          <table class="goals">
+            <caption class="label">{{ i18n.t('bmi.goals') }}</caption>
+            <tbody>
+              @for (g of e.goals; track g.goal) {
+                <tr>
+                  <th scope="row">{{ i18n.t(goalKey(g.goal)) }}</th>
+                  <td [attr.data-testid]="'bmi-goal-' + g.goal">{{ g.kcal }} kcal</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      }
+      <p class="hint">{{ i18n.t('bmi.note') }}</p>
+    </section>
+  </div>
+</div>
