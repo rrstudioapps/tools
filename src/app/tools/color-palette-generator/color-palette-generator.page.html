@@ -1,0 +1,97 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.pal.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('pal.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="color-palette-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="controls">
+    <div class="field">
+      <label for="pal-text">{{ i18n.t('pal.color') }}</label>
+      <div class="input-row">
+        <input
+          id="pal-picker"
+          type="color"
+          class="picker"
+          [attr.aria-label]="i18n.t('pal.picker')"
+          [value]="pickerValue()"
+          data-testid="pal-picker"
+          (input)="text.set($any($event.target).value)"
+        />
+        <input
+          id="pal-text"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          [placeholder]="i18n.t('pal.color.ph')"
+          [value]="text()"
+          data-testid="pal-text"
+          [attr.aria-invalid]="invalid() ? 'true' : null"
+          aria-describedby="pal-text-hint pal-text-err"
+          (input)="text.set($any($event.target).value)"
+        />
+      </div>
+      <p id="pal-text-hint" class="hint">{{ i18n.t('pal.color.hint') }}</p>
+      @if (invalid()) {
+        <p id="pal-text-err" class="tool-error" data-testid="pal-error">{{ i18n.t('pal.err.color') }}</p>
+      }
+    </div>
+    <div class="field">
+      <label for="pal-name">{{ i18n.t('pal.name') }}</label>
+      <input id="pal-name" type="text" autocomplete="off" spellcheck="false" maxlength="40" [value]="name()" data-testid="pal-name" (input)="name.set($any($event.target).value)" />
+    </div>
+    <app-segmented [label]="i18n.t('pal.space')" [options]="spaces()" [(value)]="space" />
+  </div>
+  <p class="hint">{{ i18n.t('pal.space.hint.' + space()) }}</p>
+
+  <div aria-live="polite">
+    @if (groups().length === 0) {
+      <p class="empty">{{ i18n.t('pal.empty') }}</p>
+    }
+    @for (g of groups(); track g.key) {
+      <section class="group" [attr.aria-label]="g.label">
+        <h2 class="eyebrow">{{ g.label }}</h2>
+        <ul class="tiles" [class.scale]="g.key === 'scale'" [attr.data-testid]="'pal-group-' + g.key">
+          @for (t of g.tiles; track $index) {
+            <li>
+              <button
+                type="button"
+                class="tile"
+                [class.base]="t.base"
+                [style.background]="t.hex"
+                [style.color]="t.ink"
+                [attr.aria-label]="tileLabel(t)"
+                [attr.data-hex]="t.hex"
+                (click)="copyTile(t)"
+              >
+                <span class="n">{{ t.name }}</span>
+                <span class="h">{{ t.hex }}</span>
+              </button>
+              <p class="cr">
+                <span>{{ i18n.t('pal.on.white') }} {{ t.white }} · {{ i18n.t('pal.lv.' + t.whiteLevel) }}</span>
+                <span>{{ i18n.t('pal.on.black') }} {{ t.black }} · {{ i18n.t('pal.lv.' + t.blackLevel) }}</span>
+              </p>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+    <p class="visually-hidden" role="status">{{ copiedHex() ? i18n.t('pal.copied', { hex: copiedHex() }) : '' }}</p>
+  </div>
+
+  @if (groups().length > 0) {
+    <section class="export" [attr.aria-label]="i18n.t('pal.export')">
+      <div class="export-head">
+        <h2 class="eyebrow">{{ i18n.t('pal.export') }}</h2>
+        <app-copy-button shortcut="copy" [text]="exported()" />
+      </div>
+      <app-segmented [label]="i18n.t('pal.format')" [options]="formats()" [(value)]="exportAs" />
+      <pre class="code" tabindex="0" data-testid="pal-export">{{ exported() }}</pre>
+      <p class="hint">{{ i18n.t('pal.note') }}</p>
+    </section>
+  }
+</div>

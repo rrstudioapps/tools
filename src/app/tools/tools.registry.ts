@@ -2186,4 +2186,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.j2t.title', descriptionKey: 'seo.j2t.desc' },
     loadComponent: () => import('./json-to-typescript/json-to-typescript.page').then((m) => m.JsonToTypescriptPage),
   },
+  {
+    id: 'color-palette-generator',
+    path: 'color-palette-generator',
+    icon: 'palette',
+    category: 'web',
+    added: '2026-12-06',
+    keywords: {
+      it: 'palette colori generatore armonia complementare analoga triade tetrade monocromatica sfumature scala 50 900 tailwind contrasto wcag oklch hsl variabili css design system tinte',
+      en: 'color palette generator harmony complementary analogous triadic tetradic monochromatic shades scale 50 900 tailwind contrast wcag oklch hsl css variables design system tints',
+    },
+    titleKey: 'tool.pal.title',
+    descriptionKey: 'tool.pal.desc',
+    seo: { titleKey: 'seo.pal.title', descriptionKey: 'seo.pal.desc' },
+    loadComponent: () => import('./color-palette-generator/color-palette-generator.page').then((m) => m.ColorPaletteGeneratorPage),
+  },
 ];

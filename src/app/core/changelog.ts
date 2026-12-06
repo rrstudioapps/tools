@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: generatore di palette con armonie, scala di sfumature 50-900, contrasto WCAG su bianco e nero ed esportazione in variabili CSS, JSON e Tailwind.',
+        en: 'New tool: palette generator with harmonies, a 50-900 shade scale, WCAG contrast on white and black and export to CSS variables, JSON and Tailwind.',
+        toolIds: ['color-palette-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: da JSON a tipi TypeScript, con interface o type, campi opzionali, null, unioni di oggetti, readonly ed export.',
         en: 'New tool: JSON to TypeScript types, with interface or type, optional fields, null, object unions, readonly and export.',
         toolIds: ['json-to-typescript'],

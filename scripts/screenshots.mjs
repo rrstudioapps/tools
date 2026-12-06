@@ -1669,6 +1669,32 @@ try {
         await page.waitForTimeout(200);
       },
     });
+  await shot('color-palette-generator.png', {
+      width: 1280,
+      dark: false,
+      path: '/color-palette-generator/',
+      setup: async (page) => {
+        await page.fill('#pal-text', '#3b82f6');
+        await page.waitForSelector('[data-testid=pal-group-scale] li:nth-child(6) .tile.base');
+        const hex500 = await page.locator('[data-testid=pal-group-scale] li:nth-child(6) .tile').getAttribute('data-hex');
+        if (hex500 !== '#3b82f6') throw new Error('il 500 non è il colore base: ' + hex500);
+        const cr = await page.locator('[data-testid=pal-group-scale] li:nth-child(6) .cr').innerText();
+        if (!cr.includes('3,68')) throw new Error('contrasto su bianco inatteso: ' + cr);
+        // ruota HSL: il complementare del rosso è il ciano
+        await page.fill('#pal-text', 'ff0000');
+        await page.getByRole('button', { name: 'HSL', exact: true }).click();
+        await page.waitForFunction(() => document.querySelector('[data-testid=pal-group-complementary] li:nth-child(2) .tile')?.getAttribute('data-hex') === '#00ffff');
+        // colore non valido
+        await page.fill('#pal-text', 'zzz');
+        await page.waitForSelector('[data-testid=pal-error]');
+        // ritorno al blu, scala in OKLCH ed esportazione Tailwind
+        await page.fill('#pal-text', '#3b82f6');
+        await page.getByRole('button', { name: 'OKLCH', exact: true }).click();
+        await page.getByRole('button', { name: 'Tailwind (config)', exact: true }).click();
+        await page.waitForFunction(() => document.querySelector('[data-testid=pal-export]')?.textContent?.includes("500: '#3b82f6'"));
+        await page.waitForTimeout(200);
+      },
+    });
   await shot('roman-numerals.png', {
     width: 1280,
     dark: false,

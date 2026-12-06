@@ -1,0 +1,143 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: start;
+  margin-bottom: var(--space-3);
+}
+@media (max-width: 860px) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  input[type='text'] {
+    width: 100%;
+  }
+}
+.input-row {
+  display: flex;
+  gap: var(--space-2);
+  min-width: 0;
+  input[type='text'] {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--mono);
+  }
+}
+.picker {
+  width: 44px;
+  height: 40px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  flex: none;
+}
+.hint,
+.empty {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.group {
+  margin-top: var(--space-5);
+  min-width: 0;
+  h2 {
+    margin: 0 0 var(--space-2);
+  }
+}
+.tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-3);
+  &.scale {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  li {
+    min-width: 0;
+  }
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 2px;
+  width: 100%;
+  min-height: 84px;
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  .n {
+    font-weight: 600;
+  }
+  .h {
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+  }
+  &.base {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  &:hover {
+    filter: brightness(0.96);
+  }
+}
+.cr {
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-1) 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.export {
+  margin-top: var(--space-6, var(--space-5));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.export-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  h2 {
+    margin: 0;
+  }
+}
+.code {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  max-height: 420px;
+  overflow: auto;
+}
+@media (max-width: 600px) {
+  .tiles.scale {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
