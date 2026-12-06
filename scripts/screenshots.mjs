@@ -1471,6 +1471,9 @@ try {
         await expectValue(page, '[data-testid=rsz-status]', 'Fatto: 1 immagine elaborata', 'stato finale');
         await page.waitForFunction(() => document.querySelector('.row .thumb img')?.complete, null, { timeout: 10000 });
         await page.waitForTimeout(300);
+        // la rielaborazione dopo il rilevamento dei formati può ripartire: si aspetta lo stato finale prima dello screenshot
+        await page.waitForTimeout(800);
+        await expectValue(page, '[data-testid=rsz-status]', 'Fatto: 1 immagine elaborata', 'stato finale stabile');
       },
     });
   await shot('image-rotate-flip.png', {
@@ -1515,6 +1518,8 @@ try {
         await expectValue(page, '[data-testid=rot-status]', 'Fatto: 1 immagine elaborata', 'stato finale');
         await page.waitForFunction(() => document.querySelector('.row .thumb img')?.complete, null, { timeout: 10000 });
         await page.waitForTimeout(300);
+      await page.waitForTimeout(800);
+      await expectValue(page, '[data-testid=rot-status]', 'Fatto: 1 immagine elaborata', 'stato finale stabile');
       },
     });
   await shot('image-base64.png', {
