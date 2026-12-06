@@ -6,6 +6,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
 import { I18nService, Lang } from '../i18n/i18n.service';
 import { Alternate, hasOgImage, hreflangLinks, publicUrl, toolPathOf } from '../i18n/lang-routing';
+import { BuildDay } from '../build-day';
 import { SITE_URL } from '../links';
 import { CATEGORIES, TOOLS } from '../../tools/tools.registry';
 
@@ -24,6 +25,7 @@ export class SeoService {
   private readonly meta = inject(Meta);
   private readonly doc = inject(DOCUMENT);
   private readonly i18n = inject(I18nService);
+  private readonly buildDay = inject(BuildDay);
 
   private readonly current = signal<{ seo: SeoData; toolId: string | null } | null>(null);
 
@@ -154,7 +156,7 @@ export class SeoService {
     const params = this.yearParams(slug);
     const title = this.i18n.t(seo.titleKey, params);
     const description = this.i18n.t(seo.descriptionKey, params);
-    const url = publicUrl(slug, lang);
+    const url = publicUrl(this.canonicalSlug(slug), lang);
     // Immagine social della pagina corrente (scripts/og-images.mjs); la home e le pagine senza immagine usano quella generica
     const image = hasOgImage(slug, lang) ? `${SITE_URL}/og/${lang}/${toolPathOf(slug)}.png` : `${SITE_URL}/og-image.png`;
     this.title.setTitle(title);
@@ -185,7 +187,16 @@ export class SeoService {
       return;
     }
     this.setCanonical(url);
-    this.setAlternates(hreflangLinks(slug));
+    this.setAlternates(hreflangLinks(this.canonicalSlug(slug)));
+  }
+
+  /**
+   * Gli strumenti con pagine per anno mostrano l'anno in corso già all'indirizzo senza anno: quello ha come canonical
+   * (e hreflang) la pagina dell'anno corrente, così non sono due pagine uguali per i motori di ricerca.
+   */
+  private canonicalSlug(slug: string): string {
+    const tool = TOOLS.find((t) => t.path === slug && t.yearPages);
+    return tool ? `${slug}/${this.buildDay.day.slice(0, 4)}` : slug;
   }
 
   /** noindex solo per le pagine personali; le altre pagine non hanno il tag. */
