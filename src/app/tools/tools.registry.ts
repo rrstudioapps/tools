@@ -2081,4 +2081,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.cfa.title', descriptionKey: 'seo.cfa.desc' },
     loadComponent: () => import('./config-to-appsettings/config-to-appsettings.page').then((m) => m.ConfigToAppsettingsPage),
   },
+  {
+    id: 'image-resizer',
+    path: 'image-resizer',
+    icon: 'expand',
+    category: 'media',
+    added: '2026-12-06',
+    keywords: {
+      it: 'ridimensiona immagini foto pixel percentuale larghezza altezza proporzioni preset social instagram 1080 1200x630 miniatura thumbnail jpg png webp zip ridurre ingrandire',
+      en: 'resize images photos pixels percentage width height aspect ratio social presets instagram 1080 1200x630 thumbnail jpg png webp zip shrink enlarge scale',
+    },
+    titleKey: 'tool.rsz.title',
+    descriptionKey: 'tool.rsz.desc',
+    seo: { titleKey: 'seo.rsz.title', descriptionKey: 'seo.rsz.desc' },
+    loadComponent: () => import('./image-resizer/image-resizer.page').then((m) => m.ImageResizerPage),
+  },
 ];

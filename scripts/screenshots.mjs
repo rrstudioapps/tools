@@ -1425,6 +1425,54 @@ try {
         need(/2, 4/.test(list), 'elenco pagine rimosse: ' + list);
       },
     });
+  await shot('image-resizer.png', {
+      width: 1280,
+      dark: false,
+      path: '/image-resizer/',
+      setup: async (page) => {
+        const files = await page.evaluate(async () => {
+          const c = document.createElement('canvas');
+          c.width = 2400;
+          c.height = 1600;
+          const g = c.getContext('2d');
+          const sky = g.createLinearGradient(0, 0, 0, 1600);
+          sky.addColorStop(0, '#2b5a8a');
+          sky.addColorStop(0.6, '#e8b27a');
+          sky.addColorStop(1, '#3d5a3a');
+          g.fillStyle = sky;
+          g.fillRect(0, 0, 2400, 1600);
+          g.fillStyle = '#1c2b1f';
+          g.beginPath();
+          g.moveTo(0, 1200);
+          for (let x = 0; x <= 2400; x += 120) g.lineTo(x, 1000 + Math.sin(x / 300) * 160);
+          g.lineTo(2400, 1600);
+          g.lineTo(0, 1600);
+          g.fill();
+          g.fillStyle = '#fff';
+          g.font = 'bold 260px sans-serif';
+          g.fillText('F', 160, 420);
+          const blob = await new Promise((res) => c.toBlob(res, 'image/png'));
+          const bytes = new Uint8Array(await blob.arrayBuffer());
+          let s = '';
+          for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+          return [{ name: 'paesaggio.png', b64: btoa(s) }];
+        });
+        await page.setInputFiles('input[type=file]', files.map((f) => ({ name: f.name, mimeType: 'image/png', buffer: Buffer.from(f.b64, 'base64') })));
+        await expectValue(page, '[data-testid=rsz-dims]', '2400×1600 → 1280×853 px', 'ridimensionamento per larghezza');
+        // percentuale
+        await page.getByRole('button', { name: 'Percentuale', exact: true }).click();
+        await page.fill('#rsz-pct', '25');
+        await expectValue(page, '[data-testid=rsz-dims]', '2400×1600 → 600×400 px', 'percentuale');
+        // preset social con riempimento
+        await page.getByRole('button', { name: 'Preset', exact: true }).click();
+        await page.selectOption('#rsz-preset', 'og');
+        await expectValue(page, '[data-testid=rsz-dims]', '2400×1600 → 1200×630 px', 'preset anteprima link');
+        await page.selectOption('#rsz-format', 'webp');
+        await expectValue(page, '[data-testid=rsz-status]', 'Fatto: 1 immagine elaborata', 'stato finale');
+        await page.waitForFunction(() => document.querySelector('.row .thumb img')?.complete, null, { timeout: 10000 });
+        await page.waitForTimeout(300);
+      },
+    });
   await shot('roman-numerals.png', {
     width: 1280,
     dark: false,

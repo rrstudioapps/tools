@@ -1,0 +1,197 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.rsz.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('rsz.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+  <p class="exif-note" role="note"><app-icon name="shield" /> {{ i18n.t('rsz.exif') }}</p>
+
+  <app-share-link toolId="image-resizer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <app-file-drop
+    [hint]="i18n.t('rsz.drop', { max: maxFiles })"
+    [accept]="accept"
+    [multiple]="true"
+    (filesSelected)="onFiles($event)"
+  >
+    <section class="settings" [attr.aria-label]="i18n.t('rsz.settings')">
+      <div class="field wide">
+        <span class="lab" id="rsz-mode-lab">{{ i18n.t('rsz.mode') }}</span>
+        <app-segmented [label]="i18n.t('rsz.mode')" [options]="modes()" [value]="settings().mode" (valueChange)="setMode($event)" />
+      </div>
+
+      @switch (settings().mode) {
+        @case ('pixels') {
+          <div class="field">
+            <label for="rsz-w">{{ i18n.t('rsz.width') }}</label>
+            <div class="inline">
+              <input id="rsz-w" data-testid="rsz-width" type="number" min="0" [max]="maxSide" step="1" inputmode="numeric" class="num"
+                [attr.aria-invalid]="errorKey() ? 'true' : null" [attr.aria-describedby]="errorKey() ? 'rsz-err' : null"
+                [value]="settings().width || ''" [placeholder]="i18n.t('rsz.auto')" (input)="setWidth($any($event.target).value)" />
+              <span class="unit mono">px</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="rsz-h">{{ i18n.t('rsz.height') }}</label>
+            <div class="inline">
+              <input id="rsz-h" data-testid="rsz-height" type="number" min="0" [max]="maxSide" step="1" inputmode="numeric" class="num"
+                [attr.aria-invalid]="errorKey() ? 'true' : null" [attr.aria-describedby]="errorKey() ? 'rsz-err' : null"
+                [value]="settings().height || ''" [placeholder]="i18n.t('rsz.auto')" (input)="setHeight($any($event.target).value)" />
+              <span class="unit mono">px</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="check">
+              <input type="checkbox" data-testid="rsz-keep" [checked]="settings().keepRatio" (change)="setKeepRatio($any($event.target).checked)" />
+              {{ i18n.t('rsz.keep') }}
+            </label>
+            <span class="hint">{{ settings().keepRatio ? i18n.t('rsz.keep.on') : i18n.t('rsz.keep.off') }}</span>
+          </div>
+        }
+        @case ('percent') {
+          <div class="field">
+            <label for="rsz-pct">{{ i18n.t('rsz.percent') }}</label>
+            <div class="inline">
+              <input id="rsz-pct" data-testid="rsz-percent" type="number" [min]="minPercent" [max]="maxPercent" step="1" inputmode="numeric" class="num"
+                [attr.aria-invalid]="errorKey() ? 'true' : null" [attr.aria-describedby]="errorKey() ? 'rsz-err' : null"
+                [value]="settings().percent" (input)="setPercent($any($event.target).value)" />
+              <span class="unit mono">%</span>
+            </div>
+            <span class="hint">{{ i18n.t('rsz.percent.hint', { min: minPercent, max: maxPercent }) }}</span>
+          </div>
+        }
+        @case ('preset') {
+          <div class="field">
+            <label for="rsz-preset">{{ i18n.t('rsz.preset') }}</label>
+            <select id="rsz-preset" data-testid="rsz-preset" [value]="settings().preset" (change)="setPreset($any($event.target).value)">
+              @for (p of presets(); track p.id) {
+                <option [value]="p.id" [selected]="p.id === settings().preset">{{ p.label }}</option>
+              }
+            </select>
+          </div>
+        }
+      }
+
+      @if (fitUsed()) {
+        <div class="field">
+          <label for="rsz-fit">{{ i18n.t('rsz.fit') }}</label>
+          <select id="rsz-fit" data-testid="rsz-fit" [value]="settings().fit" (change)="setFit($any($event.target).value)">
+            @for (f of fits(); track f.value) {
+              <option [value]="f.value" [selected]="f.value === settings().fit">{{ f.label }}</option>
+            }
+          </select>
+          <span class="hint">{{ i18n.t('rsz.fit.' + settings().fit + '.hint') }}</span>
+        </div>
+      }
+
+      @if (upscaleUsed()) {
+        <div class="field">
+          <label class="check">
+            <input type="checkbox" data-testid="rsz-upscale" [checked]="settings().upscale" (change)="setUpscale($any($event.target).checked)" />
+            {{ i18n.t('rsz.upscale') }}
+          </label>
+          <span class="hint">{{ i18n.t('rsz.upscale.hint') }}</span>
+        </div>
+      }
+
+      <div class="field">
+        <label for="rsz-format">{{ i18n.t('rsz.format') }}</label>
+        <select id="rsz-format" data-testid="rsz-format" [value]="settings().format" (change)="setFormat($any($event.target).value)">
+          @for (f of formats(); track f.value) {
+            <option [value]="f.value" [selected]="f.value === settings().format">{{ f.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="rsz-quality">{{ i18n.t('rsz.quality') }}</label>
+        <div class="range">
+          <input id="rsz-quality" type="range" min="1" max="100" step="1" [value]="settings().quality"
+            [disabled]="qualityDisabled()" (input)="setQuality($any($event.target).value)" />
+          <output for="rsz-quality" class="mono">{{ qualityDisabled() ? '—' : settings().quality }}</output>
+        </div>
+        @if (qualityDisabled()) {
+          <span class="hint">{{ i18n.t('rsz.quality.png') }}</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="rsz-bg">{{ i18n.t('rsz.bg') }}</label>
+        <div class="inline">
+          <input id="rsz-bg" type="color" class="color" [value]="settings().background" [disabled]="!backgroundUsed()"
+            (input)="setBackground($any($event.target).value)" />
+          <span class="mono unit">{{ settings().background }}</span>
+        </div>
+        <span class="hint">{{ i18n.t('rsz.bg.hint') }}</span>
+      </div>
+    </section>
+
+    <div class="tool-status" aria-live="polite" role="status">
+      @if (errorKey()) {
+        <p id="rsz-err" class="tool-error" data-testid="rsz-error">{{ i18n.t(errorKey(), { min: minPercent, max: maxPercent, side: maxSide }) }}</p>
+      }
+      @if (notice()) {
+        <p class="tool-error" data-testid="rsz-notice">{{ notice() }}</p>
+      }
+    </div>
+
+    @if (items().length > 0) {
+      <section class="results" [attr.aria-label]="i18n.t('rsz.list')">
+        <div class="bar">
+          <p class="progress mono" role="status" aria-live="polite" data-testid="rsz-status">{{ statusText() }}</p>
+          <span class="spacer"></span>
+          <button data-shortcut="download" data-testid="rsz-zip" type="button" class="btn small primary" [disabled]="doneCount() === 0 || zipping()" (click)="downloadZip()">
+            <app-icon name="download" />
+            {{ zipping() ? i18n.t('rsz.zip.busy') : i18n.t('rsz.zip') }}
+          </button>
+          <app-send-to from="image-resizer" kind="image" [files]="doneFiles" [disabled]="doneCount() === 0 || zipping()" />
+          <button data-shortcut="clear" type="button" class="btn small" (click)="clearAll()">
+            <app-icon name="trash" /> {{ i18n.t('rsz.clear') }}
+          </button>
+        </div>
+
+        @if (summary(); as s) {
+          <p class="summary">
+            <span class="eyebrow">{{ i18n.t('rsz.summary') }}</span>
+            <strong class="mono">{{ size(s.before) }} → {{ size(s.after) }}</strong>
+          </p>
+        }
+
+        <ul class="list">
+          @for (item of items(); track item.id) {
+            <li class="row" [attr.data-status]="item.status" data-testid="rsz-row">
+              <span class="thumb">
+                @if (item.resultUrl) {
+                  <img [src]="item.resultUrl" [alt]="i18n.t('rsz.preview', { name: item.file.name })" />
+                } @else {
+                  <app-icon name="image" />
+                }
+              </span>
+              <div class="info">
+                <span class="name" [title]="item.file.name">{{ item.file.name }}</span>
+                @if (item.status === 'done') {
+                  <span class="meta mono" data-testid="rsz-dims">{{ dims(item.srcWidth, item.srcHeight) }} → {{ dims(item.outWidth, item.outHeight) }} px</span>
+                  <span class="meta mono">{{ size(item.file.size) }} → {{ size(item.outBytes) }} · {{ formatLabel(item.outMime) }}</span>
+                } @else if (item.status === 'error') {
+                  <span class="meta err">{{ i18n.t(item.error) }}</span>
+                }
+              </div>
+              <span class="badge" [attr.data-status]="item.status">{{ statusLabel(item.status) }}</span>
+              <div class="actions">
+                <button type="button" class="btn small" [disabled]="item.status !== 'done'"
+                  [attr.aria-label]="i18n.t('rsz.download.one', { name: item.outName })" (click)="download(item)">
+                  <app-icon name="download" /> <span class="lbl">{{ i18n.t('rsz.download') }}</span>
+                </button>
+                <button type="button" class="btn small" [attr.aria-label]="i18n.t('rsz.remove.one', { name: item.file.name })" (click)="remove(item)">
+                  <app-icon name="trash" />
+                </button>
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </app-file-drop>
+</div>

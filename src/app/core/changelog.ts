@@ -28,6 +28,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     title: { it: 'Ponti sempre aperti sull’anno in corso e date più ordinate', en: 'Bridge days open on the current year, and tidier dates' },
     entries: [
       {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: ridimensiona più immagini in pixel, percentuale o con preset per social e web, con anteprima e download in ZIP.',
+        en: 'New tool: resize several images by pixels, percentage or social and web presets, with preview and ZIP download.',
+        toolIds: ['image-resizer'],
+      },
+      {
         kind: 'improvement',
         it: 'Calendario festività e ponti: aprendo lo strumento si vede subito l\'anno in corso, con l\'elenco degli anni in cima, senza passare da una pagina intermedia.',
         en: 'Italian holidays and bridge days: opening the tool shows the current year straight away, with the list of years at the top, with no page in between.',
