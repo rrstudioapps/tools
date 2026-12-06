@@ -132,6 +132,10 @@ describe('nextOccurrence', () => {
     expect(nextOccurrence('republic', now, ROME)).toBe('2027-06-02T00:00');
     expect(nextOccurrence('ferragosto', now, ROME)).toBe('2027-08-15T00:00');
     expect(nextOccurrence('halloween', now, ROME)).toBe('2027-10-31T00:00');
+    expect(nextOccurrence('sanFrancesco', now, ROME)).toBe('2027-10-04T00:00');
+    expect(nextOccurrence('allSaints', now, ROME)).toBe('2027-11-01T00:00');
+    expect(nextOccurrence('immaculate', now, ROME)).toBe('2026-12-08T00:00');
+    expect(nextOccurrence('sanFrancesco', at('2026-09-01T10:00'), ROME)).toBe('2026-10-04T00:00');
   });
   it('Pasqua e Pasquetta: quest\'anno se non sono passate, altrimenti l\'anno dopo', () => {
     expect(nextOccurrence('easter', now, ROME)).toBe('2027-03-28T00:00');
@@ -152,7 +156,7 @@ describe('nextOccurrence', () => {
 describe('iCalendar', () => {
   const now = Date.UTC(2026, 10, 18, 9, 0, 0);
   it('escape di barra, virgola, punto e virgola e a capo', () => {
-    expect(escapeIcsText('a,b;c\\d\ne')).toBe('a\\,b\;c\\\\d\\ne');
+    expect(escapeIcsText('a,b;c\\d\ne')).toBe('a\\,b\\;c\\\\d\\ne');
   });
   it('piega le righe a 75 ottetti anche con caratteri multibyte', () => {
     const folded = foldIcsLine('SUMMARY:' + 'è'.repeat(80));
@@ -173,7 +177,7 @@ describe('iCalendar', () => {
     expect(ics).toContain('DTSTART:20261225T233000\r\n');
     expect(ics).toContain('DTEND:20261226T003000\r\n');
     expect(ics).toContain('DTSTAMP:20261118T090000Z\r\n');
-    expect(ics).toContain('SUMMARY:Cena\\, con Anna\; ore 20\r\n');
+    expect(ics).toContain('SUMMARY:Cena\\, con Anna\\; ore 20\r\n');
   });
   it('evento con fuso: convertito in UTC', () => {
     const ics = buildIcs({ summary: 'X', wall: parseWall('2026-07-01T12:00')!, zone: ROME, now });

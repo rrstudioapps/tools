@@ -181,7 +181,7 @@ export function easter(year: number): { month: number; day: number } {
   return { month, day };
 }
 
-export const HOLIDAYS = ['newyear', 'epiphany', 'easter', 'easterMonday', 'liberation', 'labour', 'republic', 'ferragosto', 'halloween', 'christmas', 'stephen', 'nye'] as const;
+export const HOLIDAYS = ['newyear', 'epiphany', 'easter', 'easterMonday', 'liberation', 'labour', 'republic', 'ferragosto', 'sanFrancesco', 'halloween', 'allSaints', 'immaculate', 'christmas', 'stephen', 'nye'] as const;
 export type HolidayId = (typeof HOLIDAYS)[number];
 
 function holidayDate(id: HolidayId, year: number): { month: number; day: number } {
@@ -198,7 +198,11 @@ function holidayDate(id: HolidayId, year: number): { month: number; day: number 
     case 'labour': return { month: 5, day: 1 };
     case 'republic': return { month: 6, day: 2 };
     case 'ferragosto': return { month: 8, day: 15 };
+    /* festa nazionale dal 2026 (Legge 151/2025): il conto alla rovescia guarda sempre avanti, quindi vale da oggi */
+    case 'sanFrancesco': return { month: 10, day: 4 };
     case 'halloween': return { month: 10, day: 31 };
+    case 'allSaints': return { month: 11, day: 1 };
+    case 'immaculate': return { month: 12, day: 8 };
     case 'christmas': return { month: 12, day: 25 };
     case 'stephen': return { month: 12, day: 26 };
     case 'nye': return { month: 12, day: 31 };
@@ -221,7 +225,7 @@ export function nextOccurrence(id: HolidayId, now: number, zone: Zone = 'local')
 
 /** Testo di un valore iCalendar: escape di barra, punto e virgola, virgola e a capo (RFC 5545 §3.3.11). */
 export function escapeIcsText(text: string): string {
-  return text.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r\n|\r|\n/g, '\\n');
+  return text.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r\n|\r|\n/g, '\\n');
 }
 
 /** Piega la riga a 75 ottetti, con continuazione che comincia da uno spazio (RFC 5545 §3.1). */
