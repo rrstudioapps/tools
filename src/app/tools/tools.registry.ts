@@ -2111,4 +2111,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.rot.title', descriptionKey: 'seo.rot.desc' },
     loadComponent: () => import('./image-rotate-flip/image-rotate-flip.page').then((m) => m.ImageRotateFlipPage),
   },
+  {
+    id: 'image-base64',
+    path: 'image-base64',
+    icon: 'code',
+    category: 'dev',
+    added: '2026-12-06',
+    keywords: {
+      it: 'immagine base64 data url data uri incorporare html css markdown png jpeg gif webp svg codifica decodifica converti',
+      en: 'image base64 data url data uri embed html css markdown png jpeg gif webp svg encode decode convert',
+    },
+    titleKey: 'tool.i64.title',
+    descriptionKey: 'tool.i64.desc',
+    seo: { titleKey: 'seo.i64.title', descriptionKey: 'seo.i64.desc' },
+    loadComponent: () => import('./image-base64/image-base64.page').then((m) => m.ImageBase64Page),
+  },
 ];

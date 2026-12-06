@@ -1517,6 +1517,31 @@ try {
         await page.waitForTimeout(300);
       },
     });
+  await shot('image-base64.png', {
+      width: 1280,
+      dark: false,
+      path: '/image-base64/',
+      setup: async (page) => {
+        const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+        await page.setInputFiles('app-file-drop input[type=file]', { name: 'pixel.png', mimeType: 'image/png', buffer: png });
+        await expectValue(page, '[data-testid=i64-type]', 'image/png', 'tipo riconosciuto');
+        await expectValue(page, '[data-testid=i64-dims]', '1 × 1 px', 'dimensioni');
+        await expectValue(page, '[data-testid=i64-size]', png.length + ' B', 'peso originale');
+        await page.waitForFunction(() => (document.querySelector('[data-testid=i64-out-url]')?.value ?? '').startsWith('data:image/png;base64,iVBOR'));
+        await page.waitForFunction(() => /^<img src="data:image\/png;base64,/.test(document.querySelector('[data-testid=i64-out-html]')?.value ?? ''));
+        const url = await page.getByTestId('i64-out-url').inputValue();
+        // ritorno: incolla il data URL e controlla l'immagine
+        await page.getByRole('button', { name: 'Base64 in immagine', exact: true }).click();
+        await page.fill('#i64-in', url);
+        await expectValue(page, '[data-testid=i64-type]', 'image/png', 'tipo dopo il ritorno');
+        await expectValue(page, '[data-testid=i64-size]', png.length + ' B', 'peso dopo il ritorno');
+        await page.fill('#i64-in', 'non e base64!');
+        await page.waitForSelector('[data-testid=i64-error]');
+        await page.fill('#i64-in', url);
+        await page.waitForSelector('[data-testid=i64-download]');
+        await page.waitForTimeout(200);
+      },
+    });
   await shot('roman-numerals.png', {
     width: 1280,
     dark: false,

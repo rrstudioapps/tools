@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: immagine in Base64 e data URL con snippet pronti per HTML, CSS e Markdown, e anche il percorso inverso con anteprima e download.',
+        en: 'New tool: image to Base64 and data URL with ready-made HTML, CSS and Markdown snippets, plus the reverse direction with preview and download.',
+        toolIds: ['image-base64'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: ruota e specchia più immagini in blocco, con anteprima, cambio di formato e download in ZIP.',
         en: 'New tool: rotate and flip several images in bulk, with preview, format conversion and ZIP download.',
         toolIds: ['image-rotate-flip'],

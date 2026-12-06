@@ -1,0 +1,121 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.i64.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('i64.lead', { max: maxLabel }) }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="image-base64" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('i64.mode')" [options]="modes()" [value]="mode()" (valueChange)="setMode($event)" />
+  </div>
+
+  @if (mode() === 'encode') {
+    <app-file-drop [hint]="i18n.t('i64.drop', { max: maxLabel })" accept="image/*" (fileSelected)="onFile($event)" />
+    <div class="live" aria-live="polite">
+      @if (encError()) {
+        <p class="tool-error" id="i64-enc-err" data-testid="i64-error">{{ encError() }}</p>
+      }
+    </div>
+  } @else {
+    <div class="field">
+      <label for="i64-in">{{ i18n.t('i64.in') }}</label>
+      <textarea
+        id="i64-in"
+        rows="6"
+        spellcheck="false"
+        autocomplete="off"
+        [placeholder]="i18n.t('i64.in.ph')"
+        [value]="text()"
+        [attr.aria-invalid]="decError() ? true : null"
+        [attr.aria-describedby]="decError() ? 'i64-dec-err' : null"
+        data-testid="i64-in"
+        (input)="setText($any($event.target).value)"
+      ></textarea>
+      <div class="live" aria-live="polite">
+        @if (decError()) {
+          <p class="tool-error" id="i64-dec-err" data-testid="i64-error">{{ decError() }}</p>
+        }
+      </div>
+    </div>
+  }
+
+  @if (current(); as c) {
+    <section class="result" [attr.aria-label]="i18n.t('i64.result')" aria-live="polite">
+      <div class="preview">
+        @if (previewUrl()) {
+          <img #pv [src]="previewUrl()" [alt]="i18n.t('i64.preview')" data-testid="i64-preview" (load)="onPreviewLoad(pv)" />
+        }
+      </div>
+      <dl class="meta">
+        <div><dt>{{ i18n.t('i64.type') }}</dt><dd data-testid="i64-type">{{ c.mime }}</dd></div>
+        @if (dims()) {
+          <div><dt>{{ i18n.t('i64.dims') }}</dt><dd data-testid="i64-dims">{{ dims() }}</dd></div>
+        }
+        <div><dt>{{ i18n.t('i64.size.orig') }}</dt><dd data-testid="i64-size">{{ originalSize() }}</dd></div>
+        <div><dt>{{ i18n.t('i64.size.enc') }}</dt><dd data-testid="i64-size-enc">{{ encodedSize() }} (+{{ overhead() }}%)</dd></div>
+      </dl>
+      @if (c.declaredMime) {
+        <p class="hint" data-testid="i64-mismatch">{{ i18n.t('i64.mismatch', { declared: c.declaredMime, real: c.mime }) }}</p>
+      }
+    </section>
+  }
+
+  @if (mode() === 'encode' && encoded(); as e) {
+    <div class="field">
+      <label for="i64-alt">{{ i18n.t('i64.alt') }}</label>
+      <input id="i64-alt" type="text" maxlength="80" autocomplete="off" [value]="alt()" (input)="alt.set($any($event.target).value)" />
+    </div>
+    <div class="outputs">
+      <div class="field">
+        <div class="out-head">
+          <label for="i64-out-url">{{ i18n.t('i64.out.url') }}</label>
+          <app-copy-button shortcut="copy" [text]="e.dataUrl" [ariaLabel]="i18n.t('i64.copy') + ': ' + i18n.t('i64.out.url')" />
+        </div>
+        <textarea id="i64-out-url" rows="4" readonly [value]="e.dataUrl" data-testid="i64-out-url"></textarea>
+      </div>
+      <div class="field">
+        <div class="out-head">
+          <label for="i64-out-b64">{{ i18n.t('i64.out.b64') }}</label>
+          <app-copy-button [text]="e.base64" [ariaLabel]="i18n.t('i64.copy') + ': ' + i18n.t('i64.out.b64')" />
+        </div>
+        <textarea id="i64-out-b64" rows="4" readonly [value]="e.base64" data-testid="i64-out-b64"></textarea>
+      </div>
+      @if (snippets(); as s) {
+        <div class="field">
+          <div class="out-head">
+            <label for="i64-out-html">{{ i18n.t('i64.out.html') }}</label>
+            <app-copy-button [text]="s.html" [ariaLabel]="i18n.t('i64.copy') + ': ' + i18n.t('i64.out.html')" />
+          </div>
+          <textarea id="i64-out-html" rows="3" readonly [value]="s.html" data-testid="i64-out-html"></textarea>
+        </div>
+        <div class="field">
+          <div class="out-head">
+            <label for="i64-out-css">{{ i18n.t('i64.out.css') }}</label>
+            <app-copy-button [text]="s.css" [ariaLabel]="i18n.t('i64.copy') + ': ' + i18n.t('i64.out.css')" />
+          </div>
+          <textarea id="i64-out-css" rows="3" readonly [value]="s.css" data-testid="i64-out-css"></textarea>
+        </div>
+        <div class="field">
+          <div class="out-head">
+            <label for="i64-out-md">{{ i18n.t('i64.out.md') }}</label>
+            <app-copy-button [text]="s.markdown" [ariaLabel]="i18n.t('i64.copy') + ': ' + i18n.t('i64.out.md')" />
+          </div>
+          <textarea id="i64-out-md" rows="3" readonly [value]="s.markdown" data-testid="i64-out-md"></textarea>
+        </div>
+      }
+    </div>
+  }
+
+  <div class="actions">
+    @if (mode() === 'decode' && decoded()) {
+      <button type="button" class="btn primary" data-shortcut="download" data-testid="i64-download" (click)="download()">{{ i18n.t('i64.download') }}</button>
+    }
+    @if (current() || text()) {
+      <button type="button" class="btn" data-shortcut="clear" data-testid="i64-clear" (click)="clear()">{{ i18n.t('i64.clear') }}</button>
+    }
+  </div>
+</div>
