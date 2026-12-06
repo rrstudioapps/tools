@@ -1,0 +1,88 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.j2t.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('j2t.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="json-to-typescript" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <section class="options" [attr.aria-label]="i18n.t('j2t.options')">
+    <div class="field">
+      <label for="j2t-root">{{ i18n.t('j2t.root') }}</label>
+      <input id="j2t-root" type="text" autocomplete="off" spellcheck="false" maxlength="60" [value]="rootName()" data-testid="j2t-root" (input)="rootName.set($any($event.target).value)" />
+    </div>
+    <app-segmented [label]="i18n.t('j2t.style')" [options]="styles()" [(value)]="style" />
+    <app-segmented [label]="i18n.t('j2t.objects')" [options]="objectModes()" [(value)]="objects" />
+    <div class="checks">
+      <label class="check">
+        <input type="checkbox" [checked]="optional()" data-testid="j2t-optional" (change)="optional.set($any($event.target).checked)" />
+        {{ i18n.t('j2t.optional') }}
+      </label>
+      <label class="check">
+        <input type="checkbox" [checked]="nullable()" data-testid="j2t-nullable" (change)="nullable.set($any($event.target).checked)" />
+        {{ i18n.t('j2t.nullable') }}
+      </label>
+      <label class="check">
+        <input type="checkbox" [checked]="readonly()" data-testid="j2t-readonly" (change)="readonly.set($any($event.target).checked)" />
+        {{ i18n.t('j2t.readonly') }}
+      </label>
+      <label class="check">
+        <input type="checkbox" [checked]="exported()" data-testid="j2t-export" (change)="exported.set($any($event.target).checked)" />
+        {{ i18n.t('j2t.export') }}
+      </label>
+    </div>
+  </section>
+
+  <div class="io">
+    <div class="pane">
+      <div class="pane-head">
+        <label for="j2t-input" class="eyebrow">{{ i18n.t('j2t.input') }}</label>
+        <div class="pane-actions">
+          <button type="button" class="btn small" data-testid="j2t-sample" (click)="loadSample()">{{ i18n.t('j2t.sample') }}</button>
+          <button type="button" class="btn small" data-shortcut="clear" data-testid="j2t-clear" (click)="clear()">{{ i18n.t('j2t.clear') }}</button>
+        </div>
+      </div>
+      <textarea
+        id="j2t-input"
+        rows="18"
+        spellcheck="false"
+        [placeholder]="i18n.t('j2t.input.ph')"
+        [value]="input()"
+        data-testid="j2t-input"
+        [attr.aria-invalid]="error() ? 'true' : null"
+        aria-describedby="j2t-size j2t-error"
+        (input)="input.set($any($event.target).value)"
+      ></textarea>
+      <p id="j2t-size" class="hint">{{ size() }}</p>
+      @if (error()) {
+        <p id="j2t-error" class="tool-error" data-testid="j2t-error">
+          {{ error() }}
+          @if (errorDetail()) {
+            <code>{{ errorDetail() }}</code>
+          }
+        </p>
+      }
+    </div>
+
+    <section class="pane" [attr.aria-label]="i18n.t('j2t.output')" aria-live="polite">
+      <div class="pane-head">
+        <h2 class="eyebrow">{{ i18n.t('j2t.output') }}</h2>
+        @if (code()) {
+          <div class="pane-actions">
+            <app-copy-button shortcut="copy" [text]="code()" />
+            <button type="button" class="btn small" data-shortcut="download" data-testid="j2t-download" (click)="download()">{{ i18n.t('j2t.download') }}</button>
+          </div>
+        }
+      </div>
+      @if (code()) {
+        <pre class="code" tabindex="0" data-testid="j2t-output">{{ code() }}</pre>
+        <p class="hint" data-testid="j2t-count">{{ i18n.t('j2t.count', { n: declarations() }) }}</p>
+      } @else if (!error()) {
+        <p class="empty">{{ i18n.t('j2t.empty') }}</p>
+      }
+    </section>
+  </div>
+</div>

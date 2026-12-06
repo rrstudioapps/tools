@@ -1642,6 +1642,33 @@ try {
         await page.waitForTimeout(200);
       },
     });
+  await shot('json-to-typescript.png', {
+      width: 1280,
+      dark: false,
+      path: '/json-to-typescript/',
+      setup: async (page) => {
+        await page.getByTestId('j2t-sample').click();
+        await page.waitForFunction(() => document.querySelector('[data-testid=j2t-output]')?.textContent?.includes('export interface Root {'));
+        const out = await page.getByTestId('j2t-output').innerText();
+        for (const part of ['"user-name": string;', 'coupon: string | null;', 'note?: string;', 'orders: Order[];', 'tags: string[];', 'manager: null;', 'export interface Order {']) {
+          if (!out.includes(part)) throw new Error('manca «' + part + '» nell\'output:\n' + out);
+        }
+        // readonly e stile type
+        await page.getByTestId('j2t-readonly').check();
+        await page.getByRole('button', { name: 'type', exact: true }).click();
+        await page.waitForFunction(() => document.querySelector('[data-testid=j2t-output]')?.textContent?.includes('export type Root = {'));
+        const ro = await page.getByTestId('j2t-output').innerText();
+        if (!ro.includes('readonly tags: readonly string[];')) throw new Error('readonly mancante:\n' + ro);
+        await page.getByTestId('j2t-readonly').uncheck();
+        await page.getByRole('button', { name: 'interface', exact: true }).click();
+        // JSON non valido
+        await page.fill('#j2t-input', '{"a": }');
+        await page.waitForSelector('[data-testid=j2t-error]');
+        await page.getByTestId('j2t-sample').click();
+        await page.waitForSelector('[data-testid=j2t-output]');
+        await page.waitForTimeout(200);
+      },
+    });
   await shot('roman-numerals.png', {
     width: 1280,
     dark: false,

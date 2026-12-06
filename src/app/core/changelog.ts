@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: da JSON a tipi TypeScript, con interface o type, campi opzionali, null, unioni di oggetti, readonly ed export.',
+        en: 'New tool: JSON to TypeScript types, with interface or type, optional fields, null, object unions, readonly and export.',
+        toolIds: ['json-to-typescript'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: tabella ASCII con ricerca, copia di caratteri e valori e convertitore tra caratteri e codici Unicode con byte UTF-8.',
         en: 'New tool: ASCII table with search, copy of characters and values, and a converter between characters and Unicode codes with UTF-8 bytes.',
         toolIds: ['ascii-table'],

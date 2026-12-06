@@ -2171,4 +2171,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.asc.title', descriptionKey: 'seo.asc.desc' },
     loadComponent: () => import('./ascii-table/ascii-table.page').then((m) => m.AsciiTablePage),
   },
+  {
+    id: 'json-to-typescript',
+    path: 'json-to-typescript',
+    icon: 'braces',
+    category: 'dev',
+    added: '2026-12-06',
+    keywords: {
+      it: 'json typescript tipi interface type genera ts da json quicktype tipizzazione campi opzionali readonly export unione api risposta modello',
+      en: 'json typescript types interface type generate ts from json quicktype typing optional fields readonly export union api response model',
+    },
+    titleKey: 'tool.j2t.title',
+    descriptionKey: 'tool.j2t.desc',
+    seo: { titleKey: 'seo.j2t.title', descriptionKey: 'seo.j2t.desc' },
+    loadComponent: () => import('./json-to-typescript/json-to-typescript.page').then((m) => m.JsonToTypescriptPage),
+  },
 ];
