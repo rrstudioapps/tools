@@ -208,6 +208,7 @@ select {
 input[type='text'],
 input[type='search'],
 input[type='number'],
+input[type='date'],
 select {
   height: var(--control-h);
   padding: 0 var(--space-3);
