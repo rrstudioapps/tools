@@ -12,6 +12,7 @@ export const GITHUB_PROFILE_URL = 'https://github.com/rrstudioapps';
 /** Profili social di rrstudio. */
 export const INSTAGRAM_URL = 'https://www.instagram.com/rrstudio.app';
 export const TIKTOK_URL = 'https://www.tiktok.com/@rrstudio.app';
+export const YOUTUBE_URL = 'https://www.youtube.com/@rrstudioapp';
 export const REPO_URL = 'https://github.com/rrstudioapps/tools';
 export const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`;
 

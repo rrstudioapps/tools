@@ -6,7 +6,7 @@ import { CHANGELOG_SLUG } from '../core/i18n/lang-routing';
 import { I18nService } from '../core/i18n/i18n.service';
 import { PwaService } from '../core/pwa/pwa.service';
 import { OfflineDialog } from './offline-dialog';
-import { CONTACT_EMAIL, GITHUB_PROFILE_URL, INSTAGRAM_URL, KOFI_URL, LICENSE_URL, PREMIUM_URL, REPO_URL, TIKTOK_URL } from '../core/links';
+import { CONTACT_EMAIL, GITHUB_PROFILE_URL, INSTAGRAM_URL, KOFI_URL, LICENSE_URL, PREMIUM_URL, REPO_URL, TIKTOK_URL, YOUTUBE_URL } from '../core/links';
 import { TOOLS } from '../tools/tools.registry';
 import { feedbackUrl } from './tool-feedback-url';
 
@@ -28,6 +28,7 @@ export class Footer {
   protected readonly github = GITHUB_PROFILE_URL;
   protected readonly instagram = INSTAGRAM_URL;
   protected readonly tiktok = TIKTOK_URL;
+  protected readonly youtube = YOUTUBE_URL;
   protected readonly license = LICENSE_URL;
   // il link al codice sorgente resta sempre visibile: la AGPL chiede di offrirlo a chi usa il sito
   protected readonly repo = REPO_URL;
