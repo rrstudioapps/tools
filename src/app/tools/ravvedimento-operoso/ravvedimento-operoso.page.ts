@@ -122,7 +122,9 @@ export class RavvedimentoOperosoPage {
   }
 
   protected percent(bp: number): string {
-    return formatPercent(bp, this.i18n.locale());
+    // le sanzioni ridotte sono frazioni (1/9, 1/7…): fino a tre decimali, senza zeri inutili
+    if (Number.isInteger(bp)) return formatPercent(bp, this.i18n.locale());
+    return new Intl.NumberFormat(this.i18n.locale(), { maximumFractionDigits: 3 }).format(bp / 100) + '%';
   }
 
   protected euro(cents: number): string {
@@ -141,6 +143,7 @@ export class RavvedimentoOperosoPage {
     const rows: Row[] = [
       { label: t.t('rav.row.amount'), value: this.money(a) },
       { label: t.t('rav.row.days'), value: String(r.daysLate) },
+      { label: t.t('rav.row.regime'), value: t.t('rav.regime.' + r.regime) },
       { label: t.t('rav.row.tier'), value: this.tierLabel(r) },
       { label: t.t('rav.row.sanction', { rate: this.percent(r.sanctionBp) }), value: this.money(r.sanction) },
       { label: t.t('rav.row.interest'), value: r.interest === null ? '-' : this.money(r.interest) },

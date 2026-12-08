@@ -13,6 +13,8 @@ export const MAX_EUR = 100_000_000;
 export const MAX_YEARS = 60;
 /** Quota fissa della rivalutazione, in punti base (1,5 %). */
 export const FIXED_BP = 150;
+/** Contributo dello 0,50% della retribuzione al Fondo pensioni dei lavoratori dipendenti, tolto dalla quota (L. 297/1982, art. 3). */
+export const IVS_BP = 50;
 
 export type TfrError = 'ral' | 'hire' | 'end' | 'order' | 'span' | 'infl' | 'advance' | 'sub' | 'sep';
 
@@ -29,6 +31,8 @@ export interface TfrInput {
   subBp: number;
   /** Aliquota media della tassazione separata, punti base. */
   sepBp: number;
+  /** Contributo tolto dalla quota annua, punti base della retribuzione (di norma IVS_BP = 0,50%). */
+  ivsBp: number;
 }
 
 export interface TfrYear {
@@ -110,8 +114,8 @@ export function computeTfr(i: TfrInput): TfrResult {
   if (i.sepBp < 0 || i.sepBp > 10_000) return { ok: false, error: 'sep' };
   if (i.advanceCents < 0) return { ok: false, error: 'advance' };
 
-  // quota annua = retribuzione / 13,5
-  const quotaAnnualCents = Math.round((i.ralCents * 2) / 27);
+  // quota annua = retribuzione / 13,5, meno il contributo dello 0,50% della retribuzione
+  const quotaAnnualCents = Math.round((i.ralCents * 2) / 27) - mulBp(i.ralCents, i.ivsBp);
   // coefficiente di rivalutazione annuo: 1,5 % + 75 % dell'inflazione
   const rate = (FIXED_BP + 0.75 * i.inflBp) / 10_000;
 

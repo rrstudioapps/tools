@@ -37,6 +37,8 @@
   gap: var(--space-3);
 }
 .table-wrap {
+  // le etichette .visually-hidden (position: absolute) devono restare dentro il contenitore che scorre
+  position: relative;
   overflow-x: auto;
   min-width: 0;
 }

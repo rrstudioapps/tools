@@ -11,23 +11,54 @@ export type RavLimit = { days: number } | { years: number } | null;
 export interface RavTier {
   id: 'sprint' | 'breve' | 'd90' | 'y1' | 'y2' | 'oltre';
   limit: RavLimit;
-  /** Sanzione in punti base (1 = 0,01%). Per lo sprint è la misura al giorno. */
-  bp: number;
+  /** Sanzione come frazione esatta dell'importo (num/den). Per lo sprint è la misura al giorno. */
+  num: number;
+  den: number;
   perDay: boolean;
 }
 
+/** Quale disciplina delle sanzioni si applica: dipende dalla data della violazione, cioè dalla scadenza. */
+export type RavRegime = 'dlgs87' | 'old';
+
+/** Il D.Lgs. 87/2024 vale per le violazioni commesse dal 1° settembre 2024. */
+export const DLGS87_FROM = '2024-09-01';
+
 /**
- * Tabella delle sanzioni ridotte per i tributi versati in ritardo (ravvedimento operoso).
- * Valori indicativi, in ordine crescente di ritardo: verifica sempre quelli in vigore alla data del versamento.
+ * Sanzioni ridotte per i versamenti dal 1/9/2024 (art. 13 D.Lgs. 471/1997 e art. 13 D.Lgs. 472/1997 come modificati
+ * dal D.Lgs. 87/2024): sanzione base 25%, dimezzata (12,5%) entro 90 giorni e, entro 14 giorni, 1/15 per giorno;
+ * il ravvedimento la riduce a 1/10 entro 30 giorni, 1/9 entro 90, 1/8 entro un anno, 1/7 entro due, 1/6 oltre.
  */
 export const RAV_TIERS: readonly RavTier[] = [
-  { id: 'sprint', limit: { days: 14 }, bp: 10, perDay: true }, // 0,1% per ogni giorno di ritardo
-  { id: 'breve', limit: { days: 30 }, bp: 150, perDay: false }, // 1,5%
-  { id: 'd90', limit: { days: 90 }, bp: 167, perDay: false }, // 1,67%
-  { id: 'y1', limit: { years: 1 }, bp: 375, perDay: false }, // 3,75%
-  { id: 'y2', limit: { years: 2 }, bp: 429, perDay: false }, // 4,29%
-  { id: 'oltre', limit: null, bp: 500, perDay: false }, // 5%
+  { id: 'sprint', limit: { days: 14 }, num: 1, den: 1200, perDay: true }, // 12,5% / 15 / 10 ≈ 0,0833% al giorno
+  { id: 'breve', limit: { days: 30 }, num: 1, den: 80, perDay: false }, // 12,5% / 10 = 1,25%
+  { id: 'd90', limit: { days: 90 }, num: 1, den: 72, perDay: false }, // 12,5% / 9 ≈ 1,39%
+  { id: 'y1', limit: { years: 1 }, num: 1, den: 32, perDay: false }, // 25% / 8 = 3,125%
+  { id: 'y2', limit: { years: 2 }, num: 1, den: 28, perDay: false }, // 25% / 7 ≈ 3,57%
+  { id: 'oltre', limit: null, num: 1, den: 24, perDay: false }, // 25% / 6 ≈ 4,17%
 ];
+
+/** Sanzioni ridotte per le violazioni fino al 31/8/2024: base 30%, dimezzata entro 90 giorni, 1/15 per giorno entro 14. */
+export const RAV_TIERS_OLD: readonly RavTier[] = [
+  { id: 'sprint', limit: { days: 14 }, num: 1, den: 1000, perDay: true }, // 15% / 15 / 10 = 0,1% al giorno
+  { id: 'breve', limit: { days: 30 }, num: 3, den: 200, perDay: false }, // 15% / 10 = 1,5%
+  { id: 'd90', limit: { days: 90 }, num: 1, den: 60, perDay: false }, // 15% / 9 ≈ 1,67%
+  { id: 'y1', limit: { years: 1 }, num: 3, den: 80, perDay: false }, // 30% / 8 = 3,75%
+  { id: 'y2', limit: { years: 2 }, num: 3, den: 70, perDay: false }, // 30% / 7 ≈ 4,29%
+  { id: 'oltre', limit: null, num: 1, den: 20, perDay: false }, // 30% / 6 = 5%
+];
+
+export function regimeFor(dueDay: number): RavRegime {
+  return dueDay >= (parseIsoDay(DLGS87_FROM) as number) ? 'dlgs87' : 'old';
+}
+
+export function tiersFor(dueDay: number): readonly RavTier[] {
+  return regimeFor(dueDay) === 'dlgs87' ? RAV_TIERS : RAV_TIERS_OLD;
+}
+
+/** Misura della sanzione in punti base (anche frazionari), per mostrarla in percentuale. */
+export function tierBp(t: RavTier, days = 1): number {
+  return (10_000 * t.num * (t.perDay ? days : 1)) / t.den;
+}
 
 export type RavTierChoice = 'auto' | RavTier['id'] | 'custom';
 export const RAV_TIER_CHOICES: readonly RavTierChoice[] = ['auto', ...RAV_TIERS.map((t) => t.id), 'custom'];
@@ -85,7 +116,8 @@ function withinLimit(limit: RavLimit, dueDay: number, payDay: number): boolean {
 
 /** Tipo di ravvedimento che corrisponde ai giorni di ritardo (payDay > dueDay). */
 export function autoTier(dueDay: number, payDay: number): RavTier {
-  return RAV_TIERS.find((t) => withinLimit(t.limit, dueDay, payDay)) ?? RAV_TIERS[RAV_TIERS.length - 1];
+  const tiers = tiersFor(dueDay);
+  return tiers.find((t) => withinLimit(t.limit, dueDay, payDay)) ?? tiers[tiers.length - 1];
 }
 
 /** Sanzione in centesimi, arrotondata al centesimo. */
@@ -165,6 +197,8 @@ export type RavError = 'amount' | 'notLate';
 
 export interface RavResult {
   daysLate: number;
+  /** Disciplina delle sanzioni applicata, secondo la data di scadenza. */
+  regime: RavRegime;
   /** Tipo applicato (null con la sanzione libera). */
   tier: RavTier | null;
   /** Il tipo scelto a mano non è quello che corrisponde ai giorni di ritardo. */
@@ -186,14 +220,16 @@ export function computeRavvedimento(i: RavInput): RavResult | RavError {
   let tier: RavTier | null;
   if (i.choice === 'custom') tier = null;
   else if (i.choice === 'auto') tier = auto;
-  else tier = RAV_TIERS.find((t) => t.id === i.choice) ?? auto;
-  const sanctionBp = tier === null ? i.customBp : tier.perDay ? tier.bp * daysLate : tier.bp;
-  const sanction = sanctionCents(i.amount, sanctionBp);
+  else tier = tiersFor(i.dueDay).find((t) => t.id === i.choice) ?? auto;
+  const sanctionBp = tier === null ? i.customBp : tierBp(tier, daysLate);
+  const sanction =
+    tier === null ? sanctionCents(i.amount, i.customBp) : roundDiv(i.amount * tier.num * (tier.perDay ? daysLate : 1), tier.den);
   const periods = i.periods.length ? [{ ...i.periods[0], startDay: i.dueDay + 1 }, ...i.periods.slice(1)] : [];
   const rows = periodsValid(periods, i.payDay) ? computeInterest(i.amount, periods, i.payDay) : null;
   const interest = rows ? rows.reduce((s, r) => s + r.cents, 0) : null;
   return {
     daysLate,
+    regime: regimeFor(i.dueDay),
     tier,
     mismatch: tier !== null && i.choice !== 'auto' && tier.id !== auto.id,
     sanctionBp,

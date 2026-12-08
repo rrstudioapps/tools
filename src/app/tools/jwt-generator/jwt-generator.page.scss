@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio Tools
 :host {
-  --jwtg-h: #d6336c;
+  --jwtg-h: #c2255c;
   --jwtg-p: #7048e8;
-  --jwtg-s: #1c7ed6;
+  --jwtg-s: #1971c2;
 }
 :host-context(:root[data-theme='dark']) {
   --jwtg-h: #ff8fab;

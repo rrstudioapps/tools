@@ -200,7 +200,7 @@
   @if (scenarioRows().length) {
     <section class="scenarios" [attr.aria-label]="i18n.t('mmk.scen.title')">
       <h2 class="eyebrow">{{ i18n.t('mmk.scen.title') }}</h2>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('mmk.scen.title')">
         <table data-testid="mmk-scenarios">
           <thead>
             <tr>

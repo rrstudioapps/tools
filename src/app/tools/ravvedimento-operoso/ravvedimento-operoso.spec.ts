@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio Tools
 import { describe, expect, it } from 'vitest';
-import { RAV_TIERS, RavInput, addYears, autoTier, computeRavvedimento, formatDay, parseIsoDay, periodInterest, periodsValid, RavResult } from './ravvedimento-operoso';
+import { RAV_TIERS, RAV_TIERS_OLD, RavInput, regimeFor, tierBp, addYears, autoTier, computeRavvedimento, formatDay, parseIsoDay, periodInterest, periodsValid, RavResult } from './ravvedimento-operoso';
 
 const d = (s: string): number => parseIsoDay(s)!;
 
@@ -53,30 +53,54 @@ describe('tipo di ravvedimento (automatico)', () => {
     expect(autoTier(due, d('2028-03-16')).id).toBe('y2');
     expect(autoTier(due, d('2028-03-17')).id).toBe('oltre');
   });
-  it('la tabella ha sei tipi con sanzioni crescenti', () => {
-    expect(RAV_TIERS.map((t) => t.bp)).toEqual([10, 150, 167, 375, 429, 500]);
+  it('le tabelle hanno sei tipi con sanzioni crescenti (frazioni esatte)', () => {
+    const pct = (ts: typeof RAV_TIERS) => ts.map((t) => Math.round(tierBp(t) * 100) / 100);
+    expect(pct(RAV_TIERS)).toEqual([8.33, 125, 138.89, 312.5, 357.14, 416.67]);
+    expect(pct(RAV_TIERS_OLD)).toEqual([10, 150, 166.67, 375, 428.57, 500]);
+  });
+  it('D.Lgs. 87/2024 per le scadenze dal 1/9/2024', () => {
+    expect(regimeFor(d('2024-08-31'))).toBe('old');
+    expect(regimeFor(d('2024-09-01'))).toBe('dlgs87');
+    expect(autoTier(d('2024-06-17'), d('2024-06-21'))).toBe(RAV_TIERS_OLD[0]);
+    expect(autoTier(due, due + 4)).toBe(RAV_TIERS[0]);
   });
 });
 
 describe('sanzione', () => {
-  it('sprint: 0,1% per ogni giorno', () => {
-    // 4 giorni su 1.000 € = 0,4% = 4,00 €
+  it('sprint: 1/1200 per ogni giorno (12,5% / 15 / 10)', () => {
+    // 4 giorni su 1.000 € = 3,333… € → 3,33 €
     const r = run({});
     expect(r.daysLate).toBe(4);
-    expect(r.sanctionBp).toBe(40);
-    expect(r.sanction).toBe(400);
+    expect(r.regime).toBe('dlgs87');
+    expect(r.sanctionBp).toBeCloseTo(33.33, 2);
+    expect(r.sanction).toBe(333);
   });
-  it('14 giorni: 1,4%; 15 giorni: 1,5% fisso', () => {
-    expect(run({ payDay: d('2026-03-30') }).sanction).toBe(1400);
-    expect(run({ payDay: d('2026-03-31') }).sanction).toBe(1500);
+  it('14 giorni: 11,67 €; 15 giorni: 1,25% fisso', () => {
+    expect(run({ payDay: d('2026-03-30') }).sanction).toBe(1167);
+    expect(run({ payDay: d('2026-03-31') }).sanction).toBe(1250);
+  });
+  it('casi su 1.000 € scaduti il 16/6/2026', () => {
+    const due = d('2026-06-16');
+    expect(run({ dueDay: due, payDay: d('2026-06-26') }).sanction).toBe(833); // 10 giorni
+    expect(run({ dueDay: due, payDay: d('2026-07-10') }).sanction).toBe(1250); // 24 giorni: 1/10 di 12,5%
+    expect(run({ dueDay: due, payDay: d('2026-09-01') }).sanction).toBe(1389); // 77 giorni: 1/9 di 12,5%
+    expect(run({ dueDay: d('2025-06-16'), payDay: d('2026-03-16') }).sanction).toBe(3125); // 1/8 di 25%
+  });
+  it('scadenze fino al 31/8/2024: misure precedenti', () => {
+    const due = d('2024-06-17');
+    const r = run({ dueDay: due, payDay: due + 4 });
+    expect(r.regime).toBe('old');
+    expect(r.sanction).toBe(400); // 0,1% al giorno
+    expect(run({ dueDay: due, payDay: due + 20 }).sanction).toBe(1500);
+    expect(run({ dueDay: due, payDay: due + 60 }).sanction).toBe(1667);
   });
   it('arrotonda al centesimo', () => {
-    // 33,33 € al 1,67% = 0,5566… → 0,56
-    expect(run({ amount: 3333, payDay: d('2026-05-01') }).sanction).toBe(56);
+    // 33,33 € / 72 = 0,4629… → 0,46
+    expect(run({ amount: 3333, payDay: d('2026-05-01') }).sanction).toBe(46);
   });
   it('tipo scelto a mano e avviso di incoerenza', () => {
     const r = run({ choice: 'oltre' });
-    expect(r.sanction).toBe(5000);
+    expect(r.sanction).toBe(4167);
     expect(r.mismatch).toBe(true);
     expect(run({ choice: 'sprint' }).mismatch).toBe(false);
   });
@@ -105,7 +129,7 @@ describe('interessi', () => {
     const r = run({});
     expect(r.interestRows![0].days).toBe(4);
     expect(r.interest).toBe(27);
-    expect(r.total).toBe(100000 + 400 + 27);
+    expect(r.total).toBe(100000 + 333 + 27);
   });
   it('tasso zero: interessi zero', () => {
     expect(run({ periods: [{ startDay: 0, rateBp: 0 }] }).interest).toBe(0);
@@ -146,7 +170,7 @@ describe('interessi', () => {
 });
 
 describe('caso di riferimento (screenshot)', () => {
-  it('1.000 € dal 16/3 al 30/4 con tasso 2,5% poi 4% dal 1/4: totale 1.021,02 €', () => {
+  it('1.000 € dal 16/3 al 30/4 con tasso 2,5% poi 4% dal 1/4: totale 1.018,21 €', () => {
     const r = run({
       payDay: d('2026-04-30'),
       periods: [
@@ -154,9 +178,9 @@ describe('caso di riferimento (screenshot)', () => {
         { startDay: d('2026-04-01'), rateBp: 400 },
       ],
     });
-    expect(r.sanction).toBe(1670);
+    expect(r.sanction).toBe(1389);
     expect(r.interestRows!.map((x) => x.cents)).toEqual([103, 329]);
-    expect(r.total).toBe(102102);
+    expect(r.total).toBe(101821);
   });
 });
 
@@ -174,7 +198,7 @@ describe('errori e limiti', () => {
   });
   it('importo massimo con ritardo lungo: interi esatti', () => {
     const r = run({ amount: 100_000_000_000, payDay: d('2035-03-16'), choice: 'oltre' });
-    expect(r.sanction).toBe(5_000_000_000);
+    expect(r.sanction).toBe(4_166_666_667);
     expect(Number.isSafeInteger(r.interest!)).toBe(true);
   });
 });

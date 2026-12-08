@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio Tools
-import { computeTfr, dayNumber, formatCents, parseBp, parseCents, type TfrInput } from './calcolo-tfr';
+import { IVS_BP, computeTfr, dayNumber, formatCents, parseBp, parseCents, type TfrInput } from './calcolo-tfr';
 
 const base: TfrInput = {
   ralCents: 2_700_000,
@@ -10,6 +10,8 @@ const base: TfrInput = {
   advanceCents: 0,
   subBp: 1700,
   sepBp: 2300,
+  // i casi qui sotto isolano quota e rivalutazione; lo 0,50% ha un test a parte
+  ivsBp: 0,
 };
 
 describe('computeTfr', () => {
@@ -77,6 +79,14 @@ describe('computeTfr', () => {
     expect(err({ subBp: 20_000 })).toBe('sub');
     expect(err({ sepBp: -5 })).toBe('sep');
     expect(err({ advanceCents: 10_000_000 })).toBe('advance');
+  });
+
+  it('con lo 0,50% la quota annua è retribuzione ÷ 13,5 meno lo 0,50%', () => {
+    // 25.000 € ÷ 13,5 = 1.851,85 €; meno 125,00 € = 1.726,85 €
+    const r = computeTfr({ ...base, ralCents: 2_500_000, hire: '2025-01-01', end: '2025-12-31', ivsBp: IVS_BP });
+    if (!r.ok) throw new Error('atteso ok');
+    expect(r.value.quotaAnnualCents).toBe(172_685);
+    expect(r.value.quotaCents).toBe(172_685);
   });
 
   it('retribuzione dispari: la quota annua è arrotondata al centesimo', () => {

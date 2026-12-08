@@ -8,7 +8,7 @@ import { ShareLink } from '../../shared/share-link';
 import type { ShareData } from '../../shared/share-state';
 import { SHARE_SCHEMA } from './calcolo-tfr.share';
 import { TFR_DICTIONARIES } from './calcolo-tfr.i18n';
-import { computeTfr, dayNumber, formatCents, parseBp, parseCents, type TfrError, type TfrOutput } from './calcolo-tfr';
+import { IVS_BP, computeTfr, dayNumber, formatCents, parseBp, parseCents, type TfrError, type TfrOutput } from './calcolo-tfr';
 
 const DEFAULTS = { ral: '', hire: '', end: '', infl: '2', advance: '', sub: '17', sep: '23' } as const;
 
@@ -45,7 +45,7 @@ export class CalcoloTfrPage {
     const p = this.parsed();
     if (!p.ral || p.infl === null || p.advance === null || p.sub === null || p.sep === null) return null;
     if (dayNumber(this.hire()) === null || dayNumber(this.end()) === null) return null;
-    return computeTfr({ ralCents: p.ral, hire: this.hire(), end: this.end(), inflBp: p.infl, advanceCents: p.advance, subBp: p.sub, sepBp: p.sep });
+    return computeTfr({ ralCents: p.ral, hire: this.hire(), end: this.end(), inflBp: p.infl, advanceCents: p.advance, subBp: p.sub, sepBp: p.sep, ivsBp: IVS_BP });
   });
 
   protected readonly errors = computed(() => {
