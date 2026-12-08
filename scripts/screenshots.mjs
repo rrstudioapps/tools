@@ -1730,6 +1730,123 @@ try {
         await page.waitForTimeout(200);
       },
     });
+  await shot('jwt-generator.png', {
+    width: 1280,
+    dark: false,
+    path: '/jwt-generator/',
+    setup: async (page) => {
+      // token HS256 di default: tre parti separate da punti, header con alg HS256
+      await page.waitForSelector('[data-testid=jwtg-token]');
+      const token = await page.getByTestId('jwtg-token').getAttribute('data-token');
+      if (!token || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(token)) throw new Error('JWT non valido: ' + token);
+      const head = JSON.parse(Buffer.from(token.split('.')[0], 'base64url').toString('utf8'));
+      if (head.alg !== 'HS256') throw new Error('alg inatteso: ' + head.alg);
+      // payload non valido: errore e nessun token
+      await page.fill('#jwtg-payload', '{ rotto');
+      await page.waitForSelector('[data-testid=jwtg-payload-error]');
+      await page.fill('#jwtg-payload', '{"sub":"1234567890","name":"Mario Rossi"}');
+      await page.getByTestId('jwtg-add-iat').click();
+      await page.waitForSelector('[data-testid=jwtg-token]');
+      const token2 = await page.getByTestId('jwtg-token').getAttribute('data-token');
+      const body = JSON.parse(Buffer.from(token2.split('.')[1], 'base64url').toString('utf8'));
+      if (body.name !== 'Mario Rossi' || typeof body.iat !== 'number') throw new Error('payload inatteso: ' + JSON.stringify(body));
+      await page.waitForTimeout(200);
+    },
+  });
+  await shot('json-to-code.png', {
+    width: 1280,
+    dark: false,
+    path: '/json-to-code/',
+    setup: async (page) => {
+      await page.getByTestId('j2c-sample').click();
+      await page.waitForSelector('[data-testid=j2c-output]');
+      await page.selectOption('[data-testid=j2c-lang]', 'go');
+      await page.waitForFunction(() => /struct/.test(document.querySelector('[data-testid=j2c-output]')?.textContent ?? ''), null, { timeout: 5000 }).catch(() => {});
+      const go = await page.getByTestId('j2c-output').innerText();
+      if (!/type \w+ struct/.test(go)) throw new Error('output Go inatteso: ' + go.slice(0, 120));
+      await page.selectOption('[data-testid=j2c-lang]', 'rust');
+      await page.waitForFunction(() => /struct/.test(document.querySelector('[data-testid=j2c-output]')?.textContent ?? '') && !/type \w+ struct/.test(document.querySelector('[data-testid=j2c-output]')?.textContent ?? ''), null, { timeout: 5000 }).catch(() => {});
+      // JSON non valido: errore
+      await page.fill('[data-testid=j2c-input]', '{ "a": ');
+      await page.waitForSelector('[data-testid=j2c-error]');
+      await page.getByTestId('j2c-sample').click();
+      await page.waitForSelector('[data-testid=j2c-output]');
+      await page.waitForTimeout(200);
+    },
+  });
+  await shot('passphrase-generator.png', {
+    width: 1280,
+    dark: false,
+    path: '/passphrase-generator/',
+    setup: async (page) => {
+      await page.fill('#pph-words', '5');
+      await page.fill('#pph-count', '3');
+      await page.getByTestId('pph-go').click();
+      await page.waitForSelector('[data-testid=pph-phrases] li');
+      const phrases = await page.locator('[data-testid=pph-phrases] li').allInnerTexts();
+      if (phrases.length !== 3 || phrases.some((p) => p.trim().split(/[-\s]+/).length < 5)) throw new Error('passphrase non valide: ' + phrases);
+      if (!/bit/.test(await page.getByTestId('pph-entropy').innerText())) throw new Error('entropia mancante');
+      // numero di parole non valido
+      await page.fill('#pph-words', '0');
+      await page.waitForSelector('[data-testid=pph-words-error]');
+      await page.fill('#pph-words', '5');
+      await page.getByTestId('pph-go').click();
+      await page.waitForSelector('[data-testid=pph-phrases] li');
+      await page.waitForTimeout(200);
+    },
+  });
+  await shot('margin-markup-calculator.png', {
+    width: 1280,
+    dark: false,
+    path: '/margin-markup-calculator/',
+    setup: async (page) => {
+      await page.fill('#mmk-cost', '80');
+      await page.fill('#mmk-price', '100');
+      await page.waitForFunction(() => /^20/.test(document.querySelector('[data-testid=mmk-out-margin]')?.textContent?.trim() ?? ''), null, { timeout: 5000 }).catch(() => {});
+      const margin = (await page.getByTestId('mmk-out-margin').innerText()).trim();
+      const markup = (await page.getByTestId('mmk-out-markup').innerText()).trim();
+      if (!/^20/.test(margin) || !/^25/.test(markup)) throw new Error(`margine/ricarico inattesi: ${margin} / ${markup}`);
+      // costo non valido
+      await page.fill('#mmk-cost', '-5');
+      await page.waitForSelector('[data-testid=mmk-cost-error]');
+      await page.fill('#mmk-cost', '80');
+      await page.waitForSelector('[data-testid=mmk-out-margin]');
+      await page.waitForTimeout(200);
+    },
+  });
+  await shot('invoice-generator.png', {
+    width: 1280,
+    dark: false,
+    path: '/invoice-generator/',
+    setup: async (page) => {
+      await page.fill('#inv-number', '2026/014');
+      await page.fill('[data-testid=inv-issuer-name]', 'Studio Esempio S.r.l.');
+      await page.fill('[data-testid=inv-customer-name]', 'Cliente Demo S.p.A.');
+      await page.fill('[data-testid=inv-desc-0]', 'Consulenza');
+      await page.fill('[data-testid=inv-qty-0]', '2');
+      await page.fill('[data-testid=inv-price-0]', '50');
+      await page.fill('[data-testid=inv-vat-0]', '22');
+      await page.waitForSelector('[data-testid=inv-t-total]');
+      await page.waitForFunction(() => /122,00/.test(document.querySelector('[data-testid=inv-t-total]')?.textContent ?? ''), null, { timeout: 5000 }).catch(() => {});
+      const total = await page.getByTestId('inv-t-total').innerText();
+      if (!/122,00/.test(total)) throw new Error('totale fattura inatteso: ' + total);
+      await page.waitForTimeout(200);
+    },
+  });
+  await shot('markdown-table-generator.png', {
+    width: 1280,
+    dark: false,
+    path: '/markdown-table-generator/',
+    setup: async (page) => {
+      await page.fill('[data-testid=mdt-import]', 'Nome\tPrezzo\tQuantità\nMele\t1,20\t10\nPere\t2,50\t4');
+      await page.getByTestId('mdt-load').click();
+      await page.waitForFunction(() => /Mele/.test(document.querySelector('[data-testid=mdt-output]')?.value ?? ''), null, { timeout: 5000 }).catch(() => {});
+      const md = await page.inputValue('[data-testid=mdt-output]');
+      const lines = md.trim().split('\n');
+      if (lines.length !== 4 || !/^\|\s*Nome\s*\|/.test(lines[0]) || !/^\|[\s:|-]+\|$/.test(lines[1])) throw new Error('Markdown inatteso: ' + md);
+      await page.waitForTimeout(200);
+    },
+  });
   await shot('roman-numerals.png', {
     width: 1280,
     dark: false,

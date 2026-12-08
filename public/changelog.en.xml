@@ -3,10 +3,17 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>https://tools.rrstudio.app/en/changelog</id>
   <title>rrstudio tools: What's new</title>
-  <updated>2026-12-06T00:00:00Z</updated>
+  <updated>2026-12-08T00:00:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://tools.rrstudio.app/changelog.en.xml"/>
   <link rel="alternate" type="text/html" href="https://tools.rrstudio.app/en/changelog"/>
   <author><name>rrstudio</name></author>
+  <entry>
+    <id>https://tools.rrstudio.app/en/changelog#2026-12-08</id>
+    <title>Six new tools: JWT, JSON to code, passphrases, margin, invoices and Markdown tables</title>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://tools.rrstudio.app/en/changelog#v-2026-12-08"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;&lt;strong&gt;New tool&lt;/strong&gt;: New tool: JWT generator signing with HS256, HS384, HS512, RS256 and ES256, with common claims and a test key pair, all in your browser.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;New tool&lt;/strong&gt;: New tool: JSON to data structures for Go, Python, Java, Kotlin, C# and Rust, with nesting, optional fields, integers and decimals.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;New tool&lt;/strong&gt;: New tool: diceware-style passphrase generator with random words in Italian or English, entropy in bits and the estimated time to crack them.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;New tool&lt;/strong&gt;: New tool: margin and markup calculator with a scenario table, maximum discount, break-even point and price with VAT.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;New tool&lt;/strong&gt;: New tool: invoice, quote and receipt PDF generator with totals in whole cents and VAT by rate; the PDF is built in your browser.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;New tool&lt;/strong&gt;: New tool: Markdown table generator with an editable grid, paste from Excel, CSV, TSV and HTML and conversion back to CSV.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Improvement&lt;/strong&gt;: &amp;quot;How to&amp;quot; guides and FAQs for numbers in words, date calculator, htpasswd, curl converter, working days and TOTP.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://tools.rrstudio.app/en/changelog#2026-12-06</id>
     <title>Bridge days open on the current year, and tidier dates</title>

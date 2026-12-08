@@ -24,6 +24,54 @@ export interface ChangelogVersion {
 /** Novità del sito, dalla più recente. Testi per gli utenti, non per gli sviluppatori. */
 export const CHANGELOG: readonly ChangelogVersion[] = [
   {
+    date: '2026-12-08',
+    title: { it: 'Sei nuovi strumenti: JWT, JSON in codice, passphrase, margine, fatture e tabelle Markdown', en: 'Six new tools: JWT, JSON to code, passphrases, margin, invoices and Markdown tables' },
+    entries: [
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: generatore di JWT con firma HS256, HS384, HS512, RS256 ed ES256, claim comuni e coppia di chiavi di prova, tutto nel browser.',
+        en: 'New tool: JWT generator signing with HS256, HS384, HS512, RS256 and ES256, with common claims and a test key pair, all in your browser.',
+        toolIds: ['jwt-generator'],
+      },
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: da JSON a strutture dati per Go, Python, Java, Kotlin, C# e Rust, con annidamenti, campi opzionali, interi e decimali.',
+        en: 'New tool: JSON to data structures for Go, Python, Java, Kotlin, C# and Rust, with nesting, optional fields, integers and decimals.',
+        toolIds: ['json-to-code'],
+      },
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: generatore di passphrase in stile diceware, con parole casuali in italiano o inglese, entropia in bit e tempo stimato per forzarle.',
+        en: 'New tool: diceware-style passphrase generator with random words in Italian or English, entropy in bits and the estimated time to crack them.',
+        toolIds: ['passphrase-generator'],
+      },
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: calcolatore di margine e ricarico con tabella di scenari, sconto massimo, punto di pareggio e prezzo ivato.',
+        en: 'New tool: margin and markup calculator with a scenario table, maximum discount, break-even point and price with VAT.',
+        toolIds: ['margin-markup-calculator'],
+      },
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: generatore di fatture, preventivi e ricevute in PDF, con totali in centesimi interi e IVA per aliquota; il PDF si crea nel browser.',
+        en: 'New tool: invoice, quote and receipt PDF generator with totals in whole cents and VAT by rate; the PDF is built in your browser.',
+        toolIds: ['invoice-generator'],
+      },
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: generatore di tabelle Markdown con griglia modificabile, incolla da Excel, CSV, TSV e HTML e conversione inversa in CSV.',
+        en: 'New tool: Markdown table generator with an editable grid, paste from Excel, CSV, TSV and HTML and conversion back to CSV.',
+        toolIds: ['markdown-table-generator'],
+      },
+      {
+        kind: 'improvement',
+        it: 'Guida «Come si usa» e domande frequenti per numeri in lettere, calcolo date, htpasswd, convertitore curl, giorni lavorativi e TOTP.',
+        en: '"How to" guides and FAQs for numbers in words, date calculator, htpasswd, curl converter, working days and TOTP.',
+        toolIds: ['numeri-in-lettere', 'date-calculator', 'htpasswd-generator', 'curl-converter', 'calcolo-giorni-lavorativi', 'totp-generator'],
+      },
+    ],
+  },
+  {
     date: '2026-12-06',
     title: { it: 'Ponti sempre aperti sull’anno in corso e date più ordinate', en: 'Bridge days open on the current year, and tidier dates' },
     entries: [

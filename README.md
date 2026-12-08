@@ -56,6 +56,7 @@ Write, compare, sort and clean up text.
 | [**Text extractor**](https://tools.rrstudio.app/text-extractor) | Paste a text and get the list of emails, links, IPs, dates, phone numbers, IBANs, hashtags and more, with counts, without duplicates and ready to copy. |
 | [**List ↔ line**](https://tools.rrstudio.app/list-converter) | Turn a list into a single line with separators and quotes (SQL IN, JSON array, CSV, URL, shell) and a line back into a list, with correct escaping. |
 | [**ASCII table**](https://tools.rrstudio.app/ascii-table) | ASCII table 0-127 with decimal, hex, octal and binary codes, control character names and a character-to-code converter with UTF-8 bytes. |
+| [**Markdown table generator**](https://tools.rrstudio.app/markdown-table-generator) | Edit a table in a grid and get Markdown with aligned columns; paste from Excel, CSV, TSV or HTML and convert back to CSV. |
 
 ### Data
 
@@ -147,6 +148,8 @@ Percentages, units, dates, time zones and number bases.
 | [**Roman numerals converter**](https://tools.rrstudio.app/roman-numerals) | Numbers to Roman numerals and back, 1 to 3,999 (up to 3,999,999 with the overline), with canonical-form validation and explained errors (IIII, VX, IC…). |
 | [**Time calculator (hours and minutes)**](https://tools.rrstudio.app/time-calculator) | Add and subtract durations in mixed formats (`1:30`, `1h 30m`, `90m`, `1,5h`), timesheet with start/end/break (night shifts across midnight), daily and weekly totals and overtime over a threshold, decimal hours and hours:minutes conversion, amount from an hourly rate. Receives text from other tools. |
 | [**BMI and calorie calculator**](https://tools.rrstudio.app/bmi-calculator) | Work out your BMI with the WHO class, the healthy weight range for your height and your daily calorie needs by activity and goal. |
+| [**Margin and markup calculator**](https://tools.rrstudio.app/margin-markup-calculator) | Given two values from cost, price, margin and markup it works out the others, with a scenario table, maximum discount, break-even point and price with VAT. |
+| [**Invoice, quote and receipt PDF generator**](https://tools.rrstudio.app/invoice-generator) | Fill in the details and download an invoice, quote or receipt as a PDF, with totals computed in whole cents and VAT split by rate. |
 
 ### Developers
 
@@ -179,6 +182,8 @@ Encode, decode and compute.
 | [**Image to Base64**](https://tools.rrstudio.app/image-base64) | Convert an image to Base64 or a data URL with HTML, CSS and Markdown snippets, or paste the text to see and download the image. |
 | [**JSON to TypeScript types**](https://tools.rrstudio.app/json-to-typescript) | Paste a JSON and get TypeScript interfaces or types, with optional fields, null, unions, readonly and export, without sending anything anywhere. |
 | [**Random ID generator**](https://tools.rrstudio.app/random-id-generator) | Nanoid-style random IDs with your choice of alphabet and length, bits of entropy and collision probability for the number of IDs you expect. |
+| [**JWT generator**](https://tools.rrstudio.app/jwt-generator) | Create and sign a JSON Web Token in your browser with HS256, HS384, HS512, RS256 or ES256: your own header and payload, common claims and test keys. |
+| [**JSON to code (Go, Python, Java, Kotlin, C#, Rust)**](https://tools.rrstudio.app/json-to-code) | Paste a sample JSON and get data structures for Go, Python, Java, Kotlin, C# or Rust, with nesting, optional fields, integers and decimals. |
 
 ### Web & design
 
@@ -215,6 +220,7 @@ Strong passwords, two-factor codes, encrypted files and photo metadata.
 | [**CSR generator**](https://tools.rrstudio.app/csr-generator) | PKCS#10 certificate signing request with subject (CN, O, OU, L, ST, C, email) and SANs (DNS and IP), new RSA 2048/4096 or ECDSA P-256/P-384 key or a pasted PKCS#8 key; PEM CSR plus private key and a read-back of the generated request. |
 | [**Shamir secret sharing**](https://tools.rrstudio.app/shamir-secret-sharing) | Split a secret into N shares (2-255) with threshold K over GF(256), random numbers from `crypto.getRandomValues`; shares in hex or Base64, downloadable as separate files or printable; rebuild by pasting K shares, with clear errors for missing, duplicate or inconsistent shares. |
 | [**Encrypt and decrypt files**](https://tools.rrstudio.app/file-encrypt) | Encrypt files and text with a passphrase: AES-256-GCM, key from PBKDF2-SHA256 (600,000 iterations, random salt), documented `.rrenc` format with an authenticated header, clear error on a wrong passphrase or tampering. Files up to 256 MB, text as Base64. |
+| [**Passphrase generator**](https://tools.rrstudio.app/passphrase-generator) | Diceware-style secret phrases: words picked at random from a list of 1024, with bits of entropy and the estimated time to crack them. |
 
 ### Italy: tax & banking
 
