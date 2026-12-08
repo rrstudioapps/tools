@@ -1842,6 +1842,64 @@ try {
       await page.waitForTimeout(200);
     },
   });
+  await shot('calcolo-tfr.png', {
+    width: 1280,
+    dark: false,
+    path: '/calcolo-tfr/',
+    setup: async (page) => {
+      // 25.000 € per un anno intero: 25.000 / 13,5 - 0,50% = 1.726,85 €
+      await page.fill('#tfr-ral', '25000');
+      await page.fill('#tfr-hire', '2025-01-01');
+      await page.fill('#tfr-end', '2025-12-31');
+      await page.fill('#tfr-infl', '0');
+      await page.waitForFunction(() => document.querySelector('[data-testid=tfr-quota-annual]')?.textContent?.includes('1.726,85'), null, { timeout: 5000 }).catch(() => {});
+      const q = (await page.getByTestId('tfr-quota-annual').innerText()).trim();
+      if (!q.includes('1.726,85')) throw new Error('quota annua inattesa: ' + q);
+      await page.waitForTimeout(200);
+    },
+  });
+  await shot('calcolo-forfettario.png', {
+    width: 1280,
+    dark: false,
+    path: '/calcolo-forfettario/',
+    setup: async (page) => {
+      // 30.000 €, coefficiente 78%, imposta 15%, gestione separata 26,07%: netto 21.304,68 €
+      await page.fill('#forf-turnover', '30000');
+      await page.waitForFunction(() => document.querySelector('[data-testid=forf-net]')?.textContent?.includes('21.304,68'), null, { timeout: 5000 }).catch(() => {});
+      const n = (await page.getByTestId('forf-net').innerText()).trim();
+      if (!n.includes('21.304,68')) throw new Error('netto inatteso: ' + n);
+      await page.waitForTimeout(200);
+    },
+  });
+  await shot('ravvedimento-operoso.png', {
+    width: 1280,
+    dark: false,
+    path: '/ravvedimento-operoso/',
+    setup: async (page) => {
+      // 1.000 € scaduti il 16/6/2026 e pagati il 10/7/2026 (24 giorni): sanzione 1/10 di 12,5% = 12,50 €
+      await page.fill('#rav-amount', '1000');
+      await page.fill('#rav-due', '2026-06-16');
+      await page.fill('#rav-pay', '2026-07-10');
+      await page.waitForFunction(() => document.querySelector('[data-testid=rav-table]')?.textContent?.includes('12,50'), null, { timeout: 5000 }).catch(() => {});
+      const t = await page.getByTestId('rav-table').innerText();
+      if (!t.includes('12,50') || !t.includes('87/2024')) throw new Error('sanzione inattesa: ' + t);
+      await page.waitForTimeout(200);
+    },
+  });
+  await shot('media-voti-laurea.png', {
+    width: 1280,
+    dark: false,
+    path: '/media-voti-laurea/',
+    setup: async (page) => {
+      // 30L (9 CFU), 28 (6), 25 (12), 27 (9) con la lode a 30: media ponderata 27,25
+      await page.fill('#mvl-import', '30L 9\n28 6\n25 12\n27 9');
+      await page.getByTestId('mvl-import-replace').click();
+      await page.waitForFunction(() => document.querySelector('[data-testid=mvl-weighted]')?.textContent?.includes('27,25'), null, { timeout: 5000 }).catch(() => {});
+      const w = (await page.getByTestId('mvl-weighted').innerText()).trim();
+      if (!w.includes('27,25')) throw new Error('media ponderata inattesa: ' + w);
+      await page.waitForTimeout(200);
+    },
+  });
   await shot('markdown-table-generator.png', {
     width: 1280,
     dark: false,

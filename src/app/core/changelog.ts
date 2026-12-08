@@ -25,8 +25,32 @@ export interface ChangelogVersion {
 export const CHANGELOG: readonly ChangelogVersion[] = [
   {
     date: '2026-12-08',
-    title: { it: 'Sei nuovi strumenti: JWT, JSON in codice, passphrase, margine, fatture e tabelle Markdown', en: 'Six new tools: JWT, JSON to code, passphrases, margin, invoices and Markdown tables' },
+    title: { it: 'Dieci nuovi strumenti: TFR, forfettario, ravvedimento, media di laurea, JWT, JSON in codice, passphrase, margine, fatture e tabelle Markdown', en: 'Ten new tools: TFR, flat-rate regime, ravvedimento, grade average, JWT, JSON to code, passphrases, margin, invoices and Markdown tables' },
     entries: [
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: calcolo del TFR con quota annua al netto dello 0,50%, rivalutazione anno per anno, imposta sostitutiva, anticipi e netto indicativo.',
+        en: 'New tool: Italian TFR (severance pay) calculator with the annual quota net of the 0.50% contribution, year-by-year revaluation, substitute tax, advances and indicative net.',
+        toolIds: ['calcolo-tfr'],
+      },
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: calcolo del regime forfettario con coefficienti per attività, imposta sostitutiva al 5% o 15%, contributi INPS e netto ogni 100 € fatturati.',
+        en: 'New tool: Italian flat-rate regime calculator with coefficients by activity, 5% or 15% substitute tax, INPS contributions and net per 100 € invoiced.',
+        toolIds: ['calcolo-forfettario'],
+      },
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: calcolo del ravvedimento operoso con le sanzioni del D.Lgs. 87/2024 (e quelle precedenti per le scadenze fino al 31/8/2024), interessi legali per periodi e totale.',
+        en: 'New tool: ravvedimento operoso calculator with the Legislative Decree 87/2024 penalties (and the previous ones for due dates up to 31/8/2024), statutory interest by period and total.',
+        toolIds: ['ravvedimento-operoso'],
+      },
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: media ponderata e aritmetica degli esami, base in 110, simulatore del voto di laurea e media necessaria negli esami mancanti.',
+        en: 'New tool: weighted and plain exam averages, out-of-110 base, graduation mark simulator and the average needed in the remaining exams.',
+        toolIds: ['media-voti-laurea'],
+      },
       {
         kind: 'new-tool',
         it: 'Nuovo strumento: generatore di JWT con firma HS256, HS384, HS512, RS256 ed ES256, claim comuni e coppia di chiavi di prova, tutto nel browser.',

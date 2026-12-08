@@ -35,17 +35,21 @@ describe('filterTools', () => {
   it('filtra per categoria', () => {
     const r = filterTools(TOOLS, 'italy', '', texts);
     expect(r.map((t) => t.id).sort()).toEqual([
+      'calcolo-forfettario',
       'calcolo-giorni-lavorativi',
       'calcolo-iva',
       'calcolo-rata-mutuo',
       'calcolo-ritenuta-acconto',
+      'calcolo-tfr',
       'codice-fiscale',
       'convertitore-lire-euro',
       'fattura-elettronica',
       'generatore-codice-fiscale',
       'iban-partita-iva',
+      'media-voti-laurea',
       'numeri-in-lettere',
       'ponti-e-festivita',
+      'ravvedimento-operoso',
       'scadenze-fatture',
     ]);
   });
