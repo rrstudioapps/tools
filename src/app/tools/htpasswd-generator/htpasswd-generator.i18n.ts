@@ -68,6 +68,21 @@ const it = {
     'Salva le righe in un file .htpasswd fuori dalla cartella pubblica, poi indicalo con AuthUserFile in Apache o auth_basic_user_file in Nginx. Con la sola autenticazione di base usa sempre HTTPS.',
   'ht.info.priv.title': 'Dove vanno i dati',
   'ht.info.priv.desc': 'Nomi e password restano in questa pagina: il calcolo avviene nel tuo browser e nulla viene salvato o inviato.',
+  'guide.htpasswd-generator.step.1': 'Scegli l\'algoritmo (bcrypt, se il server lo supporta) e, per bcrypt, il costo.',
+  'guide.htpasswd-generator.step.2': 'Scrivi nome utente e password; aggiungi altre righe se ti servono più utenti.',
+  'guide.htpasswd-generator.step.3': 'Premi «Genera», poi copia le righe o scarica il file .htpasswd.',
+  'guide.htpasswd-generator.q.1': 'Che cos\'è il file .htpasswd?',
+  'guide.htpasswd-generator.a.1': 'Un file di testo con una riga per utente nel formato nome:hash, dove l\'hash è la password cifrata. Apache e Nginx lo usano per l\'autenticazione di base (HTTP Basic Auth): il browser chiede nome utente e password prima di aprire la pagina.',
+  'guide.htpasswd-generator.q.2': 'Come proteggo una cartella con Apache?',
+  'guide.htpasswd-generator.a.2': 'Salva il file fuori dalla cartella pubblica e aggiungi alla configurazione o al .htaccess: AuthType Basic, AuthName "Area riservata", AuthUserFile /percorso/.htpasswd e Require valid-user.',
+  'guide.htpasswd-generator.q.3': 'Come si configura in Nginx?',
+  'guide.htpasswd-generator.a.3': 'Nel blocco server o location aggiungi auth_basic "Area riservata"; e auth_basic_user_file /percorso/.htpasswd; poi ricarica Nginx. bcrypt funziona se la libreria crypt del sistema lo supporta (sulle distribuzioni recenti di solito sì); altrimenti usa APR1-MD5.',
+  'guide.htpasswd-generator.q.4': 'Posso aggiungere un utente a un file che ho già?',
+  'guide.htpasswd-generator.a.4': 'Sì: genera la nuova riga e incollala in fondo al file. Se il nome utente c\'è già, sostituisci la vecchia riga, perché il server legge solo la prima.',
+  'guide.htpasswd-generator.q.5': 'Come controllo se una password è quella giusta?',
+  'guide.htpasswd-generator.a.5': 'Nella sezione «Verifica una riga» incolla la riga utente:hash e la password da provare. Si leggono bcrypt, APR1-MD5 e {SHA}.',
+  'guide.htpasswd-generator.q.6': 'Le password vengono inviate a un server?',
+  'guide.htpasswd-generator.a.6': 'No: gli hash si calcolano nel tuo browser e nulla viene salvato o inviato.',
 };
 
 const en: typeof it = {
@@ -136,6 +151,21 @@ const en: typeof it = {
     'Save the lines in a .htpasswd file outside the public folder, then point to it with AuthUserFile in Apache or auth_basic_user_file in Nginx. With basic authentication alone, always use HTTPS.',
   'ht.info.priv.title': 'Where the data goes',
   'ht.info.priv.desc': 'Names and passwords stay on this page: the calculation runs in your browser and nothing is saved or sent.',
+  'guide.htpasswd-generator.step.1': 'Choose the algorithm (bcrypt, if your server supports it) and, for bcrypt, the cost.',
+  'guide.htpasswd-generator.step.2': 'Enter the username and password; add more rows if you need several users.',
+  'guide.htpasswd-generator.step.3': 'Press «Generate», then copy the lines or download the .htpasswd file.',
+  'guide.htpasswd-generator.q.1': 'What is an .htpasswd file?',
+  'guide.htpasswd-generator.a.1': 'A text file with one line per user in the form name:hash, where the hash is the encrypted password. Apache and Nginx use it for basic authentication (HTTP Basic Auth): the browser asks for a username and password before opening the page.',
+  'guide.htpasswd-generator.q.2': 'How do I protect a folder with Apache?',
+  'guide.htpasswd-generator.a.2': 'Store the file outside the public folder and add to the configuration or .htaccess: AuthType Basic, AuthName "Restricted area", AuthUserFile /path/.htpasswd and Require valid-user.',
+  'guide.htpasswd-generator.q.3': 'How do I set it up in Nginx?',
+  'guide.htpasswd-generator.a.3': 'In the server or location block add auth_basic "Restricted area"; and auth_basic_user_file /path/.htpasswd; then reload Nginx. bcrypt works if the system crypt library supports it (usually yes on recent distributions); otherwise use APR1-MD5.',
+  'guide.htpasswd-generator.q.4': 'Can I add a user to an existing file?',
+  'guide.htpasswd-generator.a.4': 'Yes: generate the new line and paste it at the end of the file. If the username already exists, replace the old line, because the server only reads the first one.',
+  'guide.htpasswd-generator.q.5': 'How do I check whether a password is correct?',
+  'guide.htpasswd-generator.a.5': 'In the «Check a line» section paste the user:hash line and the password to test. bcrypt, APR1-MD5 and {SHA} are supported.',
+  'guide.htpasswd-generator.q.6': 'Are the passwords sent to a server?',
+  'guide.htpasswd-generator.a.6': 'No: the hashes are computed in your browser and nothing is stored or sent.',
 };
 
 export const HT_DICTIONARIES: ToolDictionaries = { it, en };

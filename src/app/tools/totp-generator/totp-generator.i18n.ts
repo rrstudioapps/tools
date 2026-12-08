@@ -56,6 +56,19 @@ const it = {
   'totp.info.priv.title': 'Privacy',
   'totp.info.priv.desc':
     'Segreto e codici sono calcolati nel tuo browser con WebCrypto e non vengono inviati né salvati. Chiudendo la pagina sparisce tutto.',
+  'guide.totp-generator.step.1': 'Incolla il segreto Base32 o l\'URI otpauth://, oppure genera un segreto casuale.',
+  'guide.totp-generator.step.2': 'Cambia algoritmo, cifre e periodo solo se il servizio lo richiede: quasi sempre SHA-1, 6 cifre e 30 secondi.',
+  'guide.totp-generator.step.3': 'Leggi il codice corrente, verificane uno ricevuto o scarica il QR da inquadrare con l\'app di autenticazione.',
+  'guide.totp-generator.q.1': 'Che cos\'è un codice TOTP?',
+  'guide.totp-generator.a.1': 'Un codice a 6 cifre che cambia ogni 30 secondi, usato come secondo fattore dopo la password. Lo calcolano app come Google Authenticator, Microsoft Authenticator o Aegis a partire da un segreto condiviso con il sito e dall\'ora corrente (RFC 6238).',
+  'guide.totp-generator.q.2': 'Perché il codice non corrisponde a quello dell\'app?',
+  'guide.totp-generator.a.2': 'Di solito l\'orologio di uno dei due dispositivi non è sincronizzato, oppure il servizio usa impostazioni diverse (algoritmo, cifre o periodo). Con «Verifica un codice» e una tolleranza di qualche periodo vedi se il codice è di poco avanti o indietro.',
+  'guide.totp-generator.q.3': 'Dove trovo il segreto?',
+  'guide.totp-generator.a.3': 'Quando attivi l\'autenticazione a due fattori, il sito mostra un QR e di solito anche una chiave da inserire a mano: quella è il segreto Base32. Il QR contiene un URI otpauth:// con lo stesso segreto.',
+  'guide.totp-generator.q.4': 'È sicuro usarlo per i miei account?',
+  'guide.totp-generator.a.4': 'È pensato per provare integrazioni e controllare segreti. Il segreto resta nel tuo browser, ma per gli account veri è più sicura un\'app di autenticazione dedicata.',
+  'guide.totp-generator.q.5': 'Posso creare il QR per un\'app di autenticazione?',
+  'guide.totp-generator.a.5': 'Sì: compila etichetta ed emittente e scarica il QR in SVG. Contiene il segreto, quindi non condividerlo.',
 };
 
 const en: typeof it = {
@@ -112,6 +125,19 @@ const en: typeof it = {
   'totp.info.priv.title': 'Privacy',
   'totp.info.priv.desc':
     'Secret and codes are computed in your browser with WebCrypto and are neither sent nor stored. Closing the page clears everything.',
+  'guide.totp-generator.step.1': 'Paste the Base32 secret or the otpauth:// URI, or generate a random secret.',
+  'guide.totp-generator.step.2': 'Change algorithm, digits and period only if the service requires it: almost always SHA-1, 6 digits and 30 seconds.',
+  'guide.totp-generator.step.3': 'Read the current code, verify one you received or download the QR code to scan with your authenticator app.',
+  'guide.totp-generator.q.1': 'What is a TOTP code?',
+  'guide.totp-generator.a.1': 'A 6-digit code that changes every 30 seconds, used as a second factor after the password. Apps such as Google Authenticator, Microsoft Authenticator or Aegis compute it from a secret shared with the site and the current time (RFC 6238).',
+  'guide.totp-generator.q.2': 'Why does the code not match the one in my app?',
+  'guide.totp-generator.a.2': 'Usually the clock on one of the two devices is out of sync, or the service uses different settings (algorithm, digits or period). With «Verify a code» and a tolerance of a few periods you can see whether the code is slightly ahead or behind.',
+  'guide.totp-generator.q.3': 'Where do I find the secret?',
+  'guide.totp-generator.a.3': 'When you turn on two-factor authentication, the site shows a QR code and usually also a key to enter manually: that is the Base32 secret. The QR code contains an otpauth:// URI with the same secret.',
+  'guide.totp-generator.q.4': 'Is it safe to use for my accounts?',
+  'guide.totp-generator.a.4': 'It is meant for testing integrations and checking secrets. The secret stays in your browser, but for real accounts a dedicated authenticator app is safer.',
+  'guide.totp-generator.q.5': 'Can I create the QR code for an authenticator app?',
+  'guide.totp-generator.a.5': 'Yes: fill in label and issuer and download the QR code as SVG. It contains the secret, so do not share it.',
 };
 
 export const TOTP_DICTIONARIES: ToolDictionaries = { it, en };

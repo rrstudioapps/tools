@@ -47,6 +47,21 @@ const it = {
   'dc.age.turning': 'Compie {n} {n|anno|anni}',
   'dc.age.leap': 'Chi è nato il 29 febbraio festeggia il 28 negli anni non bisestili.',
   'dc.copy': 'Copia il risultato',
+  'guide.date-calculator.step.1': 'Scegli che cosa calcolare: la differenza tra due date, una data più o meno un periodo, oppure età e compleanno.',
+  'guide.date-calculator.step.2': 'Inserisci le date (il pulsante «Oggi» mette quella di oggi) e, per le somme, anni, mesi, settimane e giorni.',
+  'guide.date-calculator.step.3': 'Leggi il risultato e copialo con un clic.',
+  'guide.date-calculator.q.1': 'Come si calcolano i giorni tra due date?',
+  'guide.date-calculator.a.1': 'Con «Differenza tra date» ottieni anni, mesi e giorni, il totale dei giorni, le settimane e i mesi interi. Il giorno finale non è contato (dal 1° al 3 del mese sono 2 giorni): attiva «Conta anche il giorno finale» se ti serve includerlo.',
+  'guide.date-calculator.q.2': 'Che data è tra 90 giorni?',
+  'guide.date-calculator.a.2': 'Scegli «Aggiungi o togli», metti la data di partenza e 90 nei giorni. Puoi combinare anni, mesi, settimane e giorni e anche tornare indietro nel tempo con «Togli».',
+  'guide.date-calculator.q.3': 'Che cosa succede aggiungendo un mese al 31 gennaio?',
+  'guide.date-calculator.a.3': 'Il risultato è l\'ultimo giorno di febbraio (28, o 29 negli anni bisestili). Prima si applicano anni e mesi, poi settimane e giorni.',
+  'guide.date-calculator.q.4': 'Come calcolo l\'età esatta?',
+  'guide.date-calculator.a.4': 'Con «Età e compleanno» inserisci la data di nascita: vedi l\'età, i giorni vissuti, la data del prossimo compleanno e quanti giorni mancano. Puoi calcolarla anche a una data diversa da oggi.',
+  'guide.date-calculator.q.5': 'Gli anni bisestili sono considerati?',
+  'guide.date-calculator.a.5': 'Sì, in tutti i calcoli. Chi è nato il 29 febbraio festeggia il 28 negli anni non bisestili.',
+  'guide.date-calculator.q.6': 'Posso escludere weekend e festività?',
+  'guide.date-calculator.a.6': 'Qui si contano i giorni di calendario. Per i soli giorni lavorativi, con sabato, domenica e festività italiane esclusi, usa lo strumento «Calcolo giorni lavorativi».',
 };
 
 const en: typeof it = {
@@ -94,6 +109,21 @@ const en: typeof it = {
   'dc.age.turning': 'Turning {n}',
   'dc.age.leap': 'People born on 29 February celebrate on the 28th in non-leap years.',
   'dc.copy': 'Copy the result',
+  'guide.date-calculator.step.1': 'Choose what to calculate: the difference between two dates, a date plus or minus a period, or age and birthday.',
+  'guide.date-calculator.step.2': 'Enter the dates (the «Today» button fills in today) and, for additions, the years, months, weeks and days.',
+  'guide.date-calculator.step.3': 'Read the result and copy it with one click.',
+  'guide.date-calculator.q.1': 'How do I count the days between two dates?',
+  'guide.date-calculator.a.1': '«Difference between dates» gives you years, months and days, the total number of days, weeks and whole months. The end day is not counted (from the 1st to the 3rd is 2 days): turn on «Count the end day as well» if you need to include it.',
+  'guide.date-calculator.q.2': 'What date is 90 days from now?',
+  'guide.date-calculator.a.2': 'Choose «Add or subtract», enter the start date and 90 in days. You can combine years, months, weeks and days, and go back in time with «Subtract».',
+  'guide.date-calculator.q.3': 'What happens when you add one month to 31 January?',
+  'guide.date-calculator.a.3': 'The result is the last day of February (28, or 29 in leap years). Years and months are applied first, then weeks and days.',
+  'guide.date-calculator.q.4': 'How do I calculate an exact age?',
+  'guide.date-calculator.a.4': 'In «Age and birthday» enter the date of birth: you see the age, the days lived, the next birthday and how many days are left. You can also calculate it at a date other than today.',
+  'guide.date-calculator.q.5': 'Are leap years taken into account?',
+  'guide.date-calculator.a.5': 'Yes, in every calculation. People born on 29 February celebrate on the 28th in non-leap years.',
+  'guide.date-calculator.q.6': 'Can I exclude weekends and holidays?',
+  'guide.date-calculator.a.6': 'This tool counts calendar days. For working days only, with Saturdays, Sundays and Italian holidays excluded, use the «Working days calculator (Italy)».',
 };
 
 export const DC_DICTIONARIES: ToolDictionaries = { it, en };

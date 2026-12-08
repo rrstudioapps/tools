@@ -57,6 +57,19 @@ const it = {
   'curl.info.priv.title': 'Dove vanno i dati',
   'curl.info.priv.desc': 'Il comando resta nel tuo browser. Se copi il link di condivisione, il comando finisce nell\'indirizzo (nella parte dopo il #, che non viene inviata al server).',
   'curl.shareWarn': 'Attenzione: il link contiene l\'intero comando, che può includere token, password e cookie. Condividilo solo con chi può vederli.',
+  'guide.curl-converter.step.1': 'Copia la richiesta: negli strumenti per sviluppatori di Chrome o Firefox, scheda Rete, tasto destro sulla richiesta e «Copia come cURL».',
+  'guide.curl-converter.step.2': 'Incolla il comando e scegli il linguaggio: JavaScript (fetch o axios), Node.js, Python, PHP o Go.',
+  'guide.curl-converter.step.3': 'Copia il codice generato e controlla gli avvisi «Da controllare», se ce ne sono.',
+  'guide.curl-converter.q.1': 'Come converto un comando curl in fetch?',
+  'guide.curl-converter.a.1': 'Incolla il comando e scegli «JavaScript (fetch)»: metodo, intestazioni, corpo e autenticazione Basic diventano le opzioni di fetch(). Le intestazioni che il browser non lascia impostare, come Cookie, sono segnalate negli avvisi.',
+  'guide.curl-converter.q.2': 'Come converto curl in Python?',
+  'guide.curl-converter.a.2': 'Scegli «Python (requests)»: ottieni uno script con la libreria requests, con intestazioni, dati, cookie e autenticazione già impostati.',
+  'guide.curl-converter.q.3': 'Quali opzioni di curl vengono lette?',
+  'guide.curl-converter.a.3': '-X, -H, -d e le sue varianti (--data-raw, --data-binary, --data-urlencode), --json, -F, -u, -b, -A, -e, -L, -k, -G e --compressed. Le opzioni senza un equivalente nel codice sono ignorate e segnalate.',
+  'guide.curl-converter.q.4': 'Il comando viene eseguito?',
+  'guide.curl-converter.a.4': 'No: il comando viene solo analizzato nel tuo browser e non parte nessuna richiesta verso l\'indirizzo.',
+  'guide.curl-converter.q.5': 'Posso condividere il risultato?',
+  'guide.curl-converter.a.5': 'Sì, con il link di condivisione: il comando finisce nella parte dell\'indirizzo dopo il #, che non arriva al server. Attenzione però a token, password e cookie contenuti nel comando.',
 };
 
 const en: typeof it = {
@@ -114,6 +127,19 @@ const en: typeof it = {
   'curl.info.priv.title': 'Where the data goes',
   'curl.info.priv.desc': 'The command stays in your browser. If you copy the share link, the command ends up in the address (after the #, which is not sent to the server).',
   'curl.shareWarn': 'Careful: the link contains the whole command, which may include tokens, passwords and cookies. Share it only with people who may see them.',
+  'guide.curl-converter.step.1': 'Copy the request: in the Chrome or Firefox developer tools, Network tab, right-click the request and choose «Copy as cURL».',
+  'guide.curl-converter.step.2': 'Paste the command and choose the language: JavaScript (fetch or axios), Node.js, Python, PHP or Go.',
+  'guide.curl-converter.step.3': 'Copy the generated code and review the «Things to check» warnings, if there are any.',
+  'guide.curl-converter.q.1': 'How do I convert a curl command to fetch?',
+  'guide.curl-converter.a.1': 'Paste the command and choose «JavaScript (fetch)»: method, headers, body and Basic authentication become fetch() options. Headers the browser does not let you set, such as Cookie, are flagged in the warnings.',
+  'guide.curl-converter.q.2': 'How do I convert curl to Python?',
+  'guide.curl-converter.a.2': 'Choose «Python (requests)»: you get a script using the requests library, with headers, data, cookies and authentication already set.',
+  'guide.curl-converter.q.3': 'Which curl options are supported?',
+  'guide.curl-converter.a.3': '-X, -H, -d and its variants (--data-raw, --data-binary, --data-urlencode), --json, -F, -u, -b, -A, -e, -L, -k, -G and --compressed. Options with no equivalent in code are ignored and flagged.',
+  'guide.curl-converter.q.4': 'Is the command executed?',
+  'guide.curl-converter.a.4': 'No: the command is only parsed in your browser and no request is sent to the address.',
+  'guide.curl-converter.q.5': 'Can I share the result?',
+  'guide.curl-converter.a.5': 'Yes, with the share link: the command goes in the part of the address after the #, which never reaches the server. Watch out for tokens, passwords and cookies in the command, though.',
 };
 
 export const CURL_DICTIONARIES: ToolDictionaries = { it, en };

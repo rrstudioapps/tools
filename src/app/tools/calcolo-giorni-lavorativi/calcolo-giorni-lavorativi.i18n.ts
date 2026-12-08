@@ -54,6 +54,19 @@ const it = {
   'wd.easter': 'Pasqua {year}',
   'wd.source':
     'Fonte delle festività: Legge 260/1949 e successive modifiche, compresa la Legge 151/2025 per il 4 ottobre dal 2026 (Pasqua con l’algoritmo di Gauss nella forma di Meeus). Gli elenchi dei patroni sono indicativi.',
+  'guide.calcolo-giorni-lavorativi.step.1': 'Scegli «Tra due date» per contare i giorni lavorativi di un periodo, oppure «Scadenza» per aggiungere o togliere giorni lavorativi a una data.',
+  'guide.calcolo-giorni-lavorativi.step.2': 'Indica i giorni da non contare: sabato, domenica, festività nazionali, il santo patrono di un capoluogo e un\'altra data a scelta.',
+  'guide.calcolo-giorni-lavorativi.step.3': 'Leggi il risultato con l\'elenco delle festività del periodo e copialo.',
+  'guide.calcolo-giorni-lavorativi.q.1': 'Quali festività nazionali sono escluse?',
+  'guide.calcolo-giorni-lavorativi.a.1': 'Capodanno, Epifania, Pasqua e Lunedì dell\'Angelo, 25 aprile, 1° maggio, 2 giugno, Ferragosto, Ognissanti, Immacolata, Natale e Santo Stefano; dal 2026 anche il 4 ottobre, San Francesco d\'Assisi (Legge 151/2025).',
+  'guide.calcolo-giorni-lavorativi.q.2': 'Il sabato è considerato lavorativo?',
+  'guide.calcolo-giorni-lavorativi.a.2': 'Di default no: sabato e domenica sono esclusi. Se lavori il sabato togli la spunta «Escludi il sabato» e il conteggio lo includerà.',
+  'guide.calcolo-giorni-lavorativi.q.3': 'Come calcolo una scadenza in giorni lavorativi?',
+  'guide.calcolo-giorni-lavorativi.a.3': 'Scegli «Scadenza», metti la data di partenza e il numero di giorni, poi «Aggiungi» o «Togli». Se la data di partenza non è lavorativa, il conteggio parte dal giorno lavorativo successivo (o precedente).',
+  'guide.calcolo-giorni-lavorativi.q.4': 'Quanti giorni lavorativi ci sono in un anno?',
+  'guide.calcolo-giorni-lavorativi.a.4': 'Scegli «Tra due date», metti dal 1° gennaio al 31 dicembre con «Includi la data finale» attivo: ottieni i giorni lavorativi e l\'elenco delle festività che cadono in giorni feriali.',
+  'guide.calcolo-giorni-lavorativi.q.5': 'Il santo patrono è incluso?',
+  'guide.calcolo-giorni-lavorativi.a.5': 'Puoi scegliere quello di un capoluogo di regione. Vale di solito solo nel comune, e le date dell\'elenco sono indicative: verificale con il comune.',
 } as const;
 
 const en: Record<keyof typeof it, string> = {
@@ -104,6 +117,19 @@ const en: Record<keyof typeof it, string> = {
   'wd.summary.sub.sign': 'minus',
   'wd.easter': 'Easter {year}',
   'wd.source': 'Holiday source: Law 260/1949 and later amendments, including Law 151/2025 for 4 October from 2026 (Easter by Gauss’s algorithm in the Meeus form). Patron saint lists are indicative.',
+  'guide.calcolo-giorni-lavorativi.step.1': 'Choose «Between two dates» to count the working days in a period, or «Deadline» to add or subtract working days from a date.',
+  'guide.calcolo-giorni-lavorativi.step.2': 'Choose the days not to count: Saturday, Sunday, national holidays, the patron saint of a regional capital and one more date of your choice.',
+  'guide.calcolo-giorni-lavorativi.step.3': 'Read the result with the list of holidays in the period and copy it.',
+  'guide.calcolo-giorni-lavorativi.q.1': 'Which national holidays are excluded?',
+  'guide.calcolo-giorni-lavorativi.a.1': 'New Year\'s Day, Epiphany, Easter and Easter Monday, 25 April, 1 May, 2 June, Ferragosto (15 August), All Saints, Immaculate Conception, Christmas and St Stephen\'s Day; from 2026 also 4 October, St Francis of Assisi (Law 151/2025).',
+  'guide.calcolo-giorni-lavorativi.q.2': 'Is Saturday a working day?',
+  'guide.calcolo-giorni-lavorativi.a.2': 'Not by default: Saturday and Sunday are excluded. If you work on Saturdays, untick «Exclude Saturday» and the count will include it.',
+  'guide.calcolo-giorni-lavorativi.q.3': 'How do I calculate a deadline in working days?',
+  'guide.calcolo-giorni-lavorativi.a.3': 'Choose «Deadline», enter the start date and the number of days, then «Add» or «Subtract». If the start date is not a working day, counting starts from the next (or previous) working day.',
+  'guide.calcolo-giorni-lavorativi.q.4': 'How many working days are there in a year?',
+  'guide.calcolo-giorni-lavorativi.a.4': 'Choose «Between two dates», from 1 January to 31 December with «Include the end date» on: you get the working days and the list of holidays falling on weekdays.',
+  'guide.calcolo-giorni-lavorativi.q.5': 'Is the patron saint included?',
+  'guide.calcolo-giorni-lavorativi.a.5': 'You can choose the one of a regional capital. It usually applies only in that municipality, and the dates in the list are indicative: check them with the municipality.',
 };
 
 export const WD_DICTIONARIES: ToolDictionaries = { it, en };

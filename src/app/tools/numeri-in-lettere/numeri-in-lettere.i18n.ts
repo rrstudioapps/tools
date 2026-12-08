@@ -27,6 +27,21 @@ const it = {
   'nl.rules.2': '«Cento» perde la «o» davanti a «otto» e «ottanta»: centotto, centottanta.',
   'nl.rules.3': 'L\'accento su «tré» solo in fondo al numero: ventitré, ma ventitremila.',
   'nl.rules.4': 'Mille diventa «mila» (duemila) e milione e miliardo sono parole separate: un milione, due miliardi.',
+  'guide.numeri-in-lettere.step.1': 'Scrivi il numero con la virgola per i decimali, per esempio 1.234,56; vanno bene anche i numeri negativi.',
+  'guide.numeri-in-lettere.step.2': 'Scegli «Testo normale» o «Assegno / importo»; se ti serve aggiungi «euro» davanti e scegli maiuscole o minuscole.',
+  'guide.numeri-in-lettere.step.3': 'Copia il numero in lettere e incollalo nel documento, nel contratto o sull\'assegno.',
+  'guide.numeri-in-lettere.q.1': 'Come si scrive un importo in lettere su un assegno?',
+  'guide.numeri-in-lettere.a.1': 'Gli euro si scrivono in lettere e i centesimi in cifre dopo una barra: 1.234,56 diventa «milleduecentotrentaquattro/56». È la modalità «Assegno / importo»; oltre i due decimali l\'importo è arrotondato al centesimo.',
+  'guide.numeri-in-lettere.q.2': 'Ventitré si scrive con l\'accento?',
+  'guide.numeri-in-lettere.a.2': 'Sì, quando «tré» è in fondo al numero: ventitré, centotré, milletré. Dentro un numero più lungo l\'accento cade: ventitremila.',
+  'guide.numeri-in-lettere.q.3': 'Si scrive ventuno o ventiuno?',
+  'guide.numeri-in-lettere.a.3': 'Ventuno: le decine perdono la vocale finale davanti a «uno» e «otto» (ventuno, trentotto, novantuno). Allo stesso modo «cento» perde la «o» davanti a «otto» e «ottanta»: centotto, centottanta.',
+  'guide.numeri-in-lettere.q.4': 'Milione e miliardo si scrivono attaccati al resto?',
+  'guide.numeri-in-lettere.a.4': 'Di regola no: un milione, due miliardi. «Mille» invece si attacca e al plurale diventa «mila»: duemila, tremilacinquecento. Se un modulo chiede la forma attaccata (unmilione) c\'è un\'opzione apposta.',
+  'guide.numeri-in-lettere.q.5': 'Fino a che numero arriva?',
+  'guide.numeri-in-lettere.a.5': 'Fino a 999.999.999.999 (novecentonovantanove miliardi…), con decimali e, in modalità testo normale, anche numeri negativi.',
+  'guide.numeri-in-lettere.q.6': 'Il numero viene inviato a un server?',
+  'guide.numeri-in-lettere.a.6': 'No: la conversione avviene nel tuo browser e non viene salvato nulla.',
 };
 
 const en: typeof it = {
@@ -54,6 +69,21 @@ const en: typeof it = {
   'nl.rules.2': '“Cento” drops the “o” before “otto” and “ottanta”: centotto, centottanta.',
   'nl.rules.3': 'The accent on “tré” only at the end of the number: ventitré, but ventitremila.',
   'nl.rules.4': 'Mille becomes “mila” (duemila), while milione and miliardo are separate words: un milione, due miliardi.',
+  'guide.numeri-in-lettere.step.1': 'Type the number using a comma for decimals, for example 1.234,56; negative numbers work too.',
+  'guide.numeri-in-lettere.step.2': 'Choose «Plain text» or «Cheque / amount»; if you need it, add «euro» in front and choose the letter case.',
+  'guide.numeri-in-lettere.step.3': 'Copy the number in Italian words and paste it into your document, contract or cheque.',
+  'guide.numeri-in-lettere.q.1': 'How do you write an amount in words on an Italian cheque?',
+  'guide.numeri-in-lettere.a.1': 'The euros are written in words and the cents in digits after a slash: 1.234,56 becomes «milleduecentotrentaquattro/56». This is the «Cheque / amount» mode; beyond two decimals the amount is rounded to the cent.',
+  'guide.numeri-in-lettere.q.2': 'Does «ventitré» take an accent?',
+  'guide.numeri-in-lettere.a.2': 'Yes, when «tré» is at the end of the number: ventitré, centotré, milletré. Inside a longer number the accent is dropped: ventitremila.',
+  'guide.numeri-in-lettere.q.3': 'Is it «ventuno» or «ventiuno»?',
+  'guide.numeri-in-lettere.a.3': 'Ventuno: the tens drop their final vowel before «uno» and «otto» (ventuno, trentotto, novantuno). Likewise «cento» drops the «o» before «otto» and «ottanta»: centotto, centottanta.',
+  'guide.numeri-in-lettere.q.4': 'Are «milione» and «miliardo» joined to the rest?',
+  'guide.numeri-in-lettere.a.4': 'As a rule no: un milione, due miliardi. «Mille» is joined instead and becomes «mila» in the plural: duemila, tremilacinquecento. If a form requires the joined spelling (unmilione) there is an option for it.',
+  'guide.numeri-in-lettere.q.5': 'How large a number can it handle?',
+  'guide.numeri-in-lettere.a.5': 'Up to 999,999,999,999 (novecentonovantanove miliardi…), with decimals and, in plain text mode, negative numbers.',
+  'guide.numeri-in-lettere.q.6': 'Is the number sent to a server?',
+  'guide.numeri-in-lettere.a.6': 'No: the conversion happens in your browser and nothing is stored.',
 };
 
 export const NL_DICTIONARIES: ToolDictionaries = { it, en };
