@@ -1,0 +1,132 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.bne.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('bne.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="base-n-encoder" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('bne.mode')" [options]="modes()" [value]="mode()" (valueChange)="setMode($event)" />
+  </div>
+
+  <div class="bne-layout">
+    <div class="controls">
+      <div class="field">
+        <label for="bne-variant">{{ i18n.t('bne.variant') }}</label>
+        <select id="bne-variant" data-testid="bne-variant" aria-describedby="bne-variant-hint" (change)="variant.set($any($event.target).value)">
+          @for (v of variants; track v) {
+            <option [value]="v" [selected]="v === variant()">{{ i18n.t('bne.v.' + v) }}</option>
+          }
+        </select>
+        <p id="bne-variant-hint" class="hint">{{ i18n.t('bne.h.' + variant()) }}</p>
+      </div>
+
+      @if (mode() === 'encode') {
+        <app-segmented [label]="i18n.t('bne.in.kind')" [options]="inKinds()" [value]="inKind()" (valueChange)="inKind.set($event)" />
+      }
+
+      <app-file-drop [hint]="i18n.t('bne.file.hint')" (fileSelected)="onFile($event)">
+        @if (file()) {
+          <p class="hint file-note" data-testid="bne-file">
+            {{ i18n.t('bne.file.loaded', { name: fileName(), bytes: file()!.length }) }}
+            <button type="button" class="btn small" (click)="removeFile()">{{ i18n.t('bne.file.remove') }}</button>
+          </p>
+        } @else {
+          <div class="field">
+            <label for="bne-input">{{ i18n.t(mode() === 'encode' ? 'bne.in.label.encode' : 'bne.in.label.decode') }}</label>
+            <textarea
+              id="bne-input"
+              rows="8"
+              spellcheck="false"
+              autocomplete="off"
+              [placeholder]="i18n.t(mode() === 'decode' ? 'bne.in.ph.decode' : inKind() === 'hex' ? 'bne.in.ph.hex' : 'bne.in.ph.text')"
+              [value]="text()"
+              [attr.aria-invalid]="error() ? 'true' : null"
+              [attr.aria-describedby]="error() ? 'bne-error' : null"
+              data-testid="bne-input"
+              (input)="text.set($any($event.target).value)"
+            ></textarea>
+          </div>
+        }
+      </app-file-drop>
+      @if (fileError()) {
+        <p class="tool-error" role="alert" data-testid="bne-file-error">{{ fileError() }}</p>
+      }
+
+      @if (hasPadOption()) {
+        <label class="check">
+          <input type="checkbox" [checked]="pad()" data-testid="bne-pad" (change)="pad.set($any($event.target).checked)" />
+          {{ i18n.t('bne.opt.pad') }}
+        </label>
+      }
+      @if (hasWrapOption()) {
+        <label class="check">
+          <input type="checkbox" [checked]="wrap()" data-testid="bne-wrap" (change)="wrap.set($any($event.target).checked)" />
+          {{ i18n.t('bne.opt.wrap') }}
+        </label>
+      }
+      @if (mode() === 'encode') {
+        <div class="field">
+          <label for="bne-line">{{ i18n.t('bne.opt.line') }}</label>
+          <select id="bne-line" data-testid="bne-line" (change)="lineWidth.set(+$any($event.target).value)">
+            @for (n of lineOptions; track n) {
+              <option [value]="n" [selected]="n === lineWidth()">{{ n === 0 ? i18n.t('bne.opt.line.none') : i18n.t('bne.opt.line.n', { n: n }) }}</option>
+            }
+          </select>
+        </div>
+      } @else {
+        <app-segmented [label]="i18n.t('bne.out.kind')" [options]="outKinds()" [value]="outKind()" (valueChange)="outKind.set($event)" />
+      }
+
+      <div class="actions">
+        <button type="button" class="btn" data-shortcut="clear" data-testid="bne-clear" (click)="clear()">{{ i18n.t('common.clear') }}</button>
+      </div>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('bne.out.label')">
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('bne.out.label') }}</h2>
+        @if (output()) {
+          <div class="actions">
+            <app-copy-button shortcut="copy" [text]="output()!.text" />
+            <button type="button" class="btn small" data-shortcut="download" data-testid="bne-download" (click)="download()">{{ i18n.t('bne.download') }}</button>
+          </div>
+        }
+      </div>
+      <div aria-live="polite">
+        @if (error()) {
+          <p id="bne-error" class="tool-error" data-testid="bne-error">{{ errorMessage() }}</p>
+        } @else if (!output()) {
+          <p class="empty">{{ i18n.t('bne.out.empty') }}</p>
+        } @else {
+          <textarea
+            id="bne-output"
+            class="out"
+            rows="8"
+            readonly
+            spellcheck="false"
+            [attr.aria-label]="i18n.t('bne.out.label')"
+            [value]="preview()"
+            data-testid="bne-output"
+          ></textarea>
+          <p class="hint" data-testid="bne-stats">{{ stats() }}</p>
+          @if (output()!.notUtf8) {
+            <p class="hint" data-testid="bne-notutf8">{{ i18n.t('bne.out.notutf8') }}</p>
+          }
+          @if (truncated()) {
+            <p class="hint">{{ i18n.t('bne.out.truncated', { n: previewMax }) }}</p>
+          }
+        }
+      </div>
+    </section>
+  </div>
+
+  <p class="hint crosslink">
+    {{ i18n.t('bne.crosslink') }} <a [routerLink]="i18n.link('base64')">{{ i18n.t('bne.crosslink.link') }}</a>.
+    {{ i18n.t('bne.crosslink.nbc') }} <a [routerLink]="i18n.link('number-base-converter')">{{ i18n.t('bne.crosslink.nbc.link') }}</a>.
+  </p>
+</div>

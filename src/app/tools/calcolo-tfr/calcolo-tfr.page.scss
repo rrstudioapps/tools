@@ -1,0 +1,133 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.tfr-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .tfr-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  input {
+    width: 100%;
+    min-width: 0;
+  }
+  input[aria-invalid='true'] {
+    border-style: dashed;
+    border-color: var(--ink);
+  }
+}
+.hint,
+.empty,
+.label,
+.tool-error {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.hint,
+.empty,
+.label {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+h2.eyebrow {
+  margin: 0;
+}
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.big {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 2.25rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.kv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  dt {
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+  dd {
+    margin: 0;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+}
+.scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.years {
+  width: 100%;
+  border-collapse: collapse;
+  caption {
+    text-align: left;
+    padding-bottom: var(--space-1);
+  }
+  th,
+  td {
+    padding: var(--space-1) var(--space-1);
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-sm);
+  }
+  thead th {
+    text-align: right;
+    font-weight: 600;
+  }
+  thead th:first-child,
+  tbody th {
+    text-align: left;
+    font-weight: 400;
+  }
+  td {
+    text-align: right;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+}

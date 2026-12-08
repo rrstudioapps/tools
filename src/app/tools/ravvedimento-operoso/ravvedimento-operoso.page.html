@@ -1,0 +1,247 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.rav.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('rav.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="ravvedimento-operoso" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <p class="disclaimer" role="note">{{ i18n.t('rav.disclaimer') }}</p>
+
+  <div class="rav-layout">
+    <div class="controls">
+      <div class="field">
+        <label for="rav-amount">{{ i18n.t('rav.amount') }}</label>
+        <input
+          id="rav-amount"
+          data-testid="rav-amount"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          [placeholder]="i18n.t('rav.amount.ph')"
+          [value]="amountText()"
+          [attr.aria-invalid]="amountError()"
+          [attr.aria-describedby]="amountError() ? 'rav-amount-err' : null"
+          (input)="amountText.set($any($event.target).value)"
+        />
+        @if (amountError()) {
+          <p id="rav-amount-err" class="tool-error" data-testid="rav-amount-error">{{ i18n.t('rav.amount.err') }}</p>
+        }
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="rav-due">{{ i18n.t('rav.due') }}</label>
+          <input
+            id="rav-due"
+            data-testid="rav-due"
+            type="date"
+            min="2000-01-01"
+            max="2100-12-31"
+            [value]="dueText()"
+            [attr.aria-invalid]="dueError()"
+            [attr.aria-describedby]="dueError() ? 'rav-due-err' : null"
+            (input)="dueText.set($any($event.target).value)"
+          />
+          @if (dueError()) {
+            <p id="rav-due-err" class="tool-error">{{ i18n.t('rav.date.err') }}</p>
+          }
+        </div>
+        <div class="field">
+          <label for="rav-pay">{{ i18n.t('rav.pay') }}</label>
+          <input
+            id="rav-pay"
+            data-testid="rav-pay"
+            type="date"
+            min="2000-01-01"
+            max="2100-12-31"
+            [value]="payText()"
+            [attr.aria-invalid]="payError()"
+            [attr.aria-describedby]="payError() ? 'rav-pay-err' : null"
+            (input)="payText.set($any($event.target).value)"
+          />
+          @if (payError()) {
+            <p id="rav-pay-err" class="tool-error">{{ i18n.t('rav.date.err') }}</p>
+          }
+        </div>
+      </div>
+      @if (notLate()) {
+        <p class="tool-error" role="alert" data-testid="rav-notlate">{{ i18n.t('rav.notLate') }}</p>
+      }
+      @if (amountOutOfRange()) {
+        <p class="tool-error" role="alert">{{ i18n.t('rav.amount.err') }}</p>
+      }
+
+      <div class="field">
+        <label for="rav-tier">{{ i18n.t('rav.tier') }}</label>
+        <select id="rav-tier" data-testid="rav-tier" [value]="choice()" (change)="choice.set($any($event.target).value)">
+          @for (o of tierOptions(); track o.value) {
+            <option [value]="o.value" [selected]="o.value === choice()">{{ o.label }}</option>
+          }
+        </select>
+        <p class="hint">{{ i18n.t('rav.tier.hint') }}</p>
+      </div>
+      @if (choice() === 'custom') {
+        <div class="field">
+          <label for="rav-custom">{{ i18n.t('rav.custom') }}</label>
+          <input
+            id="rav-custom"
+            data-testid="rav-custom"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            [value]="customText()"
+            [attr.aria-invalid]="customError()"
+            [attr.aria-describedby]="customError() ? 'rav-custom-err' : null"
+            (input)="customText.set($any($event.target).value)"
+          />
+          @if (customError()) {
+            <p id="rav-custom-err" class="tool-error">{{ i18n.t('rav.custom.err') }}</p>
+          }
+        </div>
+      }
+
+      <fieldset class="options">
+        <legend class="eyebrow">{{ i18n.t('rav.interest') }}</legend>
+        <p class="hint">{{ i18n.t('rav.interest.hint') }}</p>
+        <div class="table-wrap">
+          <table class="periods">
+            <caption class="visually-hidden">
+              {{ i18n.t('rav.periods.caption') }}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('rav.col.from') }}</th>
+                <th scope="col">{{ i18n.t('rav.col.rate') }}</th>
+                <th scope="col"><span class="visually-hidden">{{ i18n.t('rav.col.remove') }}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of periods(); track p.id; let i = $index) {
+                <tr>
+                  <td>
+                    @if (i === 0) {
+                      <span class="first-start" data-testid="rav-first-start">{{ firstStart() }}</span>
+                    } @else {
+                      <input
+                        type="date"
+                        min="2000-01-01"
+                        max="2100-12-31"
+                        [attr.data-testid]="'rav-from-' + i"
+                        [attr.aria-label]="i18n.t('rav.period.fromLabel', { n: i + 1 })"
+                        [attr.aria-invalid]="fromError(p, i)"
+                        [attr.aria-describedby]="fromError(p, i) ? 'rav-p-err-' + p.id : null"
+                        [value]="p.from"
+                        (input)="setPeriod(p.id, 'from', $any($event.target).value)"
+                      />
+                    }
+                  </td>
+                  <td>
+                    <input
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      [attr.data-testid]="'rav-rate-' + i"
+                      [attr.aria-label]="i18n.t('rav.period.rateLabel', { n: i + 1 })"
+                      [attr.aria-invalid]="rateError(p)"
+                      [attr.aria-describedby]="rateError(p) ? 'rav-p-err-' + p.id : null"
+                      [value]="p.rate"
+                      (input)="setPeriod(p.id, 'rate', $any($event.target).value)"
+                    />
+                  </td>
+                  <td>
+                    @if (periods().length > 1) {
+                      <button
+                        type="button"
+                        class="btn small"
+                        [attr.data-testid]="'rav-remove-' + i"
+                        [attr.aria-label]="i18n.t('rav.period.removeLabel', { n: i + 1 })"
+                        (click)="removePeriod(p.id)"
+                      >
+                        {{ i18n.t('rav.period.remove') }}
+                      </button>
+                    }
+                  </td>
+                </tr>
+                @if (rateError(p) || fromError(p, i)) {
+                  <tr>
+                    <td colspan="3">
+                      <p [id]="'rav-p-err-' + p.id" class="tool-error">
+                        {{ rateError(p) ? i18n.t('rav.period.rate.err', { n: i + 1 }) : i18n.t('rav.period.from.err', { n: i + 1 }) }}
+                      </p>
+                    </td>
+                  </tr>
+                }
+              }
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <button type="button" class="btn small" data-testid="rav-add" [disabled]="periods().length >= maxPeriods" (click)="addPeriod()">{{ i18n.t('rav.period.add') }}</button>
+        </div>
+      </fieldset>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('rav.result')" aria-live="polite">
+      <h2 class="eyebrow">{{ i18n.t('rav.summary') }}</h2>
+      @if (result(); as r) {
+        <table class="sum" data-testid="rav-table">
+          <tbody>
+            @for (row of rows(); track $index) {
+              <tr [class.strong]="row.strong">
+                <th scope="row">{{ row.label }}</th>
+                <td [attr.data-testid]="row.strong ? 'rav-total' : null">{{ row.value }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        @if (r.interestRows; as list) {
+          <div class="table-wrap">
+            <table class="sum periods-out" data-testid="rav-periods-out">
+              <thead>
+                <tr>
+                  <th scope="col">{{ i18n.t('rav.col.from') }}</th>
+                  <th scope="col">{{ i18n.t('rav.col.to') }}</th>
+                  <th scope="col">{{ i18n.t('rav.col.days') }}</th>
+                  <th scope="col">{{ i18n.t('rav.col.rate') }}</th>
+                  <th scope="col">{{ i18n.t('rav.col.interest') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (p of list; track p.startDay) {
+                  <tr>
+                    <td>{{ formatDay(p.startDay) }}</td>
+                    <td>{{ formatDay(p.endDay) }}</td>
+                    <td>{{ p.days }}</td>
+                    <td>{{ percent(p.rateBp) }}</td>
+                    <td>{{ euro(p.cents) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="hint" data-testid="rav-missing">{{ i18n.t('rav.missing') }}</p>
+        }
+        @if (mismatchNote(); as m) {
+          <p class="hint" data-testid="rav-mismatch">{{ m }}</p>
+        }
+        <div class="notes">
+          <h3 class="eyebrow">{{ i18n.t('rav.notes') }}</h3>
+          <ul>
+            <li>{{ i18n.t('rav.note.1') }}</li>
+            <li>{{ i18n.t('rav.note.2') }}</li>
+          </ul>
+        </div>
+        <div class="actions">
+          <app-copy-button shortcut="copy" [text]="summaryText()" />
+        </div>
+      } @else {
+        <p class="empty">{{ i18n.t('rav.empty') }}</p>
+      }
+    </section>
+  </div>
+</div>

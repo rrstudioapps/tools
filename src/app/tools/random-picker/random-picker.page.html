@@ -1,0 +1,187 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.rpk.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('rpk.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="random-picker" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('rpk.mode')" [options]="modes()" [value]="mode()" (valueChange)="setMode($event)" />
+  </div>
+
+  <div class="rpk-layout">
+    <div class="controls">
+      @switch (mode()) {
+        @case ('wheel') {
+          <div class="field">
+            <label for="rpk-list">{{ i18n.t('rpk.wheel.list') }}</label>
+            <textarea
+              id="rpk-list"
+              rows="8"
+              spellcheck="false"
+              autocomplete="off"
+              [value]="list()"
+              [placeholder]="i18n.t('rpk.wheel.ph')"
+              [attr.aria-invalid]="wheelError() ? 'true' : null"
+              [attr.aria-describedby]="wheelError() ? 'rpk-list-err rpk-list-hint' : 'rpk-list-hint'"
+              data-testid="rpk-list"
+              (input)="setList($any($event.target).value)"
+            ></textarea>
+            <p id="rpk-list-hint" class="hint">{{ i18n.t('rpk.wheel.hint') }}</p>
+            @if (wheelError()) {
+              <p id="rpk-list-err" class="tool-error" data-testid="rpk-list-error">{{ wheelError() }}</p>
+            }
+          </div>
+          <label class="check">
+            <input type="checkbox" [checked]="unique()" data-testid="rpk-unique" (change)="unique.set($any($event.target).checked)" />
+            {{ i18n.t('rpk.wheel.unique') }}
+          </label>
+          <div class="actions">
+            <button type="button" class="btn primary" data-shortcut="run" data-testid="rpk-spin" [disabled]="spinning()" (click)="spin()">{{ i18n.t('rpk.wheel.spin') }}</button>
+            <button type="button" class="btn" data-shortcut="clear" data-testid="rpk-reset" [disabled]="spinning() || left() === entries().length" (click)="resetWheel()">{{ i18n.t('rpk.wheel.reset') }}</button>
+          </div>
+        }
+        @case ('dice') {
+          <div class="field">
+            <span class="lbl" id="rpk-sides-lbl">{{ i18n.t('rpk.dice.sides') }}</span>
+            <div class="chips" role="group" aria-labelledby="rpk-sides-lbl">
+              @for (n of faces; track n) {
+                <button type="button" class="btn small" [class.on]="sides() === n" [attr.aria-pressed]="sides() === n" [attr.data-testid]="'rpk-side-' + n" (click)="sides.set(n)">{{ i18n.t('rpk.dice.face', { n }) }}</button>
+              }
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="rpk-dcount">{{ i18n.t('rpk.dice.count') }}</label>
+              <input id="rpk-dcount" type="text" inputmode="numeric" autocomplete="off" [value]="dcount()" [attr.aria-invalid]="diceError() ? 'true' : null" [attr.aria-describedby]="diceError() ? 'rpk-dice-err' : null" data-testid="rpk-dcount" (input)="dcount.set($any($event.target).value)" />
+            </div>
+            <div class="field">
+              <label for="rpk-dmod">{{ i18n.t('rpk.dice.mod') }}</label>
+              <input id="rpk-dmod" type="text" inputmode="numeric" autocomplete="off" [value]="dmod()" [attr.aria-invalid]="diceError() ? 'true' : null" [attr.aria-describedby]="diceError() ? 'rpk-dice-err' : null" data-testid="rpk-dmod" (input)="dmod.set($any($event.target).value)" />
+            </div>
+          </div>
+          @if (diceError()) {
+            <p id="rpk-dice-err" class="tool-error" data-testid="rpk-dice-error">{{ diceError() }}</p>
+          }
+          <div class="actions">
+            <button type="button" class="btn primary" data-shortcut="run" data-testid="rpk-roll" (click)="roll()">{{ i18n.t('rpk.dice.roll') }}</button>
+          </div>
+        }
+        @case ('coin') {
+          <div class="actions">
+            <button type="button" class="btn primary" data-shortcut="run" data-testid="rpk-flip" (click)="flip()">{{ i18n.t('rpk.coin.flip') }}</button>
+            <button type="button" class="btn" data-shortcut="clear" data-testid="rpk-coin-reset" [disabled]="heads() + tails() === 0" (click)="resetCoin()">{{ i18n.t('rpk.coin.reset') }}</button>
+          </div>
+        }
+        @case ('tombola') {
+          <div class="actions">
+            <button type="button" class="btn primary" data-shortcut="run" data-testid="rpk-draw" [disabled]="tombola().length >= 90" (click)="drawNumber()">{{ i18n.t('rpk.tombola.draw') }}</button>
+            <button type="button" class="btn" data-shortcut="clear" data-testid="rpk-tombola-new" [disabled]="tombola().length === 0" (click)="newTombola()">{{ i18n.t('rpk.tombola.new') }}</button>
+          </div>
+        }
+      }
+      @if (error()) {
+        <p class="tool-error" data-testid="rpk-error">{{ error() }}</p>
+      }
+      <p class="hint">{{ i18n.t('rpk.note') }}</p>
+      <p class="hint">
+        <a [routerLink]="i18n.link('random-number-generator')">{{ i18n.t('rpk.see.number') }}</a>
+      </p>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('rpk.result')">
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('rpk.result') }}</h2>
+        @if (copyText()) {
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        }
+      </div>
+
+      <p class="big" role="status" aria-live="polite" data-testid="rpk-result">
+        @if (spinning()) {
+          {{ i18n.t('rpk.wheel.spinning') }}
+        } @else if (announce()) {
+          {{ announce() }}
+        } @else if (mode() === 'tombola') {
+          {{ i18n.t('rpk.tombola.waiting') }}
+        }
+      </p>
+
+      @switch (mode()) {
+        @case ('wheel') {
+          @if (entries().length === 0) {
+            <p class="empty">{{ i18n.t('rpk.wheel.empty') }}</p>
+          } @else {
+            <svg class="wheel" viewBox="0 -12 200 214" role="img" [attr.aria-label]="i18n.t('rpk.wheel.aria', { n: entries().length })" data-testid="rpk-wheel">
+              <g class="rot" [style.transform]="'rotate(' + rotation() + 'deg)'" [style.transition]="transition()">
+                @for (s of slices(); track $index) {
+                  <path [attr.d]="s.d" [attr.fill]="s.fill" [class.drawn]="s.drawn" stroke="#1b1b1b" stroke-width="0.6" />
+                  @if (s.label) {
+                    <text class="slice-label" [class.drawn]="s.drawn" [attr.transform]="s.textTransform" x="186" y="100" text-anchor="end" dominant-baseline="central">{{ s.label }}</text>
+                  }
+                }
+              </g>
+              <polygon class="pointer" points="92,-10 108,-10 100,10"><title>{{ i18n.t('rpk.wheel.pointer') }}</title></polygon>
+            </svg>
+            @if (unique()) {
+              <p class="label" data-testid="rpk-left">{{ i18n.t('rpk.wheel.left', { n: left() }) }}</p>
+            }
+          }
+        }
+        @case ('dice') {
+          @let d = diceShown();
+          @if (d) {
+            <ul class="dice" data-testid="rpk-dice-rolls" [attr.aria-label]="i18n.t('rpk.dice.rolls')">
+              @for (r of d.rolls; track $index) {
+                <li>{{ r }}</li>
+              }
+            </ul>
+            <p class="label">{{ i18n.t('rpk.dice.total') }}: <strong data-testid="rpk-total">{{ d.total }}</strong></p>
+          }
+        }
+        @case ('coin') {
+          @let c = coin();
+          @if (c !== null) {
+            <div class="coin" [class.tails]="!c" aria-hidden="true">{{ coinLabel(c) }}</div>
+          }
+          @if (heads() + tails() > 0) {
+            <p class="label" data-testid="rpk-tally">{{ i18n.t('rpk.coin.tally', { n: heads() + tails(), h: heads(), t: tails() }) }}</p>
+          }
+        }
+        @case ('tombola') {
+          <p class="label" data-testid="rpk-count">{{ i18n.t('rpk.tombola.count', { n: tombola().length }) }}</p>
+          <ol class="board" [attr.aria-label]="i18n.t('rpk.tombola.board')" data-testid="rpk-board">
+            @for (n of board; track n) {
+              <li [class.on]="tombolaSet().has(n)">
+                {{ n }}
+                @if (tombolaSet().has(n)) {
+                  <span class="visually-hidden"> ({{ i18n.t('rpk.tombola.out') }})</span>
+                }
+              </li>
+            }
+          </ol>
+          @if (lastDrawn().length > 0) {
+            <p class="label">{{ i18n.t('rpk.tombola.last') }}: {{ lastDrawn().join(', ') }}</p>
+          }
+        }
+      }
+
+      @if (mode() === 'wheel' || mode() === 'dice') {
+        <h3 class="eyebrow">{{ i18n.t('rpk.history') }}</h3>
+        @if (history().length === 0) {
+          <p class="empty">{{ i18n.t('rpk.history.empty') }}</p>
+        } @else {
+          <ol class="history" data-testid="rpk-history">
+            @for (h of history(); track $index) {
+              <li>{{ h }}</li>
+            }
+          </ol>
+        }
+      }
+    </section>
+  </div>
+</div>

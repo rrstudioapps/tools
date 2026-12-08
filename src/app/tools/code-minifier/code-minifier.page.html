@@ -1,0 +1,80 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cmin.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cmin.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <p class="tool-warn" role="note" data-testid="cmin-nojs">
+    <strong>{{ i18n.t('cmin.nojs.title') }}</strong>
+    <span>{{ i18n.t('cmin.nojs.body') }}</span>
+  </p>
+
+  <app-share-link toolId="code-minifier" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('cmin.lang')" [options]="langs()" [(value)]="lang" />
+    <app-segmented [label]="i18n.t('cmin.action')" [options]="actions()" [(value)]="action" />
+    @if (action() === 'beautify') {
+      <app-segmented [label]="i18n.t('cmin.indent')" [options]="indents()" [(value)]="indent" />
+    }
+  </div>
+
+  <div class="cmin-layout">
+    <div class="pane">
+      <div class="pane-head">
+        <label for="cmin-in">{{ i18n.t('cmin.in') }}</label>
+        <span class="actions">
+          <button type="button" class="btn small" data-testid="cmin-sample" (click)="loadSample()">{{ i18n.t('cmin.sample') }}</button>
+          <button type="button" class="btn small" data-shortcut="clear" data-testid="cmin-clear" [disabled]="!input()" (click)="clear()">
+            <app-icon name="trash" /> {{ i18n.t('common.clear') }}
+          </button>
+        </span>
+      </div>
+      <textarea
+        id="cmin-in"
+        spellcheck="false"
+        autocomplete="off"
+        autocapitalize="off"
+        [placeholder]="i18n.t(lang() === 'css' ? 'cmin.in.ph.css' : 'cmin.in.ph.html')"
+        [value]="input()"
+        data-testid="cmin-in"
+        (input)="input.set($any($event.target).value)"
+      ></textarea>
+      @if (tooBig()) {
+        <p class="tool-error" data-testid="cmin-toobig">{{ i18n.t('cmin.toobig') }}</p>
+      }
+    </div>
+
+    <div class="pane">
+      <div class="pane-head">
+        <label for="cmin-out">{{ i18n.t('cmin.out') }}</label>
+        <span class="actions">
+          <app-copy-button shortcut="copy" [text]="output()" [disabled]="!output()" />
+          <button type="button" class="btn small" data-shortcut="download" data-testid="cmin-download" [disabled]="!output()" (click)="download()">
+            <app-icon name="download" /> {{ i18n.t('cmin.download') }}
+          </button>
+        </span>
+      </div>
+      <textarea id="cmin-out" readonly spellcheck="false" [value]="output()" data-testid="cmin-out"></textarea>
+    </div>
+  </div>
+
+  <section class="stats" [attr.aria-label]="i18n.t('cmin.stats')" aria-live="polite" data-testid="cmin-stats">
+    <div>
+      <span class="eyebrow">{{ i18n.t('cmin.before') }}</span>
+      <strong data-testid="cmin-before">{{ stats().before }}</strong> {{ i18n.t('cmin.bytes') }}
+    </div>
+    <div>
+      <span class="eyebrow">{{ i18n.t('cmin.after') }}</span>
+      <strong data-testid="cmin-after">{{ stats().after }}</strong> {{ i18n.t('cmin.bytes') }}
+    </div>
+    <div>
+      <span class="eyebrow">{{ stats().saved >= 0 ? i18n.t('cmin.saved') : i18n.t('cmin.extra') }}</span>
+      <strong data-testid="cmin-saved">{{ savedAbs() }}</strong> {{ i18n.t('cmin.bytes') }}
+      (<span data-testid="cmin-percent">{{ percentText() }}</span>%)
+    </div>
+  </section>
+</div>

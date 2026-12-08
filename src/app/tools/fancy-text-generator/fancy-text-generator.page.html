@@ -1,0 +1,50 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.fnc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('fnc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <p class="tool-warn" role="note" data-testid="fnc-warn">{{ i18n.t('fnc.warn') }}</p>
+
+  <app-share-link toolId="fancy-text-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="field">
+    <label for="fnc-text">{{ i18n.t('fnc.text') }}</label>
+    <textarea
+      id="fnc-text"
+      rows="3"
+      spellcheck="false"
+      [attr.maxlength]="maxText"
+      [placeholder]="i18n.t('fnc.text.ph')"
+      [value]="text()"
+      data-testid="fnc-text"
+      aria-describedby="fnc-text-hint"
+      (input)="text.set($any($event.target).value)"
+    ></textarea>
+    <p id="fnc-text-hint" class="hint">{{ i18n.t('fnc.text.hint', { n: maxText }) }}</p>
+    <div class="actions">
+      <button type="button" class="btn small" data-shortcut="clear" data-testid="fnc-clear" (click)="clear()">{{ i18n.t('common.clear') }}</button>
+    </div>
+  </div>
+
+  <section class="styles" [attr.aria-label]="i18n.t('fnc.styles')" aria-live="polite">
+    @if (empty()) {
+      <p class="hint">{{ i18n.t('fnc.empty') }}</p>
+    } @else {
+      <ul class="list">
+        @for (r of rows(); track r.id) {
+          <li class="row" [attr.data-testid]="'fnc-row-' + r.id">
+            <div class="name">
+              <span class="eyebrow">{{ i18n.t('fnc.style.' + r.id) }}</span>
+              <span class="out" translate="no" [attr.data-testid]="'fnc-out-' + r.id">{{ r.out }}</span>
+            </div>
+            <app-copy-button [text]="r.out" [ariaLabel]="i18n.t('fnc.copy.aria', { style: i18n.t('fnc.style.' + r.id) })" />
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</div>

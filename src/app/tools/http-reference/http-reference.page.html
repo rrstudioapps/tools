@@ -1,0 +1,157 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.htr.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('htr.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="http-reference" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <section class="search" [attr.aria-label]="i18n.t('htr.search')">
+    <div class="field">
+      <label for="htr-q">{{ i18n.t('htr.search') }}</label>
+      <input
+        id="htr-q" type="search" autocomplete="off" spellcheck="false" data-testid="htr-q"
+        [placeholder]="i18n.t('htr.search.ph')" [value]="q()" aria-describedby="htr-q-hint"
+        (input)="q.set($any($event.target).value)"
+      />
+      <p id="htr-q-hint" class="hint">{{ i18n.t('htr.search.hint') }}</p>
+    </div>
+    <p class="hint" role="status" aria-live="polite" data-testid="htr-count">{{ count() }}</p>
+  </section>
+
+  @let r = results();
+
+  <section class="block" [attr.aria-label]="i18n.t('htr.status.title')">
+    <h2 class="eyebrow">{{ i18n.t('htr.status.title') }}</h2>
+    @if (r.status.length === 0) {
+      <p class="empty">{{ i18n.t('htr.none') }}</p>
+    } @else {
+      <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('htr.status.caption')">
+        <table data-testid="htr-status">
+          <caption class="visually-hidden">{{ i18n.t('htr.status.caption') }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('htr.col.code') }}</th>
+              <th scope="col">{{ i18n.t('htr.col.name') }}</th>
+              <th scope="col">{{ i18n.t('htr.col.meaning') }}</th>
+              <th scope="col">{{ i18n.t('htr.col.use') }}</th>
+              <th scope="col">{{ i18n.t('htr.col.cache') }}</th>
+              <th scope="col">{{ i18n.t('htr.col.rfc') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of r.status; track s.code) {
+              <tr [attr.data-code]="s.code">
+                <th scope="row" class="code">{{ s.code }}</th>
+                <td>{{ s.name }}</td>
+                <td class="text">{{ s.meaning[lang()] }}</td>
+                <td class="text">{{ s.use[lang()] }}</td>
+                <td>{{ i18n.t(s.cache ? 'htr.cache.yes' : 'htr.cache.no') }}</td>
+                <td class="mono nowrap">{{ s.rfc }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+    <p class="hint">{{ i18n.t('htr.note') }}</p>
+  </section>
+
+  <section class="block" [attr.aria-label]="i18n.t('htr.mime.title')">
+    <h2 class="eyebrow">{{ i18n.t('htr.mime.title') }}</h2>
+    @if (r.mime.length === 0) {
+      <p class="empty">{{ i18n.t('htr.none') }}</p>
+    } @else {
+      <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('htr.mime.caption')">
+        <table data-testid="htr-mime">
+          <caption class="visually-hidden">{{ i18n.t('htr.mime.caption') }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('htr.col.type') }}</th>
+              <th scope="col">{{ i18n.t('htr.col.ext') }}</th>
+              <th scope="col">{{ i18n.t('htr.col.desc') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (m of r.mime; track m.type) {
+              <tr>
+                <th scope="row" class="mono">{{ m.type }}</th>
+                <td class="mono">{{ m.ext.length ? '.' + m.ext.join(' .') : i18n.t('htr.none.ext') }}</td>
+                <td class="text">{{ m.desc[lang()] }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+
+  <section class="block" [attr.aria-label]="i18n.t('htr.headers.title')">
+    <h2 class="eyebrow">{{ i18n.t('htr.headers.title') }}</h2>
+    @if (r.headers.length === 0) {
+      <p class="empty">{{ i18n.t('htr.none') }}</p>
+    } @else {
+      <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('htr.headers.caption')">
+        <table data-testid="htr-headers">
+          <caption class="visually-hidden">{{ i18n.t('htr.headers.caption') }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('htr.col.header') }}</th>
+              <th scope="col">{{ i18n.t('htr.col.kind') }}</th>
+              <th scope="col">{{ i18n.t('htr.col.desc') }}</th>
+              <th scope="col">{{ i18n.t('htr.col.example') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (h of r.headers; track h.name) {
+              <tr>
+                <th scope="row" class="mono">{{ h.name }}</th>
+                <td class="nowrap">{{ i18n.t('htr.kind.' + h.kind) }}</td>
+                <td class="text">{{ h.desc[lang()] }}</td>
+                <td class="mono">{{ h.example }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+
+  <section class="block" [attr.aria-label]="i18n.t('htr.methods.title')">
+    <h2 class="eyebrow">{{ i18n.t('htr.methods.title') }}</h2>
+    @if (r.methods.length === 0) {
+      <p class="empty">{{ i18n.t('htr.none') }}</p>
+    } @else {
+      <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('htr.methods.caption')">
+        <table data-testid="htr-methods">
+          <caption class="visually-hidden">{{ i18n.t('htr.methods.caption') }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('htr.col.method') }}</th>
+              <th scope="col">{{ i18n.t('htr.col.safe') }}</th>
+              <th scope="col">{{ i18n.t('htr.col.idem') }}</th>
+              <th scope="col">{{ i18n.t('htr.col.cache') }}</th>
+              <th scope="col">{{ i18n.t('htr.col.desc') }}</th>
+              <th scope="col">{{ i18n.t('htr.col.rfc') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (m of r.methods; track m.name) {
+              <tr>
+                <th scope="row" class="code">{{ m.name }}</th>
+                <td>{{ i18n.t(m.safe ? 'htr.yes' : 'htr.no') }}</td>
+                <td>{{ i18n.t(m.idempotent ? 'htr.yes' : 'htr.no') }}</td>
+                <td>{{ i18n.t(m.cacheable === 'yes' ? 'htr.cache.yes' : m.cacheable === 'rare' ? 'htr.cache.rare' : 'htr.cache.no') }}</td>
+                <td class="text">{{ m.meaning[lang()] }}</td>
+                <td class="mono nowrap">{{ m.rfc }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</div>

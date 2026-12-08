@@ -1,0 +1,172 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.gsv.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('gsv.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="glob-semver-tester" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="tabs">
+    <app-segmented [label]="i18n.t('gsv.tab')" [options]="tabs()" [(value)]="tab" />
+    <button type="button" class="btn small" data-shortcut="clear" data-testid="gsv-clear" (click)="clear()">{{ i18n.t('gsv.clear') }}</button>
+  </div>
+
+  @if (tab() === 'glob') {
+    <div class="gsv-layout">
+      <div class="controls">
+        <div class="field">
+          <label for="gsv-pattern">{{ i18n.t('gsv.pattern') }}</label>
+          <input
+            id="gsv-pattern"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            [placeholder]="i18n.t('gsv.pattern.ph')"
+            [value]="pattern()"
+            data-testid="gsv-pattern"
+            [attr.aria-invalid]="globError() ? 'true' : null"
+            aria-describedby="gsv-pattern-hint gsv-pattern-err"
+            (input)="pattern.set($any($event.target).value)"
+          />
+          <p id="gsv-pattern-hint" class="hint">{{ i18n.t('gsv.pattern.hint') }}</p>
+          @if (globError()) {
+            <p id="gsv-pattern-err" class="tool-error" data-testid="gsv-glob-error">{{ globError() }}</p>
+          }
+        </div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" data-testid="gsv-dot" [checked]="dot()" (change)="dot.set($any($event.target).checked)" /> {{ i18n.t('gsv.dot') }}</label>
+          <label class="check"><input type="checkbox" data-testid="gsv-nocase" [checked]="nocase()" (change)="nocase.set($any($event.target).checked)" /> {{ i18n.t('gsv.nocase') }}</label>
+          <label class="check"><input type="checkbox" data-testid="gsv-gitignore" [checked]="gitignore()" (change)="gitignore.set($any($event.target).checked)" /> {{ i18n.t('gsv.gitignore') }}</label>
+        </div>
+        <p class="hint">{{ i18n.t('gsv.gitignore.hint') }}</p>
+        <div class="field">
+          <label for="gsv-paths">{{ i18n.t('gsv.paths') }}</label>
+          <textarea
+            id="gsv-paths"
+            class="io-textarea"
+            rows="10"
+            spellcheck="false"
+            autocomplete="off"
+            wrap="off"
+            [placeholder]="i18n.t('gsv.paths.ph')"
+            [value]="paths()"
+            data-testid="gsv-paths"
+            (input)="paths.set($any($event.target).value)"
+          ></textarea>
+          <p class="hint">{{ i18n.t('gsv.lines.hint', { n: maxLines }) }}</p>
+        </div>
+      </div>
+
+      <section class="result" [attr.aria-label]="i18n.t('gsv.result')" aria-live="polite">
+        <div class="result-head">
+          <h2 class="eyebrow">{{ i18n.t('gsv.result') }}</h2>
+          @if (globMatches() > 0) {
+            <app-copy-button shortcut="copy" [label]="i18n.t('gsv.copy.matches')" [text]="globCopy()" />
+          }
+        </div>
+        @if (globRows().length === 0) {
+          <p class="empty" data-testid="gsv-glob-empty">{{ globError() ? '' : i18n.t('gsv.empty.paths') }}</p>
+        } @else {
+          <p class="big" data-testid="gsv-glob-count">{{ i18n.t('gsv.glob.count', { m: globMatches(), n: globRows().length }) }}</p>
+          <ul class="rows" data-testid="gsv-glob-rows">
+            @for (r of globRows(); track $index) {
+              <li [class.yes]="r.match" [class.no]="!r.match">
+                <span class="badge">{{ r.match ? '✓ ' + i18n.t('gsv.match') : '✗ ' + i18n.t('gsv.nomatch') }}</span>
+                <code>{{ r.path }}</code>
+              </li>
+            }
+          </ul>
+          @if (globTruncated()) {
+            <p class="hint">{{ i18n.t('gsv.truncated', { n: maxLines }) }}</p>
+          }
+        }
+      </section>
+    </div>
+  } @else {
+    <div class="gsv-layout">
+      <div class="controls">
+        <div class="field">
+          <label for="gsv-range">{{ i18n.t('gsv.range') }}</label>
+          <input
+            id="gsv-range"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            [placeholder]="i18n.t('gsv.range.ph')"
+            [value]="range()"
+            data-testid="gsv-range"
+            [attr.aria-invalid]="semverError() ? 'true' : null"
+            aria-describedby="gsv-range-hint gsv-range-err"
+            (input)="range.set($any($event.target).value)"
+          />
+          <p id="gsv-range-hint" class="hint">{{ i18n.t('gsv.range.hint') }}</p>
+          @if (semverError()) {
+            <p id="gsv-range-err" class="tool-error" data-testid="gsv-range-error">{{ semverError() }}</p>
+          }
+        </div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" data-testid="gsv-prerelease" [checked]="prerelease()" (change)="prerelease.set($any($event.target).checked)" /> {{ i18n.t('gsv.prerelease') }}</label>
+        </div>
+        <div class="field">
+          <label for="gsv-versions">{{ i18n.t('gsv.versions') }}</label>
+          <textarea
+            id="gsv-versions"
+            class="io-textarea"
+            rows="10"
+            spellcheck="false"
+            autocomplete="off"
+            wrap="off"
+            [placeholder]="i18n.t('gsv.versions.ph')"
+            [value]="versions()"
+            data-testid="gsv-versions"
+            (input)="versions.set($any($event.target).value)"
+          ></textarea>
+          <p class="hint">{{ i18n.t('gsv.lines.hint', { n: maxLines }) }}</p>
+        </div>
+      </div>
+
+      <section class="result" [attr.aria-label]="i18n.t('gsv.result')" aria-live="polite">
+        <div class="result-head">
+          <h2 class="eyebrow">{{ i18n.t('gsv.result') }}</h2>
+          @if (semverMatches() > 0) {
+            <app-copy-button shortcut="copy" [label]="i18n.t('gsv.copy.matches')" [text]="semverCopy()" />
+          }
+        </div>
+        @if (semverError()) {
+          <p class="empty"></p>
+        } @else {
+          <p class="label" data-testid="gsv-normalized"><span class="eyebrow">{{ i18n.t('gsv.normalized') }}</span> <code>{{ normalized() }}</code></p>
+          @if (semverRows().length === 0) {
+            <p class="empty">{{ i18n.t('gsv.empty.versions') }}</p>
+          } @else {
+            <p class="big" data-testid="gsv-max">
+              @if (maxText()) {
+                {{ i18n.t('gsv.max', { v: maxText() }) }}
+              } @else {
+                {{ i18n.t('gsv.max.none') }}
+              }
+            </p>
+            <p class="label" data-testid="gsv-sv-count">{{ i18n.t('gsv.glob.count', { m: semverMatches(), n: semverRows().length }) }}</p>
+            <ul class="rows" data-testid="gsv-sv-rows">
+              @for (r of semverRows(); track $index) {
+                <li [class.yes]="r.match" [class.no]="!r.match">
+                  <span class="badge">{{ r.match ? '✓ ' + i18n.t('gsv.sv.ok') : '✗ ' + i18n.t('gsv.sv.out') }}</span>
+                  <code>{{ r.text }}</code>
+                  @if (!r.match) {
+                    <span class="why">{{ why(r) }}</span>
+                  }
+                </li>
+              }
+            </ul>
+            @if (semverTruncated()) {
+              <p class="hint">{{ i18n.t('gsv.truncated', { n: maxLines }) }}</p>
+            }
+          }
+        }
+      </section>
+    </div>
+  }
+</div>

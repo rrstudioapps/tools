@@ -1,0 +1,137 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.swc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('swc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="stopwatch-world-clock" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('swc.tab')" [options]="tabs()" [value]="tab()" (valueChange)="setTab($event)" />
+  </div>
+
+  @if (tab() === 'watch') {
+    <section class="watch" [attr.aria-label]="i18n.t('swc.tab.watch')">
+      <p class="eyebrow">{{ i18n.t('swc.watch.time') }}</p>
+      <p class="display" data-testid="swc-time">{{ time() }}</p>
+      <div class="actions">
+        <button type="button" class="btn primary" data-shortcut="run" data-testid="swc-toggle" (click)="toggle()">
+          {{ running() ? i18n.t('swc.watch.stop') : started() ? i18n.t('swc.watch.resume') : i18n.t('swc.watch.start') }}
+        </button>
+        <button type="button" class="btn" data-testid="swc-lap" [disabled]="!running()" (click)="lap()">{{ i18n.t('swc.watch.lap') }}</button>
+        <button type="button" class="btn" data-shortcut="clear" data-testid="swc-reset" [disabled]="!started()" (click)="reset()">{{ i18n.t('swc.watch.reset') }}</button>
+        <button type="button" class="btn" data-shortcut="download" data-testid="swc-csv" [disabled]="laps().length === 0" (click)="downloadCsv()">{{ i18n.t('swc.watch.csv') }}</button>
+      </div>
+      <p class="visually-hidden" role="status" aria-live="polite" data-testid="swc-status">{{ announce() }}</p>
+      @if (lapsFull()) {
+        <p class="hint">{{ i18n.t('swc.watch.max', { n: maxLaps }) }}</p>
+      }
+
+      <h2 class="eyebrow">{{ i18n.t('swc.laps') }}</h2>
+      @if (laps().length === 0) {
+        <p class="hint">{{ i18n.t('swc.laps.empty') }}</p>
+      } @else {
+        <div class="table-wrap">
+          <table class="laps" data-testid="swc-laps">
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('swc.lap.n') }}</th>
+                <th scope="col">{{ i18n.t('swc.lap.interval') }}</th>
+                <th scope="col">{{ i18n.t('swc.lap.total') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (l of laps(); track l.n) {
+                <tr [class.best]="l.best" [class.worst]="l.worst">
+                  <th scope="row">{{ l.n }}</th>
+                  <td>
+                    {{ formatLap(l.lapMs) }}
+                    @if (l.best) {
+                      <span class="tag">{{ i18n.t('swc.lap.best') }}</span>
+                    }
+                    @if (l.worst) {
+                      <span class="tag">{{ i18n.t('swc.lap.worst') }}</span>
+                    }
+                  </td>
+                  <td>{{ formatLap(l.totalMs) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+      <p class="hint"><a [routerLink]="i18n.link('timer')">{{ i18n.t('swc.see.timer') }}</a></p>
+    </section>
+  } @else {
+    <section class="world" [attr.aria-label]="i18n.t('swc.tab.world')">
+      <div class="field">
+        <label for="swc-search">{{ i18n.t('swc.world.search') }}</label>
+        <input
+          id="swc-search"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          [value]="query()"
+          [placeholder]="i18n.t('swc.world.search.ph')"
+          [attr.aria-describedby]="zones().length >= maxZones ? 'swc-limit' : null"
+          data-testid="swc-search"
+          (input)="query.set($any($event.target).value)"
+        />
+        @if (zones().length >= maxZones) {
+          <p id="swc-limit" class="hint">{{ i18n.t('swc.world.limit', { n: maxZones }) }}</p>
+        }
+      </div>
+      @if (query().trim() !== '') {
+        @if (results().length === 0) {
+          <p class="hint">{{ i18n.t('swc.world.none') }}</p>
+        } @else {
+          <ul class="results" data-testid="swc-results">
+            @for (r of results(); track r.tz) {
+              <li>
+                <button type="button" class="btn small" [disabled]="zones().length >= maxZones" (click)="add(r.tz)">{{ i18n.t('swc.world.add', { name: r.name }) }}</button>
+              </li>
+            }
+          </ul>
+        }
+      }
+
+      @if (zones().length === 0) {
+        <p class="hint">{{ i18n.t('swc.world.empty') }}</p>
+      }
+      <ul class="cards" [attr.aria-label]="i18n.t('swc.world.list')" data-testid="swc-cards">
+        @for (r of rows(); track r.tz + r.local) {
+          <li class="card" [class.local]="r.local" [attr.data-testid]="r.local ? 'swc-card-local' : 'swc-card-' + r.tz">
+            <div class="card-head">
+              <div class="where">
+                <strong>{{ r.local ? i18n.t('swc.world.local') : r.city }}</strong>
+                <span class="region">{{ r.local ? r.tz : r.region }}</span>
+              </div>
+              @if (!r.local) {
+                <button type="button" class="btn small" [attr.aria-label]="i18n.t('swc.world.remove', { name: r.city })" (click)="remove(r.tz)">×</button>
+              }
+            </div>
+            <p class="clock">{{ r.time }}</p>
+            <p class="meta">
+              {{ r.date }}
+              @if (r.dayTag) {
+                <span class="tag">{{ r.dayTag }}</span>
+              }
+            </p>
+            <p class="meta">
+              <span aria-hidden="true">{{ r.day ? '☀' : '☾' }}</span>
+              {{ r.day ? i18n.t('swc.world.day') : i18n.t('swc.world.night') }} · {{ r.offset }}
+            </p>
+            @if (r.diff) {
+              <p class="meta">{{ r.diff }}</p>
+            }
+          </li>
+        }
+      </ul>
+      <p class="hint">{{ i18n.t('swc.world.note') }}</p>
+      <p class="hint"><a [routerLink]="i18n.link('timezone-converter')">{{ i18n.t('swc.see.tz') }}</a></p>
+    </section>
+  }
+</div>

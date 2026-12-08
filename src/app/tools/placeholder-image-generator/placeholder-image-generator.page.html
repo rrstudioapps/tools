@@ -1,0 +1,162 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.plh.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('plh.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="placeholder-image-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('plh.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('plh.settings')">
+      @if (mode() === 'single') {
+        <div class="sizes">
+          <div class="field">
+            <label for="plh-w">{{ i18n.t('plh.width') }}</label>
+            <input id="plh-w" type="text" inputmode="numeric" autocomplete="off" [value]="wText()" [attr.aria-invalid]="sizeError() !== ''" [attr.aria-describedby]="sizeError() ? 'plh-size-err' : null" data-testid="plh-w" (input)="setWidth($any($event.target).value)" />
+          </div>
+          <button type="button" class="btn small swap" [attr.aria-label]="i18n.t('plh.swap')" data-testid="plh-swap" (click)="swap()">⇄</button>
+          <div class="field">
+            <label for="plh-h">{{ i18n.t('plh.height') }}</label>
+            <input id="plh-h" type="text" inputmode="numeric" autocomplete="off" [value]="hText()" [attr.aria-invalid]="sizeError() !== ''" [attr.aria-describedby]="sizeError() ? 'plh-size-err' : null" data-testid="plh-h" (input)="setHeight($any($event.target).value)" />
+          </div>
+        </div>
+        @if (sizeError()) {
+          <p id="plh-size-err" class="tool-error" data-testid="plh-size-error">{{ sizeError() }}</p>
+        } @else {
+          <p class="hint">{{ i18n.t('plh.size.hint', { max: maxSide }) }}</p>
+        }
+        <div class="chips" role="group" [attr.aria-label]="i18n.t('plh.presets')">
+          @for (p of presets; track p.id) {
+            <button type="button" class="btn small" [class.on]="isPreset(p)" [attr.aria-pressed]="isPreset(p)" [attr.data-testid]="'plh-preset-' + p.id" (click)="setPreset(p)">
+              {{ i18n.t('plh.preset.' + p.id) }} · {{ p.w }}×{{ p.h }}
+            </button>
+          }
+        </div>
+      } @else {
+        <div class="field">
+          <label for="plh-list">{{ i18n.t('plh.list', { max: maxBatch }) }}</label>
+          <textarea id="plh-list" rows="6" spellcheck="false" [value]="listText()" [attr.aria-invalid]="batchErrors().length > 0 || batchProblem() !== ''" [attr.aria-describedby]="'plh-list-hint'" data-testid="plh-list" (input)="listText.set($any($event.target).value)"></textarea>
+          <p id="plh-list-hint" class="hint">{{ i18n.t('plh.list.hint', { max: maxSide }) }}</p>
+          @if (batchErrors().length > 0) {
+            <ul class="tool-error" data-testid="plh-list-errors">
+              @for (e of batchErrors(); track $index) {
+                <li>{{ i18n.t('plh.list.line', { n: e.line, text: e.text, msg: e.message }) }}</li>
+              }
+            </ul>
+          }
+          @if (batchProblem()) {
+            <p class="tool-error" data-testid="plh-batch-error">{{ batchProblem() }}</p>
+          }
+        </div>
+      }
+
+      <div class="colors">
+        <div class="field">
+          <label for="plh-bg">{{ i18n.t('plh.bg') }}</label>
+          <div class="color-row">
+            <input type="color" class="swatch" [value]="bg() ?? '#000000'" [attr.aria-label]="i18n.t('plh.bg.pick')" (input)="setBg($any($event.target).value)" />
+            <input id="plh-bg" type="text" autocomplete="off" spellcheck="false" [value]="bgText()" [attr.aria-invalid]="bgError() !== ''" [attr.aria-describedby]="bgError() ? 'plh-bg-err' : null" data-testid="plh-bg" (input)="setBg($any($event.target).value)" />
+          </div>
+          @if (bgError()) {
+            <p id="plh-bg-err" class="tool-error" data-testid="plh-bg-error">{{ bgError() }}</p>
+          }
+        </div>
+        <div class="field">
+          <label for="plh-fg">{{ i18n.t('plh.fg') }}</label>
+          <div class="color-row">
+            <input type="color" class="swatch" [value]="fg() ?? '#000000'" [attr.aria-label]="i18n.t('plh.fg.pick')" (input)="setFg($any($event.target).value)" />
+            <input id="plh-fg" type="text" autocomplete="off" spellcheck="false" [value]="fgText()" [attr.aria-invalid]="fgError() !== ''" [attr.aria-describedby]="fgError() ? 'plh-fg-err' : null" data-testid="plh-fg" (input)="setFg($any($event.target).value)" />
+          </div>
+          @if (fgError()) {
+            <p id="plh-fg-err" class="tool-error" data-testid="plh-fg-error">{{ fgError() }}</p>
+          }
+        </div>
+      </div>
+      <div class="contrast" aria-live="polite" data-testid="plh-contrast">
+        @if (ratio() !== null) {
+          <span class="level" [class.bad]="level() === 'fail' || level() === 'large'">{{ i18n.t('plh.contrast', { ratio: ratioText(), level: levelLabel() }) }}</span>
+          @if (level() === 'fail' || level() === 'large') {
+            <button type="button" class="btn small" data-testid="plh-auto" (click)="autoContrast()">{{ i18n.t('plh.contrast.fix') }}</button>
+          }
+        }
+      </div>
+
+      <div class="field">
+        <label for="plh-text">{{ i18n.t('plh.text') }}</label>
+        <input id="plh-text" type="text" autocomplete="off" [attr.maxlength]="maxText" [placeholder]="mode() === 'single' && label() ? label() : i18n.t('plh.text.ph')" [value]="text()" data-testid="plh-text" (input)="text.set($any($event.target).value)" />
+        <p class="hint">{{ i18n.t(mode() === 'single' ? 'plh.text.hint' : 'plh.text.hint.batch') }}</p>
+      </div>
+
+      <div class="field">
+        <span id="plh-format-label" class="lbl">{{ i18n.t('plh.format') }}</span>
+        <app-segmented [label]="i18n.t('plh.format')" [options]="formatOptions()" [(value)]="format" />
+      </div>
+      @if (qualityUsed()) {
+        <div class="field">
+          <label for="plh-quality">{{ i18n.t('plh.quality', { n: quality() }) }}</label>
+          <input id="plh-quality" type="range" min="10" max="100" step="5" [value]="quality()" data-testid="plh-quality" (input)="setQuality($any($event.target).value)" />
+        </div>
+      }
+      <div class="actions">
+        <button type="button" class="btn" data-shortcut="clear" data-testid="plh-clear" (click)="clear()">{{ i18n.t('plh.clear') }}</button>
+      </div>
+    </section>
+
+    <section class="panel out" [attr.aria-label]="i18n.t('plh.result')">
+      @if (mode() === 'single') {
+        <div class="preview" [style]="previewStyle()">
+          @if (previewUrl() && valid()) {
+            <img [src]="previewUrl()" [alt]="i18n.t('plh.preview.alt', { text: label() })" data-testid="plh-preview" />
+          } @else {
+            <p class="empty">{{ i18n.t('plh.preview.empty') }}</p>
+          }
+        </div>
+        <p class="meta" aria-live="polite" data-testid="plh-info">
+          @if (valid()) {
+            {{ size()?.w }}×{{ size()?.h }} · {{ format().toUpperCase() }} · {{ fileLabel() }}
+          }
+        </p>
+        <div class="actions">
+          <button type="button" class="btn primary" data-shortcut="download" data-testid="plh-download" [disabled]="!valid() || busy()" (click)="download()">
+            {{ i18n.t('plh.download') }}
+          </button>
+        </div>
+        <div class="copy-block">
+          <div class="copy-head">
+            <span class="eyebrow">{{ i18n.t('plh.datauri') }}</span>
+            <app-copy-button shortcut="copy" [text]="dataUri()" [label]="i18n.t('plh.copy.uri')" [disabled]="!dataUri()" />
+          </div>
+          <div class="copy-head">
+            <span class="eyebrow">{{ i18n.t('plh.snippet') }}</span>
+            <app-copy-button [text]="snippet()" [label]="i18n.t('plh.copy.html')" [disabled]="!snippet()" />
+          </div>
+          @if (valid() && !dataUriAllowed()) {
+            <p class="hint" data-testid="plh-uri-hint">{{ i18n.t('plh.datauri.big') }}</p>
+          } @else if (snippet()) {
+            <pre class="code" tabindex="0" [attr.aria-label]="i18n.t('plh.snippet')" data-testid="plh-snippet">{{ snippet() }}</pre>
+          }
+        </div>
+      } @else {
+        <p class="meta" aria-live="polite" data-testid="plh-batch-info">{{ i18n.t('plh.batch.count', { n: batchSizes().length }) }}</p>
+        <ul class="batch-list">
+          @for (s of batchSizes(); track $index) {
+            <li>{{ s.w }}×{{ s.h }}</li>
+          }
+        </ul>
+        <div class="actions">
+          <button type="button" class="btn primary" data-shortcut="download" data-testid="plh-zip" [disabled]="!batchReady() || busy()" (click)="downloadZip()">
+            {{ i18n.t('plh.zip') }}
+          </button>
+        </div>
+      }
+      <p class="meta" role="status" aria-live="polite" data-testid="plh-notice">{{ notice() }}</p>
+    </section>
+  </div>
+</div>

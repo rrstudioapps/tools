@@ -1,0 +1,165 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.jwtg.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('jwtg.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="tool-warn" role="note" data-testid="jwtg-warn">
+    <strong>{{ i18n.t('jwtg.warn.title') }}</strong>
+    <span>{{ i18n.t('jwtg.warn.body') }}</span>
+  </div>
+
+  <p class="hint crosslink" data-testid="jwtg-crosslink">
+    {{ i18n.t('jwtg.decoder') }} <a [routerLink]="i18n.link('jwt-decoder')">{{ i18n.t('jwtg.decoder.link') }}</a>
+  </p>
+
+  <app-share-link toolId="jwt-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('jwtg.alg')" [options]="algOptions" [value]="alg()" (valueChange)="setAlg($event)" />
+  </div>
+
+  <section class="key" [attr.aria-label]="i18n.t('jwtg.key')">
+    @if (family() === 'hmac') {
+      <div class="field">
+        <label for="jwtg-secret">{{ i18n.t('jwtg.secret') }}</label>
+        <input
+          id="jwtg-secret"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          [value]="secret()"
+          [attr.aria-invalid]="signError() === 'secretEmpty' || signError() === 'secretEncoding' ? 'true' : null"
+          [attr.aria-describedby]="'jwtg-secret-hint'"
+          data-testid="jwtg-secret"
+          (input)="secret.set($any($event.target).value)"
+        />
+        <p id="jwtg-secret-hint" class="hint">{{ i18n.t('jwtg.secret.hint') }}</p>
+      </div>
+      <label class="check">
+        <input type="checkbox" [checked]="secretB64()" data-testid="jwtg-secret-b64" (change)="secretB64.set($any($event.target).checked)" />
+        {{ i18n.t('jwtg.secret.b64') }}
+      </label>
+    } @else {
+      <div class="field">
+        <label for="jwtg-pem">{{ i18n.t(alg() === 'RS256' ? 'jwtg.pem.rsa' : 'jwtg.pem.ec') }}</label>
+        <textarea
+          id="jwtg-pem"
+          rows="6"
+          spellcheck="false"
+          autocomplete="off"
+          [placeholder]="i18n.t('jwtg.pem.ph')"
+          [value]="keyPem()"
+          [attr.aria-invalid]="signError() === 'keyInvalid' || signError() === 'keyFormat' ? 'true' : null"
+          aria-describedby="jwtg-pem-hint"
+          data-testid="jwtg-pem"
+          (input)="keyPem.set($any($event.target).value)"
+        ></textarea>
+        <p id="jwtg-pem-hint" class="hint">{{ i18n.t('jwtg.pem.hint') }}</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" [disabled]="generating()" data-testid="jwtg-genkey" (click)="generateKeys()">
+          {{ generating() ? i18n.t('jwtg.generating') : i18n.t('jwtg.genkey') }}
+        </button>
+      </div>
+      @if (publicPem()) {
+        <div class="field">
+          <div class="pane-head">
+            <label for="jwtg-pub">{{ i18n.t('jwtg.pub') }}</label>
+            <app-copy-button [text]="publicPem()" [label]="i18n.t('jwtg.pub.copy')" />
+          </div>
+          <textarea id="jwtg-pub" rows="5" readonly spellcheck="false" [value]="publicPem()" data-testid="jwtg-pub"></textarea>
+        </div>
+      }
+    }
+  </section>
+
+  <div class="jwtg-layout">
+    <div class="field">
+      <label for="jwtg-header">{{ i18n.t('jwtg.header') }}</label>
+      <textarea
+        id="jwtg-header"
+        rows="6"
+        spellcheck="false"
+        autocomplete="off"
+        [value]="header()"
+        [attr.aria-invalid]="headerError() ? 'true' : null"
+        [attr.aria-describedby]="headerError() ? 'jwtg-header-error' : null"
+        data-testid="jwtg-header"
+        (input)="header.set($any($event.target).value)"
+      ></textarea>
+      @if (headerError()) {
+        <p class="tool-error" id="jwtg-header-error" data-testid="jwtg-header-error">{{ headerError() }}</p>
+      }
+    </div>
+    <div class="field">
+      <label for="jwtg-payload">{{ i18n.t('jwtg.payload') }}</label>
+      <textarea
+        id="jwtg-payload"
+        rows="10"
+        spellcheck="false"
+        autocomplete="off"
+        [value]="payload()"
+        [attr.aria-invalid]="payloadError() ? 'true' : null"
+        [attr.aria-describedby]="payloadError() ? 'jwtg-payload-error' : null"
+        data-testid="jwtg-payload"
+        (input)="payload.set($any($event.target).value)"
+      ></textarea>
+      @if (payloadError()) {
+        <p class="tool-error" id="jwtg-payload-error" data-testid="jwtg-payload-error">{{ payloadError() }}</p>
+      }
+    </div>
+  </div>
+
+  <section class="claims" [attr.aria-label]="i18n.t('jwtg.claims')">
+    <span class="eyebrow">{{ i18n.t('jwtg.claims') }}</span>
+    <div class="chips">
+      <button type="button" class="btn small" data-testid="jwtg-add-iat" (click)="addNow('iat')">iat</button>
+      <button type="button" class="btn small" data-testid="jwtg-add-nbf" (click)="addNow('nbf')">nbf</button>
+      <button type="button" class="btn small" data-testid="jwtg-add-iss" (click)="addText('iss')">iss</button>
+      <button type="button" class="btn small" data-testid="jwtg-add-sub" (click)="addText('sub')">sub</button>
+      <button type="button" class="btn small" data-testid="jwtg-add-aud" (click)="addText('aud')">aud</button>
+      <button type="button" class="btn small" data-testid="jwtg-add-jti" (click)="addJti()">jti</button>
+    </div>
+    <div class="exp-row">
+      <span class="exp-label">{{ i18n.t('jwtg.exp.label') }}</span>
+      <div class="field inline">
+        <label for="jwtg-offset">{{ i18n.t('jwtg.exp.n') }}</label>
+        <input id="jwtg-offset" type="text" inputmode="numeric" autocomplete="off" [value]="offset()" data-testid="jwtg-offset" (input)="offset.set($any($event.target).value)" />
+      </div>
+      <app-segmented [label]="i18n.t('jwtg.exp.unit')" [options]="units()" [(value)]="unit" />
+      <button type="button" class="btn small" data-testid="jwtg-add-exp" (click)="addExp()">{{ i18n.t('jwtg.exp.add') }}</button>
+    </div>
+    @if (claimError()) {
+      <p class="tool-error" data-testid="jwtg-claim-error">{{ claimError() }}</p>
+    }
+    <p class="hint">{{ i18n.t('jwtg.claims.hint') }}</p>
+  </section>
+
+  <section class="result" [attr.aria-label]="i18n.t('jwtg.result')" aria-live="polite">
+    <div class="pane-head">
+      <span class="eyebrow">{{ i18n.t('jwtg.result') }}</span>
+      <app-copy-button shortcut="copy" [text]="token()" [disabled]="!token()" />
+    </div>
+    @if (parts(); as p) {
+      <p class="token" data-testid="jwtg-token" [attr.data-token]="token()"><span class="part-h">{{ p.header }}</span><span class="dot">.</span><span class="part-p">{{ p.payload }}</span><span class="dot">.</span><span class="part-s">{{ p.signature }}</span></p>
+      <ul class="legend">
+        <li><span class="swatch part-h" aria-hidden="true"></span>{{ i18n.t('jwtg.part.header') }}</li>
+        <li><span class="swatch part-p" aria-hidden="true"></span>{{ i18n.t('jwtg.part.payload') }}</li>
+        <li><span class="swatch part-s" aria-hidden="true"></span>{{ i18n.t('jwtg.part.signature') }}</li>
+      </ul>
+    } @else if (signError(); as code) {
+      @if (signWaiting()) {
+        <p class="hint" data-testid="jwtg-waiting">{{ i18n.t('jwtg.err.' + code) }}</p>
+      } @else {
+        <p class="tool-error" data-testid="jwtg-error">{{ i18n.t('jwtg.err.' + code) }}</p>
+      }
+    } @else {
+      <p class="hint" data-testid="jwtg-fix">{{ i18n.t('jwtg.fix') }}</p>
+    }
+  </section>
+</div>

@@ -1,0 +1,349 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.ics.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('ics.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="ics-vcard-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('ics.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  <div class="layout">
+    @if (mode() === 'event') {
+      <section class="panel" [attr.aria-label]="i18n.t('ics.mode.event')">
+        <div class="field">
+          <label for="ics-title">{{ i18n.t('ics.ev.title') }}</label>
+          <input
+            id="ics-title"
+            type="text"
+            autocomplete="off"
+            [value]="event().title"
+            [attr.aria-invalid]="hasError('title')"
+            [attr.aria-describedby]="hasError('title') ? 'ics-errors' : null"
+            data-testid="ics-title"
+            (input)="setEvent('title', $any($event.target).value)"
+          />
+        </div>
+        <div class="field">
+          <label for="ics-location">{{ i18n.t('ics.ev.location') }} <span class="opt">({{ i18n.t('ics.optional') }})</span></label>
+          <input id="ics-location" type="text" autocomplete="off" [value]="event().location" data-testid="ics-location" (input)="setEvent('location', $any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="ics-description">{{ i18n.t('ics.ev.description') }} <span class="opt">({{ i18n.t('ics.optional') }})</span></label>
+          <textarea id="ics-description" rows="3" [value]="event().description" data-testid="ics-description" (input)="setEvent('description', $any($event.target).value)"></textarea>
+        </div>
+        <label class="check">
+          <input type="checkbox" [checked]="event().allDay" data-testid="ics-allday" (change)="setEvent('allDay', $any($event.target).checked)" />
+          {{ i18n.t('ics.ev.allDay') }}
+        </label>
+        <div class="grid">
+          <div class="field">
+            <label for="ics-start-date">{{ i18n.t('ics.ev.startDate') }}</label>
+            <input
+              id="ics-start-date"
+              type="date"
+              [value]="event().startDate"
+              [attr.aria-invalid]="hasError('startDate')"
+              [attr.aria-describedby]="hasError('startDate') ? 'ics-errors' : null"
+              data-testid="ics-start-date"
+              (input)="setEvent('startDate', $any($event.target).value)"
+            />
+          </div>
+          @if (!event().allDay) {
+            <div class="field">
+              <label for="ics-start-time">{{ i18n.t('ics.ev.startTime') }}</label>
+              <input
+                id="ics-start-time"
+                type="time"
+                [value]="event().startTime"
+                [attr.aria-invalid]="hasError('startTime')"
+                [attr.aria-describedby]="hasError('startTime') ? 'ics-errors' : null"
+                data-testid="ics-start-time"
+                (input)="setEvent('startTime', $any($event.target).value)"
+              />
+            </div>
+          }
+          <div class="field">
+            <label for="ics-end-date">{{ i18n.t('ics.ev.endDate') }}</label>
+            <input
+              id="ics-end-date"
+              type="date"
+              [value]="event().endDate"
+              [attr.aria-invalid]="hasError('endDate') || hasError('endBefore')"
+              [attr.aria-describedby]="hasError('endDate') || hasError('endBefore') ? 'ics-errors' : 'ics-end-hint'"
+              data-testid="ics-end-date"
+              (input)="setEvent('endDate', $any($event.target).value)"
+            />
+          </div>
+          @if (!event().allDay) {
+            <div class="field">
+              <label for="ics-end-time">{{ i18n.t('ics.ev.endTime') }}</label>
+              <input
+                id="ics-end-time"
+                type="time"
+                [value]="event().endTime"
+                [attr.aria-invalid]="hasError('endTime') || hasError('endBefore')"
+                [attr.aria-describedby]="hasError('endTime') || hasError('endBefore') ? 'ics-errors' : 'ics-end-hint'"
+                data-testid="ics-end-time"
+                (input)="setEvent('endTime', $any($event.target).value)"
+              />
+            </div>
+          }
+        </div>
+        <p id="ics-end-hint" class="hint">{{ event().allDay ? i18n.t('ics.ev.endHintAllDay') : i18n.t('ics.ev.endHint') }}</p>
+        <div class="grid">
+          @if (!event().allDay) {
+            <div class="field">
+              <label for="ics-zone">{{ i18n.t('ics.ev.zone') }}</label>
+              <select id="ics-zone" data-testid="ics-zone" (change)="setEvent('zone', $any($event.target).value)">
+                @for (z of zones; track z) {
+                  <option [value]="z" [selected]="z === event().zone">{{ z === 'floating' ? i18n.t('ics.zone.floating') : z }}</option>
+                }
+              </select>
+            </div>
+          }
+          <div class="field">
+            <label for="ics-reminder">{{ i18n.t('ics.ev.reminder') }}</label>
+            <select id="ics-reminder" data-testid="ics-reminder" (change)="setEvent('reminder', $any($event.target).value)">
+              @for (r of reminders; track r) {
+                <option [value]="r" [selected]="r === event().reminder">{{ i18n.t('ics.reminder.' + r) }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="ics-freq">{{ i18n.t('ics.ev.freq') }}</label>
+            <select id="ics-freq" data-testid="ics-freq" (change)="setEvent('freq', $any($event.target).value)">
+              <option value="none" [selected]="event().freq === 'none'">{{ i18n.t('ics.freq.none') }}</option>
+              @for (f of freqs; track f) {
+                <option [value]="f" [selected]="f === event().freq">{{ i18n.t('ics.freq.' + f) }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        @if (showZoneHint()) {
+          <p class="hint" data-testid="ics-zone-hint">{{ i18n.t('ics.hint.zone') }}</p>
+        }
+        @if (event().freq !== 'none') {
+          <div class="grid">
+            <div class="field">
+              <label for="ics-interval">{{ i18n.t('ics.ev.interval') }}</label>
+              <input
+                id="ics-interval"
+                type="text"
+                inputmode="numeric"
+                [value]="event().interval"
+                [attr.aria-invalid]="hasError('interval')"
+                [attr.aria-describedby]="hasError('interval') ? 'ics-errors' : null"
+                data-testid="ics-interval"
+                (input)="setEvent('interval', $any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label for="ics-repeat-end">{{ i18n.t('ics.ev.repeatEnd') }}</label>
+              <select id="ics-repeat-end" data-testid="ics-repeat-end" (change)="setRepeatEnd($any($event.target).value)">
+                <option value="never" [selected]="event().repeatEnd === 'never'">{{ i18n.t('ics.repeatEnd.never') }}</option>
+                <option value="count" [selected]="event().repeatEnd === 'count'">{{ i18n.t('ics.repeatEnd.count') }}</option>
+                <option value="until" [selected]="event().repeatEnd === 'until'">{{ i18n.t('ics.repeatEnd.until') }}</option>
+              </select>
+            </div>
+            @if (event().repeatEnd === 'count') {
+              <div class="field">
+                <label for="ics-count">{{ i18n.t('ics.ev.count') }}</label>
+                <input
+                  id="ics-count"
+                  type="text"
+                  inputmode="numeric"
+                  [value]="event().count"
+                  [attr.aria-invalid]="hasError('count')"
+                  [attr.aria-describedby]="hasError('count') ? 'ics-errors' : null"
+                  data-testid="ics-count"
+                  (input)="setEvent('count', $any($event.target).value)"
+                />
+              </div>
+            }
+            @if (event().repeatEnd === 'until') {
+              <div class="field">
+                <label for="ics-until">{{ i18n.t('ics.ev.until') }}</label>
+                <input
+                  id="ics-until"
+                  type="date"
+                  [value]="event().until"
+                  [attr.aria-invalid]="hasError('until') || hasError('untilBefore')"
+                  [attr.aria-describedby]="hasError('until') || hasError('untilBefore') ? 'ics-errors' : null"
+                  data-testid="ics-until"
+                  (input)="setEvent('until', $any($event.target).value)"
+                />
+              </div>
+            }
+          </div>
+        }
+      </section>
+    } @else {
+      <section class="panel" [attr.aria-label]="i18n.t('ics.mode.contact')">
+        <app-segmented [label]="i18n.t('ics.ct.version')" [options]="versions" [value]="contact().version" (valueChange)="setContact('version', $event)" />
+        <div class="grid">
+          <div class="field">
+            <label for="ics-given">{{ i18n.t('ics.ct.given') }}</label>
+            <input
+              id="ics-given"
+              type="text"
+              autocomplete="off"
+              [value]="contact().given"
+              [attr.aria-invalid]="hasError('name')"
+              [attr.aria-describedby]="hasError('name') ? 'ics-errors' : null"
+              data-testid="ics-given"
+              (input)="setContact('given', $any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label for="ics-family">{{ i18n.t('ics.ct.family') }}</label>
+            <input id="ics-family" type="text" autocomplete="off" [value]="contact().family" data-testid="ics-family" (input)="setContact('family', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="ics-org">{{ i18n.t('ics.ct.org') }}</label>
+            <input id="ics-org" type="text" autocomplete="off" [value]="contact().org" data-testid="ics-org" (input)="setContact('org', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="ics-jobtitle">{{ i18n.t('ics.ct.title') }}</label>
+            <input id="ics-jobtitle" type="text" autocomplete="off" [value]="contact().title" data-testid="ics-jobtitle" (input)="setContact('title', $any($event.target).value)" />
+          </div>
+        </div>
+
+        <fieldset class="group">
+          <legend class="eyebrow">{{ i18n.t('ics.ct.phones') }}</legend>
+          @for (p of contact().phones; track $index; let i = $index) {
+            <div class="entry">
+              <div class="field">
+                <label [for]="'ics-phone-' + i">{{ i18n.t('ics.ct.phone', { n: i + 1 }) }}</label>
+                <input
+                  [id]="'ics-phone-' + i"
+                  type="tel"
+                  autocomplete="off"
+                  [value]="p.value"
+                  [attr.aria-invalid]="hasError('phone')"
+                  [attr.aria-describedby]="hasError('phone') ? 'ics-errors' : null"
+                  [attr.data-testid]="'ics-phone-' + i"
+                  (input)="setPhone(i, 'value', $any($event.target).value)"
+                />
+              </div>
+              <div class="field">
+                <label [for]="'ics-phone-type-' + i">{{ i18n.t('ics.ct.type') }}</label>
+                <select [id]="'ics-phone-type-' + i" [attr.data-testid]="'ics-phone-type-' + i" (change)="setPhone(i, 'type', $any($event.target).value)">
+                  @for (t of phoneTypes; track t) {
+                    <option [value]="t" [selected]="t === p.type">{{ i18n.t('ics.ct.phoneType.' + t) }}</option>
+                  }
+                </select>
+              </div>
+              <button type="button" class="btn small" [attr.aria-label]="i18n.t('ics.ct.removePhone', { n: i + 1 })" (click)="removePhone(i)">{{ i18n.t('ics.ct.remove') }}</button>
+            </div>
+          }
+          <div>
+            <button type="button" class="btn small" data-testid="ics-add-phone" [disabled]="contact().phones.length >= maxEntries" (click)="addPhone()">{{ i18n.t('ics.ct.add') }}</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="eyebrow">{{ i18n.t('ics.ct.emails') }}</legend>
+          @for (m of contact().emails; track $index; let i = $index) {
+            <div class="entry">
+              <div class="field">
+                <label [for]="'ics-email-' + i">{{ i18n.t('ics.ct.email', { n: i + 1 }) }}</label>
+                <input
+                  [id]="'ics-email-' + i"
+                  type="email"
+                  autocomplete="off"
+                  [value]="m.value"
+                  [attr.aria-invalid]="hasError('email')"
+                  [attr.aria-describedby]="hasError('email') ? 'ics-errors' : null"
+                  [attr.data-testid]="'ics-email-' + i"
+                  (input)="setEmail(i, 'value', $any($event.target).value)"
+                />
+              </div>
+              <div class="field">
+                <label [for]="'ics-email-type-' + i">{{ i18n.t('ics.ct.type') }}</label>
+                <select [id]="'ics-email-type-' + i" [attr.data-testid]="'ics-email-type-' + i" (change)="setEmail(i, 'type', $any($event.target).value)">
+                  @for (t of emailTypes; track t) {
+                    <option [value]="t" [selected]="t === m.type">{{ i18n.t('ics.ct.emailType.' + t) }}</option>
+                  }
+                </select>
+              </div>
+              <button type="button" class="btn small" [attr.aria-label]="i18n.t('ics.ct.removeEmail', { n: i + 1 })" (click)="removeEmail(i)">{{ i18n.t('ics.ct.remove') }}</button>
+            </div>
+          }
+          <div>
+            <button type="button" class="btn small" data-testid="ics-add-email" [disabled]="contact().emails.length >= maxEntries" (click)="addEmail()">{{ i18n.t('ics.ct.add') }}</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="eyebrow">{{ i18n.t('ics.ct.address') }}</legend>
+          <div class="grid">
+            <div class="field">
+              <label for="ics-adr-type">{{ i18n.t('ics.ct.addressType') }}</label>
+              <select id="ics-adr-type" data-testid="ics-adr-type" (change)="setContact('addressType', $any($event.target).value)">
+                @for (t of addressTypes; track t) {
+                  <option [value]="t" [selected]="t === contact().addressType">{{ i18n.t('ics.ct.addressType.' + t) }}</option>
+                }
+              </select>
+            </div>
+            @for (f of addressFields; track f.key) {
+              <div class="field">
+                <label [for]="'ics-adr-' + f.key">{{ i18n.t(f.label) }}</label>
+                <input [id]="'ics-adr-' + f.key" type="text" autocomplete="off" [value]="contact()[f.key]" [attr.data-testid]="'ics-adr-' + f.key" (input)="setContact(f.key, $any($event.target).value)" />
+              </div>
+            }
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="ics-url">{{ i18n.t('ics.ct.url') }}</label>
+          <input
+            id="ics-url"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            spellcheck="false"
+            [value]="contact().url"
+            [attr.aria-invalid]="hasError('url')"
+            [attr.aria-describedby]="hasError('url') ? 'ics-errors' : null"
+            data-testid="ics-url"
+            (input)="setContact('url', $any($event.target).value)"
+          />
+        </div>
+        <div class="field">
+          <label for="ics-note">{{ i18n.t('ics.ct.note') }}</label>
+          <textarea id="ics-note" rows="3" [value]="contact().note" data-testid="ics-note" (input)="setContact('note', $any($event.target).value)"></textarea>
+        </div>
+      </section>
+    }
+
+    <section class="panel out" [attr.aria-label]="i18n.t('ics.out')">
+      <h2 class="eyebrow">{{ i18n.t('ics.out') }}</h2>
+      <div aria-live="polite">
+        @if (errorTexts().length > 0) {
+          <div id="ics-errors" class="tool-error" data-testid="ics-error">
+            <strong>{{ i18n.t('ics.errors') }}</strong>
+            <ul>
+              @for (e of errorTexts(); track $index) {
+                <li>{{ e }}</li>
+              }
+            </ul>
+          </div>
+        } @else {
+          <pre class="code" tabindex="0" [attr.aria-label]="i18n.t('ics.out')" data-testid="ics-output">{{ shownText() }}</pre>
+        }
+      </div>
+      <div class="actions">
+        <app-copy-button shortcut="copy" [text]="shownText()" [label]="i18n.t('ics.copy')" [disabled]="errorTexts().length > 0" />
+        <button type="button" class="btn primary" data-shortcut="download" data-testid="ics-download" [disabled]="errorTexts().length > 0" (click)="download()">
+          {{ i18n.t('ics.download') }}
+        </button>
+      </div>
+    </section>
+  </div>
+</div>

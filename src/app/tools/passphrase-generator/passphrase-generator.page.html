@@ -1,0 +1,130 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.pph.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('pph.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="passphrase-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="pph-layout">
+    <div class="controls">
+      <div class="field">
+        <span class="label" id="pph-lang-label">{{ i18n.t('pph.lang') }}</span>
+        <app-segmented [label]="i18n.t('pph.lang')" [options]="langOptions()" [value]="lang()" (valueChange)="setLang($event)" />
+        <p class="hint">{{ i18n.t('pph.lang.hint', { n: listSize() }) }}</p>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="pph-words">{{ i18n.t('pph.words') }}</label>
+          <input
+            id="pph-words"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            [value]="words()"
+            data-testid="pph-words"
+            [attr.aria-invalid]="wordsError() ? 'true' : null"
+            aria-describedby="pph-words-err"
+            (input)="words.set($any($event.target).value)"
+          />
+        </div>
+        <div class="field">
+          <label for="pph-sep">{{ i18n.t('pph.separator') }}</label>
+          <input
+            id="pph-sep"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            [value]="separator()"
+            data-testid="pph-separator"
+            [attr.aria-invalid]="separatorError() ? 'true' : null"
+            aria-describedby="pph-sep-err"
+            (input)="separator.set($any($event.target).value)"
+          />
+        </div>
+      </div>
+      @if (wordsError()) {
+        <p id="pph-words-err" class="tool-error" data-testid="pph-words-error">{{ wordsError() }}</p>
+      }
+      @if (separatorError()) {
+        <p id="pph-sep-err" class="tool-error" data-testid="pph-separator-error">{{ separatorError() }}</p>
+      }
+
+      <div class="checks">
+        <label class="check"><input type="checkbox" data-testid="pph-capitalize" [checked]="capitalize()" (change)="capitalize.set($any($event.target).checked)" /> {{ i18n.t('pph.capitalize') }}</label>
+        <label class="check"><input type="checkbox" data-testid="pph-number" [checked]="number()" (change)="number.set($any($event.target).checked)" /> {{ i18n.t('pph.number') }}</label>
+        <label class="check"><input type="checkbox" data-testid="pph-symbol" [checked]="symbol()" (change)="symbol.set($any($event.target).checked)" /> {{ i18n.t('pph.symbol') }}</label>
+      </div>
+
+      <div class="field">
+        <label for="pph-count">{{ i18n.t('pph.count') }}</label>
+        <input
+          id="pph-count"
+          class="narrow"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          [value]="count()"
+          data-testid="pph-count"
+          [attr.aria-invalid]="countError() ? 'true' : null"
+          aria-describedby="pph-count-err"
+          (input)="count.set($any($event.target).value)"
+        />
+        @if (countError()) {
+          <p id="pph-count-err" class="tool-error" data-testid="pph-count-error">{{ countError() }}</p>
+        }
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" data-shortcut="run" data-testid="pph-go" [disabled]="!canGenerate()" (click)="generate()">
+          {{ phrases().length > 0 ? i18n.t('pph.again') : i18n.t('pph.go') }}
+        </button>
+        @if (phrases().length > 0) {
+          <button type="button" class="btn" data-shortcut="clear" data-testid="pph-clear" (click)="clear()">{{ i18n.t('pph.clear') }}</button>
+        }
+      </div>
+
+      <section class="strength" [attr.aria-label]="i18n.t('pph.strength')" aria-live="polite">
+        <h2 class="eyebrow">{{ i18n.t('pph.strength') }}</h2>
+        @if (bits() === null) {
+          <p class="empty">{{ i18n.t('pph.strength.none') }}</p>
+        } @else {
+          <p class="big" data-testid="pph-entropy">{{ i18n.t('pph.entropy', { bits: bitsText() }) }}</p>
+          <p class="label" data-testid="pph-level">{{ strength() }}</p>
+          <ul class="times" data-testid="pph-times">
+            @for (t of times(); track t.key) {
+              <li>{{ i18n.t('pph.time.at', { rate: t.rate }) }}: <strong>{{ t.text }}</strong></li>
+            }
+          </ul>
+          <p class="hint">{{ i18n.t('pph.time.note') }}</p>
+        }
+      </section>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('pph.result')" aria-live="polite">
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('pph.result') }}</h2>
+        @if (phrases().length > 0) {
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        }
+      </div>
+      @if (phrases().length === 0) {
+        <p class="empty">{{ i18n.t('pph.empty') }}</p>
+      } @else {
+        <ul class="phrases" data-testid="pph-phrases">
+          @for (p of phrases(); track $index) {
+            <li>{{ p }}</li>
+          }
+        </ul>
+      }
+      <p class="hint">{{ i18n.t('pph.note') }}</p>
+      <p class="hint">
+        {{ i18n.t('pph.crosslink') }} <a [routerLink]="i18n.link('password-generator')">{{ i18n.t('pph.crosslink.link') }}</a>.
+      </p>
+    </section>
+  </div>
+</div>

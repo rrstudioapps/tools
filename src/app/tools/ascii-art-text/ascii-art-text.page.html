@@ -1,0 +1,76 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.aart.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('aart.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="ascii-art-text" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="workspace">
+    <section class="panel" [attr.aria-label]="i18n.t('aart.settings')">
+      <div class="field">
+        <label for="aart-text">{{ i18n.t('aart.text') }}</label>
+        <textarea
+          [attr.aria-invalid]="result().unsupported.length > 0"
+          [attr.aria-describedby]="result().unsupported.length > 0 ? 'aart-unsup' : null"
+          id="aart-text"
+          rows="3"
+          spellcheck="false"
+          [attr.maxlength]="maxText"
+          [placeholder]="i18n.t('aart.text.ph')"
+          [value]="text()"
+          data-testid="aart-text"
+          (input)="setText($any($event.target).value)"
+        ></textarea>
+        <p class="hint">{{ i18n.t('aart.text.hint', { max: maxText }) }}</p>
+      </div>
+      <app-segmented [label]="i18n.t('aart.font')" [options]="fontOptions()" [(value)]="font" />
+      <app-segmented [label]="i18n.t('aart.align')" [options]="alignOptions()" [(value)]="align" />
+      <div class="row">
+        <label class="lbl" for="aart-fill">{{ i18n.t('aart.fill') }}</label>
+        <input id="aart-fill" class="fill" type="text" maxlength="4" autocomplete="off" spellcheck="false" [value]="fillText()" data-testid="aart-fill" (input)="fillText.set($any($event.target).value)" />
+        <span class="hint">{{ i18n.t('aart.fill.hint') }}</span>
+      </div>
+      <div class="row">
+        <label class="lbl" for="aart-width">{{ i18n.t('aart.width') }}</label>
+        <input id="aart-width" type="number" step="1" [min]="widthLimits.min" [max]="widthLimits.max" [value]="width()" data-testid="aart-width" (change)="setWidth($any($event.target).value)" />
+        <label class="lbl" for="aart-spacing">{{ i18n.t('aart.spacing') }}</label>
+        <input id="aart-spacing" type="number" step="1" min="0" max="3" [value]="spacing()" data-testid="aart-spacing" (change)="setSpacing($any($event.target).value)" />
+      </div>
+      @if (result().unsupported.length > 0) {
+        <p class="tool-error" id="aart-unsup" data-testid="aart-unsupported">{{ i18n.t('aart.unsupported', { chars: unsupportedText() }) }}</p>
+      }
+    </section>
+
+    <section class="panel" [attr.aria-label]="i18n.t('aart.result')">
+      <h2 class="eyebrow">{{ i18n.t('aart.result') }}</h2>
+      <div aria-live="polite">
+        @if (hasOutput()) {
+          <pre class="art" tabindex="0" role="region" [attr.aria-label]="i18n.t('aart.result.label')" data-testid="aart-result">{{ result().text }}</pre>
+        } @else {
+          <p class="hint" data-testid="aart-empty">{{ i18n.t('aart.empty') }}</p>
+        }
+      </div>
+      @if (hasOutput()) {
+        <p class="hint mono" data-testid="aart-size">{{ i18n.t('aart.size', { cols: result().columns, rows: result().rows }) }}</p>
+      }
+      <div class="row">
+        <app-copy-button shortcut="copy" [text]="result().text" [disabled]="!hasOutput()" />
+        <button type="button" class="btn" data-shortcut="download" data-testid="aart-txt" [disabled]="!hasOutput()" (click)="downloadTxt()">
+          <app-icon name="download" /> {{ i18n.t('aart.download.txt') }}
+        </button>
+        <button type="button" class="btn" data-testid="aart-png" [disabled]="!hasOutput() || working()" (click)="downloadPng()">
+          <app-icon name="image" /> {{ i18n.t('aart.download.png') }}
+        </button>
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="aart-clear" (click)="clear()">{{ i18n.t('aart.clear') }}</button>
+      </div>
+      @if (error()) {
+        <p class="tool-error" role="alert" data-testid="aart-error">{{ error() }}</p>
+      }
+      <p class="tool-ok" role="status" aria-live="polite" data-testid="aart-status">{{ status() }}</p>
+    </section>
+  </div>
+</div>

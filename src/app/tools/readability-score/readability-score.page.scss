@@ -1,0 +1,150 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.rdb-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .rdb-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  input[type='text'],
+  textarea {
+    width: 100%;
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
+  }
+  textarea {
+    resize: vertical;
+  }
+}
+.actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.indices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.index {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.big {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.verdict {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+.bands {
+  border-collapse: collapse;
+  caption {
+    text-align: left;
+    padding-bottom: var(--space-1);
+  }
+  th,
+  td {
+    padding: var(--space-1) var(--space-3) var(--space-1) 0;
+    text-align: left;
+    font-weight: 400;
+    font-size: var(--fs-sm);
+  }
+  td {
+    font-weight: 600;
+  }
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  > div {
+    min-width: 0;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+  dt {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+}
+.sub {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-base, 1rem);
+}
+.longs,
+.top {
+  margin: 0;
+  padding-left: var(--space-5);
+  overflow-wrap: anywhere;
+  li + li {
+    margin-top: var(--space-2);
+  }
+}
+.longs mark {
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+}
+.count {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.top .w {
+  font-weight: 600;
+}

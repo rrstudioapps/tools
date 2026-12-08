@@ -1,0 +1,110 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.pcol.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('pcol.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="photo-collage" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <app-file-drop [hint]="i18n.t('pcol.drop', { min: minPhotos, max: maxPhotos })" [accept]="accept" [multiple]="true" (filesSelected)="onFiles($event)">
+    <div class="tool-status" role="status" aria-live="polite">
+      @if (loading()) {
+        <p class="tool-ok">{{ i18n.t('pcol.loading') }}</p>
+      }
+      @if (announce()) {
+        <p class="visually-hidden">{{ announce() }}</p>
+      }
+    </div>
+    @if (error()) {
+      <p class="tool-error" role="alert" data-testid="pcol-error">{{ error() }}</p>
+    }
+
+    @if (count() > 0) {
+      <div class="workspace">
+        <div class="stage-wrap">
+          <h2 class="eyebrow">{{ i18n.t('pcol.preview') }}</h2>
+          <canvas #preview class="stage" role="img" [attr.aria-label]="i18n.t('pcol.preview.alt', { n: count() })" data-testid="pcol-preview"></canvas>
+          @if (!ready()) {
+            <p class="hint" data-testid="pcol-need">{{ i18n.t('pcol.need', { min: minPhotos }) }}</p>
+          }
+        </div>
+
+        <div class="side">
+          <section class="panel" [attr.aria-label]="i18n.t('pcol.photos')">
+            <h2 class="eyebrow">{{ i18n.t('pcol.photos') }} ({{ count() }}/{{ maxPhotos }})</h2>
+            <ol class="files" data-testid="pcol-list">
+              @for (p of photos(); track p.id; let i = $index) {
+                <li>
+                  <span class="num mono" aria-hidden="true">{{ i + 1 }}</span>
+                  <span class="fname">{{ p.name }}</span>
+                  <span class="fsize mono">{{ size(p.size) }}</span>
+                  <button type="button" class="btn small" [disabled]="i === 0" [attr.aria-label]="i18n.t('pcol.up', { name: p.name })" data-testid="pcol-up" (click)="move(i, -1)">
+                    <app-icon name="up" />
+                  </button>
+                  <button type="button" class="btn small" [disabled]="i === count() - 1" [attr.aria-label]="i18n.t('pcol.down', { name: p.name })" data-testid="pcol-down" (click)="move(i, 1)">
+                    <app-icon name="down" />
+                  </button>
+                  <button type="button" class="btn small" [attr.aria-label]="i18n.t('pcol.remove', { name: p.name })" data-testid="pcol-remove" (click)="remove(p)">
+                    <app-icon name="close" />
+                  </button>
+                </li>
+              }
+            </ol>
+            <div class="row">
+              <button type="button" class="btn small" data-shortcut="clear" data-testid="pcol-clear" (click)="clear()">{{ i18n.t('pcol.clear') }}</button>
+            </div>
+          </section>
+
+          <section class="panel" [attr.aria-label]="i18n.t('pcol.settings')">
+            <h2 class="eyebrow">{{ i18n.t('pcol.settings') }}</h2>
+            <app-segmented [label]="i18n.t('pcol.layout')" [options]="layoutOptions()" [value]="activeLayout()" (valueChange)="setLayout($event)" />
+            <app-segmented [label]="i18n.t('pcol.ratio')" [options]="ratioOptions()" [value]="settings().ratio" (valueChange)="setRatio($event)" />
+            <app-segmented [label]="i18n.t('pcol.fit')" [options]="fitOptions()" [value]="settings().fit" (valueChange)="setFit($event)" />
+            <div class="row">
+              <label class="lbl" for="pcol-gap">{{ i18n.t('pcol.gap') }}</label>
+              <input id="pcol-gap" type="range" [min]="limits.gap.min" [max]="limits.gap.max" [value]="settings().gap" data-testid="pcol-gap" (input)="setGap($any($event.target).value)" />
+              <output class="mono" for="pcol-gap">{{ settings().gap }}%</output>
+            </div>
+            <div class="row">
+              <label class="lbl" for="pcol-radius">{{ i18n.t('pcol.radius') }}</label>
+              <input id="pcol-radius" type="range" [min]="limits.radius.min" [max]="limits.radius.max" [value]="settings().radius" data-testid="pcol-radius" (input)="setRadius($any($event.target).value)" />
+              <output class="mono" for="pcol-radius">{{ settings().radius }}%</output>
+            </div>
+            <div class="row">
+              <label class="lbl" for="pcol-bg">{{ i18n.t('pcol.bg') }}</label>
+              <input id="pcol-bg" type="color" [value]="settings().bg" data-testid="pcol-bg" (input)="setBg($any($event.target).value)" />
+              <output class="mono">{{ settings().bg }}</output>
+            </div>
+          </section>
+
+          <section class="panel" [attr.aria-label]="i18n.t('pcol.out')">
+            <h2 class="eyebrow">{{ i18n.t('pcol.out') }}</h2>
+            <app-segmented [label]="i18n.t('pcol.format')" [options]="formatOptions" [(value)]="format" />
+            @if (qualityOn()) {
+              <div class="row">
+                <label class="lbl" for="pcol-quality">{{ i18n.t('pcol.quality') }}</label>
+                <input id="pcol-quality" type="range" [min]="limits.quality.min" [max]="limits.quality.max" [value]="quality()" (input)="setQuality($any($event.target).value)" />
+                <output class="mono" for="pcol-quality">{{ quality() }}</output>
+              </div>
+            }
+            <div class="row">
+              <label class="lbl" for="pcol-side">{{ i18n.t('pcol.side') }}</label>
+              <input id="pcol-side" type="number" step="1" [min]="minSide" [max]="maxSide" [value]="side()" data-testid="pcol-side" (change)="setSide($any($event.target).value)" />
+              <span class="hint mono" data-testid="pcol-dims">{{ outSize() }}</span>
+            </div>
+            <p class="hint">{{ i18n.t('pcol.side.hint', { max: maxSide }) }}</p>
+            <div class="row">
+              <button data-shortcut="download" type="button" class="btn primary" data-testid="pcol-download" [disabled]="working() || !ready()" (click)="download()">
+                <app-icon name="download" /> {{ i18n.t('pcol.download') }}
+              </button>
+            </div>
+            <p class="tool-ok" role="status" aria-live="polite" data-testid="pcol-status">{{ status() }}</p>
+          </section>
+        </div>
+      </div>
+    }
+  </app-file-drop>
+</div>

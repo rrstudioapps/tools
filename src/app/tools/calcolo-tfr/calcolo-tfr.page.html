@@ -1,0 +1,182 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.tfr.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('tfr.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="calcolo-tfr" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="tfr-layout">
+    <div class="controls">
+      <h2 class="eyebrow">{{ i18n.t('tfr.inputs') }}</h2>
+      <div class="field">
+        <label for="tfr-ral">{{ i18n.t('tfr.ral') }}</label>
+        <input
+          id="tfr-ral" type="text" inputmode="decimal" autocomplete="off" [value]="ral()" data-testid="tfr-ral"
+          [attr.aria-invalid]="has('ral') ? 'true' : null" [attr.aria-describedby]="has('ral') ? 'tfr-ral-err' : 'tfr-ral-hint'"
+          (input)="ral.set($any($event.target).value)"
+        />
+        @if (has('ral')) {
+          <p id="tfr-ral-err" class="tool-error" data-testid="tfr-ral-error">{{ i18n.t('tfr.err.ral') }}</p>
+        } @else {
+          <p id="tfr-ral-hint" class="hint">{{ i18n.t('tfr.ral.hint') }}</p>
+        }
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="tfr-hire">{{ i18n.t('tfr.hire') }}</label>
+          <input
+            id="tfr-hire" type="date" [value]="hire()" data-testid="tfr-hire"
+            [attr.aria-invalid]="has('hire') ? 'true' : null" [attr.aria-describedby]="has('hire') ? 'tfr-hire-err' : null"
+            (input)="hire.set($any($event.target).value)"
+          />
+          @if (has('hire')) {
+            <p id="tfr-hire-err" class="tool-error" data-testid="tfr-hire-error">{{ i18n.t('tfr.err.hire') }}</p>
+          }
+        </div>
+        <div class="field">
+          <label for="tfr-end">{{ i18n.t('tfr.end') }}</label>
+          <input
+            id="tfr-end" type="date" [value]="end()" data-testid="tfr-end"
+            [attr.aria-invalid]="has('end') || has('order') || has('span') ? 'true' : null"
+            [attr.aria-describedby]="has('end') ? 'tfr-end-err' : has('order') ? 'tfr-order-err' : has('span') ? 'tfr-span-err' : null"
+            (input)="end.set($any($event.target).value)"
+          />
+          @if (has('end')) {
+            <p id="tfr-end-err" class="tool-error" data-testid="tfr-end-error">{{ i18n.t('tfr.err.end') }}</p>
+          }
+        </div>
+      </div>
+      @if (has('order')) {
+        <p id="tfr-order-err" class="tool-error" data-testid="tfr-order-error">{{ i18n.t('tfr.err.order') }}</p>
+      }
+      @if (has('span')) {
+        <p id="tfr-span-err" class="tool-error" data-testid="tfr-span-error">{{ i18n.t('tfr.err.span') }}</p>
+      }
+
+      <h2 class="eyebrow">{{ i18n.t('tfr.rates') }}</h2>
+      <div class="field">
+        <label for="tfr-infl">{{ i18n.t('tfr.infl') }}</label>
+        <input
+          id="tfr-infl" type="text" inputmode="decimal" autocomplete="off" [value]="infl()" data-testid="tfr-infl"
+          [attr.aria-invalid]="has('infl') ? 'true' : null" [attr.aria-describedby]="has('infl') ? 'tfr-infl-err' : 'tfr-infl-hint'"
+          (input)="infl.set($any($event.target).value)"
+        />
+        @if (has('infl')) {
+          <p id="tfr-infl-err" class="tool-error" data-testid="tfr-infl-error">{{ i18n.t('tfr.err.infl') }}</p>
+        } @else {
+          <p id="tfr-infl-hint" class="hint">{{ i18n.t('tfr.infl.hint') }}</p>
+        }
+      </div>
+      <div class="field">
+        <label for="tfr-advance">{{ i18n.t('tfr.advance') }}</label>
+        <input
+          id="tfr-advance" type="text" inputmode="decimal" autocomplete="off" [value]="advance()" data-testid="tfr-advance"
+          [attr.aria-invalid]="has('advance') ? 'true' : null" [attr.aria-describedby]="has('advance') ? 'tfr-advance-err' : 'tfr-advance-hint'"
+          (input)="advance.set($any($event.target).value)"
+        />
+        @if (has('advance')) {
+          <p id="tfr-advance-err" class="tool-error" data-testid="tfr-advance-error">{{ i18n.t('tfr.err.advance') }}</p>
+        } @else {
+          <p id="tfr-advance-hint" class="hint">{{ i18n.t('tfr.advance.hint') }}</p>
+        }
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="tfr-sub">{{ i18n.t('tfr.sub') }}</label>
+          <input
+            id="tfr-sub" type="text" inputmode="decimal" autocomplete="off" [value]="sub()" data-testid="tfr-sub"
+            [attr.aria-invalid]="has('sub') ? 'true' : null" [attr.aria-describedby]="has('sub') ? 'tfr-sub-err' : 'tfr-sub-hint'"
+            (input)="sub.set($any($event.target).value)"
+          />
+          @if (has('sub')) {
+            <p id="tfr-sub-err" class="tool-error" data-testid="tfr-sub-error">{{ i18n.t('tfr.err.sub') }}</p>
+          } @else {
+            <p id="tfr-sub-hint" class="hint">{{ i18n.t('tfr.sub.hint') }}</p>
+          }
+        </div>
+        <div class="field">
+          <label for="tfr-sep">{{ i18n.t('tfr.sep') }}</label>
+          <input
+            id="tfr-sep" type="text" inputmode="decimal" autocomplete="off" [value]="sep()" data-testid="tfr-sep"
+            [attr.aria-invalid]="has('sep') ? 'true' : null" [attr.aria-describedby]="has('sep') ? 'tfr-sep-err' : 'tfr-sep-hint'"
+            (input)="sep.set($any($event.target).value)"
+          />
+          @if (has('sep')) {
+            <p id="tfr-sep-err" class="tool-error" data-testid="tfr-sep-error">{{ i18n.t('tfr.err.sep') }}</p>
+          } @else {
+            <p id="tfr-sep-hint" class="hint">{{ i18n.t('tfr.sep.hint') }}</p>
+          }
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" data-shortcut="clear" data-testid="tfr-clear" (click)="clear()">{{ i18n.t('tfr.clear') }}</button>
+      </div>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('tfr.result')" aria-live="polite">
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('tfr.result') }}</h2>
+        @if (view()) {
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        }
+      </div>
+      @let v = view();
+      @if (!v) {
+        <p class="empty">{{ i18n.t('tfr.empty') }}</p>
+      } @else {
+        <p class="label">{{ i18n.t('tfr.net') }}</p>
+        <p class="big" data-testid="tfr-net">{{ v.net }} €</p>
+        <dl class="kv">
+          <dt>{{ i18n.t('tfr.days') }}</dt>
+          <dd data-testid="tfr-days">{{ i18n.t('tfr.days.value', { n: v.days }) }}</dd>
+          <dt>{{ i18n.t('tfr.quotaAnnual') }}</dt>
+          <dd data-testid="tfr-quota-annual">{{ v.quotaAnnual }} €</dd>
+          <dt>{{ i18n.t('tfr.quota') }}</dt>
+          <dd data-testid="tfr-quota">{{ v.quota }} €</dd>
+          <dt>{{ i18n.t('tfr.reval') }}</dt>
+          <dd data-testid="tfr-reval">{{ v.reval }} €</dd>
+          <dt>{{ i18n.t('tfr.gross') }}</dt>
+          <dd data-testid="tfr-gross"><strong>{{ v.gross }} €</strong></dd>
+          <dt>{{ i18n.t('tfr.subTax') }}</dt>
+          <dd data-testid="tfr-subtax">{{ v.subTax }} €</dd>
+          <dt>{{ i18n.t('tfr.advanceOut') }}</dt>
+          <dd data-testid="tfr-advance-out">{{ v.advance }} €</dd>
+          <dt>{{ i18n.t('tfr.after') }}</dt>
+          <dd data-testid="tfr-after">{{ v.after }} €</dd>
+          <dt>{{ i18n.t('tfr.sepTax') }}</dt>
+          <dd data-testid="tfr-septax">{{ v.sepTax }} €</dd>
+        </dl>
+        <div class="scroll">
+        <table class="years">
+          <caption class="label">{{ i18n.t('tfr.years') }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('tfr.col.year') }}</th>
+              <th scope="col">{{ i18n.t('tfr.col.days') }}</th>
+              <th scope="col">{{ i18n.t('tfr.col.quota') }}</th>
+              <th scope="col">{{ i18n.t('tfr.col.reval') }}</th>
+              <th scope="col">{{ i18n.t('tfr.col.fund') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (y of v.years; track y.year) {
+              <tr>
+                <th scope="row">{{ y.year }}</th>
+                <td>{{ y.days }}</td>
+                <td>{{ y.quota }}</td>
+                <td>{{ y.reval }}</td>
+                <td>{{ y.fund }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        </div>
+      }
+      <p class="hint" data-testid="tfr-note">{{ i18n.t('tfr.note') }}</p>
+    </section>
+  </div>
+</div>

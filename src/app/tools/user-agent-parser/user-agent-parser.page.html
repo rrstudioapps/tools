@@ -1,0 +1,133 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.uap.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('uap.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="user-agent-parser" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="field">
+    <label for="uap-input">{{ i18n.t('uap.input') }}</label>
+    <textarea
+      id="uap-input"
+      rows="6"
+      spellcheck="false"
+      autocomplete="off"
+      [placeholder]="i18n.t('uap.input.ph')"
+      [value]="text()"
+      aria-describedby="uap-hint"
+      data-testid="uap-input"
+      (input)="text.set($any($event.target).value)"
+    ></textarea>
+    <p id="uap-hint" class="hint">{{ i18n.t('uap.input.hint', { max: maxLines }) }}</p>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn primary" data-testid="uap-mine" (click)="useMine()">{{ i18n.t('uap.mine') }}</button>
+    <button type="button" class="btn" data-shortcut="clear" data-testid="uap-clear" [disabled]="!text()" (click)="clear()">{{ i18n.t('uap.clear') }}</button>
+  </div>
+
+  <div aria-live="polite" data-testid="uap-result">
+    @if (analysis().truncated) {
+      <p class="tool-error" data-testid="uap-truncated">{{ i18n.t('uap.truncated', { max: maxLines }) }}</p>
+    }
+
+    @if (single(); as s) {
+      <section class="panel" [attr.aria-label]="i18n.t('uap.result')">
+        <dl class="detail">
+          <dt>{{ i18n.t('uap.browser') }}</dt>
+          <dd data-testid="uap-browser">{{ name(s.parsed.browser) }}</dd>
+          <dt>{{ i18n.t('uap.engine') }}</dt>
+          <dd data-testid="uap-engine">{{ name(s.parsed.engine) }}</dd>
+          <dt>{{ i18n.t('uap.os') }}</dt>
+          <dd data-testid="uap-os">{{ name(s.parsed.os) }}</dd>
+          <dt>{{ i18n.t('uap.deviceType') }}</dt>
+          <dd data-testid="uap-device">{{ device(s.parsed.device) }}</dd>
+          <dt>{{ i18n.t('uap.bot') }}</dt>
+          <dd data-testid="uap-bot">{{ s.parsed.bot ?? i18n.t('uap.no') }}</dd>
+        </dl>
+        @if (s.parsed.notes.length > 0) {
+          <ul class="notes" data-testid="uap-notes">
+            @for (n of s.parsed.notes; track n) {
+              <li>{{ i18n.t('uap.note.' + n) }}</li>
+            }
+          </ul>
+        }
+        <app-copy-button shortcut="copy" [text]="tsv()" [label]="i18n.t('uap.copy')" />
+      </section>
+    } @else if (rows().length > 1) {
+      <p class="count" data-testid="uap-summary">{{ summary() }}</p>
+
+      <section class="panel" [attr.aria-label]="i18n.t('uap.counts')">
+        <div class="bar">
+          <app-segmented [label]="i18n.t('uap.counts')" [options]="dims()" [(value)]="dim" />
+          @if (dim() === 'browser' || dim() === 'os') {
+            <label class="check">
+              <input type="checkbox" data-testid="uap-versions" [checked]="versions()" (change)="versions.set($any($event.target).checked)" />
+              {{ i18n.t('uap.versions') }}
+            </label>
+          }
+        </div>
+        @if (counts().length === 0) {
+          <p class="hint" data-testid="uap-counts-empty">{{ i18n.t('uap.counts.empty') }}</p>
+        } @else {
+          <div class="table-wrap">
+            <table data-testid="uap-counts">
+              <caption class="visually-hidden">{{ i18n.t('uap.counts') }}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{{ i18n.t('uap.col.name') }}</th>
+                  <th scope="col" class="num">{{ i18n.t('uap.col.n') }}</th>
+                  <th scope="col" class="num">%</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (c of counts(); track c.name) {
+                  <tr>
+                    <th scope="row">{{ countName(c.name) }}</th>
+                    <td class="num">{{ c.n }}</td>
+                    <td class="num">{{ c.pct }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+
+      <section class="panel" [attr.aria-label]="i18n.t('uap.rows')">
+        <div class="table-wrap">
+          <table data-testid="uap-table">
+            <caption class="visually-hidden">{{ i18n.t('uap.rows') }}</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="num">#</th>
+                <th scope="col">{{ i18n.t('uap.browser') }}</th>
+                <th scope="col">{{ i18n.t('uap.os') }}</th>
+                <th scope="col">{{ i18n.t('uap.deviceType') }}</th>
+                <th scope="col">{{ i18n.t('uap.bot') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of rows(); track r.line) {
+                <tr>
+                  <td class="num">{{ r.line }}</td>
+                  <td>{{ name(r.parsed.browser) }}</td>
+                  <td>{{ name(r.parsed.os) }}</td>
+                  <td>{{ device(r.parsed.device) }}</td>
+                  <td>{{ r.parsed.bot ?? '' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <app-copy-button shortcut="copy" [text]="tsv()" [label]="i18n.t('uap.copy')" />
+      </section>
+    } @else {
+      <p class="hint" data-testid="uap-empty">{{ i18n.t('uap.empty') }}</p>
+    }
+  </div>
+</div>

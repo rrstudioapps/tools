@@ -1,0 +1,145 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.mdt.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('mdt.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="markdown-table-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <section class="panel" [attr.aria-label]="i18n.t('mdt.import')">
+    <div class="field">
+      <label for="mdt-import">{{ i18n.t('mdt.import') }}</label>
+      <textarea
+        id="mdt-import"
+        rows="5"
+        spellcheck="false"
+        autocomplete="off"
+        [placeholder]="i18n.t('mdt.import.ph')"
+        [value]="importText()"
+        [attr.aria-invalid]="importError() ? true : null"
+        [attr.aria-describedby]="importError() ? 'mdt-import-err' : 'mdt-import-hint'"
+        data-testid="mdt-import"
+        (input)="importText.set($any($event.target).value)"
+      ></textarea>
+      <p id="mdt-import-hint" class="hint">{{ i18n.t('mdt.import.hint') }}</p>
+      @if (importError(); as e) {
+        <p id="mdt-import-err" class="tool-error" data-testid="mdt-import-error">{{ i18n.t('mdt.err.' + e) }}</p>
+      }
+    </div>
+    <div class="actions">
+      <button type="button" class="btn primary" data-shortcut="run" data-testid="mdt-load" [disabled]="!importText().trim()" (click)="load()">{{ i18n.t('mdt.load') }}</button>
+      <button type="button" class="btn" data-shortcut="clear" data-testid="mdt-clear" (click)="clearAll()">{{ i18n.t('mdt.clear') }}</button>
+    </div>
+  </section>
+
+  <section class="panel" [attr.aria-label]="i18n.t('mdt.grid')">
+    <h2 class="eyebrow">{{ i18n.t('mdt.grid') }}</h2>
+    <p class="hint">{{ i18n.t('mdt.grid.hint') }}</p>
+    <div class="table-wrap">
+      <table class="grid" data-testid="mdt-grid">
+        <caption class="visually-hidden">{{ i18n.t('mdt.grid.caption') }}</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="rn"><span class="visually-hidden">{{ i18n.t('mdt.col.row') }}</span></th>
+            @for (c of cols(); track c) {
+              <th scope="col">
+                <input
+                  type="text"
+                  maxlength="500"
+                  autocomplete="off"
+                  spellcheck="false"
+                  class="cell head"
+                  [value]="table().header[c]"
+                  [attr.data-cell]="'0-' + c"
+                  [attr.aria-label]="i18n.t('mdt.head.aria', { col: c + 1 })"
+                  (input)="edit(0, c, $any($event.target).value)"
+                  (keydown)="onKey($event, 0, c)"
+                />
+                <div class="coltools">
+                  <label class="visually-hidden" [for]="'mdt-al-' + c">{{ i18n.t('mdt.align.aria', { col: c + 1 }) }}</label>
+                  <select [id]="'mdt-al-' + c" [value]="table().aligns[c]" [attr.data-testid]="'mdt-align-' + c" (change)="align(c, $any($event.target).value)">
+                    @for (a of alignOptions; track a) {
+                      <option [value]="a" [selected]="table().aligns[c] === a">{{ i18n.t('mdt.align.' + a) }}</option>
+                    }
+                  </select>
+                  <button type="button" class="btn small" [attr.aria-label]="i18n.t('mdt.col.insert.aria', { col: c + 1 })" [title]="i18n.t('mdt.col.insert.aria', { col: c + 1 })" [disabled]="table().header.length >= maxCols" [attr.data-testid]="'mdt-addcol-' + c" (click)="insertCol(c)">
+                    <app-icon name="plus" />
+                  </button>
+                  <button type="button" class="btn small" [attr.aria-label]="i18n.t('mdt.col.remove.aria', { col: c + 1 })" [title]="i18n.t('mdt.col.remove.aria', { col: c + 1 })" [disabled]="table().header.length <= 1" [attr.data-testid]="'mdt-delcol-' + c" (click)="deleteCol(c)">
+                    <app-icon name="trash" />
+                  </button>
+                </div>
+              </th>
+            }
+            <th scope="col" class="rn"><span class="visually-hidden">{{ i18n.t('mdt.col.actions') }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of table().rows; track $index; let r = $index) {
+            <tr>
+              <th scope="row" class="rn">{{ r + 1 }}</th>
+              @for (c of cols(); track c) {
+                <td>
+                  <input
+                    type="text"
+                    maxlength="500"
+                    autocomplete="off"
+                    spellcheck="false"
+                    class="cell"
+                    [value]="row[c]"
+                    [attr.data-cell]="r + 1 + '-' + c"
+                    [attr.aria-label]="i18n.t('mdt.cell.aria', { row: r + 1, col: c + 1 })"
+                    (input)="edit(r + 1, c, $any($event.target).value)"
+                    (keydown)="onKey($event, r + 1, c)"
+                  />
+                </td>
+              }
+              <td class="rowtools">
+                <button type="button" class="btn small" [attr.aria-label]="i18n.t('mdt.row.insert.aria', { row: r + 1 })" [title]="i18n.t('mdt.row.insert.aria', { row: r + 1 })" [disabled]="table().rows.length >= maxRows" [attr.data-testid]="'mdt-addrow-' + r" (click)="insertRow(r + 1)">
+                  <app-icon name="plus" />
+                </button>
+                <button type="button" class="btn small" [attr.aria-label]="i18n.t('mdt.row.remove.aria', { row: r + 1 })" [title]="i18n.t('mdt.row.remove.aria', { row: r + 1 })" [attr.data-testid]="'mdt-delrow-' + r" (click)="deleteRow(r + 1)">
+                  <app-icon name="trash" />
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn small" [disabled]="table().rows.length >= maxRows" data-testid="mdt-addrow-end" (click)="insertRow(table().rows.length)">
+        <app-icon name="plus" /> {{ i18n.t('mdt.row.add') }}
+      </button>
+      <button type="button" class="btn small" [disabled]="table().header.length >= maxCols" data-testid="mdt-addcol-end" (click)="insertCol(table().header.length - 1)">
+        <app-icon name="plus" /> {{ i18n.t('mdt.col.add') }}
+      </button>
+    </div>
+    <p class="visually-hidden" role="status" aria-live="polite" data-testid="mdt-notice">{{ notice() }}</p>
+  </section>
+
+  <section class="panel" [attr.aria-label]="i18n.t('mdt.output')" aria-live="polite">
+    <div class="bar">
+      <app-segmented [label]="i18n.t('mdt.output.format')" [options]="formats()" [(value)]="format" />
+      @if (format() === 'markdown') {
+        <label class="check">
+          <input type="checkbox" data-testid="mdt-aligned" [checked]="aligned()" (change)="aligned.set($any($event.target).checked)" />
+          {{ i18n.t('mdt.aligned') }}
+        </label>
+      }
+    </div>
+    <div class="field">
+      <label for="mdt-output">{{ i18n.t('mdt.output') }}</label>
+      <textarea id="mdt-output" class="out" rows="8" readonly spellcheck="false" wrap="off" [value]="output()" data-testid="mdt-output"></textarea>
+    </div>
+    @if (importInfo()) {
+      <p class="hint" data-testid="mdt-import-info">{{ importMessage() }}</p>
+    }
+    <div class="actions">
+      <app-copy-button shortcut="copy" [text]="output()" [label]="i18n.t('mdt.copy')" />
+    </div>
+  </section>
+</div>

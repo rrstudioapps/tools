@@ -1,0 +1,134 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.forf.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('forf.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="calcolo-forfettario" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="forf-layout">
+    <div class="controls">
+      <h2 class="eyebrow">{{ i18n.t('forf.inputs') }}</h2>
+      <div class="field">
+        <label for="forf-turnover">{{ i18n.t('forf.turnover') }}</label>
+        <input
+          id="forf-turnover" type="text" inputmode="decimal" autocomplete="off" [value]="turnover()" data-testid="forf-turnover"
+          [attr.aria-invalid]="has('turnover') ? 'true' : null" [attr.aria-describedby]="has('turnover') ? 'forf-turnover-err' : 'forf-turnover-hint'"
+          (input)="turnover.set($any($event.target).value)"
+        />
+        @if (has('turnover')) {
+          <p id="forf-turnover-err" class="tool-error" data-testid="forf-turnover-error">{{ i18n.t('forf.err.turnover') }}</p>
+        } @else {
+          <p id="forf-turnover-hint" class="hint">{{ i18n.t('forf.turnover.hint') }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="forf-group">{{ i18n.t('forf.group') }}</label>
+        <select id="forf-group" data-testid="forf-group" aria-describedby="forf-group-hint" (change)="setGroup($any($event.target).value)">
+          @for (g of groups; track g.id) {
+            <option [value]="g.id" [selected]="g.id === group()">{{ i18n.t('forf.group.' + g.id) }}</option>
+          }
+          <option value="custom" [selected]="group() === 'custom'">{{ i18n.t('forf.group.custom') }}</option>
+        </select>
+        <p id="forf-group-hint" class="hint">{{ i18n.t('forf.group.hint') }}</p>
+      </div>
+      @if (group() === 'custom') {
+        <div class="field">
+          <label for="forf-coeff">{{ i18n.t('forf.coeff') }}</label>
+          <input
+            id="forf-coeff" type="text" inputmode="decimal" autocomplete="off" [value]="coeff()" data-testid="forf-coeff"
+            [attr.aria-invalid]="has('coeff') ? 'true' : null" [attr.aria-describedby]="has('coeff') ? 'forf-coeff-err' : null"
+            (input)="coeff.set($any($event.target).value)"
+          />
+          @if (has('coeff')) {
+            <p id="forf-coeff-err" class="tool-error" data-testid="forf-coeff-error">{{ i18n.t('forf.err.coeff') }}</p>
+          }
+        </div>
+      } @else {
+        <p class="hint" data-testid="forf-coeff-current">{{ i18n.t('forf.coeff.current', { n: coeffPercent() }) }}</p>
+      }
+
+      <div class="field">
+        <label for="forf-tax">{{ i18n.t('forf.tax') }}</label>
+        <div class="tax-row">
+          <input
+            id="forf-tax" type="text" inputmode="decimal" autocomplete="off" [value]="tax()" data-testid="forf-tax"
+            [attr.aria-invalid]="has('tax') ? 'true' : null" [attr.aria-describedby]="has('tax') ? 'forf-tax-err' : 'forf-tax-hint'"
+            (input)="tax.set($any($event.target).value)"
+          />
+          @for (n of quickTax; track n) {
+            <button type="button" class="btn small" [attr.aria-pressed]="isQuickTax(n)" [attr.data-testid]="'forf-tax-' + n" (click)="setQuickTax(n)">
+              {{ i18n.t('forf.tax.quick', { n: n }) }}
+            </button>
+          }
+        </div>
+        @if (has('tax')) {
+          <p id="forf-tax-err" class="tool-error" data-testid="forf-tax-error">{{ i18n.t('forf.err.tax') }}</p>
+        } @else {
+          <p id="forf-tax-hint" class="hint">{{ i18n.t('forf.tax.hint') }}</p>
+        }
+      </div>
+
+      <app-segmented [label]="i18n.t('forf.kind')" [options]="kinds()" [value]="kind()" (valueChange)="setKind($event)" />
+      <div class="field">
+        <label for="forf-inps">{{ i18n.t('forf.inps') }}</label>
+        <input
+          id="forf-inps" type="text" inputmode="decimal" autocomplete="off" [value]="inps()" data-testid="forf-inps"
+          [attr.aria-invalid]="has('inps') ? 'true' : null" [attr.aria-describedby]="has('inps') ? 'forf-inps-err' : 'forf-inps-hint'"
+          (input)="inps.set($any($event.target).value)"
+        />
+        @if (has('inps')) {
+          <p id="forf-inps-err" class="tool-error" data-testid="forf-inps-error">{{ i18n.t('forf.err.inps') }}</p>
+        } @else {
+          <p id="forf-inps-hint" class="hint">{{ i18n.t('forf.inps.hint.' + kind()) }}</p>
+        }
+      </div>
+      @if (kind() === 'artcomm') {
+        <label class="check">
+          <input type="checkbox" [checked]="reduction()" data-testid="forf-reduction" (change)="reduction.set($any($event.target).checked)" />
+          {{ i18n.t('forf.reduction') }}
+        </label>
+      }
+      <div class="actions">
+        <button type="button" class="btn" data-shortcut="clear" data-testid="forf-clear" (click)="clear()">{{ i18n.t('forf.clear') }}</button>
+      </div>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('forf.result')" aria-live="polite">
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('forf.result') }}</h2>
+        @if (view()) {
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        }
+      </div>
+      @let v = view();
+      @if (!v) {
+        <p class="empty">{{ i18n.t('forf.empty') }}</p>
+      } @else {
+        @if (v.overHard) {
+          <p class="notice" data-testid="forf-over-hard">{{ i18n.t('forf.overHard') }}</p>
+        } @else if (v.over) {
+          <p class="notice" data-testid="forf-over">{{ i18n.t('forf.over') }}</p>
+        }
+        <p class="label">{{ i18n.t('forf.net') }}</p>
+        <p class="big" data-testid="forf-net">{{ v.net }} €</p>
+        <p class="label">{{ i18n.t('forf.per100') }}: <strong data-testid="forf-per100">{{ v.per100 }} €</strong></p>
+        <dl class="kv">
+          <dt>{{ i18n.t('forf.income') }}</dt>
+          <dd data-testid="forf-income">{{ v.income }} €</dd>
+          <dt>{{ i18n.t('forf.inpsOut') }}</dt>
+          <dd data-testid="forf-inps-out">{{ v.inps }} €</dd>
+          <dt>{{ i18n.t('forf.taxable') }}</dt>
+          <dd data-testid="forf-taxable">{{ v.taxable }} €</dd>
+          <dt>{{ i18n.t('forf.taxOut') }}</dt>
+          <dd data-testid="forf-tax-out">{{ v.tax }} €</dd>
+        </dl>
+      }
+      <p class="hint" data-testid="forf-note">{{ i18n.t('forf.note') }}</p>
+    </section>
+  </div>
+</div>

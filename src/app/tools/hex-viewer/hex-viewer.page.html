@@ -1,0 +1,208 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.hxv.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('hxv.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="hex-viewer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <app-file-drop [hint]="i18n.t('hxv.file.hint')" (fileSelected)="onFile($event)">
+    @if (fileError()) {
+      <p class="tool-error" role="alert" data-testid="hxv-error">{{ fileError() }}</p>
+    }
+    @if (!data()) {
+      <p class="empty">{{ i18n.t('hxv.empty') }}</p>
+    } @else {
+      <section class="info" [attr.aria-label]="i18n.t('hxv.info')">
+        <dl>
+          <dt>{{ i18n.t('hxv.info.name') }}</dt>
+          <dd data-testid="hxv-name">{{ fileName() }}</dd>
+          <dt>{{ i18n.t('hxv.info.size') }}</dt>
+          <dd data-testid="hxv-size">{{ i18n.t('hxv.info.bytes', { n: fileSize() }) }} ({{ sizeText() }})</dd>
+          <dt>{{ i18n.t('hxv.info.type') }}</dt>
+          <dd data-testid="hxv-type">
+            @if (types().length) {
+              <strong>{{ types()[0].name }}</strong>
+              @if (types()[0].ext) {
+                <span class="hint"> · {{ i18n.t('hxv.info.ext', { ext: types()[0].ext }) }}</span>
+              }
+              @if (alsoTypes()) {
+                <span class="hint block">{{ i18n.t('hxv.info.also', { list: alsoTypes() }) }}</span>
+              }
+            } @else {
+              <span class="hint">{{ i18n.t('hxv.info.unknown') }}</span>
+            }
+          </dd>
+        </dl>
+        @if (truncated()) {
+          <p class="hint" data-testid="hxv-truncated">{{ i18n.t('hxv.info.truncated') }}</p>
+        }
+      </section>
+
+      <div class="tools-row">
+        <div class="field search">
+          <span class="eyebrow">{{ i18n.t('hxv.search') }}</span>
+          <app-segmented [label]="i18n.t('hxv.search.kind')" [options]="searchKinds()" [value]="searchKind()" (valueChange)="searchKind.set($event)" />
+          <label for="hxv-search" class="sub">{{ i18n.t('hxv.search.input') }}</label>
+          <input
+            id="hxv-search"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            [placeholder]="i18n.t(searchKind() === 'hex' ? 'hxv.search.ph.hex' : 'hxv.search.ph.text')"
+            [value]="searchText()"
+            [attr.aria-invalid]="searchError() ? 'true' : null"
+            [attr.aria-describedby]="searchError() ? 'hxv-search-error' : null"
+            data-testid="hxv-search"
+            (input)="searchText.set($any($event.target).value)"
+            (keydown)="onSearchKey($event)"
+          />
+          @if (searchError()) {
+            <p id="hxv-search-error" class="tool-error" data-testid="hxv-search-error">{{ searchError() }}</p>
+          }
+          <div class="actions">
+            <button type="button" class="btn small" data-testid="hxv-prev" (click)="search(true)">{{ i18n.t('hxv.search.prev') }}</button>
+            <button type="button" class="btn small primary" data-shortcut="run" data-testid="hxv-next" (click)="search(false)">{{ i18n.t('hxv.search.next') }}</button>
+          </div>
+          <label class="check">
+            <input type="checkbox" [checked]="ignoreCase()" (change)="ignoreCase.set($any($event.target).checked)" />
+            {{ i18n.t('hxv.search.ignoreCase') }}
+          </label>
+        </div>
+        <div class="field goto">
+          <span class="eyebrow">{{ i18n.t('hxv.goto') }}</span>
+          <label for="hxv-goto" class="sub">{{ i18n.t('hxv.goto.input') }}</label>
+          <input
+            id="hxv-goto"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="0x1F0"
+            [value]="gotoText()"
+            [attr.aria-invalid]="gotoError() ? 'true' : null"
+            [attr.aria-describedby]="gotoError() ? 'hxv-goto-error' : null"
+            data-testid="hxv-goto"
+            (input)="gotoText.set($any($event.target).value)"
+            (keydown)="onGotoKey($event)"
+          />
+          @if (gotoError()) {
+            <p id="hxv-goto-error" class="tool-error" data-testid="hxv-goto-error">{{ gotoError() }}</p>
+          }
+          <div class="actions">
+            <button type="button" class="btn small" data-testid="hxv-goto-go" (click)="goto()">{{ i18n.t('hxv.goto.go') }}</button>
+          </div>
+          <label class="check">
+            <input type="checkbox" [checked]="upper()" (change)="upper.set($any($event.target).checked)" />
+            {{ i18n.t('hxv.upper') }}
+          </label>
+        </div>
+      </div>
+      <p class="hint status" aria-live="polite" data-testid="hxv-status">{{ status() }}</p>
+
+      <div class="pager">
+        <button type="button" class="btn small" [disabled]="page() === 0" (click)="setPage(page() - 1)" data-testid="hxv-page-prev">{{ i18n.t('hxv.page.prev') }}</button>
+        <input
+          type="range"
+          min="0"
+          [max]="pages() - 1"
+          step="1"
+          [value]="page()"
+          [attr.aria-label]="i18n.t('hxv.page.slider')"
+          [attr.aria-valuetext]="pageText()"
+          data-testid="hxv-slider"
+          (input)="setPage(+$any($event.target).value)"
+        />
+        <button type="button" class="btn small" [disabled]="page() >= pages() - 1" (click)="setPage(page() + 1)" data-testid="hxv-page-next">{{ i18n.t('hxv.page.next') }}</button>
+        <span class="hint" data-testid="hxv-page">{{ pageText() }}</span>
+      </div>
+
+      <div class="hxv-layout">
+        <div class="grid-wrap">
+          <p id="hxv-help" class="hint">{{ i18n.t('hxv.grid.help') }}</p>
+          <div
+            #grid
+            class="grid"
+            role="grid"
+            tabindex="0"
+            [attr.aria-label]="i18n.t('hxv.grid')"
+            aria-describedby="hxv-help"
+            [attr.aria-rowcount]="rows().length"
+            [attr.aria-activedescendant]="activeId()"
+            data-testid="hxv-grid"
+            (keydown)="onKey($event)"
+            (focus)="onFocus()"
+          >
+            <div class="head" aria-hidden="true">
+              <span class="off">{{ i18n.t('hxv.col.offset') }}</span>
+              <span class="bytes">
+                @for (c of columns; track c) {
+                  <span class="b">{{ '0' + c }}</span>
+                }
+              </span>
+              <span class="ascii">{{ i18n.t('hxv.col.ascii') }}</span>
+            </div>
+            @for (r of rows(); track r.start) {
+              <div class="row" role="row">
+                <span class="off" role="rowheader">{{ r.offset }}</span>
+                <span class="bytes">
+                  @for (c of r.cells; track c.index) {
+                    <span
+                      class="b"
+                      role="gridcell"
+                      [id]="'hxv-c-' + c.index"
+                      [class.sel]="c.index >= selFrom() && c.index <= selTo()"
+                      [class.cur]="c.index === cursor()"
+                      [attr.aria-selected]="c.index >= selFrom() && c.index <= selTo()"
+                      (mousedown)="down($event, c.index)"
+                      (mouseenter)="over(c.index)"
+                      >{{ c.hex }}</span
+                    >
+                  }
+                </span>
+                <span class="ascii" aria-hidden="true">
+                  @for (c of r.cells; track c.index) {
+                    <span class="a" [class.sel]="c.index >= selFrom() && c.index <= selTo()" (mousedown)="down($event, c.index)" (mouseenter)="over(c.index)">{{ c.ch }}</span>
+                  }
+                </span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <section class="panel" [attr.aria-label]="i18n.t('hxv.sel')">
+          <div class="panel-head">
+            <h2 class="eyebrow">{{ i18n.t('hxv.i.title') }}</h2>
+            @if (selHex()) {
+              <app-copy-button shortcut="copy" [text]="selHex()" [label]="i18n.t('hxv.sel.hex')" />
+            }
+          </div>
+          @if (selFrom() < 0) {
+            <p class="empty">{{ i18n.t('hxv.sel.none') }}</p>
+          } @else {
+            <p class="sel-summary" data-testid="hxv-sel">{{ selSummary() }}</p>
+            <table class="interp" data-testid="hxv-interp">
+              <tbody>
+                @for (it of interpretation(); track it.id) {
+                  <tr>
+                    <th scope="row">{{ i18n.t('hxv.i.' + it.id) }}</th>
+                    <td [attr.data-id]="it.id">
+                      @if (it.value !== null) {
+                        {{ it.value }}
+                      } @else {
+                        <span class="hint">{{ i18n.t('hxv.i.na') }}</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+            <p class="hint">{{ i18n.t('hxv.i.note') }}</p>
+          }
+        </section>
+      </div>
+    }
+  </app-file-drop>
+</div>

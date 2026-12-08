@@ -1,0 +1,82 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.arec.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('arec.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="audio-recorder" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <section class="panel" [attr.aria-label]="i18n.t('arec.panel')">
+    <div class="settings">
+      <div class="field">
+        <label for="arec-device">{{ i18n.t('arec.device') }}</label>
+        <select id="arec-device" data-testid="arec-device" [disabled]="active() || error() === 'unsupported'" [value]="deviceId()" (change)="deviceId.set($any($event.target).value)">
+          <option value="">{{ i18n.t('arec.device.default') }}</option>
+          @for (d of devices(); track d.id) {
+            <option [value]="d.id" [selected]="d.id === deviceId()">{{ d.label }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="arec-limit">{{ i18n.t('arec.limit') }}</label>
+        <select id="arec-limit" data-testid="arec-limit" [disabled]="active()" [value]="limit()" (change)="setLimit($any($event.target).value)">
+          @for (n of limits; track n) {
+            <option [value]="n" [selected]="n === limit()">{{ i18n.t('arec.limit.opt', { n }) }}</option>
+          }
+        </select>
+      </div>
+    </div>
+    <div class="checks">
+      <label class="check"><input type="checkbox" [checked]="echo()" [disabled]="active()" (change)="echo.set($any($event.target).checked)" /> {{ i18n.t('arec.echo') }}</label>
+      <label class="check"><input type="checkbox" [checked]="noise()" [disabled]="active()" (change)="noise.set($any($event.target).checked)" /> {{ i18n.t('arec.noise') }}</label>
+      <label class="check"><input type="checkbox" [checked]="gain()" [disabled]="active()" (change)="gain.set($any($event.target).checked)" /> {{ i18n.t('arec.gain') }}</label>
+    </div>
+
+    <div class="clock" [class.rec]="state() === 'recording'" role="timer" [attr.aria-label]="i18n.t('arec.time')">
+      <span class="digits" data-testid="arec-time">{{ timeText() }}</span>
+      <span class="status eyebrow" data-testid="arec-status" aria-live="polite">{{ i18n.t('arec.state.' + state()) }}</span>
+      <div class="bar-track" aria-hidden="true"><div class="bar-fill" [style.width]="levelPct()"></div></div>
+    </div>
+
+    <div class="actions">
+      @if (state() === 'idle' || state() === 'done') {
+        <button type="button" class="btn primary" data-shortcut="run" data-testid="arec-start" [disabled]="error() === 'unsupported'" (click)="start()">
+          {{ state() === 'done' ? i18n.t('arec.again') : i18n.t('arec.start') }}
+        </button>
+      } @else {
+        <button type="button" class="btn" data-testid="arec-pause" (click)="togglePause()">
+          {{ state() === 'paused' ? i18n.t('arec.resume') : i18n.t('arec.pause') }}
+        </button>
+        <button type="button" class="btn primary" data-testid="arec-stop" (click)="stop()">{{ i18n.t('arec.stop') }}</button>
+      }
+    </div>
+
+    <div aria-live="polite">
+      @if (error(); as e) {
+        <p class="tool-error" data-testid="arec-error">{{ i18n.t('arec.err.' + e) }}</p>
+      }
+      @if (notice()) {
+        <p class="hint" data-testid="arec-notice">{{ notice() }}</p>
+      }
+    </div>
+  </section>
+
+  @if (take(); as t) {
+    <section class="panel result" [attr.aria-label]="i18n.t('arec.result')">
+      <h2 class="eyebrow">{{ i18n.t('arec.result') }}</h2>
+      <audio controls [src]="t.url" data-testid="arec-player" [attr.aria-label]="i18n.t('arec.player')"></audio>
+      <p class="hint" data-testid="arec-info">{{ i18n.t('arec.info', { t: timeText(), size: sizeText(), ext: t.ext }) }}</p>
+      <div class="actions">
+        <button type="button" class="btn primary" data-shortcut="download" data-testid="arec-download" (click)="download()">{{ i18n.t('arec.download', { ext: t.ext }) }}</button>
+        <button type="button" class="btn" data-testid="arec-wav" [disabled]="!wavOk() || wavBusy()" (click)="downloadWav()">{{ i18n.t('arec.wav') }}</button>
+        <button type="button" class="btn" data-shortcut="clear" data-testid="arec-discard" (click)="discard()">{{ i18n.t('arec.discard') }}</button>
+      </div>
+      @if (!wavOk()) {
+        <p class="hint">{{ i18n.t('arec.wav.long', { n: maxWavSeconds / 60 }) }}</p>
+      }
+    </section>
+  }
+</div>

@@ -1,0 +1,241 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.mmk.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('mmk.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="margin-markup-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="mmk-layout">
+    <div class="controls">
+      <div class="field">
+        <label for="mmk-known">{{ i18n.t('mmk.known') }}</label>
+        <select id="mmk-known" data-testid="mmk-known" (change)="setKnown($any($event.target).value)">
+          @for (p of pairs; track p) {
+            <option [value]="p" [selected]="p === known()">{{ i18n.t('mmk.known.' + p) }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="row">
+        @if (usesCost()) {
+          <div class="field">
+            <label for="mmk-cost">{{ i18n.t('mmk.cost') }} (€)</label>
+            <input
+              id="mmk-cost" type="text" inputmode="decimal" autocomplete="off" [value]="cost()" data-testid="mmk-cost"
+              [attr.aria-invalid]="costBad() ? 'true' : null" [attr.aria-describedby]="costBad() ? 'mmk-cost-err' : null"
+              (input)="cost.set($any($event.target).value)"
+            />
+            @if (costBad()) {
+              <p id="mmk-cost-err" class="tool-error" data-testid="mmk-cost-error">{{ i18n.t('mmk.err.money') }}</p>
+            }
+          </div>
+        }
+        @if (usesPrice()) {
+          <div class="field">
+            <label for="mmk-price">{{ i18n.t(canGross() && priceGross() ? 'mmk.price.gross' : 'mmk.price.net') }} (€)</label>
+            <input
+              id="mmk-price" type="text" inputmode="decimal" autocomplete="off" [value]="price()" data-testid="mmk-price"
+              [attr.aria-invalid]="priceBad() ? 'true' : null" [attr.aria-describedby]="priceBad() ? 'mmk-price-err' : null"
+              (input)="price.set($any($event.target).value)"
+            />
+            @if (priceBad()) {
+              <p id="mmk-price-err" class="tool-error" data-testid="mmk-price-error">{{ i18n.t('mmk.err.money') }}</p>
+            }
+          </div>
+        }
+        @if (usesMargin()) {
+          <div class="field">
+            <label for="mmk-margin">{{ i18n.t('mmk.margin') }} (%)</label>
+            <input
+              id="mmk-margin" type="text" inputmode="decimal" autocomplete="off" [value]="margin()" data-testid="mmk-margin"
+              [attr.aria-invalid]="marginBad() ? 'true' : null" [attr.aria-describedby]="marginBad() ? 'mmk-margin-err' : null"
+              (input)="margin.set($any($event.target).value)"
+            />
+            @if (marginBad()) {
+              <p id="mmk-margin-err" class="tool-error" data-testid="mmk-margin-error">{{ i18n.t('mmk.err.percent') }}</p>
+            }
+          </div>
+        }
+        @if (usesMarkup()) {
+          <div class="field">
+            <label for="mmk-markup">{{ i18n.t('mmk.markup') }} (%)</label>
+            <input
+              id="mmk-markup" type="text" inputmode="decimal" autocomplete="off" [value]="markup()" data-testid="mmk-markup"
+              [attr.aria-invalid]="markupBad() ? 'true' : null" [attr.aria-describedby]="markupBad() ? 'mmk-markup-err' : null"
+              (input)="markup.set($any($event.target).value)"
+            />
+            @if (markupBad()) {
+              <p id="mmk-markup-err" class="tool-error" data-testid="mmk-markup-error">{{ i18n.t('mmk.err.percent') }}</p>
+            }
+          </div>
+        }
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="mmk-vat-on" data-testid="mmk-vat-on" [checked]="vatOn()" (change)="vatOn.set($any($event.target).checked)" />
+        {{ i18n.t('mmk.vat.on') }}
+      </label>
+      @if (vatOn()) {
+        <div class="row">
+          <div class="field">
+            <label for="mmk-vat">{{ i18n.t('mmk.vat.rate') }}</label>
+            <select id="mmk-vat" data-testid="mmk-vat" (change)="setVatBp($any($event.target).value)">
+              @for (r of vatRates; track r) {
+                <option [value]="r" [selected]="r === vatBp()">{{ vatLabel(r) }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        @if (usesPrice()) {
+          <label class="check">
+            <input type="checkbox" id="mmk-gross" data-testid="mmk-gross" [checked]="priceGross()" (change)="priceGross.set($any($event.target).checked)" />
+            {{ i18n.t('mmk.vat.gross') }}
+          </label>
+        }
+      }
+
+      <h2 class="eyebrow">{{ i18n.t('mmk.extra') }}</h2>
+      <div class="row">
+        <div class="field">
+          <label for="mmk-target">{{ i18n.t('mmk.target') }} (%)</label>
+          <input
+            id="mmk-target" type="text" inputmode="decimal" autocomplete="off" [value]="target()" data-testid="mmk-target"
+            [attr.aria-invalid]="targetBad() ? 'true' : null" [attr.aria-describedby]="targetBad() ? 'mmk-target-err' : null"
+            (input)="target.set($any($event.target).value)"
+          />
+          @if (targetBad()) {
+            <p id="mmk-target-err" class="tool-error" data-testid="mmk-target-error">{{ i18n.t('mmk.err.target') }}</p>
+          }
+        </div>
+        <div class="field">
+          <label for="mmk-fixed">{{ i18n.t('mmk.fixed') }} (€)</label>
+          <input
+            id="mmk-fixed" type="text" inputmode="decimal" autocomplete="off" [value]="fixed()" data-testid="mmk-fixed"
+            [attr.aria-invalid]="fixedBad() ? 'true' : null" [attr.aria-describedby]="fixedBad() ? 'mmk-fixed-err' : null"
+            (input)="fixed.set($any($event.target).value)"
+          />
+          @if (fixedBad()) {
+            <p id="mmk-fixed-err" class="tool-error" data-testid="mmk-fixed-error">{{ i18n.t('mmk.err.money') }}</p>
+          }
+        </div>
+      </div>
+      <div>
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="mmk-clear" (click)="clear()">{{ i18n.t('common.clear') }}</button>
+      </div>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('mmk.result')" aria-live="polite">
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('mmk.result') }}</h2>
+        @if (view()) {
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        }
+      </div>
+      @let v = view();
+      @if (error(); as e) {
+        <p class="tool-error" role="alert" data-testid="mmk-error">{{ i18n.t(e) }}</p>
+      } @else if (!v) {
+        <p class="empty">{{ i18n.t('mmk.empty') }}</p>
+      } @else {
+        <dl class="kv">
+          <dt>{{ i18n.t('mmk.cost') }}</dt>
+          <dd data-testid="mmk-out-cost">{{ v.cost }} €</dd>
+          <dt>{{ i18n.t('mmk.price.net') }}</dt>
+          <dd data-testid="mmk-out-price">{{ v.price }} €</dd>
+          <dt>{{ i18n.t(v.loss ? 'mmk.loss' : 'mmk.profit') }}</dt>
+          <dd data-testid="mmk-out-profit">{{ v.profit }} €</dd>
+          <dt>{{ i18n.t('mmk.margin') }}</dt>
+          <dd data-testid="mmk-out-margin">{{ v.margin }}</dd>
+          <dt>{{ i18n.t('mmk.markup') }}</dt>
+          <dd data-testid="mmk-out-markup">{{ v.markup }}</dd>
+          @if (v.gross) {
+            <dt>{{ i18n.t('mmk.vat.amount') }}</dt>
+            <dd data-testid="mmk-out-vat">{{ v.vat }} €</dd>
+            <dt>{{ i18n.t('mmk.price.gross') }}</dt>
+            <dd data-testid="mmk-out-gross">{{ v.gross }} €</dd>
+          }
+        </dl>
+        @if (v.loss) {
+          <p class="notice" data-testid="mmk-loss">{{ i18n.t('mmk.loss.note') }}</p>
+        }
+
+        @let d = discountView();
+        @if (d) {
+          <h3 class="eyebrow">{{ i18n.t('mmk.discount.title') }}</h3>
+          @if (d.none) {
+            <p class="label" data-testid="mmk-discount-none">{{ i18n.t('mmk.discount.none', { t: d.target, p: d.minPrice }) }}</p>
+          } @else {
+            <p class="label" data-testid="mmk-discount">
+              {{ i18n.t('mmk.discount.text', { t: d.target }) }}
+              <strong data-testid="mmk-discount-value">{{ d.percent }} ({{ d.discount }} €)</strong>,
+              {{ i18n.t('mmk.discount.min', { p: d.minPrice }) }}
+            </p>
+          }
+        }
+
+        @let b = breakEvenView();
+        @if (b) {
+          <h3 class="eyebrow">{{ i18n.t('mmk.be.title') }}</h3>
+          @if (b.impossible) {
+            <p class="label" data-testid="mmk-be-none">{{ i18n.t('mmk.be.none') }}</p>
+          } @else {
+            <dl class="kv">
+              <dt>{{ i18n.t('mmk.be.perUnit') }}</dt>
+              <dd data-testid="mmk-be-unit">{{ b.perUnit }} €</dd>
+              <dt>{{ i18n.t('mmk.be.units') }}</dt>
+              <dd data-testid="mmk-be-units">{{ b.units }}</dd>
+              <dt>{{ i18n.t('mmk.be.revenue') }}</dt>
+              <dd data-testid="mmk-be-revenue">{{ b.revenue }} €</dd>
+            </dl>
+          }
+        }
+      }
+    </section>
+  </div>
+
+  @if (scenarioRows().length) {
+    <section class="scenarios" [attr.aria-label]="i18n.t('mmk.scen.title')">
+      <h2 class="eyebrow">{{ i18n.t('mmk.scen.title') }}</h2>
+      <div class="table-wrap">
+        <table data-testid="mmk-scenarios">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('mmk.margin') }}</th>
+              <th scope="col">{{ i18n.t('mmk.markup') }}</th>
+              <th scope="col">{{ i18n.t('mmk.price.net') }}</th>
+              @if (vatOn()) {
+                <th scope="col">{{ i18n.t('mmk.price.gross') }}</th>
+              }
+              <th scope="col">{{ i18n.t('mmk.profit') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of scenarioRows(); track r.key) {
+              <tr [attr.data-testid]="'mmk-scen-' + r.key">
+                <th scope="row">{{ r.margin }}</th>
+                <td>{{ r.markup }}</td>
+                <td>{{ r.price }} €</td>
+                @if (r.gross) {
+                  <td>{{ r.gross }} €</td>
+                }
+                <td>{{ r.profit }} €</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">{{ i18n.t('mmk.scen.note') }}</p>
+    </section>
+  }
+
+  <section class="explain">
+    <h2 class="eyebrow">{{ i18n.t('mmk.explain.title') }}</h2>
+    <p>{{ i18n.t('mmk.explain.text') }}</p>
+    <p class="notice">{{ i18n.t('mmk.explain.example') }}</p>
+    <p class="hint">{{ i18n.t('mmk.note') }}</p>
+  </section>
+</div>

@@ -1,0 +1,120 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.agc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('agc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="age-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="agc-layout">
+    <div class="controls">
+      <div class="field">
+        <label for="agc-birth">{{ i18n.t('agc.birth') }}</label>
+        <input
+          id="agc-birth" type="date" min="0001-01-01" max="9999-12-31" [value]="birth()" data-testid="agc-birth"
+          [attr.aria-invalid]="birthBad() ? 'true' : null" [attr.aria-describedby]="birthBad() ? 'agc-birth-err' : null"
+          (input)="birth.set($any($event.target).value)"
+        />
+        @if (birthBad()) {
+          <p id="agc-birth-err" class="tool-error" data-testid="agc-birth-error">{{ i18n.t('agc.err.date') }}</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="agc-ref">{{ i18n.t('agc.ref') }}</label>
+        <div class="date-row">
+          <input
+            id="agc-ref" type="date" min="0001-01-01" max="9999-12-31" [value]="ref()" data-testid="agc-ref"
+            [attr.aria-invalid]="refBad() ? 'true' : null" [attr.aria-describedby]="refBad() ? 'agc-ref-err' : null"
+            (input)="ref.set($any($event.target).value)"
+          />
+          <button type="button" class="btn small" data-testid="agc-today" (click)="setToday()">{{ i18n.t('agc.today') }}</button>
+        </div>
+        @if (refBad()) {
+          <p id="agc-ref-err" class="tool-error" data-testid="agc-ref-error">{{ i18n.t('agc.err.date') }}</p>
+        }
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="agc-compare" data-testid="agc-compare" [checked]="compare()" (change)="compare.set($any($event.target).checked)" />
+        {{ i18n.t('agc.compare') }}
+      </label>
+      @if (compare()) {
+        <div class="field">
+          <label for="agc-birth2">{{ i18n.t('agc.birth2') }}</label>
+          <input
+            id="agc-birth2" type="date" min="0001-01-01" max="9999-12-31" [value]="birth2()" data-testid="agc-birth2"
+            [attr.aria-invalid]="birth2Bad() ? 'true' : null" [attr.aria-describedby]="birth2Bad() ? 'agc-birth2-err' : null"
+            (input)="birth2.set($any($event.target).value)"
+          />
+          @if (birth2Bad()) {
+            <p id="agc-birth2-err" class="tool-error" data-testid="agc-birth2-error">{{ i18n.t('agc.err.date') }}</p>
+          }
+        </div>
+      }
+
+      <div>
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="agc-clear" (click)="clear()">{{ i18n.t('common.clear') }}</button>
+      </div>
+      <p class="hint">{{ i18n.t('agc.hint') }}</p>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('agc.result')" aria-live="polite">
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('agc.result') }}</h2>
+        @if (lines().length) {
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        }
+      </div>
+      @if (future()) {
+        <p class="tool-error" role="alert" data-testid="agc-future">{{ i18n.t('agc.err.future') }}</p>
+      } @else if (!lines().length) {
+        <p class="empty">{{ i18n.t('agc.empty') }}</p>
+      } @else {
+        <dl class="kv">
+          @for (l of lines(); track l.key) {
+            <dt>{{ l.label }}</dt>
+            <dd [attr.data-testid]="'agc-out-' + l.key">{{ l.value }}</dd>
+          }
+        </dl>
+      }
+
+      @let f = fun();
+      @if (f) {
+        <h3 class="eyebrow">{{ i18n.t('agc.fun.title') }}</h3>
+        <dl class="kv">
+          <dt>{{ i18n.t('agc.zodiac') }}</dt>
+          <dd data-testid="agc-out-zodiac">{{ f.zodiac }}</dd>
+          <dt>{{ i18n.t('agc.chinese') }}</dt>
+          <dd data-testid="agc-out-chinese">{{ f.chinese }}</dd>
+        </dl>
+        @if (f.uncertain) {
+          <p class="hint" data-testid="agc-chinese-note">{{ i18n.t('agc.chinese.uncertain') }}</p>
+        }
+        <p class="hint">{{ i18n.t('agc.fun.note') }}</p>
+      }
+
+      @let o = other();
+      @if (o) {
+        <h3 class="eyebrow">{{ i18n.t('agc.gap.title') }}</h3>
+        @if (o.same) {
+          <p class="label" data-testid="agc-gap-same">{{ i18n.t('agc.gap.same') }}</p>
+        } @else {
+          <p class="label" data-testid="agc-gap">
+            {{ i18n.t(o.older === 'a' ? 'agc.gap.firstOlder' : 'agc.gap.secondOlder') }}
+            <strong data-testid="agc-gap-value">{{ o.gap }}</strong>
+            ({{ i18n.t('agc.gap.days', { n: o.days }) }})
+          </p>
+        }
+        @if (o.age2) {
+          <p class="label" data-testid="agc-age2">{{ i18n.t('agc.gap.age2') }}: <strong>{{ o.age2 }}</strong></p>
+        } @else if (o.future2) {
+          <p class="label">{{ i18n.t('agc.err.future2') }}</p>
+        }
+      }
+    </section>
+  </div>
+</div>

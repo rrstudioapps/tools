@@ -1,0 +1,302 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.mvl.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('mvl.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="media-voti-laurea" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <p class="disclaimer" role="note">{{ i18n.t('mvl.disclaimer') }}</p>
+
+  <div class="mvl-layout">
+    <div class="controls">
+      <section class="block" [attr.aria-label]="i18n.t('mvl.exams')">
+        <h2 class="eyebrow">{{ i18n.t('mvl.exams') }}</h2>
+        <app-segmented [label]="i18n.t('mvl.lodeValue')" [options]="lodeOptions()" [(value)]="lodeText" />
+        <div class="table-wrap">
+          <table class="exams" data-testid="mvl-exams">
+            <caption class="visually-hidden">
+              {{ i18n.t('mvl.table.caption') }}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('mvl.col.n') }}</th>
+                <th scope="col">{{ i18n.t('mvl.col.grade') }}</th>
+                <th scope="col">{{ i18n.t('mvl.col.lode') }}</th>
+                <th scope="col">{{ i18n.t('mvl.col.cfu') }}</th>
+                <th scope="col">{{ i18n.t('mvl.col.note') }}</th>
+                <th scope="col"><span class="visually-hidden">{{ i18n.t('mvl.col.remove') }}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (v of rowViews(); track v.row.id; let i = $index) {
+                <tr>
+                  <td class="num">{{ i + 1 }}</td>
+                  <td>
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      class="narrow"
+                      [attr.data-testid]="'mvl-grade-' + i"
+                      [attr.aria-label]="i18n.t('mvl.grade.label', { n: i + 1 })"
+                      [placeholder]="i18n.t('mvl.grade.ph')"
+                      [attr.aria-invalid]="v.check.error === 'grade' || v.check.error === 'lode'"
+                      [attr.aria-describedby]="v.note ? 'mvl-note-' + v.row.id : null"
+                      [value]="v.row.grade"
+                      (input)="setRow(v.row.id, { grade: $any($event.target).value })"
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="checkbox"
+                      [attr.data-testid]="'mvl-lode-' + i"
+                      [attr.aria-label]="i18n.t('mvl.lode.label', { n: i + 1 })"
+                      [checked]="v.row.lode"
+                      (change)="setRow(v.row.id, { lode: $any($event.target).checked })"
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      class="narrow"
+                      [attr.data-testid]="'mvl-cfu-' + i"
+                      [attr.aria-label]="i18n.t('mvl.cfu.label', { n: i + 1 })"
+                      [attr.aria-invalid]="v.check.error === 'cfu'"
+                      [attr.aria-describedby]="v.note ? 'mvl-note-' + v.row.id : null"
+                      [value]="v.row.cfu"
+                      (input)="setRow(v.row.id, { cfu: $any($event.target).value })"
+                    />
+                  </td>
+                  <td class="note">
+                    @if (v.note) {
+                      <span [id]="'mvl-note-' + v.row.id" [class.tool-error]="v.isError" [attr.data-testid]="v.isError ? 'mvl-row-error-' + i : null">{{ v.note }}</span>
+                    }
+                  </td>
+                  <td>
+                    @if (rowViews().length > 1) {
+                      <button type="button" class="btn small" [attr.data-testid]="'mvl-remove-' + i" [attr.aria-label]="i18n.t('mvl.remove.label', { n: i + 1 })" (click)="removeRow(v.row.id)">
+                        {{ i18n.t('mvl.remove') }}
+                      </button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn small" data-testid="mvl-add" [disabled]="rowViews().length >= maxExams" (click)="addRow()">{{ i18n.t('mvl.add') }}</button>
+          <button type="button" class="btn small" data-shortcut="clear" data-testid="mvl-clear" (click)="reset()">{{ i18n.t('mvl.clear') }}</button>
+        </div>
+      </section>
+
+      <fieldset class="block options">
+        <legend class="eyebrow">{{ i18n.t('mvl.import') }}</legend>
+        <p class="hint">{{ i18n.t('mvl.import.hint') }}</p>
+        <div class="field">
+          <label for="mvl-import">{{ i18n.t('mvl.import.label') }}</label>
+          <textarea id="mvl-import" data-testid="mvl-import" rows="4" spellcheck="false" [value]="importText()" (input)="importText.set($any($event.target).value)"></textarea>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn small" data-testid="mvl-import-replace" (click)="importExams(false)">{{ i18n.t('mvl.import.replace') }}</button>
+          <button type="button" class="btn small" data-testid="mvl-import-append" (click)="importExams(true)">{{ i18n.t('mvl.import.append') }}</button>
+        </div>
+        <div aria-live="polite">
+          @if (importInfo(); as info) {
+            <p class="hint" data-testid="mvl-import-info">{{ i18n.t('mvl.import.done', { n: info.count }) }}</p>
+            @if (info.errors.length) {
+              <p class="tool-error" data-testid="mvl-import-errors">{{ i18n.t('mvl.import.errors', { lines: info.errors.join(', ') }) }}</p>
+            }
+            @if (info.truncated) {
+              <p class="tool-error">{{ i18n.t('mvl.import.truncated') }}</p>
+            }
+          }
+        </div>
+        <div class="field">
+          <label for="mvl-export">{{ i18n.t('mvl.export') }}</label>
+          <textarea id="mvl-export" data-testid="mvl-export" rows="3" readonly spellcheck="false" [value]="exportText()"></textarea>
+        </div>
+        <div class="actions">
+          <app-copy-button shortcut="copy" [label]="i18n.t('mvl.copy')" [text]="exportText()" [disabled]="exportText() === ''" />
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="controls">
+      <section class="block result" [attr.aria-label]="i18n.t('mvl.result')" aria-live="polite">
+        <h2 class="eyebrow">{{ i18n.t('mvl.averages') }}</h2>
+        @if (hasStats()) {
+          <table class="sum">
+            <tbody>
+              <tr class="strong">
+                <th scope="row">{{ i18n.t('mvl.weighted') }}</th>
+                <td data-testid="mvl-weighted">{{ cents(stats().weightedCenti) }}</td>
+              </tr>
+              <tr>
+                <th scope="row">{{ i18n.t('mvl.arith') }}</th>
+                <td data-testid="mvl-arith">{{ cents(stats().arithmeticCenti) }}</td>
+              </tr>
+              <tr class="strong">
+                <th scope="row">{{ i18n.t('mvl.base110') }}</th>
+                <td data-testid="mvl-110">{{ cents(stats().base110Centi) }}</td>
+              </tr>
+              <tr>
+                <th scope="row">{{ i18n.t('mvl.count') }}</th>
+                <td data-testid="mvl-count">{{ stats().count }}</td>
+              </tr>
+              <tr>
+                <th scope="row">{{ i18n.t('mvl.cfuGraded') }}</th>
+                <td data-testid="mvl-cfu">{{ stats().cfuGraded }}</td>
+              </tr>
+              @if (stats().cfuIdoneita > 0) {
+                <tr>
+                  <th scope="row">{{ i18n.t('mvl.cfuIdoneita') }}</th>
+                  <td data-testid="mvl-cfu-id">{{ stats().cfuIdoneita }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <p class="empty">{{ i18n.t('mvl.empty') }}</p>
+        }
+        @if (hasRowErrors()) {
+          <p class="hint">{{ i18n.t('mvl.rowErrors') }}</p>
+        }
+      </section>
+
+      <section class="block" [attr.aria-label]="i18n.t('mvl.sim')">
+        <h2 class="eyebrow">{{ i18n.t('mvl.sim') }}</h2>
+        <div class="row2">
+          <div class="field">
+            <label for="mvl-commission">{{ i18n.t('mvl.sim.commission') }}</label>
+            <input
+              id="mvl-commission"
+              data-testid="mvl-commission"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              [placeholder]="i18n.t('mvl.sim.points.ph')"
+              [value]="commissionText()"
+              [attr.aria-invalid]="commissionError()"
+              [attr.aria-describedby]="commissionError() ? 'mvl-points-err' : null"
+              (input)="commissionText.set($any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label for="mvl-bonus">{{ i18n.t('mvl.sim.bonus') }}</label>
+            <input
+              id="mvl-bonus"
+              data-testid="mvl-bonus"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              [value]="bonusText()"
+              [attr.aria-invalid]="bonusError()"
+              [attr.aria-describedby]="bonusError() ? 'mvl-points-err' : null"
+              (input)="bonusText.set($any($event.target).value)"
+            />
+          </div>
+        </div>
+        @if (commissionError() || bonusError()) {
+          <p id="mvl-points-err" class="tool-error">{{ i18n.t('mvl.sim.points.err') }}</p>
+        }
+        <div class="field">
+          <label for="mvl-rounding">{{ i18n.t('mvl.sim.rounding') }}</label>
+          <select id="mvl-rounding" data-testid="mvl-rounding" (change)="rounding.set($any($event.target).value)">
+            @for (o of roundingOptions(); track o.value) {
+              <option [value]="o.value" [selected]="o.value === rounding()">{{ o.label }}</option>
+            }
+          </select>
+        </div>
+        <div aria-live="polite">
+          @if (sim(); as s) {
+            <table class="sum">
+              <tbody>
+                <tr>
+                  <th scope="row">{{ i18n.t('mvl.sim.raw') }}</th>
+                  <td data-testid="mvl-sim-raw">{{ cents(s.rawCenti) }}</td>
+                </tr>
+                <tr class="strong">
+                  <th scope="row">{{ i18n.t('mvl.sim.final') }}</th>
+                  <td data-testid="mvl-sim-final">{{ simFinal() }}</td>
+                </tr>
+              </tbody>
+            </table>
+            @if (s.capped) {
+              <p class="hint">{{ i18n.t('mvl.sim.capped') }}</p>
+            }
+            @if (s.lodePossible) {
+              <p class="hint">{{ i18n.t('mvl.sim.lode') }}</p>
+            }
+          } @else if (!hasStats()) {
+            <p class="hint">{{ i18n.t('mvl.sim.needBase') }}</p>
+          }
+        </div>
+      </section>
+
+      <section class="block" [attr.aria-label]="i18n.t('mvl.goal')">
+        <h2 class="eyebrow">{{ i18n.t('mvl.goal') }}</h2>
+        <div class="row2">
+          <div class="field">
+            <label for="mvl-target">{{ i18n.t('mvl.goal.target') }}</label>
+            <input
+              id="mvl-target"
+              data-testid="mvl-target"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              [placeholder]="i18n.t('mvl.goal.target.ph')"
+              [value]="targetText()"
+              [attr.aria-invalid]="targetError()"
+              [attr.aria-describedby]="targetError() ? 'mvl-target-err' : null"
+              (input)="targetText.set($any($event.target).value)"
+            />
+            @if (targetError()) {
+              <p id="mvl-target-err" class="tool-error">{{ i18n.t('mvl.goal.target.err') }}</p>
+            }
+          </div>
+          <div class="field">
+            <label for="mvl-remaining">{{ i18n.t('mvl.goal.remaining') }}</label>
+            <input
+              id="mvl-remaining"
+              data-testid="mvl-remaining"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              [value]="remainingText()"
+              [attr.aria-invalid]="remainingError()"
+              [attr.aria-describedby]="remainingError() ? 'mvl-remaining-err' : null"
+              (input)="remainingText.set($any($event.target).value)"
+            />
+            @if (remainingError()) {
+              <p id="mvl-remaining-err" class="tool-error">{{ i18n.t('mvl.goal.remaining.err') }}</p>
+            }
+          </div>
+        </div>
+        <div aria-live="polite">
+          @if (!hasStats()) {
+            <p class="hint">{{ i18n.t('mvl.goal.needBase') }}</p>
+          } @else if (needed()) {
+            @if (needed()?.kind === 'needed') {
+              <table class="sum">
+                <tbody>
+                  <tr class="strong">
+                    <th scope="row">{{ i18n.t('mvl.goal.needed') }}</th>
+                    <td data-testid="mvl-needed">{{ neededText() }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            }
+            <p class="hint" data-testid="mvl-goal-message">{{ goalMessage() }}</p>
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

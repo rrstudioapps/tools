@@ -1,0 +1,285 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cly.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cly.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="css-layout-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="layout">
+    <section class="controls" [attr.aria-label]="i18n.t('cly.options')">
+      <div class="row">
+        <app-segmented [label]="i18n.t('cly.mode')" [options]="modes()" [value]="mode()" (valueChange)="setMode($event)" />
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="cly-reset" (click)="reset()">{{ i18n.t('cly.reset') }}</button>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="cly-count">{{ i18n.t('cly.count') }}</label>
+          <input id="cly-count" type="number" inputmode="numeric" min="1" [max]="maxCount" step="1" [value]="count()" [disabled]="mode() === 'grid' && areasActive()" data-testid="cly-count" (input)="count.set(num($event, 1, maxCount, count()))" />
+        </div>
+        <div class="field">
+          <label for="cly-gap">{{ i18n.t('cly.gap') }}</label>
+          <input id="cly-gap" type="number" inputmode="numeric" min="0" [max]="maxGap" step="1" [value]="gap()" data-testid="cly-gap" (input)="gap.set(num($event, 0, maxGap, gap()))" />
+        </div>
+        <div class="field">
+          <label for="cly-colgap">{{ i18n.t('cly.columnGap') }}</label>
+          <input id="cly-colgap" type="number" inputmode="numeric" min="0" [max]="maxGap" step="1" [value]="columnGap()" data-testid="cly-colgap" (input)="columnGap.set(num($event, 0, maxGap, columnGap()))" />
+        </div>
+      </div>
+
+      @if (mode() === 'grid') {
+        <fieldset class="group">
+          <legend>{{ i18n.t('cly.cols') }}</legend>
+          <div class="grid2">
+            <div class="field">
+              <label for="cly-cols-mode">{{ i18n.t('cly.trackMode') }}</label>
+              <select id="cly-cols-mode" [value]="colsMode()" data-testid="cly-cols-mode" (change)="colsMode.set($any($event.target).value)">
+                @for (m of trackModes; track m) {
+                  <option [value]="m" [selected]="m === colsMode()">{{ i18n.t('cly.trackMode.' + m) }}</option>
+                }
+              </select>
+            </div>
+            @if (colsMode() === 'count') {
+              <div class="field">
+                <label for="cly-cols-count">{{ i18n.t('cly.trackCount') }}</label>
+                <input id="cly-cols-count" type="number" inputmode="numeric" min="1" [max]="maxTracks" step="1" [value]="colsCount()" data-testid="cly-cols-count" (input)="colsCount.set(num($event, 1, maxTracks, colsCount()))" />
+              </div>
+            }
+          </div>
+          @if (colsMode() === 'template') {
+            <div class="field">
+              <label for="cly-cols-template">{{ i18n.t('cly.template') }}</label>
+              <input id="cly-cols-template" type="text" autocomplete="off" spellcheck="false" maxlength="200" [value]="colsTemplate()" [attr.aria-invalid]="tracksError() ? 'true' : null" aria-describedby="cly-tracks-error" data-testid="cly-cols-template" (input)="colsTemplate.set($any($event.target).value)" />
+            </div>
+            <div class="chips">
+              @for (ex of colsExamples; track ex) {
+                <button type="button" class="btn small chip" (click)="colsTemplate.set(ex)">{{ ex }}</button>
+              }
+            </div>
+          }
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>{{ i18n.t('cly.rows') }}</legend>
+          <div class="grid2">
+            <div class="field">
+              <label for="cly-rows-mode">{{ i18n.t('cly.trackMode') }}</label>
+              <select id="cly-rows-mode" [value]="rowsMode()" data-testid="cly-rows-mode" (change)="rowsMode.set($any($event.target).value)">
+                @for (m of trackModes; track m) {
+                  <option [value]="m" [selected]="m === rowsMode()">{{ i18n.t('cly.rowMode.' + m) }}</option>
+                }
+              </select>
+            </div>
+            @if (rowsMode() === 'count') {
+              <div class="field">
+                <label for="cly-rows-count">{{ i18n.t('cly.trackCount') }}</label>
+                <input id="cly-rows-count" type="number" inputmode="numeric" min="1" [max]="maxTracks" step="1" [value]="rowsCount()" data-testid="cly-rows-count" (input)="rowsCount.set(num($event, 1, maxTracks, rowsCount()))" />
+              </div>
+            }
+          </div>
+          @if (rowsMode() === 'template') {
+            <div class="field">
+              <label for="cly-rows-template">{{ i18n.t('cly.template') }}</label>
+              <input id="cly-rows-template" type="text" autocomplete="off" spellcheck="false" maxlength="200" [value]="rowsTemplate()" [attr.aria-invalid]="tracksError() ? 'true' : null" aria-describedby="cly-tracks-error" data-testid="cly-rows-template" (input)="rowsTemplate.set($any($event.target).value)" />
+            </div>
+          }
+          @if (tracksError()) {
+            <p id="cly-tracks-error" class="tool-error" data-testid="cly-error-tracks">{{ tracksError() }}</p>
+          }
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>{{ i18n.t('cly.areas') }}</legend>
+          <div class="field">
+            <label for="cly-areas">{{ i18n.t('cly.areas.label') }}</label>
+            <textarea id="cly-areas" rows="4" spellcheck="false" autocomplete="off" [placeholder]="i18n.t('cly.areas.ph')" [value]="areas()" [attr.aria-invalid]="areasError() ? 'true' : null" aria-describedby="cly-areas-hint cly-areas-error" data-testid="cly-areas" (input)="areas.set($any($event.target).value)"></textarea>
+            <p id="cly-areas-hint" class="hint">{{ i18n.t('cly.areas.hint') }}</p>
+            @if (areasError()) {
+              <p id="cly-areas-error" class="tool-error" data-testid="cly-error-areas">{{ areasError() }}</p>
+            }
+          </div>
+          <div class="chips">
+            <button type="button" class="btn small" data-testid="cly-areas-sample" (click)="loadAreas()">{{ i18n.t('cly.areas.sample') }}</button>
+            <button type="button" class="btn small" (click)="areas.set('')">{{ i18n.t('cly.areas.clear') }}</button>
+          </div>
+        </fieldset>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="cly-ji">{{ i18n.t('cly.f.justifyItems') }}</label>
+            <select id="cly-ji" [value]="justifyItems()" data-testid="cly-ji" (change)="justifyItems.set($any($event.target).value)">
+              @for (v of justifyItemsList; track v) {
+                <option [value]="v" [selected]="v === justifyItems()">{{ v }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="cly-ai">{{ i18n.t('cly.f.alignItems') }}</label>
+            <select id="cly-ai" [value]="alignItems()" data-testid="cly-ai" (change)="alignItems.set($any($event.target).value)">
+              @for (v of alignItemsList(); track v) {
+                <option [value]="v" [selected]="v === alignItems()">{{ v }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="cly-jc">{{ i18n.t('cly.f.justifyContent') }}</label>
+            <select id="cly-jc" [value]="justifyContent()" data-testid="cly-jc" (change)="justifyContent.set($any($event.target).value)">
+              @for (v of justifyContentList(); track v) {
+                <option [value]="v" [selected]="v === justifyContent()">{{ v }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="cly-ac">{{ i18n.t('cly.f.alignContent') }}</label>
+            <select id="cly-ac" [value]="alignContent()" data-testid="cly-ac" (change)="alignContent.set($any($event.target).value)">
+              @for (v of alignContentList(); track v) {
+                <option [value]="v" [selected]="v === alignContent()">{{ v }}</option>
+              }
+            </select>
+          </div>
+        </div>
+      } @else {
+        <div class="grid2">
+          <div class="field">
+            <label for="cly-dir">{{ i18n.t('cly.f.direction') }}</label>
+            <select id="cly-dir" [value]="direction()" data-testid="cly-direction" (change)="direction.set($any($event.target).value)">
+              @for (v of directions; track v) {
+                <option [value]="v" [selected]="v === direction()">{{ v }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="cly-wrap">{{ i18n.t('cly.f.wrap') }}</label>
+            <select id="cly-wrap" [value]="wrap()" data-testid="cly-wrap" (change)="wrap.set($any($event.target).value)">
+              @for (v of wraps; track v) {
+                <option [value]="v" [selected]="v === wrap()">{{ v }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="cly-jc">{{ i18n.t('cly.f.justifyContent') }}</label>
+            <select id="cly-jc" [value]="justifyContent()" data-testid="cly-jc" (change)="justifyContent.set($any($event.target).value)">
+              @for (v of justifyContentList(); track v) {
+                <option [value]="v" [selected]="v === justifyContent()">{{ v }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="cly-ai">{{ i18n.t('cly.f.alignItems') }}</label>
+            <select id="cly-ai" [value]="alignItems()" data-testid="cly-ai" (change)="alignItems.set($any($event.target).value)">
+              @for (v of alignItemsList(); track v) {
+                <option [value]="v" [selected]="v === alignItems()">{{ v }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="cly-ac">{{ i18n.t('cly.f.alignContent') }}</label>
+            <select id="cly-ac" [value]="alignContent()" data-testid="cly-ac" (change)="alignContent.set($any($event.target).value)">
+              @for (v of alignContentList(); track v) {
+                <option [value]="v" [selected]="v === alignContent()">{{ v }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="group">
+          <legend>{{ i18n.t('cly.items') }}</legend>
+          <div class="grid2">
+            <div class="field">
+              <label for="cly-grow">{{ i18n.t('cly.f.grow') }}</label>
+              <input id="cly-grow" type="number" inputmode="decimal" min="0" max="100" step="any" [value]="grow()" data-testid="cly-grow" (input)="grow.set(num($event, 0, 100, grow()))" />
+            </div>
+            <div class="field">
+              <label for="cly-shrink">{{ i18n.t('cly.f.shrink') }}</label>
+              <input id="cly-shrink" type="number" inputmode="decimal" min="0" max="100" step="any" [value]="shrink()" data-testid="cly-shrink" (input)="shrink.set(num($event, 0, 100, shrink()))" />
+            </div>
+            <div class="field">
+              <label for="cly-basis">{{ i18n.t('cly.f.basis') }}</label>
+              <input id="cly-basis" type="text" autocomplete="off" spellcheck="false" maxlength="12" [value]="basis()" [attr.aria-invalid]="itemError() ? 'true' : null" aria-describedby="cly-items-error" data-testid="cly-basis" (input)="basis.set($any($event.target).value)" />
+            </div>
+          </div>
+          <p class="hint">{{ i18n.t('cly.items.hint') }}</p>
+          @if (itemError()) {
+            <p id="cly-items-error" class="tool-error" data-testid="cly-error-items">{{ itemError() }}</p>
+          }
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>{{ i18n.t('cly.override') }}</legend>
+          <div class="grid2">
+            <div class="field">
+              <label for="cly-ov-n">{{ i18n.t('cly.override.item') }}</label>
+              <select id="cly-ov-n" [value]="ovIndex()" data-testid="cly-ov-n" (change)="ovIndex.set(+$any($event.target).value)">
+                @for (n of itemNumbers(); track n) {
+                  <option [value]="n" [selected]="n === ovIndex()">{{ n }}</option>
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label for="cly-ov-grow">{{ i18n.t('cly.f.grow') }}</label>
+              <input id="cly-ov-grow" type="number" inputmode="decimal" min="0" max="100" step="any" [value]="ovGrow()" data-testid="cly-ov-grow" (input)="ovGrow.set(num($event, 0, 100, ovGrow()))" />
+            </div>
+            <div class="field">
+              <label for="cly-ov-shrink">{{ i18n.t('cly.f.shrink') }}</label>
+              <input id="cly-ov-shrink" type="number" inputmode="decimal" min="0" max="100" step="any" [value]="ovShrink()" data-testid="cly-ov-shrink" (input)="ovShrink.set(num($event, 0, 100, ovShrink()))" />
+            </div>
+            <div class="field">
+              <label for="cly-ov-basis">{{ i18n.t('cly.f.basis') }}</label>
+              <input id="cly-ov-basis" type="text" autocomplete="off" spellcheck="false" maxlength="12" [value]="ovBasis()" data-testid="cly-ov-basis" (input)="ovBasis.set($any($event.target).value)" />
+            </div>
+          </div>
+          <div class="chips">
+            <button type="button" class="btn small" data-testid="cly-ov-apply" (click)="setOverride()">{{ i18n.t('cly.override.apply') }}</button>
+            @if (overrideCount() > 0) {
+              <button type="button" class="btn small" data-testid="cly-ov-clear" (click)="clearOverrides()">{{ i18n.t('cly.override.clear') }}</button>
+            }
+          </div>
+        </fieldset>
+      }
+      @if (error() && !tracksError() && !areasError() && !itemError()) {
+        <p class="tool-error" data-testid="cly-error">{{ error() }}</p>
+      }
+    </section>
+
+    <div class="out">
+      <section class="pane" [attr.aria-label]="i18n.t('cly.preview')">
+        <h2 class="eyebrow">{{ i18n.t('cly.preview') }}</h2>
+        @if (view(); as v) {
+          <div class="preview" [style]="v.container" data-testid="cly-preview">
+            @for (it of v.items; track $index) {
+              <div class="cell" [style]="it.style">{{ it.label }}</div>
+            }
+          </div>
+        }
+      </section>
+
+      <section class="pane" [attr.aria-label]="i18n.t('cly.css')" aria-live="polite">
+        <div class="pane-head">
+          <h2 class="eyebrow">{{ i18n.t('cly.h.css') }}</h2>
+          @if (view(); as v) {
+            <app-copy-button shortcut="copy" [text]="v.css" [label]="i18n.t('cly.copyCss')" />
+          }
+        </div>
+        @if (view(); as v) {
+          <pre class="code" tabindex="0" data-testid="cly-css">{{ v.css }}</pre>
+        }
+      </section>
+
+      <section class="pane" [attr.aria-label]="i18n.t('cly.html')" aria-live="polite">
+        <div class="pane-head">
+          <h2 class="eyebrow">{{ i18n.t('cly.h.html') }}</h2>
+          @if (view(); as v) {
+            <app-copy-button [text]="v.html" [label]="i18n.t('cly.copyHtml')" />
+          }
+        </div>
+        @if (view(); as v) {
+          <pre class="code" tabindex="0" data-testid="cly-html">{{ v.html }}</pre>
+        }
+      </section>
+    </div>
+  </div>
+</div>

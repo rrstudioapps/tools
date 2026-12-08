@@ -1,0 +1,68 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.srec.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('srec.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="screen-recorder" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <section class="panel" [attr.aria-label]="i18n.t('srec.panel')">
+    <div class="settings">
+      <div class="field">
+        <label for="srec-limit">{{ i18n.t('srec.limit') }}</label>
+        <select id="srec-limit" data-testid="srec-limit" [disabled]="active()" [value]="limit()" (change)="setLimit($any($event.target).value)">
+          @for (n of limits; track n) {
+            <option [value]="n" [selected]="n === limit()">{{ i18n.t('srec.limit.opt', { n }) }}</option>
+          }
+        </select>
+      </div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" data-testid="srec-system" [checked]="system()" [disabled]="active()" (change)="system.set($any($event.target).checked)" /> {{ i18n.t('srec.system') }}</label>
+        <label class="check"><input type="checkbox" data-testid="srec-mic" [checked]="mic()" [disabled]="active()" (change)="mic.set($any($event.target).checked)" /> {{ i18n.t('srec.mic') }}</label>
+      </div>
+    </div>
+    <p class="hint" data-testid="srec-hint">{{ i18n.t('srec.hint') }}</p>
+
+    <div class="clock" [class.rec]="state() === 'recording'" role="timer" [attr.aria-label]="i18n.t('srec.time')">
+      <span class="digits" data-testid="srec-time">{{ timeText() }}</span>
+      <span class="eyebrow" data-testid="srec-status" aria-live="polite">{{ i18n.t('srec.state.' + state()) }}</span>
+    </div>
+
+    <div class="actions">
+      @if (state() === 'idle' || state() === 'done') {
+        <button type="button" class="btn primary" data-shortcut="run" data-testid="srec-start" [disabled]="support() !== 'ok'" (click)="start()">
+          {{ state() === 'done' ? i18n.t('srec.again') : i18n.t('srec.start') }}
+        </button>
+      } @else {
+        <button type="button" class="btn" data-testid="srec-pause" (click)="togglePause()">
+          {{ state() === 'paused' ? i18n.t('srec.resume') : i18n.t('srec.pause') }}
+        </button>
+        <button type="button" class="btn primary" data-testid="srec-stop" (click)="stop()">{{ i18n.t('srec.stop') }}</button>
+      }
+    </div>
+
+    <div aria-live="polite">
+      @if (error(); as e) {
+        <p class="tool-error" data-testid="srec-error">{{ i18n.t('srec.err.' + e) }}</p>
+      }
+      @for (n of notes(); track n) {
+        <p class="hint" data-testid="srec-note">{{ n }}</p>
+      }
+    </div>
+  </section>
+
+  @if (take(); as t) {
+    <section class="panel result" [attr.aria-label]="i18n.t('srec.result')">
+      <h2 class="eyebrow">{{ i18n.t('srec.result') }}</h2>
+      <video controls playsinline [src]="t.url" data-testid="srec-player" [attr.aria-label]="i18n.t('srec.player')"></video>
+      <p class="hint" data-testid="srec-info">{{ i18n.t('srec.info', { t: timeText(), size: sizeText(), ext: t.ext }) }}</p>
+      <div class="actions">
+        <button type="button" class="btn primary" data-shortcut="download" data-testid="srec-download" (click)="download()">{{ i18n.t('srec.download', { ext: t.ext }) }}</button>
+        <button type="button" class="btn" data-shortcut="clear" data-testid="srec-discard" (click)="discard()">{{ i18n.t('srec.discard') }}</button>
+      </div>
+    </section>
+  }
+</div>

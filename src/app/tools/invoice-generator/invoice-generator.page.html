@@ -1,0 +1,267 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.inv.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('inv.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="invoice-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <p class="hint disclaimer" data-testid="inv-disclaimer">
+    {{ i18n.t('inv.disclaimer') }}
+    <a [routerLink]="i18n.link('fattura-elettronica')">{{ i18n.t('inv.disclaimer.link') }}</a>.
+  </p>
+
+  <div class="layout">
+    <div class="form">
+      <section class="panel" [attr.aria-label]="i18n.t('inv.section.doc')">
+        <app-segmented [label]="i18n.t('inv.type')" [options]="types()" [value]="form().type" (valueChange)="setType($event)" />
+        <div class="grid">
+          <div class="field">
+            <label for="inv-number">{{ i18n.t('inv.number') }}</label>
+            <input id="inv-number" type="text" autocomplete="off" maxlength="40" [placeholder]="i18n.t('inv.number.ph')" [value]="form().number" data-testid="inv-number" (input)="setField('number', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="inv-date">{{ i18n.t('inv.date') }}</label>
+            <div class="inline">
+              <input id="inv-date" type="date" [value]="form().date" data-testid="inv-date" (input)="setField('date', $any($event.target).value)" />
+              <button type="button" class="btn small" (click)="setToday()">{{ i18n.t('inv.today') }}</button>
+            </div>
+          </div>
+          @if (form().type !== 'receipt') {
+            <div class="field">
+              <label for="inv-due">{{ i18n.t('inv.due.' + form().type) }}</label>
+              <input id="inv-due" type="date" [value]="form().due" data-testid="inv-due" (input)="setField('due', $any($event.target).value)" />
+            </div>
+          }
+          <div class="field">
+            <label for="inv-currency">{{ i18n.t('inv.currency') }}</label>
+            <select id="inv-currency" data-testid="inv-currency" (change)="setField('currency', $any($event.target).value)">
+              @for (c of currencies; track c) {
+                <option [value]="c" [selected]="c === form().currency">{{ c }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="inv-defvat">{{ i18n.t('inv.defVat') }}</label>
+            <input
+              id="inv-defvat"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              [value]="form().defaultVat"
+              [attr.aria-invalid]="hasFormError('defaultVat')"
+              aria-describedby="inv-defvat-hint"
+              data-testid="inv-defvat"
+              (input)="setField('defaultVat', $any($event.target).value)"
+            />
+            <p id="inv-defvat-hint" class="hint">{{ i18n.t('inv.defVat.hint') }}</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="parties">
+        @for (p of parties; track p.key) {
+          <section class="panel" [attr.aria-label]="i18n.t(p.title)">
+            <h2 class="eyebrow">{{ i18n.t(p.title) }}</h2>
+            @for (f of partyFields; track f.key) {
+              <div class="field">
+                <label [for]="'inv-' + p.key + '-' + f.key">{{ i18n.t(f.label) }} <span class="opt">({{ i18n.t('inv.optional') }})</span></label>
+                @if (f.multi) {
+                  <textarea
+                    [id]="'inv-' + p.key + '-' + f.key"
+                    rows="3"
+                    maxlength="300"
+                    [value]="form()[p.key][f.key]"
+                    [attr.data-testid]="'inv-' + p.key + '-' + f.key"
+                    (input)="setParty(p.key, f.key, $any($event.target).value)"
+                  ></textarea>
+                } @else {
+                  <input
+                    [id]="'inv-' + p.key + '-' + f.key"
+                    type="text"
+                    autocomplete="off"
+                    maxlength="120"
+                    [value]="form()[p.key][f.key]"
+                    [attr.data-testid]="'inv-' + p.key + '-' + f.key"
+                    (input)="setParty(p.key, f.key, $any($event.target).value)"
+                  />
+                }
+              </div>
+            }
+          </section>
+        }
+      </div>
+
+      <section class="panel" [attr.aria-label]="i18n.t('inv.lines')">
+        <h2 class="eyebrow">{{ i18n.t('inv.lines') }}</h2>
+        @for (r of rows(); track r.uid; let i = $index) {
+          <fieldset class="row" [attr.data-testid]="'inv-row-' + i">
+            <legend>{{ i18n.t('inv.line.n', { n: i + 1 }) }}</legend>
+            <div class="field wide">
+              <label [for]="'inv-l' + r.uid + '-desc'">{{ i18n.t('inv.desc') }}</label>
+              <input
+                [id]="'inv-l' + r.uid + '-desc'"
+                type="text"
+                autocomplete="off"
+                [value]="r.desc"
+                [attr.aria-invalid]="hasError(i, 'desc')"
+                [attr.aria-describedby]="hasError(i, 'desc') ? 'inv-errors' : null"
+                [attr.data-testid]="'inv-desc-' + i"
+                (input)="setRow(i, 'desc', $any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label [for]="'inv-l' + r.uid + '-qty'">{{ i18n.t('inv.qty') }}</label>
+              <input
+                [id]="'inv-l' + r.uid + '-qty'"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                [value]="r.qty"
+                [attr.aria-invalid]="hasError(i, 'qty')"
+                [attr.aria-describedby]="hasError(i, 'qty') ? 'inv-errors' : null"
+                [attr.data-testid]="'inv-qty-' + i"
+                (input)="setRow(i, 'qty', $any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label [for]="'inv-l' + r.uid + '-price'">{{ i18n.t('inv.price') }}</label>
+              <input
+                [id]="'inv-l' + r.uid + '-price'"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                [value]="r.price"
+                [attr.aria-invalid]="hasError(i, 'price')"
+                [attr.aria-describedby]="hasError(i, 'price') ? 'inv-errors' : null"
+                [attr.data-testid]="'inv-price-' + i"
+                (input)="setRow(i, 'price', $any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label [for]="'inv-l' + r.uid + '-vat'">{{ i18n.t('inv.vatPct') }}</label>
+              <input
+                [id]="'inv-l' + r.uid + '-vat'"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                [placeholder]="form().defaultVat"
+                [value]="r.vat"
+                [attr.aria-invalid]="hasError(i, 'vat')"
+                [attr.aria-describedby]="hasError(i, 'vat') ? 'inv-errors' : null"
+                [attr.data-testid]="'inv-vat-' + i"
+                (input)="setRow(i, 'vat', $any($event.target).value)"
+              />
+            </div>
+            <div class="amount">
+              <span class="muted">{{ i18n.t('inv.line.amount') }}</span>
+              <output [attr.data-testid]="'inv-amount-' + i">{{ lineAmounts().get(i) ?? '—' }}</output>
+            </div>
+            <button type="button" class="btn small" [attr.aria-label]="i18n.t('inv.line.removeAria', { n: i + 1 })" [attr.data-testid]="'inv-remove-' + i" (click)="removeRow(i)">
+              {{ i18n.t('inv.line.remove') }}
+            </button>
+          </fieldset>
+        }
+        <div>
+          <button type="button" class="btn" data-testid="inv-add" [disabled]="rows().length >= maxLines" (click)="addRow()">{{ i18n.t('inv.line.add') }}</button>
+        </div>
+      </section>
+
+      <section class="panel" [attr.aria-label]="i18n.t('inv.extras')">
+        <h2 class="eyebrow">{{ i18n.t('inv.extras') }}</h2>
+        <div class="grid">
+          <div class="field">
+            <span class="lbl" id="inv-discount-mode">{{ i18n.t('inv.discount.mode') }}</span>
+            <app-segmented [label]="i18n.t('inv.discount.mode')" [options]="modes()" [value]="form().discountMode" (valueChange)="setField('discountMode', $event)" />
+          </div>
+          <div class="field">
+            <label for="inv-discount">{{ i18n.t('inv.discount') }}</label>
+            <input
+              id="inv-discount"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              [value]="form().discount"
+              [attr.aria-invalid]="hasFormError('discount') || hasFormError('discountTooBig')"
+              [attr.aria-describedby]="hasFormError('discount') || hasFormError('discountTooBig') ? 'inv-errors' : null"
+              data-testid="inv-discount"
+              (input)="setField('discount', $any($event.target).value)"
+            />
+          </div>
+        </div>
+        <label class="check">
+          <input type="checkbox" [checked]="form().stamp" data-testid="inv-stamp" (change)="setField('stamp', $any($event.target).checked)" />
+          {{ i18n.t('inv.stamp') }}
+        </label>
+        <label class="check">
+          <input type="checkbox" [checked]="form().withholding" data-testid="inv-withholding" (change)="setField('withholding', $any($event.target).checked)" />
+          {{ i18n.t('inv.withholding') }}
+        </label>
+        @if (form().withholding) {
+          <div class="field narrow">
+            <label for="inv-whrate">{{ i18n.t('inv.whRate') }}</label>
+            <input
+              id="inv-whrate"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              [value]="form().withholdingRate"
+              [attr.aria-invalid]="hasFormError('withholdingRate')"
+              aria-describedby="inv-whrate-hint"
+              data-testid="inv-whrate"
+              (input)="setField('withholdingRate', $any($event.target).value)"
+            />
+            <p id="inv-whrate-hint" class="hint">{{ i18n.t('inv.whRate.hint') }}</p>
+          </div>
+        }
+      </section>
+
+      <section class="panel" [attr.aria-label]="i18n.t('inv.notes')">
+        <div class="field">
+          <label for="inv-iban">{{ i18n.t('inv.iban') }} <span class="opt">({{ i18n.t('inv.optional') }})</span></label>
+          <input id="inv-iban" type="text" autocomplete="off" maxlength="40" spellcheck="false" [value]="form().iban" data-testid="inv-iban" (input)="setField('iban', $any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="inv-notes">{{ i18n.t('inv.notes') }} <span class="opt">({{ i18n.t('inv.optional') }})</span></label>
+          <textarea id="inv-notes" rows="4" maxlength="2000" [placeholder]="i18n.t('inv.notes.ph')" [value]="form().notes" data-testid="inv-notes" (input)="setField('notes', $any($event.target).value)"></textarea>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <section class="panel totals" [attr.aria-label]="i18n.t('inv.preview')">
+        <h2 class="eyebrow">{{ i18n.t('inv.preview') }}</h2>
+        <div aria-live="polite" data-testid="inv-totals">
+          @if (errors().length > 0) {
+            <div id="inv-errors" class="tool-error" data-testid="inv-error">
+              <strong>{{ i18n.t('inv.errors') }}</strong>
+              <ul>
+                @for (e of errorTexts(); track $index) {
+                  <li>{{ e }}</li>
+                }
+              </ul>
+            </div>
+          } @else {
+            <dl class="sum">
+              @for (s of summary(); track s.id) {
+                <div [class.strong]="s.strong">
+                  <dt>{{ s.label }}</dt>
+                  <dd [attr.data-testid]="'inv-t-' + s.id">{{ s.value }}</dd>
+                </div>
+              }
+            </dl>
+          }
+        </div>
+        <button type="button" class="btn primary" data-shortcut="download" data-testid="inv-download" [disabled]="errors().length > 0 || busy()" (click)="download()">
+          {{ busy() ? i18n.t('inv.download.busy') : i18n.t('inv.download') }}
+        </button>
+        @if (pdfError()) {
+          <p class="tool-error" role="alert" data-testid="inv-pdf-error">{{ i18n.t('inv.err.pdf') }}</p>
+        }
+      </section>
+    </aside>
+  </div>
+</div>

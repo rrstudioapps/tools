@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.io-textarea {
+  min-height: 380px;
+  white-space: pre;
+  overflow: auto;
+}
+.goto {
+  margin-inline-start: var(--space-2);
+}
+.warnings {
+  margin: var(--space-2) 0 0;
+  padding-inline-start: var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}

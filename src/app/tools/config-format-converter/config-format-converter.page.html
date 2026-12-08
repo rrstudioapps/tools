@@ -1,0 +1,118 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cfc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cfc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="config-format-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="tool-toolbar">
+    <app-segmented [label]="i18n.t('cfc.from')" [options]="formats()" [(value)]="from" />
+    <button data-shortcut="swap" type="button" class="btn small" [attr.aria-label]="i18n.t('cfc.swap')" (click)="swap()">
+      <app-icon name="swap" /> {{ i18n.t('cfc.swap') }}
+    </button>
+    <app-segmented [label]="i18n.t('cfc.to')" [options]="formats()" [(value)]="to" />
+    <span class="spacer"></span>
+    <button type="button" class="btn small" (click)="loadSample()">
+      <app-icon name="braces" /> {{ i18n.t('cfc.sample') }}
+    </button>
+    <button data-shortcut="clear" type="button" class="btn small" (click)="clear()">
+      <app-icon name="trash" /> {{ i18n.t('common.clear') }}
+    </button>
+  </div>
+
+  <div class="tool-toolbar">
+    @if (to() === 'json') {
+      <app-segmented [label]="i18n.t('cfc.indent')" [options]="indents()" [(value)]="indent" />
+    }
+    @if (fromFlat()) {
+      <label class="check"><input type="checkbox" data-testid="cfc-nest" [checked]="nest()" (change)="nest.set($any($event.target).checked)" /> {{ i18n.t('cfc.nest') }}</label>
+      <label class="check"><input type="checkbox" data-testid="cfc-types" [checked]="types()" (change)="types.set($any($event.target).checked)" /> {{ i18n.t('cfc.types') }}</label>
+    }
+    @if (to() === 'properties') {
+      <label class="check"><input type="checkbox" data-testid="cfc-unicode" [checked]="unicodeEscape()" (change)="unicodeEscape.set($any($event.target).checked)" /> {{ i18n.t('cfc.unicode') }}</label>
+    }
+    @if (to() === 'env') {
+      <label class="check"><input type="checkbox" data-testid="cfc-upper" [checked]="upperKeys()" (change)="upperKeys.set($any($event.target).checked)" /> {{ i18n.t('cfc.upper') }}</label>
+    }
+  </div>
+
+  <app-file-drop [hint]="i18n.t('cfc.drop')" accept=".toml,.ini,.cfg,.conf,.properties,.env,.json,text/plain,application/json" (fileSelected)="onFile($event)">
+    <div class="tool-panels">
+      <app-io-panel [label]="i18n.t('cfc.in')" inputId="cfc-in" [meta]="inputMeta()">
+        <textarea
+          #inputEl
+          id="cfc-in"
+          class="io-textarea"
+          wrap="off"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          data-testid="cfc-in"
+          [placeholder]="i18n.t('cfc.ph')"
+          [attr.aria-invalid]="error() ? 'true' : null"
+          [attr.aria-describedby]="error() ? 'cfc-status' : null"
+          [value]="input()"
+          (input)="onInput($event)"
+        ></textarea>
+      </app-io-panel>
+
+      <app-io-panel [label]="i18n.t('cfc.out')" inputId="cfc-out" [meta]="outputMeta()">
+        <span panel-actions>
+          <button data-shortcut="download" type="button" class="btn small" data-testid="cfc-download" [disabled]="output() === ''" (click)="download()">
+            <app-icon name="download" /> {{ i18n.t('cfc.download') }}
+          </button>
+          <app-copy-button shortcut="copy" [text]="output()" [disabled]="output() === ''" />
+        </span>
+        <textarea
+          id="cfc-out"
+          class="io-textarea"
+          readonly
+          wrap="off"
+          spellcheck="false"
+          data-testid="cfc-out"
+          [placeholder]="i18n.t('cfc.empty')"
+          [value]="output()"
+        ></textarea>
+      </app-io-panel>
+    </div>
+  </app-file-drop>
+
+  <div class="tool-status" id="cfc-status" role="status" aria-live="polite">
+    @if (error(); as e) {
+      <p class="tool-error" data-testid="cfc-error">
+        {{ e.text }}
+        @if (e.line) {
+          <button type="button" class="btn small goto" (click)="goToError()">{{ i18n.t('cfc.goto') }}</button>
+        }
+      </p>
+    } @else if (note()) {
+      <p class="tool-ok" data-testid="cfc-ok">{{ note() }}</p>
+      @if (warnings().length) {
+        <ul class="warnings" data-testid="cfc-warnings">
+          @for (w of warnings(); track $index) {
+            <li>{{ w }}</li>
+          }
+        </ul>
+      }
+    }
+  </div>
+
+  <section class="tool-info">
+    <div>
+      <h2 class="eyebrow">{{ i18n.t('cfc.info.flat.title') }}</h2>
+      <p>{{ i18n.t('cfc.info.flat.desc') }}</p>
+    </div>
+    <div>
+      <h2 class="eyebrow">{{ i18n.t('cfc.info.toml.title') }}</h2>
+      <p>{{ i18n.t('cfc.info.toml.desc') }}</p>
+    </div>
+    <div>
+      <h2 class="eyebrow">{{ i18n.t('cfc.info.priv.title') }}</h2>
+      <p>{{ i18n.t('cfc.info.priv.desc') }}</p>
+    </div>
+  </section>
+</div>

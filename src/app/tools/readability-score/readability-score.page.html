@@ -1,0 +1,167 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.rdb.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('rdb.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="readability-score" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="rdb-layout">
+    <div class="controls">
+      <div class="field">
+        <label for="rdb-text">{{ i18n.t('rdb.text') }}</label>
+        <textarea
+          id="rdb-text"
+          rows="12"
+          spellcheck="false"
+          [placeholder]="i18n.t('rdb.text.ph')"
+          [value]="text()"
+          data-testid="rdb-text"
+          aria-describedby="rdb-text-hint"
+          (input)="text.set($any($event.target).value)"
+        ></textarea>
+        <p id="rdb-text-hint" class="hint">{{ i18n.t('rdb.text.hint', { n: num(maxText, 0) }) }}</p>
+        <div class="actions">
+          <button type="button" class="btn small" data-shortcut="clear" data-testid="rdb-clear" (click)="clear()">{{ i18n.t('common.clear') }}</button>
+        </div>
+      </div>
+
+      <app-segmented [label]="i18n.t('rdb.lang')" [options]="langs()" [(value)]="lang" />
+
+      <div class="row">
+        <div class="field">
+          <label for="rdb-wpm">{{ i18n.t('rdb.wpm') }}</label>
+          <input
+            id="rdb-wpm"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            [placeholder]="defaultWpm().toString()"
+            [value]="wpm()"
+            [attr.aria-invalid]="wpmError() ? 'true' : null"
+            [attr.aria-describedby]="wpmError() ? 'rdb-wpm-err' : 'rdb-wpm-hint'"
+            data-testid="rdb-wpm"
+            (input)="wpm.set($any($event.target).value)"
+          />
+          @if (wpmError()) {
+            <p id="rdb-wpm-err" class="tool-error" data-testid="rdb-wpm-error">{{ i18n.t('rdb.err.range', { min: wpmRange.min, max: wpmRange.max }) }}</p>
+          } @else {
+            <p id="rdb-wpm-hint" class="hint">{{ i18n.t('rdb.wpm.hint', { n: defaultWpm() }) }}</p>
+          }
+        </div>
+        <div class="field">
+          <label for="rdb-long">{{ i18n.t('rdb.long') }}</label>
+          <input
+            id="rdb-long"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            [value]="longAt()"
+            [attr.aria-invalid]="longError() ? 'true' : null"
+            [attr.aria-describedby]="longError() ? 'rdb-long-err' : 'rdb-long-hint'"
+            data-testid="rdb-long"
+            (input)="longAt.set($any($event.target).value)"
+          />
+          @if (longError()) {
+            <p id="rdb-long-err" class="tool-error" data-testid="rdb-long-error">{{ i18n.t('rdb.err.range', { min: longRange.min, max: longRange.max }) }}</p>
+          } @else {
+            <p id="rdb-long-hint" class="hint">{{ i18n.t('rdb.long.hint') }}</p>
+          }
+        </div>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" [checked]="ignoreCommon()" data-testid="rdb-common" (change)="ignoreCommon.set($any($event.target).checked)" />
+        {{ i18n.t('rdb.common') }}
+      </label>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('rdb.result')" aria-live="polite">
+      @if (result(); as r) {
+        <div class="indices">
+          @if (lang() === 'it') {
+            <div class="index" data-testid="rdb-gulpease-box">
+              <span class="eyebrow">{{ i18n.t('rdb.gulpease') }}</span>
+              <span class="big" data-testid="rdb-gulpease">{{ num(r.gulpease) }}</span>
+              <span class="verdict" data-testid="rdb-gulpease-level">{{ i18n.t('rdb.gulpease.' + gulpeaseInfo()!.level) }}</span>
+            </div>
+          } @else {
+            <div class="index" data-testid="rdb-flesch-box">
+              <span class="eyebrow">{{ i18n.t('rdb.flesch') }}</span>
+              <span class="big" data-testid="rdb-flesch">{{ num(r.flesch) }}</span>
+              <span class="verdict" data-testid="rdb-flesch-level">{{ i18n.t('rdb.flesch.' + fleschLevel()) }}</span>
+            </div>
+            <div class="index">
+              <span class="eyebrow">{{ i18n.t('rdb.fk') }}</span>
+              <span class="big" data-testid="rdb-fk">{{ num(r.fleschKincaid) }}</span>
+              <span class="verdict">{{ i18n.t('rdb.fk.note') }}</span>
+            </div>
+          }
+        </div>
+
+        @if (lang() === 'it') {
+          <table class="bands" data-testid="rdb-bands">
+            <caption class="eyebrow">{{ i18n.t('rdb.bands') }}</caption>
+            <tbody>
+              <tr>
+                <th scope="row">{{ i18n.t('rdb.school.elementary') }}</th>
+                <td>{{ i18n.t(gulpeaseInfo()!.elementary ? 'rdb.easy' : 'rdb.hard') }}</td>
+              </tr>
+              <tr>
+                <th scope="row">{{ i18n.t('rdb.school.middle') }}</th>
+                <td>{{ i18n.t(gulpeaseInfo()!.middle ? 'rdb.easy' : 'rdb.hard') }}</td>
+              </tr>
+              <tr>
+                <th scope="row">{{ i18n.t('rdb.school.high') }}</th>
+                <td>{{ i18n.t(gulpeaseInfo()!.high ? 'rdb.easy' : 'rdb.hard') }}</td>
+              </tr>
+            </tbody>
+          </table>
+        }
+
+        <dl class="stats">
+          <div><dt>{{ i18n.t('rdb.letters') }}</dt><dd data-testid="rdb-letters">{{ num(r.letters, 0) }}</dd></div>
+          <div><dt>{{ i18n.t('rdb.words') }}</dt><dd data-testid="rdb-words">{{ num(r.words, 0) }}</dd></div>
+          <div><dt>{{ i18n.t('rdb.sentences') }}</dt><dd data-testid="rdb-sentences">{{ num(r.sentences, 0) }}</dd></div>
+          <div><dt>{{ i18n.t('rdb.syllables') }}</dt><dd data-testid="rdb-syllables">≈ {{ num(r.syllables, 0) }}</dd></div>
+          <div><dt>{{ i18n.t('rdb.wps') }}</dt><dd>{{ num(r.wordsPerSentence) }}</dd></div>
+          <div><dt>{{ i18n.t('rdb.lpw') }}</dt><dd>{{ num(r.lettersPerWord) }}</dd></div>
+          <div><dt>{{ i18n.t('rdb.read') }}</dt><dd data-testid="rdb-read">{{ readTime() }}</dd></div>
+          <div><dt>{{ i18n.t('rdb.speak', { n: speakWpm }) }}</dt><dd data-testid="rdb-speak">{{ speakTime() }}</dd></div>
+        </dl>
+        <p class="hint">{{ i18n.t('rdb.approx') }}</p>
+
+        <h2 class="sub">{{ i18n.t('rdb.longs', { n: longValue() }) }}</h2>
+        @if (r.longCount === 0) {
+          <p class="hint" data-testid="rdb-nolong">{{ i18n.t('rdb.longs.none') }}</p>
+        } @else {
+          <p class="hint" data-testid="rdb-longcount">{{ i18n.t('rdb.longs.count', { n: r.longCount }) }}</p>
+          <ol class="longs" data-testid="rdb-longs">
+            @for (s of r.longSentences; track $index) {
+              <li><mark>{{ s.text }}</mark> <span class="count">({{ i18n.t('rdb.n.words', { n: s.words }) }})</span></li>
+            }
+          </ol>
+        }
+
+        <h2 class="sub">{{ i18n.t('rdb.top') }}</h2>
+        @if (r.topWords.length === 0) {
+          <p class="hint">{{ i18n.t('rdb.top.none') }}</p>
+        } @else {
+          <ol class="top" data-testid="rdb-top">
+            @for (w of r.topWords; track w.word) {
+              <li><span class="w">{{ w.word }}</span> <span class="count">{{ w.count }}</span></li>
+            }
+          </ol>
+        }
+      } @else {
+        <p class="hint" data-testid="rdb-empty">{{ i18n.t('rdb.empty') }}</p>
+      }
+      <p class="hint">
+        {{ i18n.t('rdb.crosslink') }} <a [routerLink]="i18n.link('word-counter')">{{ i18n.t('rdb.crosslink.link') }}</a>.
+      </p>
+    </section>
+  </div>
+</div>

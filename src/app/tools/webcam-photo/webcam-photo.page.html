@@ -1,0 +1,124 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cam.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cam.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-share-link toolId="webcam-photo" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('cam.camera')">
+      <div class="stage" [class.mirror]="mirror()">
+        <video #video class="video" autoplay playsinline muted [attr.aria-label]="i18n.t('cam.video')" data-testid="cam-video"></video>
+        @if (!live()) {
+          <p class="stage-msg">{{ status() === 'starting' ? i18n.t('cam.starting') : i18n.t('cam.idle') }}</p>
+        }
+        @if (countdown() !== null) {
+          <div class="count" aria-hidden="true" data-testid="cam-count">{{ countdown() }}</div>
+        }
+      </div>
+      <p class="sr-only" role="status" aria-live="polite">
+        @if (countdown() !== null) {
+          {{ i18n.t('cam.countdown', { n: countdown() }) }}
+        }
+      </p>
+
+      @if (error()) {
+        <div class="tool-error" role="alert" id="cam-err" data-testid="cam-error">
+          <p>{{ errorText() }}</p>
+          @if (error() === 'denied') {
+            <p class="hint">{{ i18n.t('cam.err.denied.help') }}</p>
+          }
+        </div>
+      }
+
+      <div class="actions">
+        @if (!live()) {
+          <button type="button" class="btn primary" data-shortcut="run" data-testid="cam-start" [disabled]="status() === 'starting'" [attr.aria-describedby]="error() ? 'cam-err' : null" (click)="start()">
+            {{ i18n.t(error() ? 'cam.retry' : 'cam.start') }}
+          </button>
+        } @else {
+          @if (countdown() === null) {
+            <button type="button" class="btn primary" data-shortcut="run" data-testid="cam-shoot" [disabled]="full() || busy()" (click)="shoot()">
+              {{ i18n.t(timer() === '0' ? 'cam.shoot' : 'cam.shoot.timer', { n: timer() }) }}
+            </button>
+          } @else {
+            <button type="button" class="btn primary" data-testid="cam-cancel" (click)="cancelCountdown()">{{ i18n.t('cam.cancel') }}</button>
+          }
+          <button type="button" class="btn" data-testid="cam-stop" (click)="stop()">{{ i18n.t('cam.stop') }}</button>
+        }
+      </div>
+      @if (full()) {
+        <p class="hint" data-testid="cam-full">{{ i18n.t('cam.full', { max: maxShots }) }}</p>
+      }
+    </section>
+
+    <section class="panel" [attr.aria-label]="i18n.t('cam.settings')">
+      @if (camOptions().length > 1) {
+        <div class="field">
+          <label for="cam-device">{{ i18n.t('cam.device') }}</label>
+          <select id="cam-device" [value]="deviceId()" data-testid="cam-device" (change)="chooseCam($any($event.target).value)">
+            @for (c of camOptions(); track c.id) {
+              <option [value]="c.id" [selected]="c.id === deviceId()">{{ c.name }}</option>
+            }
+          </select>
+        </div>
+      }
+      <label class="check">
+        <input type="checkbox" [checked]="mirror()" data-testid="cam-mirror" (change)="mirror.set($any($event.target).checked)" />
+        {{ i18n.t('cam.mirror') }}
+      </label>
+      <p class="hint">{{ i18n.t('cam.mirror.hint') }}</p>
+      <div class="field">
+        <span class="lbl">{{ i18n.t('cam.timer') }}</span>
+        <app-segmented [label]="i18n.t('cam.timer')" [options]="timerOptions()" [(value)]="timer" />
+      </div>
+      <div class="field">
+        <span class="lbl">{{ i18n.t('cam.format') }}</span>
+        <app-segmented [label]="i18n.t('cam.format')" [options]="formatOptions()" [(value)]="format" />
+      </div>
+      @if (usesQuality()) {
+        <div class="field">
+          <label for="cam-quality">{{ i18n.t('cam.quality', { n: quality() }) }}</label>
+          <input id="cam-quality" type="range" min="10" max="100" step="5" [value]="quality()" data-testid="cam-quality" (input)="setQuality($any($event.target).value)" />
+        </div>
+      }
+    </section>
+  </div>
+
+  <section class="gallery" [attr.aria-label]="i18n.t('cam.gallery')">
+    <div class="gallery-head">
+      <h2>{{ i18n.t('cam.gallery.title', { n: shots().length, max: maxShots }) }}</h2>
+      @if (shots().length > 0) {
+        <div class="actions">
+          <button type="button" class="btn" data-shortcut="download" data-testid="cam-zip" [disabled]="busy()" (click)="downloadZip()">{{ i18n.t('cam.zip') }}</button>
+          <button type="button" class="btn" data-shortcut="clear" data-testid="cam-clear" (click)="clearAll()">{{ i18n.t('cam.clear') }}</button>
+        </div>
+      }
+    </div>
+    <p class="meta" role="status" aria-live="polite" data-testid="cam-notice">{{ notice() }}</p>
+    @if (shots().length === 0) {
+      <p class="empty" data-testid="cam-empty">{{ i18n.t('cam.gallery.empty') }}</p>
+    } @else {
+      @if (latest(); as l) {
+        <img class="latest" [src]="l.url" [alt]="i18n.t('cam.latest.alt', { name: l.name })" data-testid="cam-latest" />
+      }
+      <ul class="grid">
+        @for (s of gallery(); track s.id) {
+          <li class="shot" data-testid="cam-shot">
+            <img [src]="s.url" [alt]="s.name" loading="lazy" />
+            <span class="name">{{ s.name }}</span>
+            <span class="dim">{{ s.w }}×{{ s.h }} · {{ s.format.toUpperCase() }}</span>
+            <span class="row">
+              <button type="button" class="btn small" [attr.aria-label]="i18n.t('cam.download') + ' ' + s.name" (click)="download(s)">{{ i18n.t('cam.download') }}</button>
+              <button type="button" class="btn small" [attr.aria-label]="i18n.t('cam.remove') + ' ' + s.name" (click)="remove(s)">{{ i18n.t('cam.remove') }}</button>
+            </span>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</div>
