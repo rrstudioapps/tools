@@ -1746,7 +1746,16 @@ try {
       await page.waitForSelector('[data-testid=jwtg-payload-error]');
       await page.fill('#jwtg-payload', '{"sub":"1234567890","name":"Mario Rossi"}');
       await page.getByTestId('jwtg-add-iat').click();
-      await page.waitForSelector('[data-testid=jwtg-token]');
+      // la firma è asincrona: aspetta il token con iat invece di leggere quello di prima
+      await page.waitForFunction(() => {
+        const t = document.querySelector('[data-testid=jwtg-token]')?.getAttribute('data-token');
+        if (!t) return false;
+        try {
+          return 'iat' in JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+        } catch {
+          return false;
+        }
+      });
       const token2 = await page.getByTestId('jwtg-token').getAttribute('data-token');
       const body = JSON.parse(Buffer.from(token2.split('.')[1], 'base64url').toString('utf8'));
       if (body.name !== 'Mario Rossi' || typeof body.iat !== 'number') throw new Error('payload inatteso: ' + JSON.stringify(body));
