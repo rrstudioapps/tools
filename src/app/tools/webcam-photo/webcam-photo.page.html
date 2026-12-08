@@ -21,8 +21,9 @@
         }
       </div>
       <p class="sr-only" role="status" aria-live="polite">
-        @if (countdown() !== null) {
-          {{ i18n.t('cam.countdown', { n: countdown() }) }}
+        @let n = countdown();
+        @if (n !== null) {
+          {{ i18n.t('cam.countdown', { n }) }}
         }
       </p>
 
