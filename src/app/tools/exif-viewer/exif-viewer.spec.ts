@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
+// @vitest-environment jsdom
 import { unzlibSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
 import { cleanImage, crc32, minimalTiff } from './exif-clean';

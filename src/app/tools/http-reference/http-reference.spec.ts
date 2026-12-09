@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio Tools
+// @vitest-environment jsdom
 import {
   HTTP_HEADERS, HTTP_METHODS, MIME_TYPES, STATUS_CODES, cleanExtension, cleanMime, extensionsForMime, mimeForExtension,
   normalize, searchAll, searchHeaders, searchMethods, searchMime, searchStatus,

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio Tools
+// @vitest-environment jsdom
 import {
   MAX_COLS, MAX_ROWS, addCol, addRow, displayWidth, emptyTable, escapeCell, importTable, parseDelimited, parseMarkdownTable, removeCol, removeRow,
   setAlign, setCell, toDelimited, toMarkdown, type MdTable,

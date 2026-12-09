@@ -36,7 +36,7 @@ Thanks for your interest in rrstudio tools! / Grazie per l'interesse verso rrstu
    `public/og/it/<slug>.png` and `public/og/en/<slug>.png` (1200×630, "Carta" style; `italyOnly` tools get only `it`).
    The SEO service points `og:image` and `twitter:image` to them; commit the new files.
    / Immagine social: `npm run og-images` genera `public/og/<lingua>/<slug>.png`, poi committa i file.
-6. Regenerate the sitemap with `UPDATE_SITEMAP=1 npm test` (the test fails if `public/sitemap.xml` is out of date).
+6. Regenerate the sitemap and feeds with `UPDATE_SITEMAP=1 npx vitest run lang-routing changelog` (the tests fail if `public/sitemap.xml` is out of date). Specs run in a Node environment: add `// @vitest-environment jsdom` below the header if the code uses the DOM (`DOMParser`, `document`…), and name specs that use `TestBed` `*.ng.spec.ts`.
 7. Run `npm run typecheck`, `npm test` and `npm run build`, then `npm run smoke`, `npm run e2e` and, if you touched the service worker, `npm run pwa-check` (they need the Playwright Chromium; `CHROMIUM_PATH` if it is not found).
 
 ## Development / Sviluppo
@@ -46,7 +46,8 @@ Lighthouse thresholds (`scripts/lighthouse.mjs`, mobile and desktop presets, sam
 ```sh
 npm ci
 npm start            # dev server
-npm test             # unit tests (Angular + node:test for scripts/sw-manifest)
+npm test             # unit tests: Vitest (logic, Node environment) + ng test (*.ng.spec.ts with TestBed) + node:test for scripts
+npx vitest run xml   # only the logic tests whose path matches "xml" (seconds)
 npm run build        # ng build + scripts/build-sw.mjs (writes sw.js): static build in dist/rrstudio-tools/browser
 npm run smoke        # after a build: every page (IT/EN, 360 and 1280 px) for console errors, horizontal scroll, axe (light and dark)
 npm run e2e          # after a build: runs the tool interactions of the screenshot script without writing files

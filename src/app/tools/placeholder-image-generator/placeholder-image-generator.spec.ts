@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio Tools
+// @vitest-environment jsdom
 import {
   MAX_AREA, MAX_BATCH, bestTextColor, buildSvg, checkBatch, contrastLevel, contrastRatio, defaultText, escapeXml, fileName,
   fontSizeFor, htmlSnippet, labelFor, normalizeHex, parseSize, parseSizeList, svgDataUri, uniqueNames,

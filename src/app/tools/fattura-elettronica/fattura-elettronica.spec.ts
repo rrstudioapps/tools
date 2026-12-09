@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
+// @vitest-environment jsdom
 import { zipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
 import { MODALITA_PAGAMENTO, NATURA, TIPO_DOCUMENTO, describeCode } from './fattura-codes';

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
+// @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import { FORMATS, normalizeInput } from './barcode';
 import { BarcodeRenderError, DEFAULT_STYLE, clampStyle, renderSvg } from './barcode-render';

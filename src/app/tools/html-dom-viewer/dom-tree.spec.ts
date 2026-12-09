@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
+// @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import { ancestorsOf, buildRows, cssPathOf, defaultOpen, domStats, parseHtml, runQuery, xpathOfNode } from './dom-tree';
 

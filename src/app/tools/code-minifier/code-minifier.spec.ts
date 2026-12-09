@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio Tools
+// @vitest-environment jsdom
 import { beautifyCss, beautifyHtml, byteLength, indentString, minifyCss, minifyHtml, sizeStats, transform } from './code-minifier';
 
 describe('minifyCss', () => {
