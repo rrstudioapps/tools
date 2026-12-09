@@ -1,44 +1,88 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
-import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { prepareZXingModule as prepareWriter, writeBarcode } from 'zxing-wasm/writer';
 import { encodeQr } from '../qr-code/qr-encoder';
-import { decodePixels, fitSize } from './qr-scan';
+import { WASM_PATH, decodePixels, fitSize, useWasmBinary } from './qr-scan';
 
-/** QR → pixel RGBA, `scale` pixel per modulo e quiet zone di 4 moduli; `invert` scambia scuro e chiaro. */
-function pixels(text: string, scale: number, invert = false): { data: Uint8ClampedArray; size: number } {
-  const qr = encodeQr(text, { ecl: 'M' });
-  const size = (qr.size + 8) * scale;
-  const data = new Uint8ClampedArray(size * size * 4);
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const mx = Math.floor(x / scale) - 4;
-      const my = Math.floor(y / scale) - 4;
-      const dark = mx >= 0 && my >= 0 && mx < qr.size && my < qr.size && qr.modules[my][mx];
+/** Moduli (true = scuro) → pixel RGBA, `scale` pixel per modulo, quiet zone di `quiet` moduli; `invert` scambia scuro e chiaro. */
+function render(modules: boolean[][], scale: number, quiet = 4, invert = false, minHeight = 0): { data: Uint8ClampedArray; width: number; height: number } {
+  // i codici lineari hanno una sola riga di moduli: si allungano in verticale
+  const rows = modules.length === 1 && minHeight ? Array.from({ length: minHeight }, () => modules[0]) : modules;
+  const width = (rows[0].length + quiet * 2) * scale;
+  const height = (rows.length + quiet * 2) * scale;
+  const data = new Uint8ClampedArray(width * height * 4);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const mx = Math.floor(x / scale) - quiet;
+      const my = Math.floor(y / scale) - quiet;
+      const dark = mx >= 0 && my >= 0 && my < rows.length && mx < rows[0].length && rows[my][mx];
       const v = dark !== invert ? 0 : 255;
-      const i = (y * size + x) * 4;
+      const i = (y * width + x) * 4;
       data[i] = data[i + 1] = data[i + 2] = v;
       data[i + 3] = 255;
     }
   }
-  return { data, size };
+  return { data, width, height };
 }
 
-describe('decodePixels (jsQR)', () => {
+/** Simbolo generato da zxing (scrittura) → matrice di moduli. */
+async function symbol(text: string, format: string): Promise<boolean[][]> {
+  const w = await writeBarcode(text, { format } as Parameters<typeof writeBarcode>[1]);
+  if (w.error || !w.symbol) throw new Error(w.error || 'nessun simbolo');
+  const { data, width, height } = w.symbol;
+  return Array.from({ length: height }, (_, y) => Array.from({ length: width }, (_, x) => data[y * width + x] < 128));
+}
+
+beforeAll(() => {
+  const wasm = (dir: string) => new Uint8Array(readFileSync(`node_modules/zxing-wasm/dist/${dir}/zxing_${dir}.wasm`)).buffer;
+  useWasmBinary(wasm('reader'));
+  prepareWriter({ overrides: { wasmBinary: wasm('writer') }, fireImmediately: true });
+});
+
+describe('decodePixels (zxing-wasm)', () => {
+  it('il .wasm servito dal sito è quello del pacchetto', () => {
+    expect(WASM_PATH).toBe('zxing/zxing_reader.wasm');
+  });
   it('legge un QR generato dallo strumento QR', async () => {
-    const { data, size } = pixels('https://example.com/ciao', 4);
-    const r = await decodePixels(data, size, size);
+    const { data, width, height } = render(encodeQr('https://example.com/ciao', { ecl: 'M' }).modules, 4);
+    const r = await decodePixels(data, width, height);
     expect(r?.text).toBe('https://example.com/ciao');
+    expect(r?.format).toBe('QRCode');
+    expect(r?.formatLabel).toBe('QR Code');
     expect(r?.corners.length).toBe(4);
   });
   it('legge testo con accenti e simboli', async () => {
     const t = 'Perché è così? 100% €';
-    const { data, size } = pixels(t, 5);
-    expect((await decodePixels(data, size, size))?.text).toBe(t);
+    const { data, width, height } = render(encodeQr(t, { ecl: 'M' }).modules, 5);
+    expect((await decodePixels(data, width, height))?.text).toBe(t);
   });
-  it('legge un QR invertito solo se si provano entrambe le polarità', async () => {
-    const { data, size } = pixels('WIFI:T:WPA;S:Casa;P:x;;', 4, true);
-    expect((await decodePixels(data, size, size, 'attemptBoth'))?.text).toBe('WIFI:T:WPA;S:Casa;P:x;;');
-    expect(await decodePixels(data, size, size, 'dontInvert')).toBeNull();
+  it('legge un QR invertito (chiaro su scuro)', async () => {
+    const { data, width, height } = render(encodeQr('WIFI:T:WPA;S:Casa;P:x;;', { ecl: 'M' }).modules, 4, 4, true);
+    expect((await decodePixels(data, width, height))?.text).toBe('WIFI:T:WPA;S:Casa;P:x;;');
+  });
+  it('legge un Data Matrix', async () => {
+    const t = 'Spedizione 12345|Via Roma 1|00100 ROMA';
+    const { data, width, height } = render(await symbol(t, 'DataMatrix'), 6, 2);
+    const r = await decodePixels(data, width, height);
+    expect(r?.text).toBe(t);
+    expect(r?.formatLabel).toBe('Data Matrix');
+  });
+  it('legge un EAN-13 (con la cifra di controllo)', async () => {
+    const { data, width, height } = render(await symbol('400638133393', 'EAN13'), 3, 10, false, 30);
+    const r = await decodePixels(data, width, height);
+    expect(r?.text).toBe('4006381333931');
+    expect(r?.formatLabel).toBe('EAN-13');
+  });
+  it('legge Code 128, Aztec e PDF417', async () => {
+    for (const [format, label] of [['Code128', 'Code 128'], ['Aztec', 'Aztec'], ['PDF417', 'PDF417']]) {
+      const m = await symbol('ABC-123 test', format);
+      const { data, width, height } = render(m, 3, 10, false, 30);
+      const r = await decodePixels(data, width, height);
+      expect(r?.text, format).toBe('ABC-123 test');
+      expect(r?.formatLabel, format).toBe(label);
+    }
   });
   it('immagine bianca o troppo piccola: nessun risultato', async () => {
     const white = new Uint8ClampedArray(100 * 100 * 4).fill(255);

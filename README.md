@@ -96,7 +96,7 @@ Images, PDFs, QR codes and barcodes.
 | [**PDF to images**](https://tools.rrstudio.app/pdf-to-images) | Turn PDF pages (all, or a range like `1-3, 5`) into PNG or JPEG at 72, 150 or 300 dpi, with previews and single or ZIP download. |
 | [**PDF to text**](https://tools.rrstudio.app/pdf-to-text) | Extract the text of one or more PDFs (password-protected ones too, the password is only used to open the file): lines, paragraphs and simple two-column layouts rebuilt, flowing text or layout kept with spaces, split words joined, repeated headers and footers removed, page range, page separators. Warns when pages have no text layer (scans need OCR, which is not done here). Copy, `.txt`/`.md` (ZIP for several PDFs), or send to another tool. |
 | [**Barcode generator**](https://tools.rrstudio.app/barcode-generator) | EAN-13, EAN-8, UPC-A, Code 128, Code 39, ITF-14, ITF, Codabar, MSI and Pharmacode with `jsbarcode`: validation, computed check digit, bar width, height, text and colours, SVG or PNG download, and bulk generation from a list into a ZIP. |
-| [**QR code reader**](https://tools.rrstudio.app/qr-code-reader) | Read QR codes from an uploaded, dropped or pasted image or with the camera (only on request, stopped on exit) using `jsQR`. Recognises URLs, Wi-Fi, vCard, email, phone, SMS, location and text; links are shown as text with warnings and never opened automatically. |
+| [**QR code and barcode reader**](https://tools.rrstudio.app/qr-code-reader) | Read QR, Data Matrix, Aztec, PDF417, MaxiCode and linear barcodes (EAN, UPC, Code 128, Code 39, ITF…) from an uploaded, dropped or pasted image or with the camera (only on request, stopped on exit) using `zxing-wasm` (zxing-cpp in WebAssembly, served from the site itself). Shows the format read. Recognises URLs, Wi-Fi, vCard, email, phone, SMS, location and text; links are shown as text with warnings and never opened automatically. |
 | [**PDF metadata: view, edit, remove**](https://tools.rrstudio.app/pdf-metadata) | View and edit a PDF's title, author and dates or remove all metadata (XMP too) before sharing it. |
 | [**PDF page numbers, headers and footers**](https://tools.rrstudio.app/pdf-page-text) | Add page numbers, a header and a footer to a PDF, with preview, page selection and rotated pages. |
 | [**Compress PDF: make it lighter**](https://tools.rrstudio.app/pdf-compress) | Make a PDF lighter by recompressing its images or turning pages into images, with the saving shown before you download. |
@@ -668,9 +668,9 @@ More tools are coming, with the same rule: nothing leaves your browser.
 - Each format has its own validation; for EAN, UPC and ITF-14 the check digit is added when missing and verified when present (the error says which digit is expected). Options: bar width, height, text and size, margin, colours.
 - Download as SVG or as PNG (1x to 4x); the bulk mode reads one value per line (up to 300), reports the lines with errors and builds a ZIP of SVG or PNG files with `fflate`.
 
-### QR code reader
+### QR code and barcode reader
 
-- Route `/qr-code-reader` (also `/en/qr-code-reader`). Reads an image chosen, dropped or pasted (`Ctrl+V`) with `jsQR`, trying several sizes so small codes inside big photos can be found, or the camera (`getUserMedia`) in a light loop at about 8 frames per second.
+- Route `/qr-code-reader` (also `/en/qr-code-reader`). Reads an image chosen, dropped or pasted (`Ctrl+V`) with `zxing-wasm` (all formats, inverted colours and rotations; the `.wasm` file is copied to `/zxing/` at build time, so nothing is fetched from a CDN, and the CSP allows `'wasm-unsafe-eval'`), trying several sizes so small codes inside big photos can be found, or the camera (`getUserMedia`) in a light loop at about 8 frames per second.
 - The camera starts only after pressing the button and its tracks are stopped when a code is found, on Stop, when the tab goes to the background and when leaving the page.
 - The content is classified (URL, Wi-Fi, vCard, email, phone, SMS, location, otpauth, calendar event, text) and shown as text. URLs get warnings (http, user name before `@`, punycode, IP address, shortener, unusual port) and open only through an explicit button with `rel="noopener noreferrer nofollow"`; `javascript:`, `data:` and other schemes are never linkable. Wi-Fi passwords are hidden until revealed.
 
@@ -884,7 +884,7 @@ a server esterni, nessun cookie, nessun tracciamento né script di analytics.
   [Verifica robustezza password](https://tools.rrstudio.app/password-strength-checker), [Generatore TOTP (2FA)](https://tools.rrstudio.app/totp-generator),
   [Generatore HMAC](https://tools.rrstudio.app/hmac-generator), [Generatore chiavi SSH](https://tools.rrstudio.app/ssh-key-generator), [Generatore CSR](https://tools.rrstudio.app/csr-generator), [Dividi un segreto (Shamir)](https://tools.rrstudio.app/shamir-secret-sharing),
   [Cifra e decifra file](https://tools.rrstudio.app/file-encrypt) (AES-256-GCM), [Generatore di codici a barre](https://tools.rrstudio.app/barcode-generator),
-  [Lettore di codici QR](https://tools.rrstudio.app/qr-code-reader), [Ordina righe](https://tools.rrstudio.app/sort-lines),
+  [Lettore di codici QR e a barre](https://tools.rrstudio.app/qr-code-reader), [Ordina righe](https://tools.rrstudio.app/sort-lines),
   [Trova e sostituisci](https://tools.rrstudio.app/find-replace), [Sintesi vocale](https://tools.rrstudio.app/text-to-speech) (solo voci locali) e
   [Generatore di dati finti](https://tools.rrstudio.app/fake-data-generator) (CF, P.IVA e IBAN formalmente validi, seme, CSV/JSON/SQL),
   [JSONPath, JSON → TypeScript e JSON Schema](https://tools.rrstudio.app/json-query),

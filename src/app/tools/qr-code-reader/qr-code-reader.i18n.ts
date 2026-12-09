@@ -4,14 +4,14 @@ import type { ToolDictionaries } from '../../core/i18n/i18n.service';
 
 const it = {
   'qrr.lead':
-    'Leggi un codice QR da un\'immagine (caricata, trascinata o incollata) oppure con la fotocamera. Il contenuto viene riconosciuto (indirizzo web, rete Wi-Fi, biglietto da visita, testo…) e mostrato senza aprire nulla: nessun link si apre da solo.',
+    'Leggi un codice QR, Data Matrix, Aztec, PDF417 o un codice a barre (EAN, UPC, Code 128…) da un\'immagine (caricata, trascinata o incollata) oppure con la fotocamera. Il contenuto viene riconosciuto (indirizzo web, rete Wi-Fi, biglietto da visita, testo…) e mostrato senza aprire nulla: nessun link si apre da solo.',
   'qrr.source': 'Origine del codice',
   'qrr.source.image': 'Immagine',
   'qrr.source.camera': 'Fotocamera',
-  'qrr.image.hint': 'Trascina qui un\'immagine con un QR, oppure incollala con Ctrl+V (⌘+V su Mac).',
+  'qrr.image.hint': 'Trascina qui un\'immagine con un codice, oppure incollala con Ctrl+V (⌘+V su Mac).',
   'qrr.image.alt': 'Immagine caricata',
   'qrr.reading': 'Lettura in corso…',
-  'qrr.notfound': 'Nessun codice QR trovato nell\'immagine. Prova con una foto più nitida, più vicina al codice, o con più contrasto.',
+  'qrr.notfound': 'Nessun codice trovato nell\'immagine. Prova con una foto più nitida, più vicina al codice, o con più contrasto.',
   'qrr.err.type': 'Il file non è un\'immagine.',
   'qrr.err.big': 'L\'immagine è troppo grande (massimo 30 MB).',
   'qrr.err.decode': 'Impossibile leggere l\'immagine.',
@@ -20,13 +20,14 @@ const it = {
   'qrr.camera.start': 'Attiva la fotocamera',
   'qrr.camera.stop': 'Ferma la fotocamera',
   'qrr.camera.starting': 'In attesa dell\'autorizzazione della fotocamera…',
-  'qrr.camera.on': 'Fotocamera attiva: inquadra un codice QR.',
+  'qrr.camera.on': 'Fotocamera attiva: inquadra un codice QR o a barre.',
   'qrr.camera.video': 'Anteprima della fotocamera',
   'qrr.camera.denied': 'Accesso alla fotocamera negato. Consentilo dalle impostazioni del browser per questo sito.',
   'qrr.camera.notfound': 'Nessuna fotocamera disponibile su questo dispositivo.',
   'qrr.camera.unsupported': 'Questo browser non permette di usare la fotocamera (serve una pagina HTTPS).',
   'qrr.camera.error': 'Non riesco ad avviare la fotocamera.',
-  'qrr.result': 'Contenuto del QR',
+  'qrr.result': 'Contenuto del codice',
+  'qrr.format': 'Formato del codice',
   'qrr.clear': 'Cancella',
   'qrr.raw': 'Testo letto',
   'qrr.kind.url': 'Indirizzo web',
@@ -89,22 +90,22 @@ const it = {
     'I QR falsi (quishing) sono un modo comune di portare a siti truffa. Qui vedi prima dove porta il codice e quali segnali sospetti ha; il link si apre solo se lo decidi tu, con rel="noopener noreferrer".',
   'qrr.info.tips.title': 'Per leggere meglio',
   'qrr.info.tips.desc':
-    'Inquadra il codice intero, ben illuminato e senza riflessi, tenendo fermo il telefono. Un QR molto piccolo o sfocato in una foto grande può non essere letto: ritaglia l\'immagine attorno al codice.',
+    'Inquadra il codice intero, ben illuminato e senza riflessi, tenendo fermo il telefono. Un codice molto piccolo o sfocato in una foto grande può non essere letto: ritaglia l\'immagine attorno al codice. I codici a barre vanno inquadrati per intero, in orizzontale.',
   'qrr.info.priv.title': 'Privacy',
   'qrr.info.priv.desc':
-    'Immagini e video vengono analizzati nel browser con la libreria jsQR; non vengono caricati né salvati. La fotocamera si attiva solo su tua richiesta.',
+    'Immagini e video vengono analizzati nel browser con la libreria zxing-cpp (in WebAssembly, servita da questo sito); non vengono caricati né salvati. La fotocamera si attiva solo su tua richiesta.',
 };
 
 const en: typeof it = {
   'qrr.lead':
-    'Read a QR code from an image (uploaded, dropped or pasted) or with your camera. The content is recognised (web address, Wi-Fi network, business card, text…) and shown without opening anything: no link opens by itself.',
+    'Read a QR, Data Matrix, Aztec or PDF417 code or a barcode (EAN, UPC, Code 128…) from an image (uploaded, dropped or pasted) or with your camera. The content is recognised (web address, Wi-Fi network, business card, text…) and shown without opening anything: no link opens by itself.',
   'qrr.source': 'Where the code is',
   'qrr.source.image': 'Image',
   'qrr.source.camera': 'Camera',
-  'qrr.image.hint': 'Drop an image with a QR here, or paste it with Ctrl+V (⌘+V on Mac).',
+  'qrr.image.hint': 'Drop an image with a code here, or paste it with Ctrl+V (⌘+V on Mac).',
   'qrr.image.alt': 'Uploaded image',
   'qrr.reading': 'Reading…',
-  'qrr.notfound': 'No QR code found in the image. Try a sharper photo, closer to the code, or with more contrast.',
+  'qrr.notfound': 'No code found in the image. Try a sharper photo, closer to the code, or with more contrast.',
   'qrr.err.type': 'The file is not an image.',
   'qrr.err.big': 'The image is too big (up to 30 MB).',
   'qrr.err.decode': 'The image could not be read.',
@@ -113,13 +114,14 @@ const en: typeof it = {
   'qrr.camera.start': 'Turn on the camera',
   'qrr.camera.stop': 'Stop the camera',
   'qrr.camera.starting': 'Waiting for camera permission…',
-  'qrr.camera.on': 'Camera on: point it at a QR code.',
+  'qrr.camera.on': 'Camera on: point it at a QR code or barcode.',
   'qrr.camera.video': 'Camera preview',
   'qrr.camera.denied': 'Camera access denied. Allow it in the browser settings for this site.',
   'qrr.camera.notfound': 'No camera available on this device.',
   'qrr.camera.unsupported': 'This browser does not allow camera use (an HTTPS page is needed).',
   'qrr.camera.error': 'The camera could not be started.',
-  'qrr.result': 'QR content',
+  'qrr.result': 'Code content',
+  'qrr.format': 'Code format',
   'qrr.clear': 'Clear',
   'qrr.raw': 'Text read',
   'qrr.kind.url': 'Web address',
@@ -182,10 +184,10 @@ const en: typeof it = {
     'Fake QR codes (quishing) are a common way to reach scam sites. Here you first see where the code leads and which suspicious signs it has; the link opens only if you decide so, with rel="noopener noreferrer".',
   'qrr.info.tips.title': 'For a better read',
   'qrr.info.tips.desc':
-    'Frame the whole code, well lit and without glare, holding the phone still. A very small or blurry QR inside a big photo may not be read: crop the image around the code.',
+    'Frame the whole code, well lit and without glare, holding the phone still. A very small or blurry code inside a big photo may not be read: crop the image around the code. Frame barcodes whole and horizontally.',
   'qrr.info.priv.title': 'Privacy',
   'qrr.info.priv.desc':
-    'Images and video are analysed in the browser with the jsQR library; they are neither uploaded nor stored. The camera turns on only when you ask.',
+    'Images and video are analysed in the browser with the zxing-cpp library (WebAssembly, served by this site); they are neither uploaded nor stored. The camera turns on only when you ask.',
 };
 
 export const QRR_DICTIONARIES: ToolDictionaries = { it, en };

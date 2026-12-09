@@ -3,10 +3,17 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="it">
   <id>https://tools.rrstudio.app/novita</id>
   <title>rrstudio tools: Novità</title>
-  <updated>2026-12-08T00:00:00Z</updated>
+  <updated>2026-12-09T00:00:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://tools.rrstudio.app/changelog.xml"/>
   <link rel="alternate" type="text/html" href="https://tools.rrstudio.app/novita"/>
   <author><name>rrstudio</name></author>
+  <entry>
+    <id>https://tools.rrstudio.app/novita#2026-12-09</id>
+    <title>Il lettore QR legge anche Data Matrix e codici a barre</title>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://tools.rrstudio.app/novita#v-2026-12-09"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Funzione&lt;/strong&gt;: Il lettore di codici QR ora legge anche Data Matrix (come quelli delle etichette di spedizione), Aztec, PDF417, MaxiCode e i codici a barre EAN, UPC, Code 128, Code 39 e ITF, da immagine o fotocamera, e mostra il formato letto. Tutto resta nel browser.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://tools.rrstudio.app/novita#2026-12-08</id>
     <title>Dieci nuovi strumenti: TFR, forfettario, ravvedimento, media di laurea, JWT, JSON in codice, passphrase, margine, fatture e tabelle Markdown</title>

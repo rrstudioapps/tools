@@ -1,42 +1,62 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
 
-/** Lettura del QR da pixel RGBA con jsQR (caricata solo quando serve). */
+/**
+ * Lettura di codici da pixel RGBA con zxing-wasm (zxing-cpp in WebAssembly, caricata solo quando serve):
+ * QR, Data Matrix, Aztec, PDF417, MaxiCode e codici a barre lineari (EAN, UPC, Code 128, Code 39, ITF…).
+ * Il file .wasm è servito dal sito (`/zxing/`, copiato da angular.json): mai dalla CDN predefinita della libreria.
+ */
+
+type Reader = typeof import('zxing-wasm/reader');
 
 export interface ScanResult {
   text: string;
+  /** Formato letto, come lo chiama zxing (es. `QRCode`, `DataMatrix`, `EAN13`). */
+  format: string;
+  /** Nome leggibile del formato (es. `QR Code`, `Data Matrix`, `EAN-13`). */
+  formatLabel: string;
   /** Angoli del codice nell'immagine analizzata (coordinate dell'immagine ridotta). */
   corners: { x: number; y: number }[];
 }
 
-type JsQR = (data: Uint8ClampedArray, width: number, height: number, options?: { inversionAttempts?: string }) => {
-  data: string;
-  location: { topLeftCorner: Pt; topRightCorner: Pt; bottomRightCorner: Pt; bottomLeftCorner: Pt };
-} | null;
-interface Pt {
-  x: number;
-  y: number;
+/** Percorso del .wasm rispetto alla pagina (stesso dominio). */
+export const WASM_PATH = 'zxing/zxing_reader.wasm';
+
+let lib: Promise<Reader> | null = null;
+/** Sostituisce il .wasm caricato dal sito (solo per i test, che girano fuori dal browser). */
+let wasmBinary: ArrayBuffer | null = null;
+
+export function useWasmBinary(bin: ArrayBuffer): void {
+  wasmBinary = bin;
+  lib = null;
 }
 
-let lib: Promise<JsQR> | null = null;
-export function loadJsQr(): Promise<JsQR> {
-  lib ??= import('jsqr').then((m) => ((m as { default?: JsQR }).default ?? (m as unknown as JsQR)));
+export function loadReader(): Promise<Reader> {
+  lib ??= import('zxing-wasm/reader').then((m) => {
+    const overrides = wasmBinary
+      ? { wasmBinary }
+      : { locateFile: (path: string, prefix: string) => (path.endsWith('.wasm') ? new URL(WASM_PATH, document.baseURI).href : prefix + path) };
+    m.prepareZXingModule({ overrides, fireImmediately: true });
+    return m;
+  });
   return lib;
 }
 
-/** Decodifica un'immagine RGBA. `attemptBoth` prova anche i colori invertiti (QR chiaro su sfondo scuro). */
-export async function decodePixels(
-  data: Uint8ClampedArray,
-  width: number,
-  height: number,
-  inversion: 'dontInvert' | 'attemptBoth' = 'attemptBoth',
-): Promise<ScanResult | null> {
-  if (width < 21 || height < 21 || data.length < width * height * 4) return null;
-  const jsQR = await loadJsQr();
-  const r = jsQR(data, width, height, { inversionAttempts: inversion });
-  if (!r || r.data === '') return null;
-  const l = r.location;
-  return { text: r.data, corners: [l.topLeftCorner, l.topRightCorner, l.bottomRightCorner, l.bottomLeftCorner] };
+/** Decodifica un'immagine RGBA, provando anche i colori invertiti e le rotazioni. Restituisce il primo codice valido. */
+export async function decodePixels(data: Uint8ClampedArray, width: number, height: number): Promise<ScanResult | null> {
+  if (width < 8 || height < 8 || data.length < width * height * 4) return null;
+  const m = await loadReader();
+  const image = { data, width, height, colorSpace: 'srgb' } as ImageData;
+  const results = await m.readBarcodes(image, { maxNumberOfSymbols: 1 });
+  const r = results.find((x) => x.isValid && x.text !== '');
+  if (!r) return null;
+  const p = r.position;
+  return {
+    text: r.text,
+    format: r.format,
+    formatLabel: m.formatToLabel(r.format as Parameters<Reader['formatToLabel']>[0]) || r.format,
+    corners: [p.topLeft, p.topRight, p.bottomRight, p.bottomLeft],
+  };
 }
 
 /** Dimensioni ridotte in modo che il lato più lungo non superi `max` (mai ingrandisce). */

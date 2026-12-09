@@ -24,6 +24,18 @@ export interface ChangelogVersion {
 /** Novità del sito, dalla più recente. Testi per gli utenti, non per gli sviluppatori. */
 export const CHANGELOG: readonly ChangelogVersion[] = [
   {
+    date: '2026-12-09',
+    title: { it: 'Il lettore QR legge anche Data Matrix e codici a barre', en: 'The QR reader now reads Data Matrix and barcodes too' },
+    entries: [
+      {
+        kind: 'feature',
+        it: 'Il lettore di codici QR ora legge anche Data Matrix (come quelli delle etichette di spedizione), Aztec, PDF417, MaxiCode e i codici a barre EAN, UPC, Code 128, Code 39 e ITF, da immagine o fotocamera, e mostra il formato letto. Tutto resta nel browser.',
+        en: 'The QR code reader now also reads Data Matrix (like the ones on shipping labels), Aztec, PDF417, MaxiCode and EAN, UPC, Code 128, Code 39 and ITF barcodes, from an image or the camera, and shows the format read. Everything stays in the browser.',
+        toolIds: ['qr-code-reader'],
+      },
+    ],
+  },
+  {
     date: '2026-12-08',
     title: { it: 'Dieci nuovi strumenti: TFR, forfettario, ravvedimento, media di laurea, JWT, JSON in codice, passphrase, margine, fatture e tabelle Markdown', en: 'Ten new tools: TFR, flat-rate regime, ravvedimento, grade average, JWT, JSON to code, passphrases, margin, invoices and Markdown tables' },
     entries: [

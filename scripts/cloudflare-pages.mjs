@@ -41,7 +41,7 @@ if (!existsSync(join(SRC, 'index.html'))) {
 const RESTANO_CARTELLE = new Set(['', 'en', 'condividi', 'en/share']);
 
 const CSP =
-  "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; " +
+  "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; " +
   "font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; " +
   "frame-ancestors 'none'; form-action 'none'";
 

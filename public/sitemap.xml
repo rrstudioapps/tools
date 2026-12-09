@@ -3,14 +3,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://tools.rrstudio.app/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/"/>
@@ -969,14 +969,14 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/qr-code-reader</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/qr-code-reader"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/qr-code-reader"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/qr-code-reader"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/qr-code-reader</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/qr-code-reader"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/qr-code-reader"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/qr-code-reader"/>
@@ -2201,28 +2201,28 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/tutorial</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/tutorial"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/tutorial"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/tutorial"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/tutorial</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/tutorial"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/tutorial"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/tutorial"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/novita</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/novita"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/changelog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/changelog"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/changelog</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/novita"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/changelog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/changelog"/>

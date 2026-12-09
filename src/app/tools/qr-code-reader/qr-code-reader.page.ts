@@ -10,7 +10,7 @@ import { PrivacyNote } from '../../shared/privacy-note';
 import { Segmented, SegmentOption } from '../../shared/segmented';
 import { Content, classify } from './qr-content';
 import { QRR_DICTIONARIES } from './qr-code-reader.i18n';
-import { decodePixels, fitSize } from './qr-scan';
+import { ScanResult, decodePixels, fitSize } from './qr-scan';
 import { SendTo } from '../../shared/send-to';
 import { ToolHandoff } from '../../shared/tool-handoff';
 
@@ -18,7 +18,7 @@ type Source = 'image' | 'camera';
 type CameraState = 'off' | 'starting' | 'on';
 
 const MAX_IMAGE_BYTES = 30 * 1024 * 1024;
-/** Lati massimi provati in successione: un QR piccolo in una foto grande si legge meglio ridotto o a piena risoluzione. */
+/** Lati massimi provati in successione: un codice piccolo in una foto grande si legge meglio ridotto o a piena risoluzione. */
 const IMAGE_SIZES = [2000, 1000, 600];
 const CAMERA_MAX = 640;
 const CAMERA_INTERVAL_MS = 130;
@@ -37,6 +37,8 @@ export class QrCodeReaderPage {
 
   protected readonly source = signal<Source>('image');
   protected readonly text = signal<string | null>(null);
+  /** Formato del codice letto (es. «QR Code», «Data Matrix», «EAN-13»). */
+  protected readonly format = signal('');
   protected readonly busy = signal(false);
   protected readonly messageKey = signal<string | null>(null);
   protected readonly imageUrl = signal<string | null>(null);
@@ -127,7 +129,7 @@ export class QrCodeReaderPage {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
       if (!ctx) throw new Error('canvas');
-      let found: string | null = null;
+      let found: ScanResult | null = null;
       for (const max of IMAGE_SIZES) {
         const size = fitSize(bitmap.width, bitmap.height, max);
         canvas.width = size.width;
@@ -136,7 +138,7 @@ export class QrCodeReaderPage {
         const data = ctx.getImageData(0, 0, size.width, size.height);
         const r = await decodePixels(data.data, size.width, size.height);
         if (r) {
-          found = r.text;
+          found = r;
           break;
         }
         // l'immagine è già più piccola del lato successivo: inutile riprovare
@@ -144,7 +146,7 @@ export class QrCodeReaderPage {
       }
       bitmap.close?.();
       if (found === null) this.messageKey.set('qrr.notfound');
-      else this.text.set(found);
+      else this.show(found);
     } catch {
       this.messageKey.set('qrr.err.decode');
     } finally {
@@ -242,7 +244,7 @@ export class QrCodeReaderPage {
         const data = ctx.getImageData(0, 0, size.width, size.height);
         const r = await decodePixels(data.data, size.width, size.height);
         if (r && this.cameraState() === 'on') {
-          this.text.set(r.text);
+          this.show(r);
           this.stopCamera();
           return;
         }
@@ -253,8 +255,14 @@ export class QrCodeReaderPage {
 
   // ---- risultato ----
 
+  private show(r: ScanResult): void {
+    this.format.set(r.formatLabel);
+    this.text.set(r.text);
+  }
+
   protected clearResult(): void {
     this.text.set(null);
+    this.format.set('');
     this.messageKey.set(null);
     this.revealPassword.set(false);
   }

@@ -35,7 +35,6 @@ rrstudio tools usa i componenti open source elencati qui sotto, ognuno con la su
 | **html2canvas** | 1.4.1 | MIT | https://github.com/niklasvh/html2canvas |
 | **jsbarcode** | 3.12.3 | MIT | https://github.com/lindell/JsBarcode |
 | **jspdf** | 4.2.1 | MIT | https://github.com/parallax/jsPDF |
-| **jsqr** | 1.4.0 | Apache-2.0 | https://github.com/cozmo/jsQR |
 | **ngx-echarts** | 22.0.0 | MIT | https://github.com/xieziyu/ngx-echarts |
 | **papaparse** | 5.7.1 | MIT | https://github.com/mholt/PapaParse |
 | **pdf-lib** | 1.17.1 | MIT | https://github.com/Hopding/pdf-lib |
@@ -50,6 +49,7 @@ rrstudio tools usa i componenti open source elencati qui sotto, ognuno con la su
 | **tslib** | 1.14.1 | 0BSD | https://github.com/Microsoft/tslib |
 | **xlsx** | 0.20.3 | Apache-2.0 | https://git.sheetjs.com/SheetJS/sheetjs |
 | **yaml** | 2.9.1 | ISC | github:eemeli/yaml |
+| **zxing-wasm** | 3.1.8 | MIT | https://github.com/Sec-ant/zxing-wasm |
 | @babel/runtime | 7.29.14 | MIT | https://github.com/babel/babel |
 | @napi-rs/canvas | 1.1.1 | MIT | https://github.com/Brooooooklyn/canvas |
 | @napi-rs/canvas-linux-arm64-gnu | 1.1.1 | MIT | https://github.com/Brooooooklyn/canvas |
@@ -58,6 +58,7 @@ rrstudio tools usa i componenti open source elencati qui sotto, ognuno con la su
 | @pdf-lib/upng | 1.0.1 | MIT | https://github.com/Hopding/upng |
 | @peculiar/utils | 4.1.0 | MIT | https://github.com/PeculiarVentures/pvtsutils |
 | @standard-schema/spec | 1.1.0 | MIT | https://github.com/standard-schema/standard-schema |
+| @types/emscripten | 1.41.6 | MIT | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/pako | 2.0.4 | MIT | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/raf | 3.4.3 | MIT | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/trusted-types | 2.0.7 | MIT | https://github.com/DefinitelyTyped/DefinitelyTyped |
@@ -87,7 +88,7 @@ rrstudio tools usa i componenti open source elencati qui sotto, ognuno con la su
 | domelementtype | 2.3.0 | BSD-2-Clause | git://github.com/fb55/domelementtype |
 | domhandler | 6.0.1 | BSD-2-Clause | git://github.com/fb55/domhandler |
 | domhandler | 5.0.3 | BSD-2-Clause | git://github.com/fb55/domhandler |
-| dompurify | 3.4.18 | (MPL-2.0 OR Apache-2.0) | git://github.com/cure53/DOMPurify |
+| dompurify | 3.5.1 | (MPL-2.0 OR Apache-2.0) | git://github.com/cure53/DOMPurify |
 | domutils | 3.2.2 | BSD-2-Clause | git://github.com/fb55/domutils |
 | domutils | 4.0.2 | BSD-2-Clause | git://github.com/fb55/domutils |
 | entities | 8.1.0 | BSD-2-Clause | https://github.com/fb55/entities |
@@ -136,6 +137,9 @@ rrstudio tools usa i componenti open source elencati qui sotto, ognuno con la su
   and the standard font files (Foxit and Liberation fonts, with their own licenses in
   `node_modules/pdfjs-dist/standard_fonts/`) are copied into the build and served from the same origin,
   never from a CDN. **pdf-lib** (MIT) creates the merged and split PDFs; `pako` is MIT AND Zlib.
+- **zxing-wasm** (MIT) reads QR codes, Data Matrix and barcodes. Its WebAssembly file contains
+  **zxing-cpp** (Apache-2.0) and **stb_image** (MIT / public domain); it is copied into the build
+  (`/zxing/zxing_reader.wasm`) and served from the same origin, never from a CDN.
 - **Apache ECharts** is a project of the Apache Software Foundation (Apache-2.0); see its NOTICE file.
 - **EFF Large Wordlist for Passphrases** (7776 words) by the Electronic Frontier Foundation, licensed
   [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/), used by the password generator

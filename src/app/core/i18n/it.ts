@@ -880,12 +880,12 @@ export const it = {
   'seo.bc.desc':
     'Crea codici a barre EAN-13, EAN-8, UPC-A, Code 128, Code 39 e ITF-14 con la cifra di controllo calcolata, scarica in SVG o PNG e genera in blocco uno ZIP.',
 
-  'tool.qrr.title': 'Lettore di codici QR',
+  'tool.qrr.title': 'Lettore di codici QR e a barre',
   'tool.qrr.desc':
-    'Leggi un QR da un\'immagine o con la fotocamera e vedi cosa contiene (link, Wi-Fi, contatto…) senza aprire nulla.',
-  'seo.qrr.title': 'Lettore QR online da immagine e fotocamera | rrstudio tools',
+    'Leggi un QR, un Data Matrix o un codice a barre da un\'immagine o con la fotocamera e vedi cosa contiene (link, Wi-Fi, contatto…) senza aprire nulla.',
+  'seo.qrr.title': 'Lettore QR e codici a barre online da immagine e fotocamera | rrstudio tools',
   'seo.qrr.desc':
-    'Leggi un codice QR da un\'immagine o dalla fotocamera: riconosce indirizzi, Wi-Fi, vCard e testo e li mostra in sicurezza, con avvisi sui link sospetti.',
+    'Leggi QR, Data Matrix, Aztec, PDF417 ed EAN da un\'immagine o dalla fotocamera: riconosce indirizzi, Wi-Fi, vCard e testo e li mostra in sicurezza, con avvisi sui link sospetti.',
 
   'tool.sl.title': 'Ordina righe',
   'tool.sl.desc':

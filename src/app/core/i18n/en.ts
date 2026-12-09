@@ -881,12 +881,12 @@ export const en: Dict = {
   'seo.bc.desc':
     'Create EAN-13, EAN-8, UPC-A, Code 128, Code 39 and ITF-14 barcodes with the check digit computed, download SVG or PNG and generate a ZIP in bulk.',
 
-  'tool.qrr.title': 'QR code reader',
+  'tool.qrr.title': 'QR code and barcode reader',
   'tool.qrr.desc':
-    'Read a QR from an image or with the camera and see what it contains (link, Wi-Fi, contact…) without opening anything.',
-  'seo.qrr.title': 'Online QR code reader from image and camera | rrstudio tools',
+    'Read a QR, Data Matrix or barcode from an image or with the camera and see what it contains (link, Wi-Fi, contact…) without opening anything.',
+  'seo.qrr.title': 'Online QR code and barcode reader from image and camera | rrstudio tools',
   'seo.qrr.desc':
-    'Read a QR code from an image or the camera: it recognises addresses, Wi-Fi, vCards and text and shows them safely, with warnings about suspicious links.',
+    'Read QR, Data Matrix, Aztec, PDF417 and EAN codes from an image or the camera: it recognises addresses, Wi-Fi, vCards and text and shows them safely, with warnings about suspicious links.',
 
   'tool.sl.title': 'Sort lines',
   'tool.sl.desc':

@@ -59,6 +59,9 @@
       <div class="head">
         <h2 class="eyebrow" id="qrr-result-title">{{ i18n.t('qrr.result') }}</h2>
         <span class="kind mono" data-testid="qrr-kind">{{ i18n.t('qrr.kind.' + c.kind) }}</span>
+        @if (format()) {
+          <span class="kind mono" data-testid="qrr-format" [attr.title]="i18n.t('qrr.format')">{{ format() }}</span>
+        }
         <button data-shortcut="clear" type="button" class="btn small" (click)="clearAll()">{{ i18n.t('qrr.clear') }}</button>
       </div>
       <p class="hint">{{ i18n.t('qrr.safe') }}</p>

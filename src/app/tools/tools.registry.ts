@@ -1068,8 +1068,8 @@ export const TOOLS: readonly ToolDefinition[] = [
     category: 'media',
     added: '2026-11-17',
     keywords: {
-      it: 'lettore qr leggi codice qr scanner fotocamera immagine decodifica wifi vcard url scansione inquadra',
-      en: 'qr code reader scanner scan camera image decode wifi vcard url read',
+      it: 'lettore qr leggi codice qr scanner fotocamera immagine decodifica wifi vcard url scansione inquadra codice a barre barcode data matrix datamatrix ean upc code 128 aztec pdf417 etichetta spedizione',
+      en: 'qr code reader scanner scan camera image decode wifi vcard url read barcode data matrix datamatrix ean upc code 128 aztec pdf417 shipping label',
     },
     titleKey: 'tool.qrr.title',
     descriptionKey: 'tool.qrr.desc',
