@@ -1277,7 +1277,7 @@ export const en: Dict = {
   'tool.lire.title': 'Lire to euro converter',
   'tool.lire.desc': 'Convert Italian lire to euro and euro to lire at the fixed rate of €1 = 1,936.27 lire, with rounding and a table of historical denominations.',
   'seo.lire.title': 'Lire to euro converter: rate 1,936.27 | rrstudio tools',
-  'seo.lire.desc': 'Convert lire to euro and euro to lire at the irrevocable rate of 1 euro = 1,936.27 lire (Reg. EC 2866/98), with a table of historical banknote and coin denominations.',
+  'seo.lire.desc': 'How much are Italian lire worth in euro? Convert any amount at the fixed rate of 1 euro = 1,936.27 lire, with tables of banknotes, coins and million lire amounts already converted.',
 
   'tool.subnet.title': 'IP subnet calculator (CIDR)',
   'tool.subnet.desc': 'Work out network, broadcast, hosts, mask and wildcard for IPv4 and IPv6, split into subnets with VLSM and check whether an address belongs to a network.',

@@ -78,3 +78,6 @@ export const COINS: readonly Denomination[] = [1, 2, 5, 10, 20, 50, 100, 200, 50
 export function denominationEuro(lire: number): bigint {
   return lireToEuro(BigInt(lire) * 100n).rounded;
 }
+
+/** Importi tondi in milioni di lire per la tabella degli importi frequenti (molte ricerche sono «300 milioni di lire in euro»). */
+export const AMOUNTS_MILLIONS: readonly number[] = [1, 2, 5, 10, 20, 50, 100, 200, 300, 500, 1000];

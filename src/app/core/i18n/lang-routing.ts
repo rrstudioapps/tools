@@ -103,7 +103,11 @@ export function alternatePath(path: string, target: Lang): string | null {
   return hasLang(slug, target) ? routePath(slug, target) : null;
 }
 
-/** Link hreflang di una pagina: it, en e x-default (= inglese) se esistono entrambe, solo it altrimenti. */
+/**
+ * Link hreflang di una pagina: it, en e x-default se esistono entrambe, solo it altrimenti.
+ * x-default è l'inglese, tranne per gli strumenti della categoria `italy` (pubblico italiano: chi cerca «lire in euro»
+ * con il browser in un'altra lingua deve trovare la pagina italiana).
+ */
 export function hreflangLinks(slug: string): Alternate[] {
   if (isChangelogSlug(slug)) {
     const en = publicUrl(CHANGELOG_SLUG.en, 'en');
@@ -116,7 +120,8 @@ export function hreflangLinks(slug: string): Alternate[] {
   const it: Alternate = { hreflang: 'it', href: publicUrl(slug, 'it') };
   if (!hasLang(slug, 'en')) return [it];
   const en = publicUrl(slug, 'en');
-  return [it, { hreflang: 'en', href: en }, { hreflang: 'x-default', href: en }];
+  const italiano = TOOLS.find((t) => t.path === toolPathOf(slug))?.category === 'italy';
+  return [it, { hreflang: 'en', href: en }, { hreflang: 'x-default', href: italiano ? it.href : en }];
 }
 
 /** Slug di tutte le pagine italiane (home inclusa), nell'ordine del registry. */

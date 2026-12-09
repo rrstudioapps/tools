@@ -33,6 +33,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
         en: 'The QR code reader now also reads Data Matrix (like the ones on shipping labels), Aztec, PDF417, MaxiCode and EAN, UPC, Code 128, Code 39 and ITF barcodes, from an image or the camera, and shows the format read. Everything stays in the browser.',
         toolIds: ['qr-code-reader'],
       },
+      {
+        kind: 'improvement',
+        it: 'Il convertitore lire euro ha una tabella con gli importi più cercati, da 1 milione a 1 miliardo di lire, e la guida delle scadenze fatture spiega il DFFM con un esempio.',
+        en: 'The lire to euro converter has a table of the most searched amounts, from 1 million to 1 billion lire, and the invoice due dates guide explains DFFM with an example.',
+        toolIds: ['convertitore-lire-euro', 'scadenze-fatture'],
+      },
     ],
   },
   {

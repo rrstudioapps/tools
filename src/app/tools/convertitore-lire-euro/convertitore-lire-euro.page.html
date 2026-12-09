@@ -93,4 +93,28 @@
     </div>
     <p class="hint">{{ i18n.t('lire.table.note') }}</p>
   </section>
+
+  <section class="denoms" [attr.aria-label]="i18n.t('lire.amounts.title')">
+    <h2 class="eyebrow">{{ i18n.t('lire.amounts.title') }}</h2>
+    <div class="tables">
+      <table data-testid="lire-amounts">
+        <caption>{{ i18n.t('lire.amounts.caption') }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ i18n.t('lire.amounts.col') }}</th>
+            <th scope="col" class="num">{{ i18n.t('lire.col.euro') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (a of amounts(); track a.m) {
+            <tr>
+              <td>{{ a.label }}</td>
+              <td class="num">{{ i18n.t('lire.euro', { v: a.euro }) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">{{ i18n.t('lire.amounts.note') }}</p>
+  </section>
 </div>

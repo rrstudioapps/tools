@@ -12,7 +12,7 @@
     <title>Il lettore QR legge anche Data Matrix e codici a barre</title>
     <updated>2026-12-09T00:00:00Z</updated>
     <link rel="alternate" type="text/html" href="https://tools.rrstudio.app/novita#v-2026-12-09"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Funzione&lt;/strong&gt;: Il lettore di codici QR ora legge anche Data Matrix (come quelli delle etichette di spedizione), Aztec, PDF417, MaxiCode e i codici a barre EAN, UPC, Code 128, Code 39 e ITF, da immagine o fotocamera, e mostra il formato letto. Tutto resta nel browser.&lt;/li&gt;&lt;/ul&gt;</content>
+    <content type="html">&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Funzione&lt;/strong&gt;: Il lettore di codici QR ora legge anche Data Matrix (come quelli delle etichette di spedizione), Aztec, PDF417, MaxiCode e i codici a barre EAN, UPC, Code 128, Code 39 e ITF, da immagine o fotocamera, e mostra il formato letto. Tutto resta nel browser.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Miglioramento&lt;/strong&gt;: Il convertitore lire euro ha una tabella con gli importi più cercati, da 1 milione a 1 miliardo di lire, e la guida delle scadenze fatture spiega il DFFM con un esempio.&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
   <entry>
     <id>https://tools.rrstudio.app/novita#2026-12-08</id>

@@ -111,7 +111,7 @@ describe('pagine per anno', () => {
     expect(hreflangLinks('ponti-e-festivita/2027')).toEqual([
       { hreflang: 'it', href: 'https://tools.rrstudio.app/ponti-e-festivita/2027' },
       { hreflang: 'en', href: 'https://tools.rrstudio.app/en/ponti-e-festivita/2027' },
-      { hreflang: 'x-default', href: 'https://tools.rrstudio.app/en/ponti-e-festivita/2027' },
+      { hreflang: 'x-default', href: 'https://tools.rrstudio.app/ponti-e-festivita/2027' },
     ]);
   });
   it('la sitemap del repository ha solo l’indice: gli anni li aggiunge la build', () => {
@@ -133,11 +133,11 @@ describe('hreflang', () => {
       'https://tools.rrstudio.app/en/',
     ]);
   });
-  it('strumento per l\'Italia: slug italiano anche sotto /en/', () => {
+  it('strumento per l\'Italia: slug italiano anche sotto /en/, x-default italiano', () => {
     expect(hreflangLinks('codice-fiscale')).toEqual([
       { hreflang: 'it', href: 'https://tools.rrstudio.app/codice-fiscale' },
       { hreflang: 'en', href: 'https://tools.rrstudio.app/en/codice-fiscale' },
-      { hreflang: 'x-default', href: 'https://tools.rrstudio.app/en/codice-fiscale' },
+      { hreflang: 'x-default', href: 'https://tools.rrstudio.app/codice-fiscale' },
     ]);
   });
 });

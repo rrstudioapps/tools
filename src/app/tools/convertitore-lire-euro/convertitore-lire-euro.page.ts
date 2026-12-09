@@ -8,7 +8,7 @@ import { PrivacyNote } from '../../shared/privacy-note';
 import { Segmented, SegmentOption } from '../../shared/segmented';
 import { ShareLink, applyShare, snapshotShare } from '../../shared/share-link';
 import type { ShareData } from '../../shared/share-state';
-import { BANKNOTES, COINS, denominationEuro, euroToLire, formatScaled, lireToEuro, toHundredths } from './lire';
+import { AMOUNTS_MILLIONS, BANKNOTES, COINS, denominationEuro, euroToLire, formatScaled, lireToEuro, toHundredths } from './lire';
 import { LIRE_DICTIONARIES } from './convertitore-lire-euro.i18n';
 import { SHARE_SCHEMA } from './convertitore-lire-euro.share';
 
@@ -77,6 +77,14 @@ export class ConvertitoreLireEuroPage {
 
   protected readonly banknotes = computed(() => BANKNOTES.map((d) => ({ ...d, euro: formatScaled(denominationEuro(d.lire), 2, this.i18n.lang()), label: formatScaled(BigInt(d.lire), 0, this.i18n.lang()) })));
   protected readonly coins = computed(() => COINS.map((d) => ({ ...d, euro: formatScaled(denominationEuro(d.lire), 2, this.i18n.lang()), label: formatScaled(BigInt(d.lire), 0, this.i18n.lang()) })));
+
+  protected readonly amounts = computed(() =>
+    AMOUNTS_MILLIONS.map((m) => ({
+      m,
+      label: m === 1 ? this.i18n.t('lire.amounts.one') : m === 1000 ? this.i18n.t('lire.amounts.billion') : this.i18n.t('lire.amounts.many', { n: m }),
+      euro: formatScaled(denominationEuro(m * 1_000_000), 2, this.i18n.lang()),
+    })),
+  );
 
   // Link di condivisione: lo stato sta nell'hash dell'URL (vedi shared/share-link.ts)
   protected readonly shareSchema = SHARE_SCHEMA;

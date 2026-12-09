@@ -12,7 +12,7 @@
     <title>The QR reader now reads Data Matrix and barcodes too</title>
     <updated>2026-12-09T00:00:00Z</updated>
     <link rel="alternate" type="text/html" href="https://tools.rrstudio.app/en/changelog#v-2026-12-09"/>
-    <content type="html">&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Feature&lt;/strong&gt;: The QR code reader now also reads Data Matrix (like the ones on shipping labels), Aztec, PDF417, MaxiCode and EAN, UPC, Code 128, Code 39 and ITF barcodes, from an image or the camera, and shows the format read. Everything stays in the browser.&lt;/li&gt;&lt;/ul&gt;</content>
+    <content type="html">&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Feature&lt;/strong&gt;: The QR code reader now also reads Data Matrix (like the ones on shipping labels), Aztec, PDF417, MaxiCode and EAN, UPC, Code 128, Code 39 and ITF barcodes, from an image or the camera, and shows the format read. Everything stays in the browser.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Improvement&lt;/strong&gt;: The lire to euro converter has a table of the most searched amounts, from 1 million to 1 billion lire, and the invoice due dates guide explains DFFM with an example.&lt;/li&gt;&lt;/ul&gt;</content>
   </entry>
   <entry>
     <id>https://tools.rrstudio.app/en/changelog#2026-12-08</id>

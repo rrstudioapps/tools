@@ -1275,8 +1275,8 @@ export const it = {
 
   'tool.lire.title': 'Convertitore lire euro',
   'tool.lire.desc': 'Converti lire in euro e euro in lire con il cambio fisso 1 € = 1936,27 lire, con arrotondamento e tabella dei tagli storici.',
-  'seo.lire.title': 'Convertitore lire euro: cambio 1936,27 | rrstudio tools',
-  'seo.lire.desc': 'Converti lire in euro e euro in lire con il cambio irrevocabile 1 euro = 1936,27 lire (Reg. CE 2866/98), con la tabella dei tagli storici di banconote e monete.',
+  'seo.lire.title': 'Lire in euro: convertitore con il cambio 1936,27 | rrstudio tools',
+  'seo.lire.desc': 'Quanto valgono le lire in euro? Converti qualsiasi importo con il cambio fisso 1 euro = 1936,27 lire, con le tabelle di banconote, monete e milioni di lire già convertiti.',
 
   'tool.subnet.title': 'Calcolatore subnet IP (CIDR)',
   'tool.subnet.desc': 'Calcola rete, broadcast, host, maschera e wildcard di indirizzi IPv4 e IPv6, dividi in sottoreti con VLSM e verifica se un indirizzo appartiene a una rete.',
@@ -1300,8 +1300,8 @@ export const it = {
 
   'tool.scad.title': 'Calcolo scadenze fatture',
   'tool.scad.desc': 'Calcola le scadenze di pagamento: 30, 60, 90 o 120 giorni, data fattura o fine mese (D.F.F.M.), rate multiple, spostamento al giorno lavorativo ed esportazione CSV e .ics.',
-  'seo.scad.title': 'Scadenze fatture: D.F.F.M. e giorni lavorativi | rrstudio tools',
-  'seo.scad.desc': 'Calcola le scadenze di pagamento di una fattura: 30, 60, 90, 120 giorni o personalizzati, D.F.F.M., rate, primo giorno lavorativo ed esportazione in CSV e .ics.',
+  'seo.scad.title': 'Calcolo scadenze fatture: 30, 60, 90 gg DFFM | rrstudio tools',
+  'seo.scad.desc': 'Calcola le scadenze di pagamento di una fattura: 30, 60, 90, 120 giorni o personalizzati, DFFM (data fattura fine mese), rate, primo giorno lavorativo ed esportazione in CSV e .ics.',
   'tool.gcf.title': 'Generatore codice fiscale e partita IVA',
   'tool.gcf.desc': 'Genera codici fiscali e partite IVA di prova, validi ma inventati: filtri per sesso, data e comune di nascita, omocodia, ufficio provinciale, seme ripetibile, copia singola, CSV e JSON.',
   'seo.gcf.title': 'Codice fiscale e partita IVA casuali di prova | rrstudio tools',
