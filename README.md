@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://tools.rrstudio.app"><strong>Live demo → tools.rrstudio.app</strong></a> ·
-  <a href="https://rrstudio.app">Premium dashboards</a> ·
+  <a href="https://rrstudio.app/templates/">Open source dashboards</a> ·
   <a href="https://ko-fi.com/rrstudioapps">Buy me a coffee</a>
 </p>
 
@@ -829,7 +829,7 @@ This is a summary, not legal advice: the [LICENSE](LICENSE) and [NOTICE](NOTICE)
 
 rrstudio tools is free and has no ads. If it is useful to you:
 [buy me a coffee on Ko-fi](https://ko-fi.com/rrstudioapps), or take a look at the
-[premium dashboards](https://rrstudio.app) (live demos, free download, pay what you want).
+[open source Angular dashboards](https://rrstudio.app/templates/) (MIT, with live demos).
 
 ---
 

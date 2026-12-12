@@ -4,7 +4,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18nService } from '../core/i18n/i18n.service';
 import { SettingsTransfer } from '../shared/settings-transfer';
-import { KOFI_URL, PREMIUM_URL, REPO_URL, GITHUB_PROFILE_URL } from '../core/links';
+import { KOFI_URL, STUDIO_URL, REPO_URL, GITHUB_PROFILE_URL } from '../core/links';
 
 /** Informativa sulla privacy (art. 13 GDPR), in italiano e in inglese. Non è uno strumento: non sta nel registry. */
 @Component({
@@ -19,7 +19,7 @@ export class Privacy {
   protected readonly repo = REPO_URL;
   protected readonly kofi = KOFI_URL;
   protected readonly github = GITHUB_PROFILE_URL;
-  protected readonly demo = PREMIUM_URL;
+  protected readonly demo = STUDIO_URL;
   protected readonly garante = 'https://www.garanteprivacy.it';
   protected readonly email = 'info@rrstudio.app';
 }
