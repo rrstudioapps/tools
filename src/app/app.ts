@@ -7,6 +7,7 @@ import { ChainsService } from './core/chains/chains.service';
 import { FavoritesService } from './core/favorites/favorites.service';
 import { I18nService } from './core/i18n/i18n.service';
 import { PwaService } from './core/pwa/pwa.service';
+import { RevealService } from './core/reveal';
 import { SeoService } from './core/seo/seo.service';
 import { ThemeService } from './core/theme/theme.service';
 import { ChainBar, ChainsDialog } from './shared/chains-ui';
@@ -67,6 +68,7 @@ export class App {
   private readonly favorites = inject(FavoritesService);
   private readonly chains = inject(ChainsService);
   private readonly appRef = inject(ApplicationRef);
+  private readonly reveal = inject(RevealService);
 
   constructor() {
     inject(BuildDay); // fissa il giorno della build nel prerender (badge «Nuovo» senza differenze in idratazione)
@@ -77,6 +79,7 @@ export class App {
       this.favorites.init(); // preferiti dell'utente: solo nel browser, dopo l'idratazione
       this.chains.init(); // catene salvate dall'utente: solo nel browser
       this.pwa.init(); // service worker: solo nel browser, dopo che l'app è stabile
+      this.reveal.init(); // comparsa allo scorrimento degli elenchi
       // Marcatore «idratazione finita»: la pagina statica è visibile prima, ma input ed eventi funzionano solo da qui in poi (lo usa l'e2e)
       void this.appRef.whenStable().then(() => document.documentElement.setAttribute('data-hydrated', ''));
     });

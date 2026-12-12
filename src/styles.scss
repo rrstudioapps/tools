@@ -300,6 +300,34 @@ select option {
   }
 }
 
+// Comparsa allo scorrimento degli elenchi: RevealService (core/reveal.ts) mette .rv solo sugli elementi sotto la piega
+// (mai su quelli visibili all'apertura, per non toccare l'LCP). Più specifico delle classi degli elementi: tiene anche
+// le loro transizioni di sfondo e bordo.
+html .rv {
+  opacity: 0;
+  transform: translateY(14px);
+}
+html .rv.in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 500ms var(--ease) var(--rv-d, 0s),
+    transform 500ms var(--ease) var(--rv-d, 0s),
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+// Passaggio fra le pagine (withViewTransitions nel router): breve dissolvenza, la testata resta ferma.
+// Con «riduci movimento» il router salta la transizione (app.config.ts).
+app-header {
+  view-transition-name: site-header;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: var(--ease);
+}
+
 // ---- Struttura condivisa dei tool "testo in, testo out" (base64, url-encode, json-formatter) ----
 .tool-page {
   display: flex;
