@@ -317,11 +317,9 @@ html .rv.in {
     border-color var(--dur) var(--ease);
 }
 
-// Passaggio fra le pagine (withViewTransitions nel router): breve dissolvenza, la testata resta ferma.
-// Con «riduci movimento» il router salta la transizione (app.config.ts).
-app-header {
-  view-transition-name: site-header;
-}
+// Passaggio fra le pagine (withViewTransitions nel router): breve dissolvenza di tutta la pagina.
+// Con «riduci movimento» il router salta la transizione (app.config.ts). Niente view-transition-name sulla testata:
+// crea un contesto di sovrapposizione e il menu dei preferiti (z-index) finiva sotto il contenuto della pagina.
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 180ms;
