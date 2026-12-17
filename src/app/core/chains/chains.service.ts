@@ -6,6 +6,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { TOOLS } from '../../tools/tools.registry';
 import { I18nService } from '../i18n/i18n.service';
 import * as C from './chains.logic';
+import { requestPersistentStorage } from '../storage/persist';
 
 const KNOWN: ReadonlySet<string> = new Set(TOOLS.map((t) => t.id));
 const BY_PATH = new Map(TOOLS.map((t) => [t.path, t.id] as const));
@@ -70,8 +71,10 @@ export class ChainsService {
   replaceSaved(list: C.Chain[]): void {
     this.saved.set(list);
     try {
-      if (list.length) localStorage.setItem(C.CHAINS_KEY, C.serializeChains(list));
-      else localStorage.removeItem(C.CHAINS_KEY);
+      if (list.length) {
+        localStorage.setItem(C.CHAINS_KEY, C.serializeChains(list));
+        requestPersistentStorage();
+      } else localStorage.removeItem(C.CHAINS_KEY);
     } catch {
       /* le modifiche restano in memoria */
     }

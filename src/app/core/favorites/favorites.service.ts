@@ -5,6 +5,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { TOOLS, ToolDefinition } from '../../tools/tools.registry';
 import { I18nService } from '../i18n/i18n.service';
 import * as L from './favorites.logic';
+import { requestPersistentStorage } from '../storage/persist';
 
 const KNOWN: L.Known = new Set(TOOLS.map((t) => t.id));
 const BY_ID = new Map(TOOLS.map((t) => [t.id, t] as const));
@@ -55,6 +56,7 @@ export class FavoritesService {
     this.started = true;
     this.reload();
     this.ready.set(true);
+    if (!L.isEmpty(this.state())) requestPersistentStorage();
     const onStorage = (e: StorageEvent) => {
       if (e.key === L.STORAGE_KEY || e.key === null) this.reload();
     };
@@ -77,7 +79,10 @@ export class FavoritesService {
     this.state.set(next);
     try {
       if (L.isEmpty(next)) localStorage.removeItem(L.STORAGE_KEY);
-      else localStorage.setItem(L.STORAGE_KEY, L.serialize(next));
+      else {
+        localStorage.setItem(L.STORAGE_KEY, L.serialize(next));
+        requestPersistentStorage();
+      }
       this.persisted.set(true);
     } catch {
       this.persisted.set(false);
