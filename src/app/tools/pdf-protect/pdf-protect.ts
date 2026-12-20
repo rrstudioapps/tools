@@ -70,7 +70,9 @@ export async function hashR6(password: Uint8Array, salt: Uint8Array, udata: Uint
     let mod = 0;
     for (let j = 0; j < 16; j++) mod += e[j];
     k = await sha(([256, 384, 512] as const)[mod % 3], e);
-    if (i >= 63 && e[e.length - 1] <= i - 32) break;
+    // Fine dopo almeno 64 giri, quando l'ultimo byte di E è <= (giri fatti) - 32; i giri fatti sono i + 1
+    // (con `i - 32` circa un'impronta su 40 era diversa da quella dei lettori, e un file protetto su 20 non si apriva).
+    if (i >= 63 && e[e.length - 1] <= i + 1 - 32) break;
   }
   return k.subarray(0, 32);
 }

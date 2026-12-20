@@ -24,6 +24,18 @@ export interface ChangelogVersion {
 /** Novità del sito, dalla più recente. Testi per gli utenti, non per gli sviluppatori. */
 export const CHANGELOG: readonly ChangelogVersion[] = [
   {
+    date: '2026-12-20',
+    title: { it: 'PDF protetti che si aprono sempre', en: 'Protected PDFs that always open' },
+    entries: [
+      {
+        kind: 'fix',
+        it: 'Proteggere un PDF con password: circa un file su 20 non si apriva con la password giusta, o si apriva con le pagine vuote, perché la chiave era calcolata in modo leggermente diverso da quello dei lettori. Ora coincide sempre. Se un PDF protetto in passato non si apre, proteggi di nuovo l\'originale.',
+        en: 'Protect a PDF with a password: about one file in 20 did not open with the right password, or opened with blank pages, because the key was computed slightly differently from PDF readers. Now it always matches. If a PDF you protected before does not open, protect the original again.',
+        toolIds: ['pdf-protect'],
+      },
+    ],
+  },
+  {
     date: '2026-12-09',
     title: { it: 'Il lettore QR legge anche Data Matrix e codici a barre', en: 'The QR reader now reads Data Matrix and barcodes too' },
     entries: [

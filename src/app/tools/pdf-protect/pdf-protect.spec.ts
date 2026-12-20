@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
 import { PDFDocument, PDFName } from 'pdf-lib';
-import { ALL_ALLOWED, checkUserPassword, makeEntries, permissionBits, protectPdf } from './pdf-protect';
+import { ALL_ALLOWED, checkUserPassword, hashR6, makeEntries, permissionBits, protectPdf } from './pdf-protect';
 
 async function sample(): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
@@ -37,6 +37,23 @@ describe('voci di cifratura R6', () => {
   it('senza password per aprire il file si apre con la password vuota', async () => {
     const e = await makeEntries({ userPassword: '', ownerPassword: 'capo', allow: { ...ALL_ALLOWED, copy: false } });
     expect(await checkUserPassword('', e.U)).toBe(true);
+  });
+});
+
+describe('impronta R6 (algoritmo 2.B) uguale a quella di qpdf', () => {
+  // Voci /U scritte da qpdf (R6): impronta (32 byte) + salt di convalida (8) + salt della chiave (8). Sono password in cui
+  // l'ultimo giro cade proprio sul confine: con la condizione di fine sbagliata di un giro l'impronta era diversa.
+  const QPDF: [string, string][] = [
+    ['pw-40', 'd906d1ffa1eb6ade9e2322c878707b085f53df184ee3432f472eebc21e38ee5cae0275827aaec3a68ef0120a706cb2f0'],
+    ['pw-54', '7f69599ebaf493af31148d28e09901575aa13aef2f8f71b78be7ae221273e6637176f933a6f96d34d2793ffe71a440fe'],
+    ['pw-113', '3246e16f842915d176e78209e0dd0fd08a08762b16ecec489f78feaddd7288aa585bdb88fb820a5de71ec92ed966ba73'],
+  ];
+  const bytes = (hex: string): Uint8Array => Uint8Array.from(hex.match(/../g) ?? [], (b) => parseInt(b, 16));
+  it.each(QPDF)('%s', async (pw, uHex) => {
+    const u = bytes(uHex);
+    const h = await hashR6(new TextEncoder().encode(pw), u.subarray(32, 40), new Uint8Array(0));
+    expect(Array.from(h)).toEqual(Array.from(u.subarray(0, 32)));
+    expect(await checkUserPassword(pw, u)).toBe(true);
   });
 });
 
