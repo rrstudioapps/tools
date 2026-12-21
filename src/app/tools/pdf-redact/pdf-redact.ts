@@ -34,30 +34,100 @@ export interface TextItem {
   str: string;
   /** [a, b, c, d, e, f]: e, f = origine (sulla linea di base) in punti, y verso l'alto. */
   transform: number[];
+  /** Larghezza vera dell'elemento in punti (dai metrici del font del PDF). */
   width: number;
   height: number;
+  /** Famiglia CSS con cui misurare il testo (da `content.styles[fontName].fontFamily`). */
+  fontFamily?: string;
+  /** pdf.js segnala un a capo dopo l'elemento. */
+  hasEOL?: boolean;
 }
 
 /**
- * Aree che coprono le occorrenze di `query` (senza distinguere maiuscole) negli elementi di testo di una pagina non ruotata.
- * Dentro un elemento la posizione è stimata in proporzione ai caratteri: va bene per i caratteri a larghezza simile,
- * e per questo si aggiunge un po' di margine.
+ * Larghezza di `text` scritto nel font di `item`, in un'unità qualsiasi: conta solo la proporzione rispetto alla
+ * larghezza di tutto `item.str`. Nel browser si misura con canvas; senza misura si dà a ogni carattere la stessa larghezza.
  */
-export function textHits(items: readonly TextItem[], query: string, pageW: number, pageH: number, pad = 1.5): Rect[] {
-  const q = query.trim().toLowerCase();
+export type Measure = (text: string, item: TextItem) => number;
+export const countMeasure: Measure = (text) => text.length;
+
+const sizeOf = (it: TextItem): number => (Math.abs(it.height) > 0 ? Math.abs(it.height) : Math.abs(it.transform[3]) || 10);
+
+/** Carattere della riga unita: posizione nell'elemento d'origine, o -1 per lo spazio aggiunto fra due elementi distanti. */
+interface LineChar {
+  ch: string;
+  item: number;
+  index: number;
+}
+
+/**
+ * Unisce gli elementi consecutivi sulla stessa linea di base, così si trovano anche le parole spezzate fra due elementi
+ * (cambio di font a metà parola, crenatura): fra due elementi separati da uno spazio visibile si mette uno spazio.
+ */
+function lines(items: readonly TextItem[]): LineChar[][] {
+  const out: LineChar[][] = [];
+  let cur: LineChar[] = [];
+  let prev: TextItem | null = null;
+  items.forEach((it, n) => {
+    if (it.str === '' || it.width <= 0) {
+      if (it.hasEOL && cur.length) (out.push(cur), (cur = []), (prev = null));
+      return;
+    }
+    if (prev) {
+      const size = Math.max(sizeOf(prev), sizeOf(it));
+      const end = prev.transform[4] + prev.width;
+      const gap = it.transform[4] - end;
+      const sameLine = Math.abs(it.transform[5] - prev.transform[5]) <= 0.3 * size && gap >= -0.5 * size && gap <= 3 * size;
+      if (!sameLine) (out.push(cur), (cur = []));
+      else if (gap > 0.2 * size && !/\s$/.test(prev.str) && !/^\s/.test(it.str)) cur.push({ ch: ' ', item: -1, index: -1 });
+    }
+    for (let i = 0; i < it.str.length; i++) cur.push({ ch: it.str[i], item: n, index: i });
+    prev = it;
+    if (it.hasEOL) (out.push(cur), (cur = []), (prev = null));
+  });
+  if (cur.length) out.push(cur);
+  return out;
+}
+
+/**
+ * Aree che coprono le occorrenze di `query` (senza distinguere maiuscole; gli spazi contano come uno) nel testo di una
+ * pagina non ruotata. Dentro un elemento la posizione viene da `measure` scalata alla larghezza vera dell'elemento;
+ * a ogni lato si aggiunge mezzo carattere medio più `pad` punti: meglio coprire un po' di più che lasciare un pezzo leggibile.
+ */
+export function textHits(items: readonly TextItem[], query: string, pageW: number, pageH: number, measure: Measure = countMeasure, pad = 1.5): Rect[] {
+  const q = query.trim().replace(/\s+/g, ' ').toLowerCase();
   if (q === '' || pageW <= 0 || pageH <= 0) return [];
+  const scale = new Map<number, number>();
+  const xAt = (n: number, i: number): number => {
+    const it = items[n];
+    if (!scale.has(n)) {
+      const full = measure(it.str, it);
+      scale.set(n, full > 0 ? it.width / full : 0);
+    }
+    const k = scale.get(n)!;
+    return it.transform[4] + (k > 0 ? measure(it.str.slice(0, i), it) * k : (i / it.str.length) * it.width);
+  };
   const out: Rect[] = [];
-  for (const it of items) {
-    const s = it.str.toLowerCase();
-    if (s === '' || it.width <= 0) continue;
-    const per = it.width / s.length;
-    const size = Math.abs(it.height) > 0 ? Math.abs(it.height) : Math.abs(it.transform[3]) || 10;
+  for (const line of lines(items)) {
+    // spazi consecutivi ridotti a uno, come nella query
+    const chars = line.filter((c, i) => !(/\s/.test(c.ch) && i > 0 && /\s/.test(line[i - 1].ch)));
+    const s = chars.map((c) => (/\s/.test(c.ch) ? ' ' : c.ch)).join('').toLowerCase();
     for (let i = s.indexOf(q); i !== -1; i = s.indexOf(q, i + q.length)) {
-      const left = it.transform[4] + i * per - pad;
-      const width = q.length * per + 2 * pad;
-      const bottom = it.transform[5] - 0.25 * size - pad;
-      const height = 1.1 * size + 2 * pad;
-      const r = rectFromDrag(left / pageW, 1 - (bottom + height) / pageH, (left + width) / pageW, 1 - bottom / pageH, 0);
+      let left = Infinity;
+      let right = -Infinity;
+      let bottom = Infinity;
+      let top = -Infinity;
+      for (const c of chars.slice(i, i + q.length)) {
+        if (c.item < 0) continue;
+        const it = items[c.item];
+        const size = sizeOf(it);
+        const half = it.width / it.str.length / 2;
+        left = Math.min(left, xAt(c.item, c.index) - half - pad);
+        right = Math.max(right, xAt(c.item, c.index + 1) + half + pad);
+        bottom = Math.min(bottom, it.transform[5] - 0.25 * size - pad);
+        top = Math.max(top, it.transform[5] + 0.85 * size + pad);
+      }
+      if (left === Infinity) continue;
+      const r = rectFromDrag(left / pageW, 1 - top / pageH, right / pageW, 1 - bottom / pageH, 0);
       if (r) out.push(r);
     }
   }

@@ -10,7 +10,7 @@ import { LoadedPdf, downloadPdf } from '../pdf-common/pdf-file';
 import { PdfSource } from '../pdf-common/pdf-source';
 import { openPdf } from '../pdf-tools/pdf-thumbs';
 import { Areas, Rect, countAreas, rectFromDrag, textHits } from './pdf-redact';
-import { ImageFormat, pageText, redactPdf, renderPage } from './pdf-redact-browser';
+import { ImageFormat, canvasMeasure, pageText, redactPdf, renderPage } from './pdf-redact-browser';
 import { PDF_REDACT_DICTIONARIES } from './pdf-redact.i18n';
 
 const VIEW_WIDTH = 720;
@@ -143,13 +143,14 @@ export class PdfRedactPage {
     try {
       let found = 0;
       let skipped = 0;
+      const measure = canvasMeasure();
       for (let i = 0; i < doc.numPages; i++) {
         const t = await pageText(doc, i);
         if (t.rotated) {
           skipped++;
           continue;
         }
-        const hits = textHits(t.items, q, t.width, t.height);
+        const hits = textHits(t.items, q, t.width, t.height, measure);
         if (hits.length) this.add(i, hits);
         found += hits.length;
       }

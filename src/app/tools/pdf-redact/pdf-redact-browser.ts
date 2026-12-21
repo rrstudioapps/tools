@@ -2,7 +2,7 @@
 // © 2026 rrstudio — rrstudio tools
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { PRODUCER, openForEdit } from '../pdf-common/pdf-file';
-import { Areas, TextItem, countAreas } from './pdf-redact';
+import { Areas, Measure, TextItem, countAreas, countMeasure } from './pdf-redact';
 
 /** Parti dell'oscuramento che dipendono dal browser: disegno delle pagine con pdf.js e ricostruzione del PDF. */
 
@@ -28,11 +28,37 @@ export async function pageText(doc: PDFDocumentProxy, index: number): Promise<{ 
     const vp = page.getViewport({ scale: 1 });
     if (page.rotate % 360 !== 0) return { items: [], width: vp.width, height: vp.height, rotated: true };
     const content = await page.getTextContent();
-    const items = content.items.filter((i): i is typeof i & { str: string; transform: number[]; width: number; height: number } => 'str' in i).map((i) => ({ str: i.str, transform: i.transform, width: i.width, height: i.height }));
+    const items = content.items
+      .filter((i): i is typeof i & { str: string; transform: number[]; width: number; height: number; fontName: string; hasEOL: boolean } => 'str' in i)
+      .map((i) => ({ str: i.str, transform: i.transform, width: i.width, height: i.height, hasEOL: i.hasEOL, fontFamily: content.styles[i.fontName]?.fontFamily }));
     return { items, width: vp.width, height: vp.height, rotated: false };
   } finally {
     page.cleanup();
   }
+}
+
+/**
+ * Misura del testo con canvas nella famiglia del font dell'elemento (quella che pdf.js usa anche per il livello di testo):
+ * non è il font incorporato nel PDF, ma ne rispetta le proporzioni molto meglio di «tutti i caratteri uguali».
+ * Senza canvas (o famiglia ignota) si ripiega sul conteggio dei caratteri.
+ */
+export function canvasMeasure(): Measure {
+  const ctx = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
+  if (!ctx) return countMeasure;
+  const cache = new Map<string, number>();
+  return (text, item) => {
+    if (text === '') return 0;
+    const family = item.fontFamily || 'sans-serif';
+    const key = family + '\u0000' + text;
+    let w = cache.get(key);
+    if (w === undefined) {
+      ctx.font = '100px sans-serif'; // resta questo se la famiglia non è un valore CSS valido
+      ctx.font = `100px ${family}`;
+      w = ctx.measureText(text).width;
+      cache.set(key, w);
+    }
+    return w > 0 ? w : countMeasure(text, item);
+  };
 }
 
 export type ImageFormat = 'jpeg' | 'png';
