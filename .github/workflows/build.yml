@@ -12,9 +12,10 @@ on:
 permissions:
   contents: read
 
+# "build" compiles once and uploads the static site; the browser checks run in parallel on that same artifact.
 jobs:
   build:
-    runs-on: ubuntu-24.04 # Playwright 1.59 non supporta ancora Chromium su ubuntu 26.04 (ubuntu-latest)
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,26 +25,53 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - run: npm run test:ng
       - run: npm run build
-      - name: Install Chromium for the browser tests
-        run: npx playwright-core install --with-deps chromium
-      - name: Smoke test (all pages, console, overflow, axe)
-        run: npm run smoke
-      - name: E2E (tool interactions)
-        run: npm run e2e
-        env:
-          # messaggi completi (con riga dello script) quando un'interazione fallisce
-          E2E_VERBOSE: '1'
-      - name: PWA (service worker, offline use, update)
-        run: npm run pwa-check
-      - name: Lighthouse (accessibility, SEO, best practices, performance thresholds)
-        run: npm run lighthouse
       - name: Check prerendered pages
         run: |
           test -f dist/rrstudio-tools/browser/index.html
           test -f dist/rrstudio-tools/browser/csv-dashboard/index.html
+          test -f dist/rrstudio-tools/browser/sw.js
       - uses: actions/upload-artifact@v4
         with:
           name: rrstudio-tools-static
           path: dist/rrstudio-tools/browser
+          if-no-files-found: error
           retention-days: 14
+
+  check:
+    name: ${{ matrix.name }}
+    needs: build
+    runs-on: ubuntu-24.04 # Playwright 1.59 non supporta ancora Chromium su ubuntu 26.04 (ubuntu-latest)
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Smoke: all pages, console, overflow, axe
+          - { name: Smoke 1/4, run: npm run smoke, shard: 1/4 }
+          - { name: Smoke 2/4, run: npm run smoke, shard: 2/4 }
+          - { name: Smoke 3/4, run: npm run smoke, shard: 3/4 }
+          - { name: Smoke 4/4, run: npm run smoke, shard: 4/4 }
+          # E2E: tool interactions
+          - { name: E2E, run: npm run e2e }
+          # PWA: service worker, offline use, update. Lighthouse: accessibility, SEO, best practices, performance thresholds
+          - { name: PWA and Lighthouse, run: npm run pwa-check && npm run lighthouse }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: rrstudio-tools-static
+          path: dist/rrstudio-tools/browser
+      - name: Install Chromium for the browser tests
+        run: npx playwright-core install --with-deps chromium
+      - name: ${{ matrix.name }}
+        run: ${{ matrix.run }}
+        env:
+          SMOKE_SHARD: ${{ matrix.shard }}
+          # messaggi completi (con riga dello script) quando un'interazione fallisce
+          E2E_VERBOSE: '1'

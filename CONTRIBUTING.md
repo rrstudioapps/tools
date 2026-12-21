@@ -37,7 +37,7 @@ Thanks for your interest in rrstudio tools! / Grazie per l'interesse verso rrstu
    The SEO service points `og:image` and `twitter:image` to them; commit the new files.
    / Immagine social: `npm run og-images` genera `public/og/<lingua>/<slug>.png`, poi committa i file.
 6. Regenerate the sitemap and feeds with `UPDATE_SITEMAP=1 npx vitest run lang-routing changelog` (the tests fail if `public/sitemap.xml` is out of date). Specs run in a Node environment: add `// @vitest-environment jsdom` below the header if the code uses the DOM (`DOMParser`, `document`…), and name specs that use `TestBed` `*.ng.spec.ts`.
-7. Run `npm run typecheck`, `npm test` and `npm run build`, then `npm run smoke`, `npm run e2e` and, if you touched the service worker, `npm run pwa-check` (they need the Playwright Chromium; `CHROMIUM_PATH` if it is not found).
+7. Run `npm run typecheck`, `npm test`, `npm run test:ng` and `npm run build`, then `npm run smoke`, `npm run e2e` and, if you touched the service worker, `npm run pwa-check` (they need the Playwright Chromium; `CHROMIUM_PATH` if it is not found).
 
 ## Development / Sviluppo
 
@@ -46,10 +46,12 @@ Lighthouse thresholds (`scripts/lighthouse.mjs`, mobile and desktop presets, sam
 ```sh
 npm ci
 npm start            # dev server
-npm test             # unit tests: Vitest (logic, Node environment) + ng test (*.ng.spec.ts with TestBed) + node:test for scripts
+npm test             # unit tests: Vitest (logic, Node environment) + node:test for scripts
+npm run test:ng      # component tests (*.ng.spec.ts with TestBed); compiles the whole app, always run in CI
 npx vitest run xml   # only the logic tests whose path matches "xml" (seconds)
 npm run build        # ng build + scripts/build-sw.mjs (writes sw.js): static build in dist/rrstudio-tools/browser
 npm run smoke        # after a build: every page (IT/EN, 360 and 1280 px) for console errors, horizontal scroll, axe (light and dark)
+                     # SMOKE_SHARD=2/4 runs one of four parts (CI runs them in parallel)
 npm run e2e          # after a build: runs the tool interactions of the screenshot script without writing files
 npm run pwa-check    # after a build: service worker, offline navigation, offline page, update message
 npm run lighthouse   # after a build: Lighthouse (mobile and desktop) on 11 sample pages, fails below the thresholds

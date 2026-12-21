@@ -58,7 +58,15 @@ for (const m of body.matchAll(/\n {2}\{\n([\s\S]*?)\n {2}\},/g)) {
 // SMOKE_ONLY=csv-dashboard,markdown limita le pagine a quelle il cui indirizzo contiene uno dei frammenti;
 // con il prefisso = l'indirizzo deve coincidere (SMOKE_ONLY==/,=/en/ solo le due home)
 const only = process.env.SMOKE_ONLY?.split(',').filter(Boolean);
-const all = [...pages, ...pagesEn].filter((p) => !only || only.some((o) => (o.startsWith('=') ? p === o.slice(1) : p.includes(o))));
+const selected = [...pages, ...pagesEn].filter((p) => !only || only.some((o) => (o.startsWith('=') ? p === o.slice(1) : p.includes(o))));
+// SMOKE_SHARD=2/4 controlla solo la seconda di quattro parti (in CI girano in parallelo); insieme coprono tutte le pagine
+const shard = process.env.SMOKE_SHARD || '1/1';
+const [shardIndex, shardTotal] = (/^(\d+)\/(\d+)$/.exec(shard) ?? []).slice(1).map(Number);
+if (!shardIndex || !shardTotal || shardIndex > shardTotal) {
+  console.error(`SMOKE_SHARD non valido: ${shard} (atteso per esempio 2/4)`);
+  process.exit(1);
+}
+const all = selected.filter((_, i) => i % shardTotal === shardIndex - 1);
 
 const axeSrc = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 
@@ -248,8 +256,8 @@ try {
       await ctx.close();
     }
   }
-  // HTML prerenderizzato e navigazione client-side (solo nella corsa completa o se si limita agli strumenti coinvolti)
-  if (!only || only.some((o) => ['codice-fiscale', 'word-counter', 'json-formatter', 'jsonld'].some((k) => o.includes(k)))) {
+  // HTML prerenderizzato e navigazione client-side (solo nella corsa completa o se si limita agli strumenti coinvolti; una volta sola, nella prima parte)
+  if (shardIndex === 1 && (!only || only.some((o) => ['codice-fiscale', 'word-counter', 'json-formatter', 'jsonld'].some((k) => o.includes(k))))) {
     const nav = await checkPrerenderAndNavigation();
     if (nav.length) {
       problems++;

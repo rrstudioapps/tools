@@ -6,7 +6,7 @@
 //   --since <rif>      confronta con un riferimento git (es. HEAD~3, origin/main)
 //   --full             smoke ed e2e su tutto (lento: lo smoke completo supera i 20 minuti)
 //   --pwa              aggiunge `npm run pwa-check`
-// Cosa gira: typecheck + test sempre; poi, solo se cambia codice dell'app, build + e2e + smoke ristretti agli strumenti toccati.
+// Cosa gira: typecheck + test sempre (test:ng, che compila tutta l'app, solo con codice condiviso, *.ng.spec.ts o --full); poi, solo se cambia codice dell'app, build + e2e + smoke ristretti agli strumenti toccati.
 // Se cambia il codice condiviso (src/app/shared, core, pages, stili) lo smoke gira su un campione di pagine, non su tutte.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -32,6 +32,7 @@ for (const m of registry.matchAll(/\n {4}path: '([^']+)'[\s\S]*?import\('\.\/([^
 const toolFolders = new Set();
 let shared = false;
 let appCode = false;
+const ngTests = FULL || changed.some((f) => /\.ng\.spec\.ts$/.test(f) || /^(package(-lock)?|angular|tsconfig.*)\.json$/.test(f));
 for (const f of changed) {
   const t = /^src\/app\/tools\/([^/]+)\//.exec(f);
   if (t) {
@@ -77,6 +78,7 @@ function step(nome, cmd, argv, extraEnv = {}) {
 
 step('typecheck', 'npm', ['run', '--silent', 'typecheck']);
 step('test', 'npm', ['test', '--silent']);
+if (ngTests || shared) step('test:ng', 'npm', ['run', '--silent', 'test:ng']);
 if (!appCode && !FULL) {
   console.log('Nessun codice dell\'app toccato: build, e2e e smoke non servono.');
   process.exit(0);
