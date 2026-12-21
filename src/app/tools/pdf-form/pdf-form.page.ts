@@ -92,9 +92,8 @@ export class PdfFormPage {
         return;
       }
       this.problems.set(r.problems);
-      const suffix = flatten ? 'appiattito' : 'compilato';
-      downloadPdf(r.bytes, p.base, suffix);
-      this.done.set(this.i18n.t('pc.done', { name: `${p.base}-${suffix}.pdf`, size: formatBytes(r.bytes.length, this.i18n.locale()) }));
+      const name = downloadPdf(r.bytes, p.base, flatten ? 'flattened' : 'filled', this.i18n.lang());
+      this.done.set(this.i18n.t('pc.done', { name, size: formatBytes(r.bytes.length, this.i18n.locale()) }));
     } catch {
       this.error.set(this.i18n.t('pc.err.build'));
     } finally {

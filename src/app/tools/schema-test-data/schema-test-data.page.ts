@@ -175,7 +175,7 @@ export class SchemaTestDataPage {
     const url = URL.createObjectURL(new Blob([out], { type }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = `dati-prova.${f}`;
+    a.download = `${this.i18n.lang() === 'en' ? 'test-data' : 'dati-prova'}.${f}`;
     document.body.appendChild(a);
     a.click();
     a.remove();

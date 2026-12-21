@@ -113,7 +113,7 @@ export class SortLinesPage {
   }
 
   protected download(): void {
-    saveBytes(new TextEncoder().encode(this.output()), 'righe-ordinate.txt', 'text/plain;charset=utf-8');
+    saveBytes(new TextEncoder().encode(this.output()), this.i18n.lang() === 'en' ? 'sorted-lines.txt' : 'righe-ordinate.txt', 'text/plain;charset=utf-8');
   }
 
   protected num(value: string): number {

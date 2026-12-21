@@ -219,6 +219,6 @@ export class FakeDataGeneratorPage {
     if (!body) return;
     const text = f === 'csv' ? '﻿' + body : body;
     const mime = f === 'csv' ? 'text/csv' : f === 'json' ? 'application/json' : 'application/sql';
-    saveBytes(new TextEncoder().encode(text), `dati-finti.${f}`, mime + ';charset=utf-8');
+    saveBytes(new TextEncoder().encode(text), `${this.i18n.lang() === 'en' ? 'fake-data' : 'dati-finti'}.${f}`, mime + ';charset=utf-8');
   }
 }

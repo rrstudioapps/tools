@@ -174,7 +174,7 @@ export class PdfRedactPage {
     this.done.set('');
     try {
       const r = await redactPdf(doc, p.bytes, this.areas(), { dpi: this.dpi(), format: this.format() }, (d, t) => this.progress.set(this.i18n.t('prd.progress', { done: d, total: t })));
-      downloadPdf(r.bytes, p.base, 'oscurato');
+      downloadPdf(r.bytes, p.base, 'redacted', this.i18n.lang());
       this.done.set(this.i18n.t('prd.done', { areas: r.areas, pages: r.pages, size: formatBytes(r.bytes.length, this.i18n.locale()) }));
     } catch {
       this.error.set(this.i18n.t('pc.err.build'));

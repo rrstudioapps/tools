@@ -91,6 +91,6 @@ export class CountdownPage {
     if (!w) return;
     const summary = this.name().trim() || this.i18n.t('cdt.event');
     const ics = buildIcs({ summary, wall: w, zone: this.zone(), now: Date.now() });
-    saveBytes(new Blob([ics], { type: 'text/calendar;charset=utf-8' }), 'evento.ics', 'text/calendar');
+    saveBytes(new Blob([ics], { type: 'text/calendar;charset=utf-8' }), this.i18n.lang() === 'en' ? 'event.ics' : 'evento.ics', 'text/calendar');
   }
 }

@@ -160,8 +160,8 @@ export class PdfBlankPagesPage {
         this.error.set(this.i18n.t('pbl.err.' + r.error));
         return;
       }
-      downloadPdf(r.bytes, p.base, 'senza-vuote');
-      this.done.set(this.i18n.t('pc.done', { name: `${p.base}-senza-vuote.pdf`, size: formatBytes(r.bytes.length, this.i18n.locale()) }));
+      const name = downloadPdf(r.bytes, p.base, 'noBlankPages', this.i18n.lang());
+      this.done.set(this.i18n.t('pc.done', { name, size: formatBytes(r.bytes.length, this.i18n.locale()) }));
     } catch {
       this.error.set(this.i18n.t('pc.err.build'));
     }

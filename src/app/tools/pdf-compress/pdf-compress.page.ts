@@ -102,6 +102,6 @@ export class PdfCompressPage {
   protected download(): void {
     const p = this.pdf();
     const r = this.result();
-    if (p && r) downloadPdf(r.bytes, p.base, 'compresso');
+    if (p && r) downloadPdf(r.bytes, p.base, 'compressed', this.i18n.lang());
   }
 }

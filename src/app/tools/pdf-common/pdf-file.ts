@@ -20,7 +20,8 @@ export interface LoadedPdf {
 export type PdfLoadError = 'type' | 'size' | 'password' | 'encrypted' | 'invalid';
 export type PdfLoadResult = { ok: true; pdf: LoadedPdf } | { ok: false; error: PdfLoadError };
 
-export const baseNameOf = (name: string): string => safeFileName(name.replace(/\.pdf$/i, ''), 'documento');
+/** Nome senza estensione; vuoto se non resta nulla (il ripiego nella lingua giusta lo mette `pdfFileName`). */
+export const baseNameOf = (name: string): string => safeFileName(name.replace(/\.pdf$/i, ''), '');
 
 /**
  * Legge un PDF: controlla tipo e dimensione, conta le pagine con pdf.js (riconosce le password) e verifica che pdf-lib
@@ -47,9 +48,43 @@ export async function loadPdfFile(file: File): Promise<PdfLoadResult> {
   return { ok: true, pdf: { name: file.name, base: baseNameOf(file.name), bytes, pages } };
 }
 
-/** Scarica i byte come PDF con il nome `<base>-<suffisso>.pdf`. */
-export function downloadPdf(bytes: Uint8Array, base: string, suffix: string): void {
-  saveBytes(bytes, `${safeFileName(base, 'documento')}-${suffix}.pdf`, 'application/pdf');
+/** Suffissi dei file prodotti, nella lingua della pagina (in italiano restano quelli di sempre). */
+export const PDF_SUFFIX = {
+  attachments: { it: 'allegati', en: 'attachments' },
+  bookmarks: { it: 'segnalibri', en: 'bookmarks' },
+  booklet: { it: 'libretto', en: 'booklet' },
+  compressed: { it: 'compresso', en: 'compressed' },
+  cropped: { it: 'ritagliato', en: 'cropped' },
+  duplex: { it: 'fronte-retro', en: 'duplex' },
+  filled: { it: 'compilato', en: 'filled' },
+  fitted: { it: 'adattato', en: 'fitted' },
+  flattened: { it: 'appiattito', en: 'flattened' },
+  metadata: { it: 'metadati', en: 'metadata' },
+  noBlankPages: { it: 'senza-vuote', en: 'no-blank-pages' },
+  noMetadata: { it: 'senza-metadati', en: 'no-metadata' },
+  numbered: { it: 'numerato', en: 'numbered' },
+  protected: { it: 'protetto', en: 'protected' },
+  redacted: { it: 'oscurato', en: 'redacted' },
+  scaled: { it: 'scalato', en: 'scaled' },
+  split: { it: 'diviso', en: 'split' },
+} as const;
+export type PdfSuffix = keyof typeof PDF_SUFFIX | { it: string; en: string };
+export type FileLang = 'it' | 'en';
+
+/** Nome di riserva quando il file caricato non ha un nome utilizzabile. */
+export const fallbackDocName = (lang: FileLang): string => (lang === 'en' ? 'document' : 'documento');
+
+/** Nome del PDF prodotto: `<base>-<suffisso>.pdf`, con il suffisso nella lingua della pagina. */
+export function pdfFileName(base: string, suffix: PdfSuffix, lang: FileLang): string {
+  const s = typeof suffix === 'string' ? PDF_SUFFIX[suffix] : suffix;
+  return `${safeFileName(base, fallbackDocName(lang))}-${s[lang]}.pdf`;
+}
+
+/** Scarica i byte come PDF con il nome di `pdfFileName` e rende il nome usato (per il messaggio «Fatto»). */
+export function downloadPdf(bytes: Uint8Array, base: string, suffix: PdfSuffix, lang: FileLang): string {
+  const name = pdfFileName(base, suffix, lang);
+  saveBytes(bytes, name, 'application/pdf');
+  return name;
 }
 
 /** Intestazione tipica di Producer/Creator, per i file che riscriviamo. */

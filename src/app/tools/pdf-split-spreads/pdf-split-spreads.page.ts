@@ -147,8 +147,8 @@ export class PdfSplitSpreadsPage {
         this.error.set(e.code === 'range' ? this.i18n.t('psp.err.range', { token: e.error.token, total: e.error.total }) : this.i18n.t('psp.err.cut', { min: CUT_MIN, max: CUT_MAX }));
         return;
       }
-      downloadPdf(r.bytes, p.base, 'diviso');
-      this.done.set(this.i18n.t('psp.done', { name: `${p.base}-diviso.pdf`, pages: r.pages, split: r.split, size: formatBytes(r.bytes.length, this.i18n.locale()) }));
+      const name = downloadPdf(r.bytes, p.base, 'split', this.i18n.lang());
+      this.done.set(this.i18n.t('psp.done', { name, pages: r.pages, split: r.split, size: formatBytes(r.bytes.length, this.i18n.locale()) }));
     } catch {
       this.error.set(this.i18n.t('pc.err.build'));
     } finally {

@@ -39,6 +39,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
         en: 'PDF metadata: "Remove all metadata" removed the link to the XMP metadata but left it inside the file, readable with a text editor, together with data from earlier saves (for example an old author). It is now really deleted, including the metadata of pages and images. Bookmarks you remove or replace no longer stay in the file either. If you cleaned a PDF before sharing it, clean the original file again.',
         toolIds: ['pdf-metadata', 'pdf-bookmarks'],
       },
+      {
+        kind: 'fix',
+        it: 'Sul sito in inglese i file scaricati hanno nomi in inglese (per esempio «-protected.pdf» invece di «-protetto.pdf») in tutti gli strumenti PDF e in quelli che scaricano ZIP, testo, CSV o calendari. Sul sito in italiano non cambia nulla.',
+        en: 'On the English site downloaded files now have English names (for example "-protected.pdf" instead of "-protetto.pdf") in all PDF tools and in the tools that download ZIP, text, CSV or calendar files. Nothing changes on the Italian site.',
+        toolIds: ['pdf-protect', 'pdf-compress', 'pdf-redact', 'pdf-images', 'image-resizer', 'image-rotate-flip'],
+      },
     ],
   },
   {

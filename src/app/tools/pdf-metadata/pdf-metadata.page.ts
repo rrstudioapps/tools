@@ -86,7 +86,7 @@ export class PdfMetadataPage {
         this.dateError.set(r.field);
         return;
       }
-      downloadPdf(r.bytes, p.base, wipe ? 'senza-metadati' : 'metadati');
+      downloadPdf(r.bytes, p.base, wipe ? 'noMetadata' : 'metadata', this.i18n.lang());
       this.done.set(this.i18n.t('pm.done', { size: formatBytes(r.bytes.length, this.i18n.locale()) }));
       if (wipe) {
         this.meta.set(EMPTY_META);

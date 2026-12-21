@@ -203,6 +203,6 @@ export class FindReplacePage {
   }
 
   protected download(): void {
-    saveBytes(new TextEncoder().encode(this.output()), 'testo-modificato.txt', 'text/plain;charset=utf-8');
+    saveBytes(new TextEncoder().encode(this.output()), this.i18n.lang() === 'en' ? 'edited-text.txt' : 'testo-modificato.txt', 'text/plain;charset=utf-8');
   }
 }

@@ -391,7 +391,7 @@ export class ImageResizerPage {
       const files: Record<string, Uint8Array> = {};
       for (const i of done) files[i.outName] = new Uint8Array(await i.blob!.arrayBuffer());
       // immagini già compresse: solo archiviazione
-      saveBytes(zipSync(files, { level: 0 }), 'immagini-ridimensionate.zip', 'application/zip');
+      saveBytes(zipSync(files, { level: 0 }), this.i18n.lang() === 'en' ? 'resized-images.zip' : 'immagini-ridimensionate.zip', 'application/zip');
     } catch {
       this.notice.set(this.i18n.t('rsz.err.zip'));
     } finally {

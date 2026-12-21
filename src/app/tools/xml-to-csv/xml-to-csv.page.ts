@@ -187,7 +187,7 @@ export class XmlToCsvPage {
   }
 
   protected download(): void {
-    if (this.csv()) saveBytes(new TextEncoder().encode('﻿' + this.csv()), 'tabella.csv', 'text/csv;charset=utf-8');
+    if (this.csv()) saveBytes(new TextEncoder().encode('﻿' + this.csv()), this.i18n.lang() === 'en' ? 'table.csv' : 'tabella.csv', 'text/csv;charset=utf-8');
   }
 
   protected cell(c: string | number | boolean | null): string {

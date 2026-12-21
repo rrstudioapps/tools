@@ -7,7 +7,7 @@ import { saveBytes } from '../../shared/download';
 import { Icon } from '../../shared/icon';
 import { PrivacyNote } from '../../shared/privacy-note';
 import { formatBytes } from '../../shared/text-stats';
-import { LoadedPdf } from '../pdf-common/pdf-file';
+import { LoadedPdf, fallbackDocName } from '../pdf-common/pdf-file';
 import { PdfSource } from '../pdf-common/pdf-source';
 import { Extraction, FoundImage, extractImages } from './pdf-images';
 import { PDF_IMAGES_DICTIONARIES } from './pdf-images.i18n';
@@ -95,8 +95,11 @@ export class PdfImagesPage {
   }
 
   private fileName(img: FoundImage): string {
-    const base = this.pdf()?.base ?? 'documento';
-    return `${base}-immagine-${String(img.id).padStart(3, '0')}.${img.format}`;
+    return `${this.zipBase()}-${this.i18n.lang() === 'en' ? 'image' : 'immagine'}-${String(img.id).padStart(3, '0')}.${img.format}`;
+  }
+
+  private zipBase(): string {
+    return this.pdf()?.base || fallbackDocName(this.i18n.lang());
   }
 
   protected downloadOne(img: FoundImage): void {
@@ -112,7 +115,7 @@ export class PdfImagesPage {
       for (const img of f.images) if (this.picked().has(img.id)) files[this.fileName(img)] = img.bytes;
       // le immagini sono già compresse: i file vanno nello ZIP senza ricompressione
       const zip = zipSync(files, { level: 0 });
-      saveBytes(zip, `${this.pdf()?.base ?? 'documento'}-immagini.zip`, 'application/zip');
+      saveBytes(zip, `${this.zipBase()}-${this.i18n.lang() === 'en' ? 'images' : 'immagini'}.zip`, 'application/zip');
     } finally {
       this.zipping.set(false);
     }

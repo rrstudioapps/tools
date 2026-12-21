@@ -355,7 +355,7 @@ export class ImageRotateFlipPage {
       const files: Record<string, Uint8Array> = {};
       for (const i of done) files[i.outName] = new Uint8Array(await i.blob!.arrayBuffer());
       // immagini già compresse: solo archiviazione
-      saveBytes(zipSync(files, { level: 0 }), 'immagini-ruotate.zip', 'application/zip');
+      saveBytes(zipSync(files, { level: 0 }), this.i18n.lang() === 'en' ? 'rotated-images.zip' : 'immagini-ruotate.zip', 'application/zip');
     } catch {
       this.notice.set(this.i18n.t('rot.err.zip'));
     } finally {

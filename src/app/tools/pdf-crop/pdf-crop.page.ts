@@ -122,9 +122,8 @@ export class PdfCropPage {
         );
         return;
       }
-      const suffix = this.mode() === 'crop' ? 'ritagliato' : this.mode() === 'scale' ? 'scalato' : 'adattato';
-      downloadPdf(r.bytes, p.base, suffix);
-      this.done.set(this.i18n.t('pc.done', { name: `${p.base}-${suffix}.pdf`, size: formatBytes(r.bytes.length, this.i18n.locale()) }));
+      const name = downloadPdf(r.bytes, p.base, this.mode() === 'crop' ? 'cropped' : this.mode() === 'scale' ? 'scaled' : 'fitted', this.i18n.lang());
+      this.done.set(this.i18n.t('pc.done', { name, size: formatBytes(r.bytes.length, this.i18n.locale()) }));
     } catch {
       this.error.set(this.i18n.t('pc.err.build'));
     } finally {

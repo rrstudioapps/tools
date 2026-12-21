@@ -116,7 +116,7 @@ export class PdfAttachmentsPage {
     try {
       const e = await extractAttachment(p.bytes, a.index);
       if (!e) return void this.failed.set(true);
-      saveBytes(e.bytes, safeFileName(e.name, 'allegato'), e.mime || 'application/octet-stream');
+      saveBytes(e.bytes, safeFileName(e.name, this.i18n.lang() === 'en' ? 'attachment' : 'allegato'), e.mime || 'application/octet-stream');
     } catch {
       this.failed.set(true);
     }
@@ -165,7 +165,7 @@ export class PdfAttachmentsPage {
     try {
       const r = await applyAttachments(p.bytes, { remove: this.removed(), add: this.pending() });
       if (!r.ok) return void this.failed.set(true);
-      downloadPdf(r.bytes, p.base, 'allegati');
+      downloadPdf(r.bytes, p.base, 'attachments', this.i18n.lang());
       this.done.set(this.i18n.t('pat.done', { added: this.pending().length, removed: this.removed().length, size: formatBytes(r.bytes.length, this.i18n.locale()) }));
     } catch {
       this.failed.set(true);

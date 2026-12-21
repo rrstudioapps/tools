@@ -166,7 +166,7 @@ export class PdfBookmarksPage {
       const items = this.rows().map(({ title, page, level }) => ({ title, page, level }));
       const r = await writeBookmarks(p.bytes, items);
       if (!r.ok) return void this.failed.set(true);
-      downloadPdf(r.bytes, p.base, 'segnalibri');
+      downloadPdf(r.bytes, p.base, 'bookmarks', this.i18n.lang());
       this.done.set(this.i18n.t(items.length ? 'pbk.done' : 'pbk.done.none', { n: items.length, size: formatBytes(r.bytes.length, this.i18n.locale()) }));
     } catch {
       this.failed.set(true);
