@@ -39,8 +39,6 @@ export interface TextItem {
   height: number;
   /** Famiglia CSS con cui misurare il testo (da `content.styles[fontName].fontFamily`). */
   fontFamily?: string;
-  /** pdf.js segnala un a capo dopo l'elemento. */
-  hasEOL?: boolean;
 }
 
 /**
@@ -68,10 +66,8 @@ function lines(items: readonly TextItem[]): LineChar[][] {
   let cur: LineChar[] = [];
   let prev: TextItem | null = null;
   items.forEach((it, n) => {
-    if (it.str === '' || it.width <= 0) {
-      if (it.hasEOL && cur.length) (out.push(cur), (cur = []), (prev = null));
-      return;
-    }
+    // niente `hasEOL`: pdf.js lo mette anche fra due pezzi della stessa riga quando cambia il font; decide la geometria
+    if (it.str === '' || it.width <= 0) return;
     if (prev) {
       const size = Math.max(sizeOf(prev), sizeOf(it));
       const end = prev.transform[4] + prev.width;
@@ -82,7 +78,6 @@ function lines(items: readonly TextItem[]): LineChar[][] {
     }
     for (let i = 0; i < it.str.length; i++) cur.push({ ch: it.str[i], item: n, index: i });
     prev = it;
-    if (it.hasEOL) (out.push(cur), (cur = []), (prev = null));
   });
   if (cur.length) out.push(cur);
   return out;

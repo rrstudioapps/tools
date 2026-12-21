@@ -124,7 +124,17 @@ describe('textHits', () => {
     const a = el('1234', 72, 600, 12);
     const b = el('5678', 72 + a.width, 580, 12);
     expect(textHits([a, b], '12345678', W, H, afmMeasure)).toEqual([]);
-    expect(textHits([{ ...a, hasEOL: true }, { ...b, transform: [12, 0, 0, 12, 72 + a.width, 600] }], '12345678', W, H, afmMeasure)).toEqual([]);
+    // la riga dopo, sotto, anche se inizia a destra della fine della prima
+    expect(textHits([a, { ...b, transform: [12, 0, 0, 12, 72 + a.width, 586] }], '12345678', W, H, afmMeasure)).toEqual([]);
+  });
+  it('elemento vuoto «a capo» fra due pezzi della stessa riga (pdf.js, cambio di font): la riga resta unita', () => {
+    const a = el('Signed by Alex', 45, 782, 16);
+    const gap = { str: '', transform: [16, 0, 0, 16, a.transform[4] + a.width + 5, 782], width: 0, height: 0 };
+    const b = el('Morgan', a.transform[4] + a.width + 5, 782, 16);
+    const hits = textHits([a, gap, b], 'Alex Morgan', W, H, afmMeasure);
+    expect(hits).toHaveLength(1);
+    expect(covered(hits, a, 10, 4)).toBe(true);
+    expect(covered(hits, b, 0, 6)).toBe(true);
   });
 });
 

@@ -29,8 +29,8 @@ export async function pageText(doc: PDFDocumentProxy, index: number): Promise<{ 
     if (page.rotate % 360 !== 0) return { items: [], width: vp.width, height: vp.height, rotated: true };
     const content = await page.getTextContent();
     const items = content.items
-      .filter((i): i is typeof i & { str: string; transform: number[]; width: number; height: number; fontName: string; hasEOL: boolean } => 'str' in i)
-      .map((i) => ({ str: i.str, transform: i.transform, width: i.width, height: i.height, hasEOL: i.hasEOL, fontFamily: content.styles[i.fontName]?.fontFamily }));
+      .filter((i): i is typeof i & { str: string; transform: number[]; width: number; height: number; fontName: string } => 'str' in i)
+      .map((i) => ({ str: i.str, transform: i.transform, width: i.width, height: i.height, fontFamily: content.styles[i.fontName]?.fontFamily }));
     return { items, width: vp.width, height: vp.height, rotated: false };
   } finally {
     page.cleanup();
