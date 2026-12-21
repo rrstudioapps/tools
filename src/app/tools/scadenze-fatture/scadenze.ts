@@ -180,7 +180,7 @@ export function toCsv(rows: Installment[], invoice: DayNo, labels: CsvLabels): s
 }
 
 function icsEscape(s: string): string {
-  return s.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/;/g, '\;').replace(/,/g, '\\,');
+  return s.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
 }
 
 /** Piega le righe a 75 byte come richiede la RFC 5545 (continuazione con CRLF + spazio), senza spezzare i caratteri. */

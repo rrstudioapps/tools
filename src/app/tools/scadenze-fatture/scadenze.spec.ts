@@ -206,6 +206,9 @@ describe('iCalendar', () => {
     stamp: '20260115T100000Z',
   };
   const ics = toIcs(rows, inv, opts);
+  it('protegge punti e virgola, virgole, barre e a capo nei testi', () => {
+    expect(toIcs(rows, inv, { ...opts, description: 'a;b,c\\d\ne' })).toContain('DESCRIPTION:a\\;b\\,c\\\\d\\ne\r\n');
+  });
   it('struttura e un evento per scadenza', () => {
     expect(ics.startsWith('BEGIN:VCALENDAR\r\nVERSION:2.0\r\n')).toBe(true);
     expect(ics.trimEnd().endsWith('END:VCALENDAR')).toBe(true);
@@ -217,7 +220,7 @@ describe('iCalendar', () => {
     expect(ics).toContain('DTSTAMP:20260115T100000Z');
   });
   it('testo con escape', () => {
-    expect(ics).toContain('Fattura 12/2026\\, Rossi\; srl');
+    expect(ics).toContain('Fattura 12/2026\\, Rossi\\; srl');
     expect(ics).toContain('DESCRIPTION:Riga 1\\nRiga 2');
   });
   it('UID unici', () => {
