@@ -47,6 +47,8 @@ export class ScreenRecorderPage {
   protected readonly now = signal(0);
   protected readonly clock = signal<Clock>(newClock());
   protected readonly take = signal<Take | null>(null);
+  /** Il browser sta chiedendo il permesso: un secondo clic non deve aprire un'altra richiesta. */
+  protected readonly asking = signal(false);
 
   protected readonly active = computed(() => this.state() === 'recording' || this.state() === 'paused');
   protected readonly timeText = computed(() => formatDuration(this.active() ? elapsedMs(this.clock(), this.now()) : (this.take()?.ms ?? 0)));
@@ -68,6 +70,7 @@ export class ScreenRecorderPage {
   private ctx: AudioContext | null = null;
   private timer: ReturnType<typeof setInterval> | null = null;
   private mime = '';
+  private destroyed = false;
 
   constructor() {
     this.i18n.register(SREC_DICTIONARIES);
@@ -77,6 +80,8 @@ export class ScreenRecorderPage {
       if (s !== 'ok') this.error.set(s);
     }
     inject(DestroyRef).onDestroy(() => {
+      this.destroyed = true;
+      if (this.recorder) this.recorder.onstop = null;
       this.release();
       this.revoke();
     });
@@ -88,6 +93,16 @@ export class ScreenRecorderPage {
   }
 
   protected async start(): Promise<void> {
+    if (this.asking()) return;
+    this.asking.set(true);
+    try {
+      await this.begin();
+    } finally {
+      this.asking.set(false);
+    }
+  }
+
+  private async begin(): Promise<void> {
     if (this.active() || this.support() !== 'ok') return;
     this.error.set(null);
     this.notes.set([]);
@@ -100,12 +115,18 @@ export class ScreenRecorderPage {
     }
     // microfono facoltativo: se manca o è negato si registra comunque lo schermo, con un avviso
     let micStream: MediaStream | null = null;
-    if (this.mic()) {
+    if (this.mic() && !this.destroyed) {
       try {
         micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
       } catch {
         micStream = null;
       }
+    }
+    // pagina lasciata, o condivisione già interrotta, mentre il browser chiedeva i permessi: niente resta acceso
+    if (this.destroyed || display.getVideoTracks()[0]?.readyState === 'ended') {
+      display.getTracks().forEach((t) => t.stop());
+      micStream?.getTracks().forEach((t) => t.stop());
+      return;
     }
     const systemTracks = display.getAudioTracks();
     const micTracks = micStream?.getAudioTracks() ?? [];

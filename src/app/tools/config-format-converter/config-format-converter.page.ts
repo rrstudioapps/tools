@@ -126,7 +126,7 @@ export class ConfigFormatConverterPage {
 
   protected loadSample(): void {
     this.fileError.set('');
-    this.input.set(SAMPLES[this.from()]);
+    this.input.set(SAMPLES[this.from()].replace('Configurazione', this.i18n.lang() === 'it' ? 'Configurazione' : 'Configuration'));
   }
 
   protected clear(): void {

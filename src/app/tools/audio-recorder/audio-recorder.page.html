@@ -43,7 +43,7 @@
 
     <div class="actions">
       @if (state() === 'idle' || state() === 'done') {
-        <button type="button" class="btn primary" data-shortcut="run" data-testid="arec-start" [disabled]="error() === 'unsupported'" (click)="start()">
+        <button type="button" class="btn primary" data-shortcut="run" data-testid="arec-start" [disabled]="error() === 'unsupported' || asking()" (click)="start()">
           {{ state() === 'done' ? i18n.t('arec.again') : i18n.t('arec.start') }}
         </button>
       } @else {

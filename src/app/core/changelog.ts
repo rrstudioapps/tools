@@ -25,8 +25,44 @@ export interface ChangelogVersion {
 export const CHANGELOG: readonly ChangelogVersion[] = [
   {
     date: '2026-12-21',
-    title: { it: 'Oscuramento e rimozione dei metadati più sicuri', en: 'Safer redaction and metadata removal' },
+    title: { it: 'Sei strumenti nuovi, oscuramento e metadati PDF più sicuri', en: 'Six new tools, safer PDF redaction and metadata removal' },
     entries: [
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: registratore audio dal microfono con pausa, livello in tempo reale, anteprima e download (anche in WAV), tutto nel browser.',
+        en: 'New tool: audio recorder from the microphone with pause, live level, preview and download (WAV too), all in your browser.',
+        toolIds: ['audio-recorder'],
+      },
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: minificatore e formattatore di CSS e HTML, con byte risparmiati, indentazione a scelta, copia e download.',
+        en: 'New tool: CSS and HTML minifier and beautifier with bytes saved, a choice of indentation, copy and download.',
+        toolIds: ['code-minifier'],
+      },
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: generatore di eventi .ics (fuso orario, promemoria, ripetizione) e di contatti .vcf (vCard 3.0 e 4.0), con anteprima, copia e download.',
+        en: 'New tool: generator of .ics events (time zone, reminder, repetition) and .vcf contacts (vCard 3.0 and 4.0), with preview, copy and download.',
+        toolIds: ['ics-vcard-generator'],
+      },
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: convertitore tra TOML, INI, .properties, .env e JSON, con chiavi annidate ed errori con numero di riga.',
+        en: 'New tool: converter between TOML, INI, .properties, .env and JSON, with nested keys and line-numbered errors.',
+        toolIds: ['config-format-converter'],
+      },
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: collage di foto con layout a griglia e a strisce, proporzioni per i social, spaziatura, angoli arrotondati e sfondo, con esportazione in PNG, JPG o WebP.',
+        en: 'New tool: photo collage with grid and strip layouts, social aspect ratios, spacing, rounded corners and background, exported as PNG, JPG or WebP.',
+        toolIds: ['photo-collage'],
+      },
+      {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: registratore dello schermo con audio del sistema e microfono, pausa, anteprima e download in WebM o MP4, tutto nel browser.',
+        en: 'New tool: screen recorder with system and microphone audio, pause, preview and download as WebM or MP4, all in your browser.',
+        toolIds: ['screen-recorder'],
+      },
       {
         kind: 'fix',
         it: 'Oscurare un PDF: la ricerca del testo calcolava la posizione dei caratteri come se fossero tutti larghi uguali, quindi con cifre o lettere larghe il rettangolo poteva lasciare leggibile la fine della parola (per esempio le ultime cifre di un numero di conto). Ora misura ogni carattere, aggiunge un margine e trova anche le parole spezzate in due pezzi. Se avete oscurato un PDF con la ricerca, riaprite il file scaricato e controllate che non resti nulla di leggibile, oppure rifatelo.',
@@ -44,6 +80,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
         it: 'Sul sito in inglese i file scaricati hanno nomi in inglese (per esempio «-protected.pdf» invece di «-protetto.pdf») in tutti gli strumenti PDF e in quelli che scaricano ZIP, testo, CSV o calendari. Sul sito in italiano non cambia nulla.',
         en: 'On the English site downloaded files now have English names (for example "-protected.pdf" instead of "-protetto.pdf") in all PDF tools and in the tools that download ZIP, text, CSV or calendar files. Nothing changes on the Italian site.',
         toolIds: ['pdf-protect', 'pdf-compress', 'pdf-redact', 'pdf-images', 'image-resizer', 'image-rotate-flip'],
+      },
+      {
+        kind: 'fix',
+        it: 'Scadenze fatture: nel file .ics per il calendario i punti e virgola nei testi (per esempio nel riferimento della fattura) non erano protetti come richiede il formato, e alcuni calendari potevano leggere male la voce.',
+        en: 'Invoice due dates: in the .ics calendar file, semicolons in the text (for example in the invoice reference) were not escaped as the format requires, so some calendars could misread the entry.',
+        toolIds: ['scadenze-fatture'],
       },
     ],
   },

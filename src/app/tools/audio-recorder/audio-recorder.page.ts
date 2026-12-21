@@ -50,6 +50,8 @@ export class AudioRecorderPage {
   protected readonly now = signal(0);
   protected readonly level = signal(0);
   protected readonly take = signal<Take | null>(null);
+  /** Il browser sta chiedendo il permesso: un secondo clic non deve aprire un'altra richiesta. */
+  protected readonly asking = signal(false);
   protected readonly wavBusy = signal(false);
   protected readonly clock = signal<Clock>(newClock());
 
@@ -77,6 +79,7 @@ export class AudioRecorderPage {
   private buf: Uint8Array<ArrayBuffer> | null = null;
   private timer: ReturnType<typeof setInterval> | null = null;
   private mime = '';
+  private destroyed = false;
   private readonly onDeviceChange = (): void => void this.loadDevices();
 
   constructor() {
@@ -90,6 +93,8 @@ export class AudioRecorderPage {
       }
     }
     inject(DestroyRef).onDestroy(() => {
+      this.destroyed = true;
+      if (this.recorder) this.recorder.onstop = null;
       if (this.browser) navigator.mediaDevices?.removeEventListener?.('devicechange', this.onDeviceChange);
       this.release();
       this.revoke();
@@ -113,6 +118,16 @@ export class AudioRecorderPage {
   }
 
   protected async start(): Promise<void> {
+    if (this.asking()) return;
+    this.asking.set(true);
+    try {
+      await this.begin();
+    } finally {
+      this.asking.set(false);
+    }
+  }
+
+  private async begin(): Promise<void> {
     if (this.active()) return;
     this.error.set(null);
     this.notice.set('');
@@ -129,6 +144,11 @@ export class AudioRecorderPage {
       });
     } catch (e) {
       this.error.set(mediaErrorKind((e as { name?: string } | null)?.name ?? ''));
+      return;
+    }
+    // pagina lasciata mentre il browser chiedeva il permesso: il microfono non deve restare acceso
+    if (this.destroyed) {
+      stream.getTracks().forEach((t) => t.stop());
       return;
     }
     void this.loadDevices(); // dopo il permesso i nomi dei microfoni diventano leggibili

@@ -42,6 +42,24 @@
     width: 100%;
     min-width: 0;
   }
+  // gli stili comuni non coprono i campi ora e le aree di testo
+  input[type='time'],
+  textarea {
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
+    color-scheme: light dark;
+    font: inherit;
+  }
+  input[type='time'] {
+    height: var(--control-h);
+    padding-block: 0;
+  }
+  textarea {
+    resize: vertical;
+  }
   input[aria-invalid='true'] {
     border-style: dashed;
     border-color: var(--ink);

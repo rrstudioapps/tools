@@ -125,9 +125,6 @@
             </select>
           </div>
         </div>
-        @if (showZoneHint()) {
-          <p class="hint" data-testid="ics-zone-hint">{{ i18n.t('ics.hint.zone') }}</p>
-        }
         @if (event().freq !== 'none') {
           <div class="grid">
             <div class="field">

@@ -13,7 +13,7 @@ import { MAX_INPUT, sizeStats, transform, type Action, type IndentUnit, type Lan
 import { CMIN_DICTIONARIES } from './code-minifier.i18n';
 import { SHARE_SCHEMA } from './code-minifier.share';
 
-const SAMPLE_CSS = `/* Pulsante principale */
+const sampleCss = (it: boolean): string => `/* ${it ? 'Pulsante principale' : 'Main button'} */
 .btn {
   margin : 0px auto;
   padding: 0.50em 1.0em;
@@ -29,18 +29,17 @@ const SAMPLE_CSS = `/* Pulsante principale */
 }
 `;
 
-const SAMPLE_HTML = `<!DOCTYPE html>
-<html lang="it">
+const sampleHtml = (it: boolean): string => `<!DOCTYPE html>
+<html lang="${it ? 'it' : 'en'}">
   <head>
     <meta charset="utf-8">
-    <title>Esempio</title>
+    <title>${it ? 'Esempio' : 'Example'}</title>
   </head>
   <body>
-    <!-- intestazione -->
+    <!-- ${it ? 'intestazione' : 'heading'} -->
     <div class="box">
-      <p>  Ciao   <b>mondo</b>   e   <i>buona giornata</i>.  </p>
-      <pre>  testo
-     con spazi  </pre>
+      <p>  ${it ? 'Ciao   <b>mondo</b>   e   <i>buona giornata</i>' : 'Hello   <b>world</b>   and   <i>have a nice day</i>'}.  </p>
+      <pre>  ${it ? 'testo\n     con spazi' : 'text\n     with spaces'}  </pre>
     </div>
   </body>
 </html>
@@ -100,7 +99,8 @@ export class CodeMinifierPage {
   }
 
   protected loadSample(): void {
-    this.input.set(this.lang() === 'css' ? SAMPLE_CSS : SAMPLE_HTML);
+    const it = this.i18n.lang() === 'it';
+    this.input.set(this.lang() === 'css' ? sampleCss(it) : sampleHtml(it));
   }
 
   protected clear(): void {

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio Tools
-import {
+import { ZONES,
   buildContact, buildEvent, cleanText, escapeText, foldLine, formattedName, hashHex, isEmail, isPhone, isValidZone,
   normalizeUrl, zonedToUtcMs, type ContactInput, type EventInput,
 } from './ics-vcard-generator';
@@ -23,7 +23,7 @@ const octets = (s: string) => new TextEncoder().encode(s).length;
 
 describe('escape e piegatura', () => {
   it('escape di backslash, punto e virgola, virgola e a capo', () => {
-    expect(escapeText('a\\b;c,d\ne')).toBe('a\\\\b\;c\\,d\\ne');
+    expect(escapeText('a\\b;c,d\ne')).toBe('a\\\\b\\;c\\,d\\ne');
     expect(escapeText('a\r\nb\rc')).toBe('a\\nb\\nc');
     expect(escapeText('')).toBe('');
   });
@@ -95,7 +95,7 @@ describe('evento', () => {
   });
   it('titolo, luogo e descrizione con caratteri speciali sono escapati', () => {
     const r = buildEvent(ev({ title: 'A; B, C', location: 'Via \\ Roma', description: 'riga1\nriga2' }), NOW) as { text: string };
-    expect(r.text).toContain('SUMMARY:A\; B\\, C\r\n');
+    expect(r.text).toContain('SUMMARY:A\\; B\\, C\r\n');
     expect(r.text).toContain('LOCATION:Via \\\\ Roma\r\n');
     expect(r.text).toContain('DESCRIPTION:riga1\\nriga2\r\n');
   });
@@ -173,6 +173,46 @@ describe('evento', () => {
   });
 });
 
+describe('ripetizione con fuso orario', () => {
+  const t = (o: Partial<EventInput>) => (buildEvent(ev({ zone: 'Europe/Rome', freq: 'WEEKLY', ...o }), NOW) as { text: string }).text;
+  it('scrive ora locale con TZID e le regole dell\'ora legale', () => {
+    const r = t({});
+    expect(r).toContain('DTSTART;TZID=Europe/Rome:20260305T100000\r\n');
+    expect(r).toContain('DTEND;TZID=Europe/Rome:20260305T110000\r\n');
+    expect(r).toContain(
+      'BEGIN:VTIMEZONE\r\nTZID:Europe/Rome\r\n' +
+        'BEGIN:DAYLIGHT\r\nDTSTART:20250330T020000\r\nTZOFFSETFROM:+0100\r\nTZOFFSETTO:+0200\r\nRRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU\r\nEND:DAYLIGHT\r\n' +
+        'BEGIN:STANDARD\r\nDTSTART:20251026T030000\r\nTZOFFSETFROM:+0200\r\nTZOFFSETTO:+0100\r\nRRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\n',
+    );
+    expect(r.indexOf('END:VTIMEZONE')).toBeLessThan(r.indexOf('BEGIN:VEVENT'));
+  });
+  it('fine della ripetizione in UTC, come vuole la norma con TZID', () => {
+    expect(t({ repeatEnd: 'until', until: '2026-07-31' })).toContain('UNTIL=20260731T215959Z');
+  });
+  it('New York: seconda domenica di marzo e prima di novembre', () => {
+    const r = t({ zone: 'America/New_York' });
+    expect(r).toContain('BYMONTH=3;BYDAY=2SU');
+    expect(r).toContain('BYMONTH=11;BYDAY=1SU');
+    expect(r).toContain('TZOFFSETFROM:-0500\r\nTZOFFSETTO:-0400');
+  });
+  it('fuso senza ora legale: un solo scarto fisso, anche di mezz\'ora', () => {
+    const r = t({ zone: 'Asia/Kolkata' });
+    expect(r.match(/BEGIN:(STANDARD|DAYLIGHT)/g)).toHaveLength(1);
+    expect(r).toContain('TZOFFSETFROM:+0530\r\nTZOFFSETTO:+0530');
+  });
+  it('senza ripetizione, tutto il giorno, UTC e ora locale restano senza VTIMEZONE', () => {
+    for (const o of [{ freq: 'none' }, { allDay: true }, { zone: 'UTC' }, { zone: 'floating' }] as Partial<EventInput>[]) expect(t(o)).not.toContain('TZID');
+  });
+  it('ogni fuso dell\'elenco produce un blocco valido', () => {
+    for (const zone of ZONES.filter((z) => z !== 'floating' && z !== 'UTC')) {
+      const r = t({ zone });
+      const n = r.match(/BEGIN:(STANDARD|DAYLIGHT)/g)?.length ?? 0;
+      expect(n, zone).toBeGreaterThan(0);
+      expect(r.match(/TZOFFSETTO:[+-]\d{4}\r\n/g), zone).toHaveLength(n);
+    }
+  });
+});
+
 describe('contatto', () => {
   const text = (o: Partial<ContactInput>) => {
     const r = buildContact(ct(o));
@@ -203,7 +243,7 @@ describe('contatto', () => {
   });
   it('escape nei campi di testo e piegatura della nota', () => {
     const t = text({ org: 'Rossi, Bianchi; & C.', note: 'riga1\nriga2 ' + 'è'.repeat(100), family: 'O\'Neil' });
-    expect(t).toContain('ORG:Rossi\\, Bianchi\; & C.');
+    expect(t).toContain('ORG:Rossi\\, Bianchi\\; & C.');
     expect(t).toContain('NOTE:riga1\\nriga2');
     for (const l of t.split('\r\n')) expect(octets(l)).toBeLessThanOrEqual(75);
   });

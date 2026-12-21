@@ -38,7 +38,7 @@ export function cleanText(s: string): string {
 
 /** Escape di un valore TEXT (RFC 5545 §3.3.11 e RFC 6350 §3.4): `\`, `;`, `,` e a capo. */
 export function escapeText(s: string): string {
-  return cleanText(s).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  return cleanText(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
 }
 
 const encoder = new TextEncoder();
@@ -140,11 +140,21 @@ export function isValidZone(zone: string): boolean {
   }
 }
 
+const formatters = new Map<string, Intl.DateTimeFormat>();
+function formatterFor(zone: string): Intl.DateTimeFormat {
+  let f = formatters.get(zone);
+  if (!f) {
+    f = new Intl.DateTimeFormat('en-US', {
+      timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit',
+    });
+    formatters.set(zone, f);
+  }
+  return f;
+}
+
 /** Scarto in minuti del fuso rispetto a UTC all'istante dato. */
 function offsetMinutes(zone: string, utcMs: number): number {
-  const dtf = new Intl.DateTimeFormat('en-US', {
-    timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit',
-  });
+  const dtf = formatterFor(zone);
   const p: Record<string, number> = {};
   for (const part of dtf.formatToParts(new Date(utcMs))) if (part.type !== 'literal') p[part.type] = Number(part.value);
   const asUtc = Date.UTC(p['year'], p['month'] - 1, p['day'], p['hour'], p['minute'], p['second']);
@@ -155,6 +165,79 @@ function offsetMinutes(zone: string, utcMs: number): number {
 export function zonedToUtcMs(ms: number, zone: string): number {
   const first = ms - offsetMinutes(zone, ms) * 60000;
   return ms - offsetMinutes(zone, first) * 60000;
+}
+
+interface Transition {
+  year: number;
+  /** Ora locale (da orologio, prima del cambio) in cui lo scarto passa da `from` a `to` (minuti). */
+  wall: number;
+  from: number;
+  to: number;
+}
+
+/** Cambi di scarto del fuso in un anno, al minuto. Si cerca mese per mese: l'ora legale dura sempre più di un mese. */
+function transitionsOf(zone: string, year: number): Transition[] {
+  const out: Transition[] = [];
+  for (let mo = 0; mo < 12; mo++) {
+    let lo = Date.UTC(year, mo, 1) / 60000;
+    let hi = Date.UTC(year, mo + 1, 1) / 60000;
+    const from = offsetMinutes(zone, lo * 60000);
+    const to = offsetMinutes(zone, hi * 60000);
+    if (from === to) continue;
+    while (hi - lo > 1) {
+      const mid = Math.floor((lo + hi) / 2);
+      if (offsetMinutes(zone, mid * 60000) === from) lo = mid;
+      else hi = mid;
+    }
+    out.push({ year, wall: (hi + from) * 60000, from, to });
+  }
+  return out;
+}
+
+const WEEKDAYS = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+
+/** Regola annuale («ultima domenica di marzo») comune a tutti i cambi dati, o null se non ce n'è una. */
+function yearlyRule(list: Transition[]): string | null {
+  const days = list.map((t) => new Date(t.wall));
+  const [a] = days;
+  const same = days.every((d) => d.getUTCMonth() === a.getUTCMonth() && d.getUTCDay() === a.getUTCDay() && d.getTime() % 86_400_000 === a.getTime() % 86_400_000);
+  if (!same || list.some((t) => t.from !== list[0].from || t.to !== list[0].to)) return null;
+  const nth = Math.ceil(a.getUTCDate() / 7);
+  const isLast = (d: Date): boolean => new Date(d.getTime() + 7 * 86_400_000).getUTCMonth() !== d.getUTCMonth();
+  const pos = days.every(isLast) ? -1 : days.every((d) => Math.ceil(d.getUTCDate() / 7) === nth) ? nth : 0;
+  return pos === 0 ? null : `RRULE:FREQ=YEARLY;BYMONTH=${a.getUTCMonth() + 1};BYDAY=${pos}${WEEKDAYS[a.getUTCDay()]}`;
+}
+
+function offsetText(min: number): string {
+  const abs = Math.abs(min);
+  return `${min < 0 ? '-' : '+'}${p2(Math.floor(abs / 60))}${p2(abs % 60)}`;
+}
+
+/** Anni controllati dopo quello di inizio per ricavare le regole dell'ora legale. */
+const ZONE_YEARS = 10;
+
+/**
+ * Blocco VTIMEZONE del fuso a partire dall'anno prima dell'evento. Se i cambi seguono una regola annuale si scrive
+ * quella; altrimenti si elencano i cambi uno per uno per i prossimi anni.
+ */
+export function buildTimezone(zone: string, startYear: number): string[] {
+  const block = (name: string, wall: number, from: number, to: number, rule: string | null): string[] => [
+    `BEGIN:${name}`, `DTSTART:${stamp(wall)}`, `TZOFFSETFROM:${offsetText(from)}`, `TZOFFSETTO:${offsetText(to)}`, ...(rule ? [rule] : []), `END:${name}`,
+  ];
+  const all: Transition[] = [];
+  for (let y = startYear - 1; y <= startYear + ZONE_YEARS; y++) all.push(...transitionsOf(zone, y));
+  const kind = (t: Transition): string => (t.to > t.from ? 'DAYLIGHT' : 'STANDARD');
+  const body: string[] = [];
+  const groups = ['DAYLIGHT', 'STANDARD'].map((k) => all.filter((t) => kind(t) === k));
+  const rules = groups.map((g) => (g.length === ZONE_YEARS + 2 && new Set(g.map((t) => t.year)).size === g.length ? yearlyRule(g) : null));
+  if (rules[0] && rules[1]) {
+    groups.forEach((g, i) => body.push(...block(kind(g[0]), g[0].wall, g[0].from, g[0].to, rules[i])));
+  } else {
+    const first = all.length > 0 ? all[0].from : offsetMinutes(zone, Date.UTC(startYear, 0, 1));
+    body.push(...block('STANDARD', Date.UTC(1970, 0, 1), first, first, null));
+    for (const t of all) body.push(...block(kind(t), t.wall, t.from, t.to, null));
+  }
+  return ['BEGIN:VTIMEZONE', `TZID:${zone}`, ...body, 'END:VTIMEZONE'];
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -195,7 +278,8 @@ function triggerOf(minutes: number): string {
 
 /**
  * Costruisce il file .ics di un evento. `nowMs` è l'istante di creazione (DTSTAMP). Con un fuso o con UTC l'orario
- * è scritto in UTC (suffisso Z), senza bisogno di VTIMEZONE; «floating» resta ora locale di chi apre il file.
+ * è scritto in UTC (suffisso Z); se però l'evento si ripete, col fuso si scrive l'ora locale con TZID e VTIMEZONE, così
+ * resta alla stessa ora anche dopo il cambio dell'ora legale. «floating» resta ora locale di chi apre il file.
  */
 export function buildEvent(input: EventInput, nowMs: number): Built {
   const errors: EventError[] = [];
@@ -250,7 +334,10 @@ export function buildEvent(input: EventInput, nowMs: number): Built {
   }
   if (errors.length > 0 || startWall === null || endWall === null || !sd) return { ok: false, errors };
 
-  const lines: string[] = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//rrstudio//Tools ICS and vCard generator//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT'];
+  const lines: string[] = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//rrstudio//Tools ICS and vCard generator//EN', 'CALSCALE:GREGORIAN'];
+  const local = input.freq !== 'none' && !input.allDay && input.zone !== 'floating' && input.zone !== 'UTC';
+  if (local) lines.push(...buildTimezone(input.zone, sd.y));
+  lines.push('BEGIN:VEVENT');
   const uid = hashHex([title, input.location, input.startDate, input.startTime, input.allDay, input.zone].join('|'));
   lines.push(`UID:${uid}@tools.rrstudio.app`, `DTSTAMP:${stamp(nowMs)}Z`);
 
@@ -267,7 +354,8 @@ export function buildEvent(input: EventInput, nowMs: number): Built {
   if (input.allDay) {
     lines.push(`DTSTART;VALUE=DATE:${dateStamp(startWall)}`, `DTEND;VALUE=DATE:${dateStamp(endWall + 86_400_000)}`);
   } else {
-    lines.push(`DTSTART:${timed(startWall)}`, `DTEND:${timed(endWall)}`);
+    if (local) lines.push(`DTSTART;TZID=${input.zone}:${stamp(startWall)}`, `DTEND;TZID=${input.zone}:${stamp(endWall)}`);
+    else lines.push(`DTSTART:${timed(startWall)}`, `DTEND:${timed(endWall)}`);
   }
   lines.push(`SUMMARY:${escapeText(title)}`);
   if (input.location.trim()) lines.push(`LOCATION:${escapeText(input.location.trim())}`);

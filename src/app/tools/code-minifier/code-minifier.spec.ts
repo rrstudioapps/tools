@@ -229,6 +229,13 @@ describe('minifyHtml', () => {
     expect(minifyHtml('<p>a</p><!-- aperto')).toBe('<p>a</p>');
   });
 
+  it('tiene lo spazio tra due testi separati da uno script', () => {
+    expect(minifyHtml('<p>ciao <script>a()</script> mondo</p>')).toBe('<p>ciao <script>a()</script>mondo</p>');
+    expect(minifyHtml('<p>ciao<script>a()</script> mondo</p>')).toBe('<p>ciao<script>a()</script> mondo</p>');
+    expect(minifyHtml('<p>ciao <script>a()</script> </p>')).toBe('<p>ciao<script>a()</script></p>');
+    expect(minifyHtml('<b>x</b> <script>a()</script> <i>y</i>')).toBe('<b>x</b> <script>a()</script><i>y</i>');
+    expect(minifyHtml('<head>\n <meta a>\n <script>a()</script>\n <link b>\n</head>')).toBe('<head><meta a><script>a()</script><link b></head>');
+  });
   it('script non chiuso: il resto è contenuto', () => {
     expect(minifyHtml('<script>  a  b')).toBe('<script>  a  b');
   });

@@ -33,7 +33,7 @@
 
     <div class="actions">
       @if (state() === 'idle' || state() === 'done') {
-        <button type="button" class="btn primary" data-shortcut="run" data-testid="srec-start" [disabled]="support() !== 'ok'" (click)="start()">
+        <button type="button" class="btn primary" data-shortcut="run" data-testid="srec-start" [disabled]="support() !== 'ok' || asking()" (click)="start()">
           {{ state() === 'done' ? i18n.t('srec.again') : i18n.t('srec.start') }}
         </button>
       } @else {

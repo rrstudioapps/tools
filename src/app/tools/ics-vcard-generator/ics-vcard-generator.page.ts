@@ -80,10 +80,6 @@ export class IcsVcardGeneratorPage {
     const b = this.built();
     return b.ok ? [] : b.errors;
   });
-  protected readonly showZoneHint = computed(() => {
-    const e = this.event();
-    return this.mode() === 'event' && !e.allDay && e.zone !== 'floating' && e.freq !== 'none';
-  });
 
   protected readonly shareSchema = SHARE_SCHEMA;
   protected readonly shareState = (): ShareData => ({

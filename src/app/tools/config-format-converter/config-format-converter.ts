@@ -843,7 +843,9 @@ function writeEnv(value: unknown, opts: Options, warnings: Warning[]): string {
       const key = opts.upperKeys ? l.key.toUpperCase() : l.key;
       if (!ENV_KEY.test(key)) throw new ConfigError('badKey', undefined, key);
       const bare = /^[A-Za-z0-9_.\/:@%+,=~^*-]+$/.test(l.text) && !needsQuote(l, opts);
-      return `${key}=${l.text === '' ? '' : bare ? l.text : quoteDouble(l.text)}`;
+      // con $ o ` gli apici singoli evitano che dotenv, Docker Compose o la shell li interpretino
+      const single = /[$`]/.test(l.text) && !/['\n\r]/.test(l.text);
+      return `${key}=${l.text === '' ? '' : bare ? l.text : single ? `'${l.text}'` : quoteDouble(l.text)}`;
     })
     .join('\n')
     .concat(leaves.length ? '\n' : '');

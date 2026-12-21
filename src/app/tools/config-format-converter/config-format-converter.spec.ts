@@ -333,3 +333,12 @@ describe('offsetOfLine', () => {
     expect(offsetOfLine('ab', 5)).toBe(2);
   });
 });
+
+describe('.env con caratteri speciali', () => {
+  it('usa gli apici singoli con $ e `, e si rilegge uguale', () => {
+    const src = { PASS: 'pa$$w`rd\\x', MIX: "it's $5" };
+    const text = writeConfig('env', src);
+    expect(text).toBe("PASS='pa$$w`rd\\x'\nMIX=\"it's $5\"\n");
+    expect({ ...(parseConfig('env', text) as object) }).toEqual(src);
+  });
+});

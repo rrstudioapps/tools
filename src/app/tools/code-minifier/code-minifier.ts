@@ -227,7 +227,7 @@ export function minifyCss(src: string): string {
         const p = tok.v;
         if (p === ';' || p === '}') {
           // niente «;» doppi e niente «;» prima di «}»
-          if (p === '}' && last === ';') {
+          if (p === '}' && out[out.length - 1] === ';') {
             out.pop();
             last = out.length ? out[out.length - 1].slice(-1) : '';
           }
@@ -561,6 +561,11 @@ function isBoundary(tok: HtmlTok | undefined): boolean {
   return tok.t === 'decl' || tok.t === 'comment';
 }
 
+/** Elementi che non si vedono: gli spazi ai loro lati separano comunque il testo prima e dopo. */
+const HIDDEN_TAGS = new Set(['script', 'style', 'template', 'link', 'meta', 'base', 'noscript']);
+const isHidden = (tok: HtmlTok): boolean => (tok.t === 'raw' || tok.t === 'open' || tok.t === 'close') && HIDDEN_TAGS.has(tok.name);
+const isBlank = (tok: HtmlTok): boolean => tok.t === 'text' && tok.v.trim() === '';
+
 /** Toglie i commenti normali (non i condizionali) e unisce i testi rimasti vicini. */
 function dropComments(toks: HtmlTok[]): HtmlTok[] {
   const out: HtmlTok[] = [];
@@ -580,16 +585,22 @@ function dropComments(toks: HtmlTok[]): HtmlTok[] {
 export function minifyHtml(src: string): string {
   const toks = dropComments(tokenizeHtml(src));
   let out = '';
+  // vero se uno spazio qui non si vedrebbe: dopo un blocco o dopo un altro spazio, anche con uno <script> in mezzo
+  let edge = true;
   for (let i = 0; i < toks.length; i++) {
     const tok = toks[i];
     if (tok.t !== 'text') {
       out += tok.v;
+      if (!isHidden(tok)) edge = isBoundary(tok);
       continue;
     }
     let s = tok.v.replace(WS_RUN, ' ');
-    if (isBoundary(toks[i - 1])) s = s.replace(/^ /, '');
-    if (isBoundary(toks[i + 1])) s = s.replace(/ $/, '');
+    if (edge) s = s.replace(/^ /, '');
+    let next = i + 1;
+    if (toks[next] && isHidden(toks[next])) while (toks[next] && (isHidden(toks[next]) || isBlank(toks[next]))) next++;
+    if (isBoundary(toks[next])) s = s.replace(/ $/, '');
     out += s;
+    if (s !== '') edge = s.endsWith(' ') && toks[i + 1] !== undefined && isHidden(toks[i + 1]);
   }
   return out.trim();
 }

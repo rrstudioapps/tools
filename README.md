@@ -82,6 +82,7 @@ Tables and structured formats.
 | [**YAML and CSV compare**](https://tools.rrstudio.app/yaml-csv-diff) | Compare two YAML or two CSV files: differences with their path, lists matched by key, CSV rows matched by the columns you choose. |
 | [**JSON Schema ↔ XSD converter**](https://tools.rrstudio.app/json-schema-xsd) | Convert a JSON Schema to XSD and an XSD to JSON Schema; anything with no equivalent is listed as a warning. |
 | [**XSD validator**](https://tools.rrstudio.app/xsd-validator) | Check an XML against an XSD schema: types, facets, element order and count, required attributes and IDs, with the XPath of every problem. |
+| [**.ics event and .vcf contact generator**](https://tools.rrstudio.app/ics-vcard-generator) | Create an .ics file for an event (time zone, reminder, repetition) or a .vcf contact in vCard 3.0 or 4.0, with a live text preview. |
 
 ### Images, PDF & codes
 
@@ -123,6 +124,9 @@ Images, PDFs, QR codes and barcodes.
 | [**Image resizer**](https://tools.rrstudio.app/image-resizer) | Resize several images by pixels, percentage or social and web presets, with a preview of sizes and file weight. Download as a ZIP too. |
 | [**Rotate and flip images**](https://tools.rrstudio.app/image-rotate-flip) | Rotate by 90, 180 or 270 degrees and flip several images together, with a preview. Change format too and download as a ZIP. |
 | [**Trim and merge audio**](https://tools.rrstudio.app/audio-trim-merge) | Trim one or more audio files with preview and waveform, merge them in order, add fades and download a 16-bit WAV. |
+| [**Screen recorder**](https://tools.rrstudio.app/screen-recorder) | Record your screen, a window or a tab with system and microphone audio (where the browser allows it), preview and download as WebM or MP4. |
+| [**Photo collage**](https://tools.rrstudio.app/photo-collage) | Combine 2 to 9 photos into a collage: layout, aspect ratio, spacing, corners and background, with live preview and PNG, JPG or WebP download. All in your browser. |
+| [**Audio recorder**](https://tools.rrstudio.app/audio-recorder) | Record your voice from the microphone in the browser: pick the device, pause, live level, preview and download (WAV too). |
 
 ### Calculators
 
@@ -184,6 +188,8 @@ Encode, decode and compute.
 | [**Random ID generator**](https://tools.rrstudio.app/random-id-generator) | Nanoid-style random IDs with your choice of alphabet and length, bits of entropy and collision probability for the number of IDs you expect. |
 | [**JWT generator**](https://tools.rrstudio.app/jwt-generator) | Create and sign a JSON Web Token in your browser with HS256, HS384, HS512, RS256 or ES256: your own header and payload, common claims and test keys. |
 | [**JSON to code (Go, Python, Java, Kotlin, C#, Rust)**](https://tools.rrstudio.app/json-to-code) | Paste a sample JSON and get data structures for Go, Python, Java, Kotlin, C# or Rust, with nesting, optional fields, integers and decimals. |
+| [**TOML, INI, properties, env converter**](https://tools.rrstudio.app/config-format-converter) | Convert config files between TOML, INI, .properties, .env and JSON, with line-numbered errors and nested keys. |
+| [**CSS and HTML minifier**](https://tools.rrstudio.app/code-minifier) | Minify or beautify CSS and HTML in your browser: strips comments and whitespace and shows the bytes saved. Choose the indentation, no JavaScript. |
 
 ### Web & design
 

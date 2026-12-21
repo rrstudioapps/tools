@@ -160,6 +160,8 @@ export class PhotoCollagePage {
       }
     }
     this.loading.set(false);
+    // due aggiunte insieme (trascina e incolla) non devono superare il massimo
+    added.splice(Math.max(0, MAX_PHOTOS - this.photos().length)).forEach((p) => p.bitmap.close());
     if (added.length > 0) this.photos.update((l) => [...l, ...added]);
     if (errors.length > 0) this.error.set(errors.join(' '));
   }
