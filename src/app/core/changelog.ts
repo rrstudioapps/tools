@@ -24,6 +24,24 @@ export interface ChangelogVersion {
 /** Novità del sito, dalla più recente. Testi per gli utenti, non per gli sviluppatori. */
 export const CHANGELOG: readonly ChangelogVersion[] = [
   {
+    date: '2026-12-21',
+    title: { it: 'Oscuramento e rimozione dei metadati più sicuri', en: 'Safer redaction and metadata removal' },
+    entries: [
+      {
+        kind: 'fix',
+        it: 'Oscurare un PDF: la ricerca del testo calcolava la posizione dei caratteri come se fossero tutti larghi uguali, quindi con cifre o lettere larghe il rettangolo poteva lasciare leggibile la fine della parola (per esempio le ultime cifre di un numero di conto). Ora misura ogni carattere, aggiunge un margine e trova anche le parole spezzate in due pezzi. Se avete oscurato un PDF con la ricerca, riaprite il file scaricato e controllate che non resti nulla di leggibile, oppure rifatelo.',
+        en: 'Redact a PDF: text search placed characters as if they all had the same width, so with digits or wide letters the box could leave the end of the word readable (for example the last digits of an account number). It now measures each character, adds a margin and also finds words split in two pieces. If you redacted a PDF using search, open the downloaded file and check that nothing is left readable, or redact it again.',
+        toolIds: ['pdf-redact'],
+      },
+      {
+        kind: 'fix',
+        it: 'Metadati PDF: «Rimuovi tutti i metadati» toglieva il collegamento ai metadati XMP ma li lasciava dentro il file, leggibili con un editor di testo, insieme ai dati di salvataggi precedenti (per esempio un vecchio autore). Ora vengono eliminati davvero, anche quelli di pagine e immagini. Anche i segnalibri tolti o sostituiti non restano più nel file. Se avete ripulito un PDF prima di condividerlo, rifate la pulizia sul file originale.',
+        en: 'PDF metadata: "Remove all metadata" removed the link to the XMP metadata but left it inside the file, readable with a text editor, together with data from earlier saves (for example an old author). It is now really deleted, including the metadata of pages and images. Bookmarks you remove or replace no longer stay in the file either. If you cleaned a PDF before sharing it, clean the original file again.',
+        toolIds: ['pdf-metadata', 'pdf-bookmarks'],
+      },
+    ],
+  },
+  {
     date: '2026-12-20',
     title: { it: 'PDF protetti che si aprono sempre', en: 'Protected PDFs that always open' },
     entries: [

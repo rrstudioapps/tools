@@ -2,6 +2,7 @@
 // © 2026 rrstudio — rrstudio tools
 import { PDFDict, PDFDocument, PDFName } from 'pdf-lib';
 import { openForEdit } from '../pdf-common/pdf-file';
+import { pruneUnreachable, removeAllXmp } from '../pdf-common/pdf-prune';
 
 /** Lettura, modifica e rimozione dei metadati di un PDF (dizionario Info e flusso XMP). */
 
@@ -57,7 +58,10 @@ export async function readMeta(bytes: Uint8Array): Promise<MetaInfo> {
 
 export type WriteResult = { ok: true; bytes: Uint8Array } | { ok: false; field: 'created' | 'modified' };
 
-/** Riscrive il PDF con i campi dati. Un campo vuoto viene tolto dal file. `removeXmp` toglie anche il flusso XMP. */
+/**
+ * Riscrive il PDF con i campi dati. Un campo vuoto viene tolto dal file. `removeXmp` toglie anche i flussi XMP.
+ * Gli oggetti rimasti senza riferimenti vengono eliminati, così i dati tolti non restano nei byte del file.
+ */
 export async function writeMeta(bytes: Uint8Array, meta: PdfMeta, opts: { removeXmp: boolean; removeCustom: boolean }): Promise<WriteResult> {
   const doc = await openForEdit(bytes);
   const info = infoDict(doc);
@@ -75,7 +79,9 @@ export async function writeMeta(bytes: Uint8Array, meta: PdfMeta, opts: { remove
   if (meta.producer) doc.setProducer(meta.producer);
   if (created) doc.setCreationDate(created);
   if (modified) doc.setModificationDate(modified);
-  if (opts.removeXmp) doc.catalog.delete(PDFName.of('Metadata'));
+  // XMP anche di pagine, immagini e font; poi via tutti gli oggetti non più usati (flussi tolti, Info di salvataggi precedenti)
+  if (opts.removeXmp) removeAllXmp(doc);
+  pruneUnreachable(doc);
   return { ok: true, bytes: await doc.save({ useObjectStreams: true }) };
 }
 

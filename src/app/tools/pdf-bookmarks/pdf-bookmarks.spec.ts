@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
 import { PDFDict, PDFDocument, PDFHexString, PDFName } from 'pdf-lib';
+import { pdfAllText } from '../pdf-common/testing/pdf-bytes';
 import { Bookmark, MAX_BOOKMARKS, MAX_TITLE, moveBranch, normalizeLevels, readBookmarks, removeItem, shiftBranch, validateBookmarks, writeBookmarks } from './pdf-bookmarks';
 
 async function blank(pages: number): Promise<Uint8Array> {
@@ -173,5 +174,23 @@ describe('modifica della lista', () => {
     expect(validateBookmarks(r, 5)).toBeNull();
     expect(removeItem([b('a', 1, 0)], 0)).toEqual([]);
     expect(removeItem(SAMPLE, -1)).toEqual(SAMPLE);
+  });
+});
+
+describe('segnalibri tolti o sostituiti', () => {
+  const hex = (t: string): string => PDFHexString.fromText(t).toString().slice(1, -1).toUpperCase();
+  const has = (bytes: Uint8Array, t: string): boolean => pdfAllText(bytes).toUpperCase().includes(hex(t));
+  it('non restano nel file come oggetti orfani', async () => {
+    const first = await writeBookmarks(await blank(3), [{ title: 'Secret Chapter', page: 2, level: 0 }]);
+    if (!first.ok) throw new Error('write');
+    expect(has(first.bytes, 'Secret Chapter')).toBe(true);
+    const removed = await writeBookmarks(first.bytes, []);
+    if (!removed.ok) throw new Error('write');
+    expect(has(removed.bytes, 'Secret Chapter')).toBe(false);
+    const replaced = await writeBookmarks(first.bytes, [{ title: 'Public', page: 1, level: 0 }]);
+    if (!replaced.ok) throw new Error('write');
+    expect(has(replaced.bytes, 'Secret Chapter')).toBe(false);
+    expect(has(replaced.bytes, 'Public')).toBe(true);
+    expect((await readBookmarks(replaced.bytes)).items).toEqual([{ title: 'Public', page: 1, level: 0 }]);
   });
 });

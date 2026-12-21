@@ -3,14 +3,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://tools.rrstudio.app/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/"/>
@@ -1165,14 +1165,14 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/pdf-metadata</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/pdf-metadata"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/pdf-metadata"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/pdf-metadata"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/pdf-metadata</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/pdf-metadata"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/pdf-metadata"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/pdf-metadata"/>
@@ -1249,14 +1249,14 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/pdf-redact</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/pdf-redact"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/pdf-redact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/pdf-redact"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/pdf-redact</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/pdf-redact"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/pdf-redact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/pdf-redact"/>
@@ -1935,14 +1935,14 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/pdf-bookmarks</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/pdf-bookmarks"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/pdf-bookmarks"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/pdf-bookmarks"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/pdf-bookmarks</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/pdf-bookmarks"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/pdf-bookmarks"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/pdf-bookmarks"/>
@@ -2201,28 +2201,28 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/tutorial</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/tutorial"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/tutorial"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/tutorial"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/tutorial</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/tutorial"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/tutorial"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/tutorial"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/novita</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/novita"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/changelog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/changelog"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/changelog</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/novita"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/changelog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/changelog"/>

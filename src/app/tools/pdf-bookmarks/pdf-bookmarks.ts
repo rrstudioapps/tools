@@ -2,6 +2,7 @@
 // © 2026 rrstudio — rrstudio tools
 import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFNumber, PDFRef, PDFString, type PDFObject } from 'pdf-lib';
 import { openForEdit } from '../pdf-common/pdf-file';
+import { pruneUnreachable } from '../pdf-common/pdf-prune';
 
 /** Lettura e scrittura dei segnalibri (outline) di un PDF: pdf-lib non ha API, gli oggetti si scrivono a mano. */
 
@@ -191,6 +192,7 @@ export async function writeBookmarks(bytes: Uint8Array, items: readonly Bookmark
   if (error) return { ok: false, error };
   if (items.length === 0) {
     doc.catalog.delete(N('Outlines'));
+    pruneUnreachable(doc); // le voci tolte non devono restare nel file come oggetti orfani
     return { ok: true, bytes: await doc.save() };
   }
   const ctx = doc.context;
@@ -232,5 +234,6 @@ export async function writeBookmarks(bytes: Uint8Array, items: readonly Bookmark
   ctx.assign(rootRef, root);
   doc.catalog.set(N('Outlines'), rootRef);
   if (!doc.catalog.has(N('PageMode'))) doc.catalog.set(N('PageMode'), N('UseOutlines'));
+  pruneUnreachable(doc); // le voci dell'indice precedente non devono restare nel file
   return { ok: true, bytes: await doc.save() };
 }
