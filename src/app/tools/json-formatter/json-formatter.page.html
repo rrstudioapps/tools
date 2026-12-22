@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="json-formatter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <app-segmented [label]="i18n.t('json.action')" [options]="actions()" [(value)]="action" />
     <app-segmented [label]="i18n.t('json.indent')" [options]="indents()" [value]="indent()" (valueChange)="setIndent($event)" />
@@ -23,6 +21,13 @@
     <button data-shortcut="clear" type="button" class="btn small" (click)="clear()">
       <app-icon name="trash" /> {{ i18n.t('common.clear') }}
     </button>
+  </div>
+
+  <!-- sopra gli editor: sotto finiva fuori schermo -->
+  <div class="tool-status" id="json-status" aria-live="polite">
+    @if (status(); as s) {
+      <p [class]="s.kind === 'ok' ? 'tool-ok' : 'tool-error'">{{ s.text }}</p>
+    }
   </div>
 
   <app-file-drop [hint]="i18n.t('json.drop')" accept=".json,application/json" (fileSelected)="onFile($event)">
@@ -44,6 +49,7 @@
             autocapitalize="off"
             [placeholder]="i18n.t('json.ph')"
             [attr.aria-invalid]="errorLine() !== null"
+            aria-describedby="json-status"
             [value]="input()"
             (input)="onInput($event)"
             (scroll)="onScroll($event)"
@@ -64,9 +70,7 @@
     </div>
   </app-file-drop>
 
-  <div class="tool-status" aria-live="polite">
-    @if (status(); as s) {
-      <p [class]="s.kind === 'ok' ? 'tool-ok' : 'tool-error'">{{ s.text }}</p>
-    }
+  <div class="tool-foot">
+    <app-share-link toolId="json-formatter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

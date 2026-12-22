@@ -22,6 +22,8 @@ import { SearchResult, TextPart, highlightParts, searchTree, stepMatch } from '.
 import {
   MoreRow, NodeRow, PAGE_SIZE, TreeRow, expandToLevel, flattenTree, remapExpanded, revealPath,
 } from './json-tree';
+import { JSON_ERROR_DICTIONARIES } from '../json-formatter/json-error.i18n';
+import { explainJsonError } from '../json-formatter/json-error';
 import { JSON_VIEWER_DICTIONARIES } from './json-viewer.i18n';
 import { ShareLink } from '../../shared/share-link';
 import type { ShareData } from '../../shared/share-state';
@@ -262,7 +264,8 @@ export class JsonViewerPage {
     if (e && this.view() === 'text') {
       const at =
         e.line !== null && e.column !== null ? ` (${this.i18n.t('jv.error.at', { line: e.line, column: e.column })})` : '';
-      return { kind: 'error', text: `${this.i18n.t('jv.error')}${at}: ${e.message}` };
+      const why = explainJsonError(this.text(), e.position);
+      return { kind: 'error', text: `${this.i18n.t('jv.error')}${at}: ${this.i18n.t('jerr.' + why.kind, 'what' in why ? { what: why.what } : undefined)}` };
     }
     const note = this.notice();
     if (note) return { kind: 'ok', text: note };
@@ -311,6 +314,7 @@ export class JsonViewerPage {
 
   constructor() {
     this.i18n.register(JSON_VIEWER_DICTIONARIES);
+    this.i18n.register(JSON_ERROR_DICTIONARIES);
     const rx = inject(ToolHandoff).take('json-viewer');
     if (rx?.text !== undefined) void this.onFile(new File([rx.text], 'received.json', { type: 'application/json' }));
     const destroy = inject(DestroyRef);

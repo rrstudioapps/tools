@@ -9,6 +9,8 @@ import { IoPanel } from '../../shared/io-panel';
 import { PrivacyNote } from '../../shared/privacy-note';
 import { Segmented, SegmentOption } from '../../shared/segmented';
 import { formatBytes, textStats } from '../../shared/text-stats';
+import { JSON_ERROR_DICTIONARIES } from './json-error.i18n';
+import { explainJsonError } from './json-error';
 import { JSON_FORMATTER_DICTIONARIES } from './json-formatter.i18n';
 import { Indent, JsonToken, formatJson, jsonStats, minifyJson, parseJson, tokenizeJson } from './json-tools';
 import { ShareLink, applyShare, snapshotShare } from '../../shared/share-link';
@@ -94,7 +96,8 @@ export class JsonFormatterPage {
         e.line !== null && e.column !== null
           ? ` (${this.i18n.t('json.error.at', { line: e.line, column: e.column })})`
           : '';
-      return { kind: 'error' as const, text: `${this.i18n.t('json.error')}${at}: ${e.message}` };
+      const why = explainJsonError(this.input(), e.position);
+      return { kind: 'error' as const, text: `${this.i18n.t('json.error')}${at}: ${this.i18n.t('jerr.' + why.kind, 'what' in why ? { what: why.what } : undefined)}` };
     }
     const s = jsonStats(p.value);
     const nf = new Intl.NumberFormat(this.i18n.locale());
@@ -148,6 +151,7 @@ export class JsonFormatterPage {
 
   constructor() {
     this.i18n.register(JSON_FORMATTER_DICTIONARIES);
+    this.i18n.register(JSON_ERROR_DICTIONARIES);
     const rx = inject(ToolHandoff).take('json-formatter');
     if (rx?.text !== undefined) this.input.set(rx.text);
   }

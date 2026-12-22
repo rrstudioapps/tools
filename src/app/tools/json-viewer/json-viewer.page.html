@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="json-viewer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <!-- selettore a mano (non app-segmented): se il passaggio al testo/albero viene rifiutato per un errore, deve restare dov'è -->
     <div class="seg" role="group" [attr.aria-label]="i18n.t('jv.view')">
@@ -256,7 +254,15 @@
       }
     } @else {
       <div class="textbox">
-        <label class="eyebrow" for="jv-text">{{ i18n.t('jv.text.label') }}</label>
+        <!-- il messaggio sta sopra l'editor: sotto finiva fuori schermo -->
+        <div class="text-head">
+          <label class="eyebrow" for="jv-text">{{ i18n.t('jv.text.label') }}</label>
+          <div class="tool-status" id="jv-status" aria-live="polite">
+            @if (status(); as s) {
+              <p [class]="s.kind === 'ok' ? 'tool-ok' : 'tool-error'">{{ s.text }}</p>
+            }
+          </div>
+        </div>
         <div class="editor" [style.--gw]="(showGutter() ? gutterWidth() + 2 : 0) + 'ch'">
           @if (bandTop() !== null && showGutter()) {
             <div class="band" [style.top.px]="bandTop()" [style.height.px]="lineHeight" aria-hidden="true"></div>
@@ -275,6 +281,7 @@
             autocapitalize="off"
             [placeholder]="i18n.t('jv.text.ph')"
             [attr.aria-invalid]="errorLine() !== null"
+            aria-describedby="jv-status"
             [value]="text()"
             (input)="onTextInput($event)"
             (scroll)="onTextScroll($event)"
@@ -284,9 +291,15 @@
     }
   </app-file-drop>
 
-  <div class="tool-status" aria-live="polite">
-    @if (status(); as s) {
-      <p [class]="s.kind === 'ok' ? 'tool-ok' : 'tool-error'">{{ s.text }}</p>
-    }
+  @if (view() === 'tree') {
+    <div class="tool-status" aria-live="polite">
+      @if (status(); as s) {
+        <p [class]="s.kind === 'ok' ? 'tool-ok' : 'tool-error'">{{ s.text }}</p>
+      }
+    </div>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="json-viewer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>
