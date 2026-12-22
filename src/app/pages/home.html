@@ -96,6 +96,18 @@
   </div>
 </ng-template>
 
+@if (ranked(); as list) {
+  @if (list.length) {
+    <section class="container cat" [attr.aria-label]="i18n.t('palette.results')" data-testid="search-results">
+      <div class="grid tools-grid">
+        @for (tool of list; track tool.id) {
+          <ng-container [ngTemplateOutlet]="card" [ngTemplateOutletContext]="{ $implicit: tool }" />
+        }
+      </div>
+    </section>
+  }
+}
+
 @for (g of sections(); track g.category.id) {
   <section class="container cat" [id]="anchor(g.category)" [attr.aria-labelledby]="anchor(g.category) + '-h'">
     <div class="cat-head">

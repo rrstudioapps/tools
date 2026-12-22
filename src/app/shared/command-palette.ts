@@ -7,7 +7,9 @@ import { TOOLS } from '../tools/tools.registry';
 import { CommandPaletteComponent, CommandPaletteService, injectCommands, type Command } from '@rrstudioapps/ngx-command-palette';
 import { PalettePrefsService } from '../core/palette/palette-prefs.service';
 import { ThemeService } from '../core/theme/theme.service';
-import { paletteLabels, paletteOnHome, paletteRecentOn } from './command-palette.config';
+import { toolSearchItem } from '../pages/tool-filter';
+import { paletteLabels, paletteOnHome, paletteRecentOn, paletteSearch } from './command-palette.config';
+import { ToolSearch } from './tool-search';
 
 /** Apre la palette (il pulsante dell'header): la finestra e la scorciatoia Ctrl/⌘+K le gestisce il pacchetto. */
 @Injectable({ providedIn: 'root' })
@@ -54,6 +56,11 @@ export class CommandPalette {
         resultsOne: t('palette.count.one'),
       });
     });
+    effect(() =>
+      paletteSearch.set(
+        new ToolSearch(TOOLS.map((t) => toolSearchItem(t, { title: this.i18n.t(t.titleKey), description: this.i18n.t(t.descriptionKey) }))),
+      ),
+    );
     effect(() => paletteOnHome.set(this.i18n.slug() === ''));
     effect(() => paletteRecentOn.set(this.prefs.recentEnabled()));
     afterNextRender(() => this.prefs.init());

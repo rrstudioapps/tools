@@ -1,30 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
 import { CATEGORIES, ToolCategory, ToolCategoryId, ToolDefinition } from '../tools/tools.registry';
-
-/** Minuscole e senza accenti, per confrontare "caffè" con "caffe". */
-export function normalizeText(s: string): string {
-  return s.normalize('NFD').replace(/\p{M}+/gu, '').toLowerCase();
-}
-
-/** Parole della ricerca: tutte devono comparire nel testo del tool. */
-export function searchTerms(query: string): string[] {
-  return normalizeText(query).split(/\s+/).filter(Boolean);
-}
-
-/** Vero se ogni parola compare nel testo (già normalizzato) o se non ci sono parole. */
-export function matchesTerms(haystack: string, terms: readonly string[]): boolean {
-  return terms.every((t) => haystack.includes(t));
-}
+import { SearchItem, ToolSearch } from '../shared/tool-search';
 
 export interface ToolTexts {
   title: string;
   description: string;
 }
 
-/** Testo di ricerca di un tool: titolo, descrizione e parole chiave in entrambe le lingue. */
-export function toolHaystack(tool: ToolDefinition, texts: ToolTexts): string {
-  return normalizeText([texts.title, texts.description, tool.keywords?.it ?? '', tool.keywords?.en ?? ''].join(' '));
+/** Voce di ricerca di uno strumento: titolo, descrizione e parole chiave in entrambe le lingue. */
+export function toolSearchItem(tool: ToolDefinition, texts: ToolTexts): SearchItem {
+  return { id: tool.id, ...texts, keywords: `${tool.keywords?.it ?? ''} ${tool.keywords?.en ?? ''}` };
 }
 
 export interface ToolGroup {
@@ -42,17 +28,20 @@ export function groupByCategory(
     .filter((g) => g.tools.length > 0);
 }
 
-/** Filtra per categoria (null = tutte) e ricerca. `texts` dà titolo e descrizione nella lingua corrente. */
+/** Filtra per categoria (null = tutte) e ricerca, dal più pertinente (senza ricerca resta l'ordine dato). `texts` dà titolo e descrizione nella lingua corrente. */
 export function filterTools(
   tools: readonly ToolDefinition[],
   category: ToolCategoryId | null,
   query: string,
   texts: (tool: ToolDefinition) => ToolTexts,
 ): ToolDefinition[] {
-  const terms = searchTerms(query);
-  return tools.filter(
-    (t) => (category === null || t.category === category) && matchesTerms(toolHaystack(t, texts(t)), terms),
-  );
+  const pool = category === null ? tools : tools.filter((t) => t.category === category);
+  if (!query.trim()) return [...pool];
+  // l'indice è su tutti gli strumenti dati: la tolleranza ai refusi non deve dipendere dalla categoria scelta
+  const byId = new Map(pool.map((t) => [t.id, t]));
+  return new ToolSearch(tools.map((t) => toolSearchItem(t, texts(t))))
+    .search(query)
+    .flatMap((id) => byId.get(id) ?? []);
 }
 
 /** Da slug (?categoria= in italiano, ?category= in inglese; qui si accettano entrambi) a id categoria; null se sconosciuto. */

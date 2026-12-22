@@ -93,9 +93,15 @@ export class Home {
     ];
   });
 
+  /** Durante una ricerca: elenco unico dal più pertinente, senza le sezioni per categoria (null = niente ricerca). */
+  protected readonly ranked = computed(() => {
+    const cat = this.category();
+    if (!this.query().trim() || !this.ready() || cat === 'fav') return null;
+    return this.matches().filter((t) => cat === null || t.category === cat);
+  });
   protected readonly sections = computed(() => {
     const cat = this.category();
-    if (cat === 'fav') return [];
+    if (cat === 'fav' || this.ranked()) return [];
     return groupByCategory(
       this.matches().filter((t) => cat === null || t.category === cat),
       this.shownCategories(),
@@ -108,7 +114,7 @@ export class Home {
   protected readonly favSlug = computed(() => FAVORITES_SLUG[this.i18n.lang()]);
 
   protected readonly resultCount = computed(() =>
-    this.favFilter() ? this.favCount() : this.sections().reduce((n, g) => n + g.tools.length, 0),
+    this.favFilter() ? this.favCount() : this.ranked() ? this.ranked()!.length : this.sections().reduce((n, g) => n + g.tools.length, 0),
   );
   protected readonly filtering = computed(() => this.category() !== null || this.query().trim() !== '');
   protected readonly resultText = computed(() => {

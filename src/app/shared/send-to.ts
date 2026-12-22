@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { ChainsService } from '../core/chains/chains.service';
 import { I18nService } from '../core/i18n/i18n.service';
 import { TOOLS } from '../tools/tools.registry';
-import { normalizeText } from '../pages/tool-filter';
+import { normalizeText } from './tool-search';
 import { HandoffKind, handoffTargets } from './handoff-targets';
 import { Icon } from './icon';
 import { ToolHandoff } from './tool-handoff';
@@ -133,7 +133,7 @@ const TOOL_ORDER = TOOLS.map((t) => t.id);
       cursor: pointer;
       &:hover,
       &:focus-visible {
-        background: var(--surface-2, rgb(127 127 127 / 12%));
+        background: var(--surface-2);
       }
     }
   `,

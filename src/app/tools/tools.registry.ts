@@ -1083,7 +1083,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     category: 'text',
     added: '2026-11-15',
     keywords: {
-      it: 'ordina righe elenco alfabetico ordine duplicati rimuovi righe vuote conta occorrenze numera prefisso suffisso casuale naturale lunghezza',
+      it: 'ordina righe elenco alfabetico ordine duplicati doppie doppioni rimuovi righe vuote conta occorrenze numera prefisso suffisso casuale naturale lunghezza',
       en: 'sort lines list alphabetical order duplicates remove blank lines count occurrences number prefix suffix random natural length',
     },
     titleKey: 'tool.sl.title',
@@ -1863,8 +1863,8 @@ export const TOOLS: readonly ToolDefinition[] = [
     category: 'media',
     added: '2026-11-18',
     keywords: {
-      it: 'zip crea estrai comprimi decomprimi archivio cartella unzip scompatta file compressione',
-      en: 'zip create extract compress decompress archive folder unzip unpack files compression',
+      it: 'zip apri aprire crea estrai comprimi decomprimi archivio cartella unzip scompatta file compressione',
+      en: 'zip open create extract compress decompress archive folder unzip unpack files compression',
     },
     titleKey: 'tool.zip.title',
     descriptionKey: 'tool.zip.desc',

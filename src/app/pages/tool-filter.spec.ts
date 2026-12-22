@@ -2,7 +2,7 @@
 // © 2026 rrstudio — rrstudio tools
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, TOOLS } from '../tools/tools.registry';
-import { categoryFromSlug, categoryFromUrl, filterTools, homeFilterFromUrl, groupByCategory, normalizeText, searchTerms } from './tool-filter';
+import { categoryFromSlug, categoryFromUrl, filterTools, homeFilterFromUrl, groupByCategory } from './tool-filter';
 
 const texts = (t: { id: string }) => ({ title: `Titolo ${t.id}`, description: 'Descrizione generica' });
 
@@ -15,16 +15,6 @@ describe('registry: categorie', () => {
   });
   it('ogni categoria ha almeno un tool', () => {
     for (const c of CATEGORIES) expect(TOOLS.some((t) => t.category === c.id), c.id).toBe(true);
-  });
-});
-
-describe('normalizeText e searchTerms', () => {
-  it('toglie gli accenti e le maiuscole', () => {
-    expect(normalizeText('Caffè ÀÈÌ')).toBe('caffe aei');
-  });
-  it('separa le parole e ignora gli spazi doppi', () => {
-    expect(searchTerms('  sha256   Hash ')).toEqual(['sha256', 'hash']);
-    expect(searchTerms('   ')).toEqual([]);
   });
 });
 
