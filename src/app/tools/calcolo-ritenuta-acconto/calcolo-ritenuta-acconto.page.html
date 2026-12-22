@@ -5,13 +5,7 @@
     <p class="tool-lead">{{ i18n.t('rit.lead') }}</p>
   </header>
 
-  <app-print-button [title]="i18n.t('tool.rit.title')" [params]="printParams()" />
-
   <app-privacy-note />
-
-  <app-share-link toolId="calcolo-ritenuta-acconto" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
-  <p class="disclaimer" role="note">{{ i18n.t('rit.disclaimer') }}</p>
 
   <div class="tool-toolbar no-print">
     <app-segmented [label]="i18n.t('rit.kind')" [options]="kinds()" [value]="kind()" (valueChange)="setKind($event)" />
@@ -118,5 +112,12 @@
         <p class="empty">{{ i18n.t('rit.empty') }}</p>
       }
     </section>
+  </div>
+
+  <p class="disclaimer" role="note">{{ i18n.t('rit.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-print-button [title]="i18n.t('tool.rit.title')" [params]="printParams()" />
+    <app-share-link toolId="calcolo-ritenuta-acconto" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

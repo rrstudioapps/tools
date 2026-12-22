@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="random-id-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="rid-layout">
     <div class="controls">
       <div class="field">
@@ -144,5 +142,9 @@
       }
       <p class="hint">{{ i18n.t('rid.note') }}</p>
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="random-id-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

@@ -12,8 +12,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="generatore-codice-fiscale" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <section class="options" [attr.aria-label]="i18n.t('gcf.options')">
     <div class="row">
       <app-segmented [label]="i18n.t('gcf.mode')" [options]="modes()" [(value)]="mode" />
@@ -207,6 +205,10 @@
   } @else if (!placePending()) {
     <p class="hint" data-testid="gcf-empty">{{ i18n.t('gcf.empty') }}</p>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="generatore-codice-fiscale" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <p class="hint crosslinks" data-testid="gcf-validators">
     {{ i18n.t('gcf.validators') }}

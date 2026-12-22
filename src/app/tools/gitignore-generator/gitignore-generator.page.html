@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="gitignore-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="gig-layout">
     <div class="controls">
       <div class="field">
@@ -125,5 +123,9 @@
         </section>
       }
     </div>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="gitignore-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

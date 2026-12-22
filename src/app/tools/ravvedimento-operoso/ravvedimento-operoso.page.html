@@ -7,10 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="ravvedimento-operoso" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
-  <p class="disclaimer" role="note">{{ i18n.t('rav.disclaimer') }}</p>
-
   <div class="rav-layout">
     <div class="controls">
       <div class="field">
@@ -243,5 +239,11 @@
         <p class="empty">{{ i18n.t('rav.empty') }}</p>
       }
     </section>
+  </div>
+
+  <p class="disclaimer" role="note">{{ i18n.t('rav.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="ravvedimento-operoso" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

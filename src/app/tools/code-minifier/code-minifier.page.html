@@ -12,8 +12,6 @@
     <span>{{ i18n.t('cmin.nojs.body') }}</span>
   </p>
 
-  <app-share-link toolId="code-minifier" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="bar">
     <app-segmented [label]="i18n.t('cmin.lang')" [options]="langs()" [(value)]="lang" />
     <app-segmented [label]="i18n.t('cmin.action')" [options]="actions()" [(value)]="action" />
@@ -77,4 +75,8 @@
       (<span data-testid="cmin-percent">{{ percentText() }}</span>%)
     </div>
   </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="code-minifier" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

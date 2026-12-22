@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="lorem-ipsum-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <section class="options" [attr.aria-label]="i18n.t('lorem.unit')">
     <div class="row">
       <app-segmented [label]="i18n.t('lorem.unit')" [options]="units()" [value]="unit()" (valueChange)="setUnit($event)" />
@@ -67,6 +65,10 @@
       [value]="text()"
     ></textarea>
   </app-io-panel>
+
+  <div class="tool-foot">
+    <app-share-link toolId="lorem-ipsum-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <p class="hint" aria-live="polite" data-testid="lorem-seed-info">
     @if (seed()) {

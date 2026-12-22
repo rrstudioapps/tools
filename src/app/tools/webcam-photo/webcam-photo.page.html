@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="webcam-photo" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="layout">
     <section class="panel" [attr.aria-label]="i18n.t('cam.camera')">
       <div class="stage" [class.mirror]="mirror()">
@@ -122,4 +120,8 @@
       </ul>
     }
   </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="webcam-photo" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

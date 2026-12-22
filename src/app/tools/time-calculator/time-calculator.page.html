@@ -5,11 +5,7 @@
     <p class="tool-lead">{{ i18n.t('time.lead') }}</p>
   </header>
 
-  <app-print-button [title]="i18n.t('tool.time.title')" [params]="printParams()" />
-
   <app-privacy-note />
-
-  <app-share-link toolId="time-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
 
   <div class="tool-toolbar no-print">
     <app-segmented [label]="i18n.t('time.mode')" [options]="modes()" [(value)]="mode" />
@@ -285,6 +281,11 @@
       }
     </section>
   }
+
+  <div class="tool-foot">
+    <app-print-button [title]="i18n.t('tool.time.title')" [params]="printParams()" />
+    <app-share-link toolId="time-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="tool-info">
     <div>

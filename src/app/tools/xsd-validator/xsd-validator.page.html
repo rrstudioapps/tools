@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="xsd-validator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <span class="spacer"></span>
     <button type="button" class="btn small" (click)="loadSample()"><app-icon name="code" /> {{ i18n.t('xsd.sample') }}</button>
@@ -58,4 +56,8 @@
       <p class="hint">{{ i18n.t('xsd.truncated', { n: maxIssues }) }}</p>
     }
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="xsd-validator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

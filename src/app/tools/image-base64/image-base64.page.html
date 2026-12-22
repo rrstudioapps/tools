@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="image-base64" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="bar">
     <app-segmented [label]="i18n.t('i64.mode')" [options]="modes()" [value]="mode()" (valueChange)="setMode($event)" />
   </div>
@@ -117,5 +115,9 @@
     @if (current() || text()) {
       <button type="button" class="btn" data-shortcut="clear" data-testid="i64-clear" (click)="clear()">{{ i18n.t('i64.clear') }}</button>
     }
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="image-base64" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

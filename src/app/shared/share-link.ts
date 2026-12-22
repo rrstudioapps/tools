@@ -4,6 +4,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, Signal, afterNextRender
 import { I18nService } from '../core/i18n/i18n.service';
 import { writeClipboard } from './copy-button';
 import { Icon } from './icon';
+import { ShortcutsService } from './shortcuts.service';
 import { Schema, ShareData, ShareValue, buildShareUrl, parseHash } from './share-state';
 
 /**
@@ -71,6 +72,8 @@ export class ShareLink {
 
   protected readonly copied = signal(false);
   protected readonly message = signal<{ key: 'share.invalid' | 'share.toolarge'; warn: true } | null>(null);
+  /** Avviso a comparsa della cornice: il pulsante sta in fondo alla pagina, dove un messaggio all'apertura non si vedrebbe. */
+  private readonly toast = inject(ShortcutsService, { optional: true });
   private timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
@@ -82,7 +85,10 @@ export class ShareLink {
   private async readHash(): Promise<void> {
     const r = await parseHash(this.toolId(), this.schema(), location.hash);
     if (r.kind === 'ok') this.restored.emit(r.state);
-    else if (r.kind === 'invalid') this.message.set({ key: 'share.invalid', warn: true });
+    else if (r.kind === 'invalid') {
+      this.message.set({ key: 'share.invalid', warn: true });
+      this.toast?.say(this.i18n.t('share.invalid'), 8000);
+    }
   }
 
   protected async copy(): Promise<void> {

@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="xml-diff" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <label class="check">
       <input type="checkbox" [checked]="ignoreWs()" (change)="ignoreWs.set($any($event.target).checked)" />
@@ -75,4 +73,8 @@
       <p class="hint">{{ i18n.t('xd.truncated', { n: maxChanges }) }}</p>
     }
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="xml-diff" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

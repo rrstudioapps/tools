@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="json-to-typescript" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <section class="options" [attr.aria-label]="i18n.t('j2t.options')">
     <div class="field">
       <label for="j2t-root">{{ i18n.t('j2t.root') }}</label>
@@ -84,5 +82,9 @@
         <p class="empty">{{ i18n.t('j2t.empty') }}</p>
       }
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="json-to-typescript" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

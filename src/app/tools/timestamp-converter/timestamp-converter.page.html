@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="timestamp-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <div class="field">
       <label class="eyebrow" for="ts-tz">{{ i18n.t('ts.tz') }}</label>
@@ -187,6 +185,10 @@
       <p class="hint">{{ i18n.t('ts.batch.empty') }}</p>
     }
   </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="timestamp-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="tool-info">
     <div>

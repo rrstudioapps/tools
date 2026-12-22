@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="glob-semver-tester" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tabs">
     <app-segmented [label]="i18n.t('gsv.tab')" [options]="tabs()" [(value)]="tab" />
     <button type="button" class="btn small" data-shortcut="clear" data-testid="gsv-clear" (click)="clear()">{{ i18n.t('gsv.clear') }}</button>
@@ -169,4 +167,8 @@
       </section>
     </div>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="glob-semver-tester" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

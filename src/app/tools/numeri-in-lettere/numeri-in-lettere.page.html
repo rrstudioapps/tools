@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="numeri-in-lettere" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <app-segmented [label]="i18n.t('nl.mode')" [options]="modes()" [(value)]="mode" />
   </div>
@@ -68,6 +66,10 @@
         <p class="empty">{{ i18n.t('nl.empty') }}</p>
       }
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="numeri-in-lettere" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 
   <section class="rules">

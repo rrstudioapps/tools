@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="robots-txt-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="bar">
     <app-segmented [label]="i18n.t('rbt.mode')" [options]="modes()" [(value)]="mode" />
   </div>
@@ -158,5 +156,9 @@
         }
       </div>
     }
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="robots-txt-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="hex-viewer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <app-file-drop [hint]="i18n.t('hxv.file.hint')" (fileSelected)="onFile($event)">
     @if (fileError()) {
       <p class="tool-error" role="alert" data-testid="hxv-error">{{ fileError() }}</p>
@@ -205,4 +203,8 @@
       </div>
     }
   </app-file-drop>
+
+  <div class="tool-foot">
+    <app-share-link toolId="hex-viewer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

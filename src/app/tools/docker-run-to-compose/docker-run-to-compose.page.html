@@ -7,7 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="docker-run-to-compose" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   <p class="hint" role="note">{{ i18n.t('docker.shareWarn') }}</p>
 
   <app-io-panel [label]="i18n.t('docker.input')" inputId="docker-input">
@@ -61,6 +60,10 @@
       </ul>
     </section>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="docker-run-to-compose" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="tool-info">
     <div>

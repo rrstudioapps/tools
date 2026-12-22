@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="bmi-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="bmi-layout">
     <div class="controls">
       <app-segmented [label]="i18n.t('bmi.unit')" [options]="units()" [value]="unit()" (valueChange)="setUnit($event)" />
@@ -130,5 +128,9 @@
       }
       <p class="hint">{{ i18n.t('bmi.note') }}</p>
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="bmi-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

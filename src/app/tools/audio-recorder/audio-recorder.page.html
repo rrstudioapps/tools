@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="audio-recorder" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <section class="panel" [attr.aria-label]="i18n.t('arec.panel')">
     <div class="settings">
       <div class="field">
@@ -79,4 +77,8 @@
       }
     </section>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="audio-recorder" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

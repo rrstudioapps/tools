@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="slug-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <section class="options">
     <div class="tool-toolbar">
       <app-segmented [label]="i18n.t('slug.mode')" [options]="modes()" [(value)]="mode" />
@@ -79,6 +77,10 @@
     @if (empty()) {
       <p class="tool-error" data-testid="slug-empty">{{ i18n.t('slug.noLatin') }}</p>
     }
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="slug-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 
   <section class="tool-info">

@@ -52,6 +52,11 @@ import { ToolGuide } from './tool-guide';
       z-index: 2;
       pointer-events: none;
     }
+    @media (max-width: 640px) {
+      .slot {
+        inset-block-start: var(--space-5);
+      }
+    }
     .fav {
       display: flex;
       justify-content: flex-end;

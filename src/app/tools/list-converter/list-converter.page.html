@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="list-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="dir">
     <app-segmented [label]="i18n.t('lco.dir')" [options]="dirOptions()" [(value)]="dir" />
   </div>
@@ -179,4 +177,8 @@
       <textarea id="lco-out" rows="8" readonly spellcheck="false" [value]="output()" data-testid="lco-out"></textarea>
     }
   </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="list-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

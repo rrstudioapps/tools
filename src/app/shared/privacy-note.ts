@@ -5,7 +5,7 @@ import { Icon } from './icon';
 import { I18nService } from '../core/i18n/i18n.service';
 
 /**
- * Nota "I tuoi dati restano sul tuo computer" da usare nei tool: una riga sola, con il lucchetto.
+ * Nota "I tuoi dati restano sul tuo dispositivo" da usare nei tool: una riga sola, con il lucchetto.
  * `detail` sostituisce la frase standard quando lo strumento ha da dire qualcosa di più preciso
  * (es. dati personali), così non si accumulano più note di privacy una sotto l'altra.
  */
@@ -16,7 +16,7 @@ import { I18nService } from '../core/i18n/i18n.service';
   template: `
     <p class="note" role="note">
       <app-icon name="lock" />
-      <span><strong>{{ i18n.t('privacy.headline') }}.</strong> {{ detail() ?? i18n.t('privacy.short') }}</span>
+      <span><strong>{{ i18n.t('privacy.headline') }}.</strong>&ngsp;<span [class.more]="!detail()">{{ detail() ?? i18n.t('privacy.short') }}</span></span>
     </p>
   `,
   styles: `
@@ -31,6 +31,12 @@ import { I18nService } from '../core/i18n/i18n.service';
     app-icon {
       flex: none;
       font-size: 14px;
+    }
+    /* su telefono basta la prima frase: una riga sola, lo strumento parte prima */
+    @media (max-width: 640px) {
+      .more {
+        display: none;
+      }
     }
     strong {
       color: var(--ink);

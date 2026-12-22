@@ -5,11 +5,7 @@
     <p class="tool-lead">{{ i18n.t('dc.lead') }}</p>
   </header>
 
-  <app-print-button [title]="i18n.t('tool.dc.title')" [params]="printParams()" />
-
   <app-privacy-note />
-
-  <app-share-link toolId="date-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
 
   <div class="tool-toolbar no-print">
     <app-segmented [label]="i18n.t('dc.mode')" [options]="modes()" [(value)]="mode" />
@@ -123,5 +119,10 @@
         <p class="empty">{{ i18n.t('dc.empty') }}</p>
       }
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-print-button [title]="i18n.t('tool.dc.title')" [params]="printParams()" />
+    <app-share-link toolId="date-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

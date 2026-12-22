@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="zip-tool" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="bar">
     <app-segmented [label]="i18n.t('zip.mode')" [options]="modes()" [value]="mode()" (valueChange)="setMode($event)" />
   </div>
@@ -163,4 +161,8 @@
     <p class="tool-error" role="alert" data-testid="zip-error">{{ error() }}</p>
   }
   <p class="tool-ok" role="status" aria-live="polite" data-testid="zip-status">{{ busy() ? i18n.t('zip.working') : status() }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="zip-tool" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

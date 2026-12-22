@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="json-to-code" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <section class="options" [attr.aria-label]="i18n.t('j2c.options')">
     <div class="field">
       <label for="j2c-lang">{{ i18n.t('j2c.lang') }}</label>
@@ -76,5 +74,9 @@
         <p class="empty">{{ i18n.t('j2c.empty') }}</p>
       }
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="json-to-code" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

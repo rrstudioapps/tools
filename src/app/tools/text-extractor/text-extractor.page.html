@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="text-extractor" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="field">
     <label for="ext-text">{{ i18n.t('ext.input') }}</label>
     <textarea
@@ -100,4 +98,8 @@
       }
     }
   </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="text-extractor" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

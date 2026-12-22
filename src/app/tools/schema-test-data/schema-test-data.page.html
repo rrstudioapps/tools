@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="schema-test-data" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <label class="opt-field">{{ i18n.t('st.seed') }}
       <input id="st-seed" type="text" class="input seed" maxlength="60" autocomplete="off" spellcheck="false" [value]="seed()" (input)="seed.set($any($event.target).value)" />
@@ -80,4 +78,8 @@
       }
     </ul>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="schema-test-data" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

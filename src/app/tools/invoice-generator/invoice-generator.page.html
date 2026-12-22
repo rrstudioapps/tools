@@ -7,13 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="invoice-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
-  <p class="hint disclaimer" data-testid="inv-disclaimer">
-    {{ i18n.t('inv.disclaimer') }}
-    <a [routerLink]="i18n.link('fattura-elettronica')">{{ i18n.t('inv.disclaimer.link') }}</a>.
-  </p>
-
   <div class="layout">
     <div class="form">
       <section class="panel" [attr.aria-label]="i18n.t('inv.section.doc')">
@@ -263,5 +256,14 @@
         }
       </section>
     </aside>
+  </div>
+
+  <p class="hint disclaimer" data-testid="inv-disclaimer">
+    {{ i18n.t('inv.disclaimer') }}
+    <a [routerLink]="i18n.link('fattura-elettronica')">{{ i18n.t('inv.disclaimer.link') }}</a>.
+  </p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="invoice-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

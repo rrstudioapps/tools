@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="env-diff" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="inputs">
     <app-file-drop [hint]="i18n.t('evd.drop.a')" (fileSelected)="onFile('a', $event)">
       <div class="field">
@@ -160,4 +158,8 @@
       }
     </section>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="env-diff" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="json-schema-xsd" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <app-segmented [label]="i18n.t('sx.mode')" [options]="modes()" [(value)]="mode" />
     <button data-shortcut="swap" type="button" class="btn small" [disabled]="output() === ''" (click)="swap()">
@@ -80,4 +78,8 @@
       }
     </ul>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="json-schema-xsd" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

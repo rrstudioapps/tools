@@ -6,11 +6,8 @@
   </header>
 
   <!-- le risposte sono frasi complete ("20% di 150 = 30"): niente riepilogo dei parametri -->
-  <app-print-button [title]="i18n.t('tool.pct.title')" />
 
   <app-privacy-note />
-
-  <app-share-link toolId="percentage-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
 
   <div class="cards">
     @for (c of cards; track c.id) {
@@ -67,5 +64,10 @@
         </div>
       </section>
     }
+  </div>
+
+  <div class="tool-foot">
+    <app-print-button [title]="i18n.t('tool.pct.title')" />
+    <app-share-link toolId="percentage-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="color-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <section class="input" [attr.aria-label]="i18n.t('colc.input')">
     <label class="eyebrow" for="colc-text">{{ i18n.t('colc.input') }}</label>
     <div class="field">
@@ -130,6 +128,10 @@
       <pre class="code mono" data-testid="colc-export" tabindex="0">{{ exportText() }}</pre>
     </section>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="color-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="tool-info">
     <div>

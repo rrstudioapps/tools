@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="color-contrast-checker" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <section class="pickers" [attr.aria-label]="i18n.t('cc.ratio')">
     @for (side of sides; track side) {
       <div class="picker">
@@ -145,6 +143,10 @@
       </div>
     </section>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="color-contrast-checker" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="tool-info">
     <div>

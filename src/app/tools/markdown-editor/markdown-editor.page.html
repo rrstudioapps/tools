@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="markdown-editor" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar md-bar">
     <div class="md-format" role="toolbar" [attr.aria-label]="i18n.t('md.toolbar')">
       @for (a of actions; track a.id) {
@@ -106,4 +104,8 @@
     </div>
     <p class="md-meta">{{ i18n.t('md.draft.note') }}</p>
   </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="markdown-editor" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="json-diff" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <fieldset class="opts" [attr.aria-label]="i18n.t('jd.opts')">
       <app-segmented [label]="i18n.t('jd.arrays')" [options]="arrayOptions()" [value]="arrayMode()" (valueChange)="arrayMode.set($event)" />
@@ -210,4 +208,8 @@
       <button type="button" class="btn small more" (click)="showMore()">{{ i18n.t('jd.more', { n: remaining() }) }}</button>
     }
   </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="json-diff" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

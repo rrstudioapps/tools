@@ -7,10 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="media-voti-laurea" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
-  <p class="disclaimer" role="note">{{ i18n.t('mvl.disclaimer') }}</p>
-
   <div class="mvl-layout">
     <div class="controls">
       <section class="block" [attr.aria-label]="i18n.t('mvl.exams')">
@@ -298,5 +294,11 @@
         </div>
       </section>
     </div>
+  </div>
+
+  <p class="disclaimer" role="note">{{ i18n.t('mvl.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="media-voti-laurea" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

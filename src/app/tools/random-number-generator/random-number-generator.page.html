@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="random-number-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="bar">
     <app-segmented [label]="i18n.t('rnd.mode')" [options]="modes()" [value]="mode()" (valueChange)="setMode($event)" />
   </div>
@@ -185,5 +183,9 @@
         }
       }
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="random-number-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

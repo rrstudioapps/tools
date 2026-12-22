@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="readability-score" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="rdb-layout">
     <div class="controls">
       <div class="field">
@@ -163,5 +161,9 @@
         {{ i18n.t('rdb.crosslink') }} <a [routerLink]="i18n.link('word-counter')">{{ i18n.t('rdb.crosslink.link') }}</a>.
       </p>
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="readability-score" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

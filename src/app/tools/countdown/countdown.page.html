@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="countdown" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="layout">
     <section class="panel" [attr.aria-label]="i18n.t('cdt.target')">
       <div class="field">
@@ -88,5 +86,9 @@
         <p class="hint" data-testid="cdt-empty">{{ i18n.t('cdt.empty') }}</p>
       }
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="countdown" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

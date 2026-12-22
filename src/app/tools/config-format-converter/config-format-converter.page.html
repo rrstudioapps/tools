@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="config-format-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <app-segmented [label]="i18n.t('cfc.from')" [options]="formats()" [(value)]="from" />
     <button data-shortcut="swap" type="button" class="btn small" [attr.aria-label]="i18n.t('cfc.swap')" (click)="swap()">
@@ -99,6 +97,10 @@
         </ul>
       }
     }
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="config-format-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 
   <section class="tool-info">

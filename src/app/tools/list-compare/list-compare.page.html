@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="list-compare" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="lists">
     <div class="field">
       <label for="lcmp-a">{{ i18n.t('lcmp.a') }}</label>
@@ -128,4 +126,8 @@
       </div>
     }
   </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="list-compare" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

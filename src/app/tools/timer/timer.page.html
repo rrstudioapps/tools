@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="timer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="bar">
     <app-segmented [label]="i18n.t('tm.mode')" [options]="modes()" [(value)]="mode" />
     <label class="check">
@@ -148,4 +146,8 @@
     }
   }
   <p class="hint">{{ i18n.t('tm.hint.bg') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="timer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

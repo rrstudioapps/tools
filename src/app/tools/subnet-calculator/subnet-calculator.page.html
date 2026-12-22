@@ -5,11 +5,7 @@
     <p class="tool-lead">{{ i18n.t('subnet.lead') }}</p>
   </header>
 
-  <app-print-button [title]="i18n.t('tool.subnet.title')" [params]="printParams()" />
-
   <app-privacy-note />
-
-  <app-share-link toolId="subnet-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
 
   <div class="field no-print">
     <label for="subnet-input">{{ i18n.t('subnet.input') }}</label>
@@ -154,6 +150,11 @@
       }
     </section>
   }
+
+  <div class="tool-foot">
+    <app-print-button [title]="i18n.t('tool.subnet.title')" [params]="printParams()" />
+    <app-share-link toolId="subnet-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="tool-info">
     <div>

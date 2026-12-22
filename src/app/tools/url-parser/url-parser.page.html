@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="url-parser" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <app-io-panel [label]="i18n.t('urlp.url')" inputId="urlp-input">
     <span panel-actions>
       <button type="button" class="btn small" data-testid="urlp-sample" (click)="loadSample()">{{ i18n.t('urlp.sample') }}</button>
@@ -115,6 +113,10 @@
       <textarea id="urlp-output" class="io-textarea code" readonly rows="3" spellcheck="false" data-testid="urlp-output" [value]="rebuilt()"></textarea>
     </app-io-panel>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="url-parser" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="tool-info">
     <div>

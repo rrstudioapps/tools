@@ -16,8 +16,6 @@
     {{ i18n.t('jwtg.decoder') }} <a [routerLink]="i18n.link('jwt-decoder')">{{ i18n.t('jwtg.decoder.link') }}</a>
   </p>
 
-  <app-share-link toolId="jwt-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="bar">
     <app-segmented [label]="i18n.t('jwtg.alg')" [options]="algOptions" [value]="alg()" (valueChange)="setAlg($event)" />
   </div>
@@ -162,4 +160,8 @@
       <p class="hint" data-testid="jwtg-fix">{{ i18n.t('jwtg.fix') }}</p>
     }
   </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="jwt-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

@@ -5,13 +5,7 @@
     <p class="tool-lead">{{ i18n.t('mutuo.lead') }}</p>
   </header>
 
-  <app-print-button [title]="i18n.t('tool.mutuo.title')" [params]="printParams()" />
-
   <app-privacy-note />
-
-  <app-share-link toolId="calcolo-rata-mutuo" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
-  <p class="disclaimer" role="note">{{ i18n.t('mutuo.disclaimer') }}</p>
 
   <div class="mutuo-layout">
     <div class="controls no-print">
@@ -169,4 +163,11 @@
       <p class="hint">{{ i18n.t('mutuo.lastNote') }}</p>
     </section>
   }
+
+  <p class="disclaimer" role="note">{{ i18n.t('mutuo.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-print-button [title]="i18n.t('tool.mutuo.title')" [params]="printParams()" />
+    <app-share-link toolId="calcolo-rata-mutuo" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

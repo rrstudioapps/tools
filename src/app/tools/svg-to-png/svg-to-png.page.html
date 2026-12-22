@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="svg-to-png" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <app-file-drop [hint]="i18n.t('s2p.drop')" accept=".svg,image/svg+xml" (filesSelected)="onFiles($event)">
     <div class="paste">
       <label class="eyebrow" for="s2p-input">{{ i18n.t('s2p.input') }}</label>
@@ -131,6 +129,10 @@
       </section>
     </div>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="svg-to-png" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="tool-info">
     <div>

@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="margin-markup-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="mmk-layout">
     <div class="controls">
       <div class="field">
@@ -231,6 +229,10 @@
       <p class="hint">{{ i18n.t('mmk.scen.note') }}</p>
     </section>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="margin-markup-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="explain">
     <h2 class="eyebrow">{{ i18n.t('mmk.explain.title') }}</h2>

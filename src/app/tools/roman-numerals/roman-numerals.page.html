@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="roman-numerals" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="rom-layout">
     <div class="controls">
       <div class="field">
@@ -66,6 +64,10 @@
         }
       }
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="roman-numerals" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 
   <section class="rules">

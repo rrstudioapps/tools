@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="color-palette-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="controls">
     <div class="field">
       <label for="pal-text">{{ i18n.t('pal.color') }}</label>
@@ -94,4 +92,8 @@
       <p class="hint">{{ i18n.t('pal.note') }}</p>
     </section>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="color-palette-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

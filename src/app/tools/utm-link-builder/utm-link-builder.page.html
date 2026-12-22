@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="utm-link-builder" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="bar">
     <app-segmented [label]="i18n.t('utm.mode')" [options]="modes()" [(value)]="mode" />
   </div>
@@ -207,5 +205,9 @@
         }
       }
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="utm-link-builder" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

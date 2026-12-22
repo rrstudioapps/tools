@@ -5,11 +5,7 @@
     <p class="tool-lead">{{ i18n.t('stat.lead') }}</p>
   </header>
 
-  <app-print-button [title]="i18n.t('tool.stat.title')" [params]="printParams()" />
-
   <app-privacy-note />
-
-  <app-share-link toolId="statistics-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
 
   <div class="tool-toolbar no-print">
     <app-segmented [label]="i18n.t('stat.source')" [options]="sources()" [(value)]="source" />
@@ -99,4 +95,9 @@
   } @else {
     <p class="hint">{{ i18n.t('stat.empty') }}</p>
   }
+
+  <div class="tool-foot">
+    <app-print-button [title]="i18n.t('tool.stat.title')" [params]="printParams()" />
+    <app-share-link toolId="statistics-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

@@ -6,7 +6,6 @@
   </header>
 
   <app-privacy-note />
-  <app-share-link toolId="pdf-blank-pages" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
 
   <app-pdf-source toolId="pdf-blank-pages" (loaded)="onLoaded($event)" (cleared)="onCleared()">
     @if (pdf(); as p) {
@@ -85,4 +84,8 @@
       }
     </div>
   </app-pdf-source>
+
+  <div class="tool-foot">
+    <app-share-link toolId="pdf-blank-pages" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

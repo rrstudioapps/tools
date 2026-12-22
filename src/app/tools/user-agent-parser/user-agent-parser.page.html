@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="user-agent-parser" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="field">
     <label for="uap-input">{{ i18n.t('uap.input') }}</label>
     <textarea
@@ -129,5 +127,9 @@
     } @else {
       <p class="hint" data-testid="uap-empty">{{ i18n.t('uap.empty') }}</p>
     }
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="user-agent-parser" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

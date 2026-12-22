@@ -8,8 +8,6 @@
   <app-privacy-note />
   <p class="exif-note" role="note"><app-icon name="shield" /> {{ i18n.t('rot.exif') }}</p>
 
-  <app-share-link toolId="image-rotate-flip" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <app-file-drop
     [hint]="i18n.t('rot.drop', { max: maxFiles })"
     [accept]="accept"
@@ -136,4 +134,8 @@
       </section>
     }
   </app-file-drop>
+
+  <div class="tool-foot">
+    <app-share-link toolId="image-rotate-flip" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

@@ -5,11 +5,7 @@
     <p class="tool-lead">{{ i18n.t('scad.lead') }}</p>
   </header>
 
-  <app-print-button [title]="i18n.t('tool.scad.title')" [params]="printParams()" />
-
   <app-privacy-note />
-
-  <app-share-link toolId="scadenze-fatture" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
 
   <section class="card no-print" [attr.aria-label]="i18n.t('scad.params')">
     <h2 class="eyebrow">{{ i18n.t('scad.params') }}</h2>
@@ -110,6 +106,11 @@
     <h2 class="eyebrow">{{ i18n.t('scad.law.title') }}</h2>
     <p>{{ i18n.t('scad.law.desc') }}</p>
   </section>
+
+  <div class="tool-foot">
+    <app-print-button [title]="i18n.t('tool.scad.title')" [params]="printParams()" />
+    <app-share-link toolId="scadenze-fatture" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="tool-info">
     <div>

@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="age-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="agc-layout">
     <div class="controls">
       <div class="field">
@@ -116,5 +114,9 @@
         }
       }
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="age-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

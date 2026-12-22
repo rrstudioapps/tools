@@ -8,8 +8,6 @@
   <app-privacy-note />
   <p class="exif-note" role="note"><app-icon name="shield" /> {{ i18n.t('icv.exif') }}</p>
 
-  <app-share-link toolId="image-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <app-file-drop
     [hint]="i18n.t('icv.drop', { max: maxFiles })"
     [accept]="accept"
@@ -186,6 +184,10 @@
       </section>
     }
   </app-file-drop>
+
+  <div class="tool-foot">
+    <app-share-link toolId="image-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="tool-info">
     <div>

@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="sort-lines" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="groups">
     <fieldset class="group">
       <legend class="eyebrow">{{ i18n.t('sl.sort.title') }}</legend>
@@ -101,6 +99,10 @@
       </span>
       <textarea id="sl-out" class="io-textarea" readonly spellcheck="false" wrap="off" [value]="output()" aria-live="polite" data-testid="sl-out"></textarea>
     </app-io-panel>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="sort-lines" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 
   <section class="tool-info">

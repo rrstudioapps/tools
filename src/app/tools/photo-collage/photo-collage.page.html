@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="photo-collage" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <app-file-drop [hint]="i18n.t('pcol.drop', { min: minPhotos, max: maxPhotos })" [accept]="accept" [multiple]="true" (filesSelected)="onFiles($event)">
     <div class="tool-status" role="status" aria-live="polite">
       @if (loading()) {
@@ -107,4 +105,8 @@
       </div>
     }
   </app-file-drop>
+
+  <div class="tool-foot">
+    <app-share-link toolId="photo-collage" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

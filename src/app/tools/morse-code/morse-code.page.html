@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="morse-code" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <app-segmented [label]="i18n.t('morse.mode')" [options]="modes()" [value]="mode()" (valueChange)="onMode($event)" />
   </div>
@@ -133,4 +131,8 @@
     </ul>
     <p class="hint">{{ i18n.t('morse.table.note') }}</p>
   </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="morse-code" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

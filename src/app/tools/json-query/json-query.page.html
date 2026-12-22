@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="json-query" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <section class="block" aria-labelledby="jq-json-title">
     <div class="head">
       <h2 class="eyebrow" id="jq-json-title">{{ i18n.t('jq.json') }}</h2>
@@ -190,4 +188,8 @@
       }
     </section>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="json-query" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

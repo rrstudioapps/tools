@@ -11,8 +11,6 @@
     <a [routerLink]="i18n.link('file-encrypt')">{{ i18n.t('cph.warn.link') }}</a>
   </p>
 
-  <app-share-link toolId="classic-ciphers" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <app-segmented [label]="i18n.t('cph.cipher')" [options]="ciphers()" [(value)]="cipher" />
     @if (hasDirection()) {
@@ -90,4 +88,8 @@
       }
     </section>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="classic-ciphers" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

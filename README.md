@@ -8,7 +8,7 @@
 
 <p align="center">
   Free, open source web tools that run entirely in your browser.<br>
-  <strong>Your data stays on your computer.</strong>
+  <strong>Your data stays on your device.</strong>
 </p>
 
 <p align="center">
@@ -842,7 +842,7 @@ rrstudio tools is free and has no ads. If it is useful to you:
 ## In italiano
 
 **rrstudio tools** è una raccolta di strumenti web gratuiti e open source che funzionano interamente
-nel browser. **I tuoi dati restano sul tuo computer:** nessun backend, nessun upload, nessuna chiamata
+nel browser. **I tuoi dati restano sul tuo dispositivo:** nessun backend, nessun upload, nessuna chiamata
 a server esterni, nessun cookie, nessun tracciamento né script di analytics.
 
 **Link di condivisione.** Molti strumenti di testo e di calcolo hanno il pulsante «Copia link»: lo stato (testo e opzioni) viene compresso, codificato in base64url e scritto nell'hash dell'URL (`#s=…`); aprendo il link si ritrova. L'hash non va mai al server, si legge solo nel browser e viene validato per ogni strumento (tetto di 256 KB decompressi, link oltre 8.000 caratteri rifiutati con un messaggio). Gli strumenti con password, chiavi, dati personali o file non lo hanno.

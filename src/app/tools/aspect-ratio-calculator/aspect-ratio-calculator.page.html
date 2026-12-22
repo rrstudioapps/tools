@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="aspect-ratio-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <app-segmented [label]="i18n.t('ar.mode')" [options]="modes()" [(value)]="mode" />
   </div>
@@ -150,5 +148,9 @@
         </div>
       }
     </aside>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="aspect-ratio-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

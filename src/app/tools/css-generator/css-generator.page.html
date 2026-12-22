@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="css-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <app-segmented [label]="i18n.t('cssg.tab')" [options]="tabs()" [(value)]="tab" />
   </div>
@@ -222,6 +220,10 @@
         <pre class="code mono" data-testid="cssg-code" tabindex="0">{{ tab() === 'gradient' ? gradientCode() : shadowCode() }}</pre>
       </section>
     </div>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="css-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 
   <section class="tool-info">

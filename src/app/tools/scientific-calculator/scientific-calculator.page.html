@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="scientific-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="sci-layout">
     <div class="calc">
       <div class="field">
@@ -98,5 +96,9 @@
         </ul>
       </section>
     </aside>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="scientific-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

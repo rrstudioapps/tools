@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="find-replace" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <app-io-panel [label]="i18n.t('fr.text')" inputId="fr-text">
     <span panel-actions>
       <button type="button" class="btn small" (click)="loadExample()">{{ i18n.t('fr.example') }}</button>
@@ -127,6 +125,10 @@
     </span>
     <textarea id="fr-out" class="io-textarea" rows="8" readonly spellcheck="false" [value]="output()" data-testid="fr-out"></textarea>
   </app-io-panel>
+
+  <div class="tool-foot">
+    <app-share-link toolId="find-replace" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="tool-info">
     <div>

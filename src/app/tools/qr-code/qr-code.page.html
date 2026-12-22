@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="qr-code" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="qr-layout">
     <div class="controls">
       <div class="types" role="group" [attr.aria-label]="i18n.t('qr.type')">
@@ -223,5 +221,9 @@
       </div>
       <p class="static-note">{{ i18n.t('qr.static') }}</p>
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="qr-code" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

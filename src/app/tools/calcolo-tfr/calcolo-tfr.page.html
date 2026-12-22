@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="calcolo-tfr" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tfr-layout">
     <div class="controls">
       <h2 class="eyebrow">{{ i18n.t('tfr.inputs') }}</h2>
@@ -178,5 +176,9 @@
       }
       <p class="hint" data-testid="tfr-note">{{ i18n.t('tfr.note') }}</p>
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="calcolo-tfr" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

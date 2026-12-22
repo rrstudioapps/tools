@@ -8,8 +8,6 @@
   <app-privacy-note />
   <p class="hint" role="note">{{ i18n.t('meta.noNetwork') }}</p>
 
-  <app-share-link toolId="meta-tag-preview" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <app-io-panel [label]="i18n.t('meta.html')" inputId="meta-html">
     <span panel-actions>
       <button type="button" class="btn small" data-testid="meta-sample" (click)="loadSample()">{{ i18n.t('meta.sample') }}</button>
@@ -174,6 +172,10 @@
     <span panel-actions><app-copy-button shortcut="copy" [text]="snippet()" [disabled]="!snippet()" /></span>
     <textarea id="meta-snippet" class="io-textarea html" readonly rows="10" spellcheck="false" wrap="off" data-testid="meta-snippet" [value]="snippet()"></textarea>
   </app-io-panel>
+
+  <div class="tool-foot">
+    <app-share-link toolId="meta-tag-preview" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="tool-info">
     <div>

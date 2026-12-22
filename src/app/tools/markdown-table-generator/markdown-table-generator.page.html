@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="markdown-table-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <section class="panel" [attr.aria-label]="i18n.t('mdt.import')">
     <div class="field">
       <label for="mdt-import">{{ i18n.t('mdt.import') }}</label>
@@ -142,4 +140,8 @@
       <app-copy-button shortcut="copy" [text]="output()" [label]="i18n.t('mdt.copy')" />
     </div>
   </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="markdown-table-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

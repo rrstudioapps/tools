@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="convertitore-lire-euro" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <app-segmented [label]="i18n.t('lire.mode')" [options]="modes()" [(value)]="mode" />
   </div>
@@ -117,4 +115,8 @@
     </div>
     <p class="hint">{{ i18n.t('lire.amounts.note') }}</p>
   </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="convertitore-lire-euro" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

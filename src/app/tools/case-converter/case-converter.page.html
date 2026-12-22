@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="case-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <app-io-panel [label]="i18n.t('case.in')" inputId="case-in" [meta]="meta()">
     <span panel-actions>
       <button type="button" class="btn small" (click)="loadSample()">
@@ -54,6 +52,10 @@
       </ul>
     }
   </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="case-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="tool-info">
     <div>

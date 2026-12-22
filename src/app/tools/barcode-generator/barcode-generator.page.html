@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="barcode-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <section class="options" [attr.aria-label]="i18n.t('bc.format')">
     <div class="row">
       <app-segmented [label]="i18n.t('bc.mode')" [options]="modes()" [(value)]="mode" />
@@ -155,6 +153,10 @@
       </div>
     </section>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="barcode-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="tool-info">
     <div>

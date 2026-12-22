@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="stopwatch-world-clock" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="bar">
     <app-segmented [label]="i18n.t('swc.tab')" [options]="tabs()" [value]="tab()" (valueChange)="setTab($event)" />
   </div>
@@ -134,4 +132,8 @@
       <p class="hint"><a [routerLink]="i18n.link('timezone-converter')">{{ i18n.t('swc.see.tz') }}</a></p>
     </section>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="stopwatch-world-clock" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

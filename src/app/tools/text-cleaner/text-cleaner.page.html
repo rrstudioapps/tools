@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="text-cleaner" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tcl-layout">
     <div class="side">
       <div class="field">
@@ -87,5 +85,9 @@
         </button>
       </div>
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="text-cleaner" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

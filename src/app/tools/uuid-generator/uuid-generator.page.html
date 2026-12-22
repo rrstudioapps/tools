@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="uuid-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <section class="options" [attr.aria-label]="i18n.t('uuid.type')">
     <div class="row">
       <app-segmented [label]="i18n.t('uuid.type')" [options]="kinds()" [(value)]="kind" />
@@ -124,6 +122,10 @@
       }
     }
   </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="uuid-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="tool-info">
     <div>

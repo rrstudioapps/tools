@@ -7,7 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="curl-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   <p class="hint" role="note" data-testid="curl-share-warn">{{ i18n.t('curl.shareWarn') }}</p>
 
   <app-io-panel [label]="i18n.t('curl.input')" inputId="curl-input">
@@ -72,6 +71,10 @@
       }
     </section>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="curl-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="tool-info">
     <div>

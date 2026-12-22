@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="xml-formatter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <app-segmented [label]="i18n.t('xml.mode')" [options]="modes()" [(value)]="mode" />
     <app-segmented [label]="i18n.t('xml.indent')" [options]="indents()" [(value)]="indent" />
@@ -80,6 +78,10 @@
     } @else if (note()) {
       <p class="tool-ok">{{ note() }}</p>
     }
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="xml-formatter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 
   <section class="tool-info">

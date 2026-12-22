@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="yaml-viewer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <div class="seg" role="group" [attr.aria-label]="i18n.t('yv.fmt')">
       @for (f of formats; track f) {
@@ -292,5 +290,9 @@
     @if (status(); as s) {
       <p [class]="s.kind === 'ok' ? 'tool-ok' : 'tool-error'">{{ s.text }}</p>
     }
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="yaml-viewer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

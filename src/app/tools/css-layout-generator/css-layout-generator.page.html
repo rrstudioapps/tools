@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="css-layout-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="layout">
     <section class="controls" [attr.aria-label]="i18n.t('cly.options')">
       <div class="row">
@@ -281,5 +279,9 @@
         }
       </section>
     </div>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="css-layout-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="trip-cost-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="bar">
     <app-segmented [label]="i18n.t('trip.mode')" [options]="modes()" [(value)]="mode" />
   </div>
@@ -335,5 +333,9 @@
         <p class="hint" data-testid="trip-empty">{{ i18n.t('trip.empty') }}</p>
       }
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="trip-cost-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

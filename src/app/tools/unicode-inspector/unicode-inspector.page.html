@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="unicode-inspector" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <app-io-panel [label]="i18n.t('uni.in')" inputId="uni-in">
     <span panel-actions>
       <button type="button" class="btn small" data-testid="uni-sample" (click)="loadSample()">{{ i18n.t('uni.sample') }}</button>
@@ -125,4 +123,8 @@
   } @else {
     <p class="hint">{{ i18n.t('uni.empty') }}</p>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="unicode-inspector" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

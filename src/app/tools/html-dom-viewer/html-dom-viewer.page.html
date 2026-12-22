@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="html-dom-viewer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <button type="button" class="btn small" (click)="loadSample()"><app-icon name="braces" /> {{ i18n.t('hd.sample') }}</button>
     <button data-shortcut="clear" type="button" class="btn small" (click)="clear()"><app-icon name="trash" /> {{ i18n.t('common.clear') }}</button>
@@ -127,6 +125,10 @@
       }
     </div>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="html-dom-viewer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="tool-info">
     <div>

@@ -105,7 +105,7 @@ export class ShortcutsService {
     return false;
   }
 
-  private say(text: string, ms = MESSAGE_MS): void {
+  say(text: string, ms = MESSAGE_MS): void {
     this.message.set(text);
     clearTimeout(this.msgTimer);
     this.msgTimer = setTimeout(() => this.message.set(''), ms);

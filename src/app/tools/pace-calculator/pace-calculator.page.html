@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="pace-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="pcc-layout">
     <div class="controls">
       <app-segmented [label]="i18n.t('pcc.unit')" [options]="units()" [(value)]="unit" />
@@ -168,4 +166,8 @@
       <p class="hint">{{ i18n.t('pcc.est.note') }}</p>
     </section>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="pace-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

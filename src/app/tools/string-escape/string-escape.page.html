@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="string-escape" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="esc-bar">
     <div class="bar-item">
       <span class="eyebrow">{{ i18n.t('esc.format') }}</span>
@@ -101,6 +99,10 @@
         </button>
       </div>
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="string-escape" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 
   <p class="hint crosslink" data-testid="esc-crosslink">{{ i18n.t('esc.html') }} <a [routerLink]="i18n.link('html-entities')">{{ i18n.t('esc.html.link') }}</a></p>

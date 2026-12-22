@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="passphrase-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="pph-layout">
     <div class="controls">
       <div class="field">
@@ -126,5 +124,9 @@
         {{ i18n.t('pph.crosslink') }} <a [routerLink]="i18n.link('password-generator')">{{ i18n.t('pph.crosslink.link') }}</a>.
       </p>
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="passphrase-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

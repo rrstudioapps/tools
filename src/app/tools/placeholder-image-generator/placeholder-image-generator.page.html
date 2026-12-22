@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="placeholder-image-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="bar">
     <app-segmented [label]="i18n.t('plh.mode')" [options]="modes()" [(value)]="mode" />
   </div>
@@ -158,5 +156,9 @@
       }
       <p class="meta" role="status" aria-live="polite" data-testid="plh-notice">{{ notice() }}</p>
     </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="placeholder-image-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
   </div>
 </div>

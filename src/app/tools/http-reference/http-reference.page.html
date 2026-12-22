@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="http-reference" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <section class="search" [attr.aria-label]="i18n.t('htr.search')">
     <div class="field">
       <label for="htr-q">{{ i18n.t('htr.search') }}</label>
@@ -154,4 +152,8 @@
       </div>
     }
   </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="http-reference" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

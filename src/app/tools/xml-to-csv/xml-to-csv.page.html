@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="xml-to-csv" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     @if (candidates().length) {
       <label class="sel">
@@ -116,4 +114,8 @@
       }
     </section>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="xml-to-csv" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

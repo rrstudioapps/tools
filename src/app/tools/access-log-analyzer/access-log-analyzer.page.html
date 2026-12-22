@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="access-log-analyzer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <app-file-drop [hint]="i18n.t('alg.drop')" (fileSelected)="onFile($event)">
     <div class="field">
       <label for="alg-in">{{ i18n.t('alg.in') }}</label>
@@ -262,4 +260,8 @@
       }
     </section>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="access-log-analyzer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

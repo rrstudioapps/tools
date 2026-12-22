@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="image-redact" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <app-file-drop [hint]="i18n.t('red.drop')" accept="image/jpeg,image/png,image/webp" (filesSelected)="onFiles($event)">
     <div class="tool-status" role="status" aria-live="polite">
       @if (loading()) {
@@ -180,4 +178,8 @@
       </div>
     }
   </app-file-drop>
+
+  <div class="tool-foot">
+    <app-share-link toolId="image-redact" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

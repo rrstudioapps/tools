@@ -12,8 +12,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="fake-data-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <section class="block" aria-labelledby="fake-fields-title">
     <h2 class="eyebrow" id="fake-fields-title">{{ i18n.t('fake.fields') }}</h2>
     <ol class="chosen" data-testid="fake-chosen">
@@ -157,6 +155,10 @@
       </div>
     </section>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="fake-data-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <p class="hint crosslink" data-testid="gcf-crosslink">{{ i18n.t('fake.gcf') }} <a routerLink="/generatore-codice-fiscale" lang="it">{{ i18n.t('fake.gcf.link') }}</a></p>
 

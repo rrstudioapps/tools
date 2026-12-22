@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="yaml-csv-diff" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <div class="tool-toolbar">
     <app-segmented [label]="i18n.t('yc.mode')" [options]="modes" [value]="mode()" (valueChange)="setMode($event)" />
     <span class="spacer"></span>
@@ -104,4 +102,8 @@
       <app-copy-button [text]="reportText()" />
     </div>
   }
+
+  <div class="tool-foot">
+    <app-share-link toolId="yaml-csv-diff" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>
