@@ -79,7 +79,7 @@ const HINT_KEY = 'rrtools.hint.en';
       color: var(--ink-2);
     }
     .notice.err {
-      color: var(--danger, #b3261e);
+      color: var(--danger);
     }
     .notice:empty {
       display: none;

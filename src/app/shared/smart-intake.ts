@@ -139,7 +139,7 @@ const KNOWN = new Set(TOOLS.map((t) => t.id));
       background: var(--bg, transparent);
       color: var(--ink);
       font: inherit;
-      font-family: var(--font-mono, ui-monospace, monospace);
+      font-family: var(--mono);
       font-size: var(--fs-sm);
     }
     /* su telefono il riquadro resta compatto: niente suggerimento da tastiera, etichetta solo per gli screen reader */
@@ -198,14 +198,14 @@ const KNOWN = new Set(TOOLS.map((t) => t.id));
       max-height: 9em;
       overflow: auto;
       border-radius: var(--radius-sm);
-      background: var(--surface-2, rgb(127 127 127 / 10%));
-      font-family: var(--font-mono, ui-monospace, monospace);
+      background: var(--surface-2);
+      font-family: var(--mono);
       font-size: var(--fs-sm);
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
     .err {
-      color: var(--danger, #b3261e);
+      color: var(--danger);
       margin: 0 0 var(--space-2);
       font-size: var(--fs-sm);
     }
@@ -231,7 +231,7 @@ const KNOWN = new Set(TOOLS.map((t) => t.id));
       cursor: pointer;
       &:hover,
       &:focus-visible {
-        background: var(--surface-2, rgb(127 127 127 / 12%));
+        background: var(--surface-2);
       }
     }
     .none {

@@ -9,7 +9,7 @@ $box-h: 380px;
   position: relative;
   height: $box-h;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
   border-radius: var(--radius-sm);
   transition: border-color var(--dur) var(--ease);
   &:hover {

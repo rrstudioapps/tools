@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <app-share-link toolId="pdf-to-text" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-
   <app-file-drop [hint]="i18n.t('p2t.drop', { max: maxFiles })" [accept]="accept" [multiple]="true" (filesSelected)="onFiles($event)">
     <div class="tool-status" role="status" aria-live="polite">
       @if (reading()) {
@@ -134,6 +132,10 @@
       </section>
     }
   </app-file-drop>
+
+  <div class="tool-foot">
+    <app-share-link toolId="pdf-to-text" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 
   <section class="tool-info">
     <div>

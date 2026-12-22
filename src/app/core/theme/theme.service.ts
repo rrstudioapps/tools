@@ -5,6 +5,8 @@ import { Injectable, computed, effect, inject, signal } from '@angular/core';
 
 export type Theme = 'light' | 'dark';
 const STORAGE_KEY = 'rrtools.theme';
+/** Barra del browser su telefono: gli stessi colori di `--bg` in styles.scss. */
+const BAR: Record<Theme, string> = { light: '#f7f6f3', dark: '#121211' };
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
@@ -16,7 +18,9 @@ export class ThemeService {
   constructor() {
     effect(() => {
       const t = this.theme();
-      if (this.ready) this.doc.documentElement.setAttribute('data-theme', t);
+      if (!this.ready) return;
+      this.doc.documentElement.setAttribute('data-theme', t);
+      this.doc.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR[t]);
     });
   }
 

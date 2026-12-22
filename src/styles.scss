@@ -40,6 +40,9 @@
   --faint: #8a8983; // solo testo decorativo grande (>= 24px)
   --line: #e4e2dc;
   --line-soft: #ecebe6;
+  --line-control: #8a8983; // bordo dei campi: almeno 3:1 sullo sfondo (WCAG 1.4.11)
+  --surface-2: #efeee9; // sfondo di anteprime e voci al passaggio
+  --danger: #b3261e;
   --accent: #1c1c1e; // colore principale di default dei grafici
   --drop-over: #efeee9; // sfondo dell'area di trascinamento in dragover
   --mark: #ece9df; // riga evidenziata (errore JSON)
@@ -64,6 +67,9 @@
   --faint: #7a7973;
   --line: #2a2a28;
   --line-soft: #222220;
+  --line-control: #747369;
+  --surface-2: #262624;
+  --danger: #f08a80;
   --accent: #f2f1ed;
   --drop-over: #1c1c1a;
   --mark: #2c2a24;
@@ -204,6 +210,24 @@ select {
   font-family: var(--mono);
 }
 
+// Campi: il bordo è l'unico segno che lì si scrive, quindi più scuro delle altre linee. Si ridefiniscono le variabili
+// sull'elemento, così valgono anche per i campi con stile proprio nei singoli strumenti.
+input,
+select,
+textarea {
+  --line: var(--line-control);
+}
+// Su schermi touch il testo dei campi è a 16px: sotto, Safari su iPhone ingrandisce la pagina quando si tocca il campo.
+@media (pointer: coarse) {
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']),
+  select,
+  textarea {
+    --fs-xs: 16px;
+    --fs-sm: 16px;
+    font-size: 16px;
+  }
+}
+
 // Controlli
 input[type='text'],
 input[type='search'],
@@ -341,6 +365,26 @@ html .rv.in {
     color: var(--ink-2);
     margin: 0;
     max-width: 70ch;
+  }
+}
+// Su telefono meno vuoto fra i blocchi: il primo campo deve vedersi senza scorrere
+@media (max-width: 640px) {
+  .tool-page {
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+  }
+}
+// Stampa e «Copia link»: in fondo, dopo il risultato (in stampa l'intestazione torna in cima)
+.tool-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-3) var(--space-4);
+}
+@media print {
+  .tool-foot {
+    display: block;
+    order: -1;
   }
 }
 .tool-toolbar {
