@@ -24,6 +24,38 @@ export interface ChangelogVersion {
 /** Novità del sito, dalla più recente. Testi per gli utenti, non per gli sviluppatori. */
 export const CHANGELOG: readonly ChangelogVersion[] = [
   {
+    date: '2026-12-22',
+    title: { it: 'Ricerca più intelligente e strumenti subito a portata di mano', en: 'Smarter search and tools within easy reach' },
+    entries: [
+      {
+        kind: 'improvement',
+        it: 'La ricerca capisce sinonimi, parole attaccate e piccoli errori di battitura («comprimere pdf», «qrcode», «pasword») e mette per primo lo strumento più adatto.',
+        en: 'Search understands synonyms, joined words and small typos (“shrink pdf”, “qrcode”, “pasword”) and puts the best match first.',
+      },
+      {
+        kind: 'improvement',
+        it: 'Pagine degli strumenti riordinate: i campi vengono prima, stampa e «Copia link» dopo il risultato. Su telefono si inizia quasi sempre senza scorrere.',
+        en: 'Tool pages reordered: the fields come first, print and “Copy link” after the result. On phones you can almost always start without scrolling.',
+      },
+      {
+        kind: 'improvement',
+        it: 'Gli errori JSON sono spiegati in italiano, con che cosa correggere, e compaiono sopra l\'editor.',
+        en: 'JSON errors are explained in plain words, with what to fix, and appear above the editor.',
+        toolIds: ['json-viewer', 'json-formatter'],
+      },
+      {
+        kind: 'improvement',
+        it: 'Bordi dei campi più visibili, testo dei campi più grande su telefono e messaggi d\'errore più leggibili nel tema scuro.',
+        en: 'Clearer field borders, larger field text on phones and more readable error messages in the dark theme.',
+      },
+      {
+        kind: 'feature',
+        it: 'Se un indirizzo non esiste, ora una pagina lo dice e propone gli strumenti più simili.',
+        en: 'When an address does not exist, a page now says so and suggests the closest tools.',
+      },
+    ],
+  },
+  {
     date: '2026-12-21',
     title: { it: 'Sei strumenti nuovi, oscuramento e metadati PDF più sicuri', en: 'Six new tools, safer PDF redaction and metadata removal' },
     entries: [

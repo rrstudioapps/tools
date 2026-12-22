@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
 import { Route, Routes } from '@angular/router';
-import { CHANGELOG_SLUG, FAVORITES_SLUG, SHARE_SLUG } from './core/i18n/lang-routing';
+import { CHANGELOG_SLUG, FAVORITES_SLUG, NOT_FOUND_SLUG, SHARE_SLUG } from './core/i18n/lang-routing';
 import { ToolFrame } from './shared/tool-frame';
 import { TOOLS, ToolDefinition } from './tools/tools.registry';
 
@@ -61,6 +61,13 @@ const shareRoute = (lang: 'it' | 'en'): Route => ({
   data: { seo: { titleKey: 'seo.share.title', descriptionKey: 'seo.share.desc', noindex: true } },
 });
 
+/** Pagina «non trovata»: a un indirizzo fisso per il prerender (diventa 404.html) e a ogni indirizzo sconosciuto. */
+const notFoundRoute = (path: string): Route => ({
+  path,
+  loadComponent: () => import('./pages/not-found').then((m) => m.NotFound),
+  data: { seo: { titleKey: 'seo.notfound.title', descriptionKey: 'seo.notfound.desc', noindex: true } },
+});
+
 /**
  * Route generate dal registry dei tool, più la home. La radice è italiana; la versione inglese
  * sta sotto /en/ con gli stessi slug (anche gli strumenti per l'Italia, che hanno slug italiani).
@@ -83,9 +90,10 @@ export const routes: Routes = [
       favoritesRoute('en'),
       changelogRoute('en'),
       shareRoute('en'),
-      // /en/<sconosciuto> → home inglese
-      { path: '**', redirectTo: '/en' },
+      notFoundRoute(NOT_FOUND_SLUG.en),
+      notFoundRoute('**'),
     ],
   },
-  { path: '**', redirectTo: '' },
+  notFoundRoute(NOT_FOUND_SLUG.it),
+  notFoundRoute('**'),
 ];

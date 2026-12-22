@@ -39,6 +39,12 @@ export const CHANGELOG_SLUG: Record<Lang, string> = { it: 'novita', en: 'changel
 
 export const isChangelogSlug = (slug: string): boolean => slug === CHANGELOG_SLUG.it || slug === CHANGELOG_SLUG.en;
 
+/**
+ * Pagina «non trovata»: prerenderizzata a questi indirizzi solo per diventare `404.html` (scripts/cloudflare-pages.mjs);
+ * nel browser la mostra la route `**` a qualunque indirizzo sconosciuto. noindex, fuori da sitemap e hreflang.
+ */
+export const NOT_FOUND_SLUG: Record<Lang, string> = { it: 'pagina-non-trovata', en: 'page-not-found' };
+
 export interface Alternate {
   hreflang: string;
   href: string;
@@ -94,13 +100,14 @@ export function hasOgImage(slug: string, lang: Lang): boolean {
   return slug !== '' && !STATIC_PAGES.includes(slug) && !isChangelogSlug(slug) && hasLang(slug, lang);
 }
 
-/** Percorso della stessa pagina nell'altra lingua, o null se non esiste (strumento solo italiano). */
+/** Percorso della stessa pagina nell'altra lingua (la home, se la pagina non esiste). */
 export function alternatePath(path: string, target: Lang): string | null {
   const slug = slugFromPath(path);
   if (isFavoritesSlug(slug)) return routePath(FAVORITES_SLUG[target], target);
   if (isShareSlug(slug)) return routePath(SHARE_SLUG[target], target);
   if (isChangelogSlug(slug)) return routePath(CHANGELOG_SLUG[target], target);
-  return hasLang(slug, target) ? routePath(slug, target) : null;
+  // indirizzo sconosciuto: nell'altra lingua si va alla home
+  return routePath(hasLang(slug, target) ? slug : '', target);
 }
 
 /**

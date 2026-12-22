@@ -15,8 +15,8 @@
 //    ignorando `<base href="/">`: i link relativi diventano assoluti (`/chunk-….js`).
 // 3. Intestazioni di sicurezza e cache lunga per i file con hash: file `_headers`. Gli indirizzi `*.pages.dev`
 //    (copie del sito e anteprime) hanno `noindex`.
-// 4. Indirizzi sconosciuti: `404.html` (status 404), così non c'è una home duplicata a ogni indirizzo; nel browser
-//    Angular porta alla home della lingua giusta. Nessun `_redirects`: le sue regole hanno la precedenza sui file veri.
+// 4. Indirizzi sconosciuti: `404.html` e `en/404.html` (status 404, Pages usa il più vicino), dalle pagine prerenderizzate
+//    «Questa pagina non esiste». Nessun `_redirects`: le sue regole hanno la precedenza sui file veri.
 // 5. Un POST su `/condividi/` (condivisione arrivata senza service worker) riceve un 303: Pages Function.
 // 6. `/.well-known/security.txt` con il contatto per le segnalazioni di sicurezza.
 
@@ -115,9 +115,9 @@ writeFileSync(
 );
 
 // 4. 404 vero: un indirizzo sconosciuto risponde 404 (senza 404.html Pages risponde 200 con la home a qualunque indirizzo).
-// Il contenuto è la home: nel browser Angular rimanda comunque alla pagina giusta con la route "**"; i motori di ricerca vedono un 404.
-const home = readFileSync(join(SITE, 'index.html'), 'utf8');
-writeFileSync(join(SITE, '404.html'), home.replace('</head>', '<meta name="robots" content="noindex"></head>'));
+// Le due pagine «non trovata» (già noindex) cambiano solo nome: il loro indirizzo di prerender non resta raggiungibile.
+renameSync(join(SITE, 'pagina-non-trovata.html'), join(SITE, '404.html'));
+renameSync(join(SITE, 'en', 'page-not-found.html'), join(SITE, 'en', '404.html'));
 
 // 5. condivisione file senza service worker
 const funzione = `// SPDX-License-Identifier: AGPL-3.0-or-later

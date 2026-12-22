@@ -3,10 +3,17 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>https://tools.rrstudio.app/en/changelog</id>
   <title>rrstudio tools: What's new</title>
-  <updated>2026-12-21T00:00:00Z</updated>
+  <updated>2026-12-22T00:00:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://tools.rrstudio.app/changelog.en.xml"/>
   <link rel="alternate" type="text/html" href="https://tools.rrstudio.app/en/changelog"/>
   <author><name>rrstudio</name></author>
+  <entry>
+    <id>https://tools.rrstudio.app/en/changelog#2026-12-22</id>
+    <title>Smarter search and tools within easy reach</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://tools.rrstudio.app/en/changelog#v-2026-12-22"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Improvement&lt;/strong&gt;: Search understands synonyms, joined words and small typos (“shrink pdf”, “qrcode”, “pasword”) and puts the best match first.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Improvement&lt;/strong&gt;: Tool pages reordered: the fields come first, print and “Copy link” after the result. On phones you can almost always start without scrolling.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Improvement&lt;/strong&gt;: JSON errors are explained in plain words, with what to fix, and appear above the editor.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Improvement&lt;/strong&gt;: Clearer field borders, larger field text on phones and more readable error messages in the dark theme.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Feature&lt;/strong&gt;: When an address does not exist, a page now says so and suggests the closest tools.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://tools.rrstudio.app/en/changelog#2026-12-21</id>
     <title>Six new tools, safer PDF redaction and metadata removal</title>
