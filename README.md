@@ -57,6 +57,9 @@ Write, compare, sort and clean up text.
 | [**List ↔ line**](https://tools.rrstudio.app/list-converter) | Turn a list into a single line with separators and quotes (SQL IN, JSON array, CSV, URL, shell) and a line back into a list, with correct escaping. |
 | [**ASCII table**](https://tools.rrstudio.app/ascii-table) | ASCII table 0-127 with decimal, hex, octal and binary codes, control character names and a character-to-code converter with UTF-8 bytes. |
 | [**Markdown table generator**](https://tools.rrstudio.app/markdown-table-generator) | Edit a table in a grid and get Markdown with aligned columns; paste from Excel, CSV, TSV or HTML and convert back to CSV. |
+| [**Text to ASCII art**](https://tools.rrstudio.app/ascii-art-text) | Turn text into ASCII art with three block fonts, custom fill, width and alignment. Copy it or download as .txt or PNG. |
+| [**Fancy text generator**](https://tools.rrstudio.app/fancy-text-generator) | Turn text into bold, italic, gothic, circled, upside-down, strikethrough and other Unicode styles you can copy and paste anywhere. |
+| [**Readability score**](https://tools.rrstudio.app/readability-score) | Measure how easy a text is: Gulpease for Italian, Flesch and Flesch-Kincaid for English, reading time, long sentences and frequent words. |
 
 ### Data
 
@@ -127,6 +130,8 @@ Images, PDFs, QR codes and barcodes.
 | [**Screen recorder**](https://tools.rrstudio.app/screen-recorder) | Record your screen, a window or a tab with system and microphone audio (where the browser allows it), preview and download as WebM or MP4. |
 | [**Photo collage**](https://tools.rrstudio.app/photo-collage) | Combine 2 to 9 photos into a collage: layout, aspect ratio, spacing, corners and background, with live preview and PNG, JPG or WebP download. All in your browser. |
 | [**Audio recorder**](https://tools.rrstudio.app/audio-recorder) | Record your voice from the microphone in the browser: pick the device, pause, live level, preview and download (WAV too). |
+| [**Placeholder images**](https://tools.rrstudio.app/placeholder-image-generator) | Create placeholder images with the size, colors and text you choose, check the contrast and download PNG, JPG, WebP or SVG, also as a series in a ZIP. |
+| [**Webcam photo**](https://tools.rrstudio.app/webcam-photo) | Take photos with your webcam: pick the camera, use mirror and timer, save as PNG, JPG or WebP and download your shots as a ZIP. |
 
 ### Calculators
 
@@ -154,6 +159,7 @@ Percentages, units, dates, time zones and number bases.
 | [**BMI and calorie calculator**](https://tools.rrstudio.app/bmi-calculator) | Work out your BMI with the WHO class, the healthy weight range for your height and your daily calorie needs by activity and goal. |
 | [**Margin and markup calculator**](https://tools.rrstudio.app/margin-markup-calculator) | Given two values from cost, price, margin and markup it works out the others, with a scenario table, maximum discount, break-even point and price with VAT. |
 | [**Invoice, quote and receipt PDF generator**](https://tools.rrstudio.app/invoice-generator) | Fill in the details and download an invoice, quote or receipt as a PDF, with totals computed in whole cents and VAT split by rate. |
+| [**Running pace calculator**](https://tools.rrstudio.app/pace-calculator) | From two of distance, time and pace, work out the third, with speed, a splits table and a time estimate for other distances. |
 
 ### Developers
 
@@ -190,6 +196,11 @@ Encode, decode and compute.
 | [**JSON to code (Go, Python, Java, Kotlin, C#, Rust)**](https://tools.rrstudio.app/json-to-code) | Paste a sample JSON and get data structures for Go, Python, Java, Kotlin, C# or Rust, with nesting, optional fields, integers and decimals. |
 | [**TOML, INI, properties, env converter**](https://tools.rrstudio.app/config-format-converter) | Convert config files between TOML, INI, .properties, .env and JSON, with line-numbered errors and nested keys. |
 | [**CSS and HTML minifier**](https://tools.rrstudio.app/code-minifier) | Minify or beautify CSS and HTML in your browser: strips comments and whitespace and shows the bytes saved. Choose the indentation, no JavaScript. |
+| [**Glob and semver tester**](https://tools.rrstudio.app/glob-semver-tester) | Test glob patterns (gitignore, minimatch) on a list of paths and npm version ranges (^, ~, ||, prerelease) on a list of versions, with the reason for each exclusion. |
+| [**Hex viewer**](https://tools.rrstudio.app/hex-viewer) | Look at a file's bytes: offset, hex and ASCII, sequence search, file type from magic numbers and the value of selected bytes. The file is never modified or uploaded. |
+| [**Base32, Base58, Base85 encoder**](https://tools.rrstudio.app/base-n-encoder) | Encode and decode text, hex and files in Base16, Base32 (RFC 4648, hex, Crockford), Base58, Base58Check, Ascii85 and Z85, with errors that show the position. |
+| [**HTTP reference**](https://tools.rrstudio.app/http-reference) | HTTP status codes, MIME types, headers and methods on one page with search, in Italian and English. |
+| [**User-agent parser**](https://tools.rrstudio.app/user-agent-parser) | Parse one or many user-agent strings: browser, engine, operating system, device type and known bots, with counts for logs. |
 
 ### Web & design
 
@@ -210,6 +221,7 @@ Colors, CSS, SVG and icons.
 | [**CSS clamp() fluid typography generator**](https://tools.rrstudio.app/css-clamp-calculator) | `clamp(min, intercept + slope vw, max)` in rem between a minimum and maximum viewport, configurable root size, fluid type scale (steps -2 to +5) exported as CSS variables, preview with a simulated width slider and a WCAG 1.4.4 warning when max/min exceeds 2.5. |
 | [**robots.txt and sitemap.xml generator**](https://tools.rrstudio.app/robots-txt-generator) | Write robots.txt with per-user-agent rules, block AI crawlers and build sitemap.xml from a list of addresses, with error checks. |
 | [**Color palette generator**](https://tools.rrstudio.app/color-palette-generator) | From a base color build harmonies and a 50-900 shade scale with WCAG contrast on white and black, ready to export as CSS, JSON or Tailwind. |
+| [**CSS Grid and Flexbox layout generator**](https://tools.rrstudio.app/css-layout-generator) | Build a Grid or Flexbox layout with controls, see it in the preview and copy the CSS and HTML. |
 
 ### Security
 
