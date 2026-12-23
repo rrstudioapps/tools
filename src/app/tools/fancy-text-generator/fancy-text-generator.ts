@@ -9,6 +9,11 @@ const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const LOWER = 'abcdefghijklmnopqrstuvwxyz';
 const DIGITS = '0123456789';
 
+/** Caratteri come li vede chi legge: bandiere, emoji composte e lettere con accento restano un pezzo solo. */
+const SEGMENTER = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const graphemes = (s: string): string[] => Array.from(SEGMENTER.segment(s), (p) => p.segment);
+const reverseLines = (s: string): string => s.split('\n').map((l) => graphemes(l).reverse().join('')).join('\n');
+
 /** Alfabeto di uno stile: stringhe di 26, 26 e 10 caratteri (vuota = quella classe resta invariata). */
 interface Alphabet {
   upper: string;
@@ -60,7 +65,7 @@ export const ALPHABETS: Record<Exclude<FancyStyleId, 'upsideDown' | 'strikethrou
   fraktur: { upper: '𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ', lower: '𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷', digits: '' },
   doubleStruck: { upper: '𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ', lower: '𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫', digits: '𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡' },
   circled: { upper: 'ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ', lower: 'ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ', digits: '⓪①②③④⑤⑥⑦⑧⑨' },
-  // Esiste solo la forma maiuscola: anche le minuscole diventano quadrati pieni (non si distingue più il caso).
+  // Esiste solo la forma maiuscola: anche le minuscole diventano lettere nel quadrato (non si distingue più il caso).
   squared: { upper: '🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉', lower: '🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉', digits: '' },
   // Non esiste un maiuscoletto distinto per la x (resta x); la s usa ꜱ. Maiuscole e minuscole danno lo stesso segno.
   smallCaps: { upper: 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ', lower: 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ', digits: '' },
@@ -72,6 +77,15 @@ export const FLIP: Alphabet = {
   lower: 'ɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz',
   digits: '0ƖᄅƐㄣϛ9ㄥ86',
 };
+
+/**
+ * Punteggiatura del capovolto: ruotando e invertendo il testo, le parentesi vanno scambiate (altrimenti «(a)» diventa
+ * «)ɐ(») e punti, virgole, apostrofi e punti interrogativi hanno un loro omologo.
+ */
+export const FLIP_PUNCT: readonly (readonly [string, string])[] = [
+  ['(', ')'], [')', '('], ['[', ']'], [']', '['], ['{', '}'], ['}', '{'], ['<', '>'], ['>', '<'],
+  ['.', '˙'], [',', "'"], ["'", ','], ['"', '„'], ['?', '¿'], ['!', '¡'], ['_', '‾'], ['&', '⅋'],
+];
 
 /** Segni combinanti: si aggiungono dopo ogni carattere visibile. */
 export const COMBINING: Record<'strikethrough' | 'underline', string> = {
@@ -94,26 +108,27 @@ function buildMap(a: Alphabet): Map<string, string> {
 
 const MAPS = new Map<FancyStyleId, Map<string, string>>();
 for (const [id, a] of Object.entries(ALPHABETS)) MAPS.set(id as FancyStyleId, buildMap(a));
-const FLIP_MAP = buildMap(FLIP);
+const FLIP_MAP = new Map([...buildMap(FLIP), ...FLIP_PUNCT]);
 
 /** Mappa carattere → carattere di uno stile (`undefined` per i combinanti, che non hanno mappa). */
 export function styleMap(id: FancyStyleId): ReadonlyMap<string, string> | undefined {
   return id === 'upsideDown' ? FLIP_MAP : MAPS.get(id);
 }
 
-const isMark = (c: string): boolean => /^\p{M}$/u.test(c);
-
-/** Applica uno stile al testo. I caratteri senza corrispondenza (punteggiatura, accenti, emoji…) restano invariati. */
+/** Applica uno stile al testo. I caratteri senza corrispondenza (accenti, emoji…) restano invariati. */
 export function applyStyle(text: string, id: FancyStyleId): string {
   const chars = Array.from(text.normalize('NFC')).slice(0, MAX_TEXT);
   if (id === 'strikethrough' || id === 'underline') {
     const mark = COMBINING[id];
-    return chars.map((c, i) => (/^\s$/u.test(c) || isMark(c) || chars[i + 1] === mark ? c : c + mark)).join('');
+    // un segno per carattere visibile: dentro un'emoji composta o una bandiera la spezzerebbe
+    return graphemes(chars.join(''))
+      .map((g) => (/^\s+$/u.test(g) || g.includes(mark) ? g : g + mark))
+      .join('');
   }
   const map = styleMap(id)!;
-  const mapped = chars.map((c) => map.get(c) ?? c);
+  const mapped = chars.map((c) => map.get(c) ?? c).join('');
   // Capovolto: si scambia anche l'ordine, riga per riga, così il testo ruotato si legge nel verso giusto.
-  return id === 'upsideDown' ? mapped.join('').split('\n').map((l) => Array.from(l).reverse().join('')).join('\n') : mapped.join('');
+  return id === 'upsideDown' ? reverseLines(mapped) : mapped;
 }
 
 /** Operazione inversa di `applyStyle` (dove ha senso: gli stili non iniettivi perdono il caso delle lettere). */
@@ -122,6 +137,6 @@ export function removeStyle(text: string, id: FancyStyleId): string {
   const map = styleMap(id)!;
   const back = new Map<string, string>();
   for (const [from, to] of map) if (!back.has(to)) back.set(to, from);
-  const chars = id === 'upsideDown' ? text.split('\n').map((l) => Array.from(l).reverse().join('')).join('\n') : text;
+  const chars = id === 'upsideDown' ? reverseLines(text) : text;
   return Array.from(chars).map((c) => back.get(c) ?? c).join('');
 }

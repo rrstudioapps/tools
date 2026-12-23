@@ -3,12 +3,13 @@
 import type { ToolDictionaries } from '../../core/i18n/i18n.service';
 
 const it = {
-  'fnc.lead': 'Scrivi un testo e ottieni versioni in grassetto, corsivo, gotico, cerchiato, capovolto, barrato e altri stili Unicode, pronte da copiare e incollare.',
+  'fnc.lead': 'Grassetto, corsivo, gotico, capovolto e altri stili Unicode, pronti da copiare.',
   'fnc.warn': 'Attenzione all\'accessibilità: i lettori di schermo leggono male questi caratteri (spesso li pronunciano come «lettera matematica grassetta A» o li saltano) e motori di ricerca, moduli e alcuni siti li bloccano o non li trovano. Usali per decorare nomi e post brevi, non per testi importanti, indirizzi, password o nomi utente.',
   'fnc.text': 'Testo',
   'fnc.text.ph': 'Scrivi qui il testo da trasformare',
-  'fnc.text.hint': 'Cambiano solo le lettere A-Z, a-z e le cifre 0-9: il resto (accenti, punteggiatura, emoji) resta com\'è. Massimo {n} caratteri.',
+  'fnc.text.hint': 'Cambiano le lettere A-Z e le cifre (nel capovolto anche la punteggiatura); accenti ed emoji restano. Massimo {n} caratteri.',
   'fnc.styles': 'Stili',
+  'fnc.ready': 'Testo pronto in {n} stili.',
   'fnc.empty': 'Scrivi un testo per vedere gli stili.',
   'fnc.copy.aria': 'Copia in stile {style}',
   'fnc.style.bold': 'Grassetto',
@@ -32,7 +33,7 @@ const it = {
   'guide.fancy-text-generator.q.1': 'Perché non sono font ma caratteri Unicode?',
   'guide.fancy-text-generator.a.1': 'Il testo non cambia carattere: ogni lettera viene sostituita da un\'altra lettera Unicode che somiglia a quella in stile (per esempio la A matematica grassetta). Per questo funziona ovunque si possa incollare testo, anche dove non si può scegliere il font.',
   'guide.fancy-text-generator.q.2': 'Perché alcune lettere non cambiano?',
-  'guide.fancy-text-generator.a.2': 'Cambiano solo A-Z, a-z e 0-9. Lettere accentate, punteggiatura ed emoji restano come sono. Alcuni stili non hanno le cifre (corsivo, script, gotico) o hanno solo le maiuscole (quadrato, maiuscoletto), e allora quei caratteri restano o si uniformano.',
+  'guide.fancy-text-generator.a.2': 'Cambiano solo A-Z, a-z e 0-9; il capovolto scambia anche parentesi e punteggiatura. Lettere accentate ed emoji restano come sono. Alcuni stili non hanno le cifre (corsivo, script, gotico) o hanno solo le maiuscole (quadrato, maiuscoletto), e allora quei caratteri restano o si uniformano.',
   'guide.fancy-text-generator.q.3': 'Sono leggibili con uno screen reader e dai motori di ricerca?',
   'guide.fancy-text-generator.a.3': 'Male: gli screen reader spesso leggono ogni lettera con il suo nome Unicode o la saltano, e la ricerca non trova il testo scritto così. Usa questi stili con parsimonia e mai per informazioni importanti, link o contatti.',
   'guide.fancy-text-generator.q.4': 'Perché a volte vedo dei quadratini?',
@@ -43,12 +44,13 @@ const it = {
 };
 
 const en: typeof it = {
-  'fnc.lead': 'Type some text and get bold, italic, fraktur, circled, upside-down, strikethrough and other Unicode styles, ready to copy and paste.',
+  'fnc.lead': 'Bold, italic, fraktur, upside-down and other Unicode styles, ready to copy.',
   'fnc.warn': 'Mind accessibility: screen readers read these characters badly (often as “mathematical bold capital A”, or they skip them), and search engines, forms and some sites block them or cannot find them. Use them to decorate names and short posts, not for important text, addresses, passwords or usernames.',
   'fnc.text': 'Text',
   'fnc.text.ph': 'Type the text to transform here',
-  'fnc.text.hint': 'Only the letters A-Z, a-z and the digits 0-9 change: everything else (accents, punctuation, emoji) stays as it is. Up to {n} characters.',
+  'fnc.text.hint': 'Letters A-Z and digits change (upside-down also flips punctuation); accents and emoji stay. Up to {n} characters.',
   'fnc.styles': 'Styles',
+  'fnc.ready': 'Text ready in {n} styles.',
   'fnc.empty': 'Type some text to see the styles.',
   'fnc.copy.aria': 'Copy in {style} style',
   'fnc.style.bold': 'Bold',
@@ -72,7 +74,7 @@ const en: typeof it = {
   'guide.fancy-text-generator.q.1': 'Why are these Unicode characters and not fonts?',
   'guide.fancy-text-generator.a.1': 'The text does not change font: each letter is replaced by another Unicode letter that looks like the styled one (for example the mathematical bold A). That is why it works wherever you can paste text, even where you cannot choose a font.',
   'guide.fancy-text-generator.q.2': 'Why do some characters stay the same?',
-  'guide.fancy-text-generator.a.2': 'Only A-Z, a-z and 0-9 change. Accented letters, punctuation and emoji stay as they are. Some styles have no digits (italic, script, fraktur) or only capitals (squared, small caps), so those characters stay or are merged.',
+  'guide.fancy-text-generator.a.2': 'Only A-Z, a-z and 0-9 change; upside-down also swaps brackets and punctuation. Accented letters and emoji stay as they are. Some styles have no digits (italic, script, fraktur) or only capitals (squared, small caps), so those characters stay or become uniform.',
   'guide.fancy-text-generator.q.3': 'Can screen readers and search engines read them?',
   'guide.fancy-text-generator.a.3': 'Badly: screen readers often read each letter by its Unicode name or skip it, and search will not find text written this way. Use these styles sparingly and never for important information, links or contact details.',
   'guide.fancy-text-generator.q.4': 'Why do I sometimes see empty boxes?',

@@ -99,6 +99,20 @@ describe('applyStyle', () => {
   });
 });
 
+describe('emoji composte e punteggiatura', () => {
+  it('capovolto non spezza bandiere, famiglie e toni della pelle', () => {
+    expect(applyStyle('a🇮🇹👍🏽👨‍👩‍👧', 'upsideDown')).toBe('👨‍👩‍👧👍🏽🇮🇹ɐ');
+  });
+  it('barrato e sottolineato non entrano dentro le emoji composte', () => {
+    expect(applyStyle('🇮🇹👨‍👩‍👧', 'underline')).toBe('🇮🇹\u0332👨‍👩‍👧\u0332');
+  });
+  it('capovolto: parentesi e punteggiatura si ribaltano', () => {
+    expect(applyStyle('(a)!', 'upsideDown')).toBe('¡(ɐ)');
+    expect(applyStyle('a, b?', 'upsideDown')).toBe("¿q 'ɐ");
+    expect(removeStyle(applyStyle('(ok) [1], done.', 'upsideDown'), 'upsideDown')).toBe('(ok) [1], done.');
+  });
+});
+
 describe('reversibilità', () => {
   it('gli stili iniettivi tornano al testo originale', () => {
     const ids: FancyStyleId[] = ['bold', 'italic', 'boldItalic', 'sans', 'monospace', 'script', 'fraktur', 'doubleStruck', 'circled', 'upsideDown', 'strikethrough', 'underline'];

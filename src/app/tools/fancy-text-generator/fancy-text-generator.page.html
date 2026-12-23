@@ -7,8 +7,6 @@
 
   <app-privacy-note />
 
-  <p class="tool-warn" role="note" data-testid="fnc-warn">{{ i18n.t('fnc.warn') }}</p>
-
   <div class="field">
     <label for="fnc-text">{{ i18n.t('fnc.text') }}</label>
     <textarea
@@ -28,7 +26,10 @@
     </div>
   </div>
 
-  <section class="styles" [attr.aria-label]="i18n.t('fnc.styles')" aria-live="polite">
+  <!-- si annuncia solo che gli stili ci sono: rileggere 14 versioni a ogni tasto sarebbe inutilizzabile -->
+  <p class="visually-hidden" role="status">{{ empty() ? '' : i18n.t('fnc.ready', { n: rows().length }) }}</p>
+
+  <section class="styles" [attr.aria-label]="i18n.t('fnc.styles')">
     @if (empty()) {
       <p class="hint">{{ i18n.t('fnc.empty') }}</p>
     } @else {
@@ -45,6 +46,8 @@
       </ul>
     }
   </section>
+
+  <p class="tool-warn" role="note" data-testid="fnc-warn">{{ i18n.t('fnc.warn') }}</p>
 
   <div class="tool-foot">
     <app-share-link toolId="fancy-text-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />

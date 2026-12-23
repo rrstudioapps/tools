@@ -2471,4 +2471,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.aart.title', descriptionKey: 'seo.aart.desc' },
     loadComponent: () => import('./ascii-art-text/ascii-art-text.page').then((m) => m.AsciiArtTextPage),
   },
+  {
+    id: 'fancy-text-generator',
+    path: 'fancy-text-generator',
+    icon: 'pencil',
+    category: 'text',
+    added: '2026-12-23',
+    keywords: {
+      it: 'testo stilizzato font strani grassetto corsivo gotico fraktur cerchiato capovolto upside down barrato sottolineato unicode instagram bio copia incolla',
+      en: 'fancy text generator unicode fonts bold italic gothic fraktur circled upside down strikethrough underline small caps instagram bio copy paste',
+    },
+    titleKey: 'tool.fnc.title',
+    descriptionKey: 'tool.fnc.desc',
+    seo: { titleKey: 'seo.fnc.title', descriptionKey: 'seo.fnc.desc' },
+    loadComponent: () => import('./fancy-text-generator/fancy-text-generator.page').then((m) => m.FancyTextGeneratorPage),
+  },
 ];

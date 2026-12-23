@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: testo in 14 stili Unicode (grassetto, corsivo, gotico, cerchiato, capovolto, barrato…) da copiare, con avviso sull\'accessibilità.',
+        en: 'New tool: text in 14 Unicode styles (bold, italic, gothic, circled, upside-down, strikethrough…) to copy, with an accessibility warning.',
+        toolIds: ['fancy-text-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: ASCII art da testo con tre font a blocchi, riempimento a scelta, a capo automatico e download in .txt o PNG.',
         en: 'New tool: text to ASCII art with three block fonts, custom fill, automatic wrapping and .txt or PNG download.',
         toolIds: ['ascii-art-text'],

@@ -30,6 +30,9 @@
   font-size: var(--fs-sm);
   color: var(--muted);
 }
+.styles {
+  margin-bottom: var(--space-4);
+}
 .list {
   display: flex;
   flex-direction: column;
