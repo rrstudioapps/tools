@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: visualizzatore esadecimale con ricerca, vai a offset, riconoscimento del tipo di file e valore dei byte selezionati come numeri e stringhe.',
+        en: 'New tool: hex viewer with search, go to offset, file type detection and the value of selected bytes as numbers and strings.',
+        toolIds: ['hex-viewer'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: scatta foto con la webcam, con scelta della fotocamera, specchio, timer, PNG, JPG o WebP e galleria da scaricare in ZIP; tutto nel browser.',
         en: 'New tool: take photos with your webcam, with camera choice, mirror, timer, PNG, JPG or WebP and a gallery to download as ZIP; all in your browser.',
         toolIds: ['webcam-photo'],

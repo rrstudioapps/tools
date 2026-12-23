@@ -2,7 +2,7 @@
 // © 2026 rrstudio — rrstudio Tools
 import {
   PAGE_BYTES, SIGNATURES, asciiChar, countMatches, detectType, detectTypes, findNext, formatOffset, interpret,
-  pageCount, pageRows, parseOffset, parsePattern, rangeHex, rowCount,
+  pageCount, pageRows, parseOffset, parsePattern, rangeHex, rowCount, foldsCase, localFloat, searchFrom, typeName,
 } from './hex-viewer';
 
 const bytes = (...n: number[]) => Uint8Array.from(n);
@@ -216,5 +216,41 @@ describe('interpretazione dei byte', () => {
     expect(rangeHex(d, 2, 1)).toBe('01 AB');
     expect(rangeHex(d, 0, 99, false)).toBe('00 01 ab 03');
     expect(rangeHex(new Uint8Array(100), 0, 99, true, 3)).toBe('00 00 00');
+  });
+});
+
+describe('correzioni di revisione', () => {
+  it('«ignora maiuscole» non tocca la ricerca esadecimale', () => {
+    expect(foldsCase('hex', true)).toBe(false);
+    expect(foldsCase('text', true)).toBe(true);
+  });
+
+  it('trova subito la sequenza all\'offset selezionato, e la salta se è già il risultato', () => {
+    const d = text('abXabXab');
+    const p = text('ab');
+    const next = (sel: number, len: number, back: boolean) => findNext(d, p, searchFrom(d, p, sel, len, back), back);
+    expect(next(0, 1, false)).toEqual({ index: 0, wrapped: false });
+    expect(next(0, 2, false)).toEqual({ index: 3, wrapped: false });
+    expect(next(3, 1, true)).toEqual({ index: 3, wrapped: false });
+    expect(next(3, 2, true)).toEqual({ index: 0, wrapped: false });
+    expect(next(-1, 0, false)).toEqual({ index: 0, wrapped: false });
+  });
+
+  it('nomi dei formati anche in inglese', () => {
+    for (const s of SIGNATURES) {
+      expect(typeName(s, 'en')).not.toMatch(/\b(con|anche|vuoto|eseguibile|Collegamento|Testo|compresso|universale)\b/);
+    }
+  });
+
+  it('riconosce AVIF con marca principale mif1, MP3 MPEG-2 e distingue Java da Mach-O', () => {
+    const avif = withTail([0, 0, 0, 0x1c, ...A('ftypmif1'), 0, 0, 0, 0, ...A('mif1avifmiaf')]);
+    expect(detectType(avif)?.name).toBe('AVIF');
+    expect(detectType(withTail([0xff, 0xf3, 0x90]))?.ext).toBe('mp3');
+    expect(detectTypes(withTail([0xca, 0xfe, 0xba, 0xbe, 0, 0, 0, 52])).map((s) => s.name)).toEqual(['Java class']);
+  });
+
+  it('decimali con la virgola in italiano', () => {
+    expect(localFloat('1.5e+30', 'it')).toBe('1,5e+30');
+    expect(localFloat('1.5', 'en')).toBe('1.5');
   });
 });

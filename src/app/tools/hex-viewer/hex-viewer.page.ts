@@ -11,8 +11,8 @@ import { ShareLink, applyShare, snapshotShare } from '../../shared/share-link';
 import type { ShareData } from '../../shared/share-state';
 import { formatBytes } from '../../shared/text-stats';
 import {
-  BYTES_PER_ROW, MAX_FILE_BYTES, PAGE_BYTES, countMatches, detectTypes, findNext, formatOffset, interpret, pageCount,
-  pageRows, parseOffset, parsePattern, rangeHex,
+  BYTES_PER_ROW, MAX_COPY_BYTES, MAX_FILE_BYTES, PAGE_BYTES, countMatches, detectTypes, findNext, foldsCase, formatOffset,
+  interpret, localFloat, pageCount, pageRows, parseOffset, parsePattern, rangeHex, rowCount, searchFrom, typeName,
 } from './hex-viewer';
 import { HXV_DICTIONARIES } from './hex-viewer.i18n';
 import { SHARE_SCHEMA } from './hex-viewer.share';
@@ -57,6 +57,8 @@ export class HexViewerPage {
   ]);
 
   protected readonly length = computed(() => this.data()?.length ?? 0);
+  protected readonly totalRows = computed(() => rowCount(this.length()));
+  protected readonly bytesPerRow = BYTES_PER_ROW;
   protected readonly pages = computed(() => pageCount(this.length()));
   protected readonly rows = computed(() => {
     const d = this.data();
@@ -70,7 +72,8 @@ export class HexViewerPage {
     const d = this.data();
     return d ? detectTypes(d) : [];
   });
-  protected readonly alsoTypes = computed(() => this.types().slice(1).map((s) => s.name).join(', '));
+  protected readonly typeNames = computed(() => this.types().map((s) => typeName(s, this.i18n.lang())));
+  protected readonly alsoTypes = computed(() => this.typeNames().slice(1).join(', '));
   protected readonly sizeText = computed(() => formatBytes(this.fileSize(), this.i18n.lang()));
   protected readonly truncated = computed(() => this.fileSize() > this.length());
 
@@ -101,8 +104,13 @@ export class HexViewerPage {
   });
   protected readonly interpretation = computed(() => {
     const d = this.data();
-    return d && this.selFrom() >= 0 ? interpret(d, this.selFrom(), this.selLength()) : [];
+    if (!d || this.selFrom() < 0) return [];
+    const lang = this.i18n.lang();
+    return interpret(d, this.selFrom(), this.selLength()).map((it) =>
+      it.value !== null && /^f(32|64)/.test(it.id) ? { ...it, value: localFloat(it.value, lang) } : it,
+    );
   });
+  protected readonly copyCapped = computed(() => this.selLength() > MAX_COPY_BYTES);
   protected readonly pageText = computed(() =>
     this.i18n.t('hxv.page.of', { n: this.page() + 1, total: this.pages(), from: '0x' + this.pageFrom(), to: '0x' + this.pageTo() }),
   );
@@ -119,11 +127,18 @@ export class HexViewerPage {
     this.i18n.register(HXV_DICTIONARIES);
   }
 
+  /** Cresce a ogni file scelto (o azzeramento): una lettura superata non sovrascrive quella nuova. */
+  private loadId = 0;
+
   protected async onFile(f: File): Promise<void> {
+    const id = ++this.loadId;
     this.fileError.set('');
     this.status.set('');
+    this.searchError.set('');
+    this.gotoError.set('');
     try {
       const bytes = new Uint8Array(await f.slice(0, MAX_FILE_BYTES).arrayBuffer());
+      if (id !== this.loadId) return;
       if (bytes.length === 0) {
         this.data.set(null);
         this.fileError.set(this.i18n.t('hxv.file.empty'));
@@ -136,6 +151,7 @@ export class HexViewerPage {
       this.anchor.set(0);
       this.cursor.set(0);
     } catch {
+      if (id !== this.loadId) return;
       this.data.set(null);
       this.fileError.set(this.i18n.t('hxv.file.error'));
     }
@@ -226,14 +242,15 @@ export class HexViewerPage {
       return;
     }
     this.searchError.set('');
-    const from = this.selFrom() >= 0 ? this.selFrom() : backwards ? d.length : -1;
-    const found = findNext(d, p.bytes, from, backwards, this.ignoreCase());
+    const ignoreCase = foldsCase(this.searchKind(), this.ignoreCase());
+    const from = searchFrom(d, p.bytes, this.selFrom(), this.selLength(), backwards, ignoreCase);
+    const found = findNext(d, p.bytes, from, backwards, ignoreCase);
     if (!found) {
       this.status.set(this.i18n.t('hxv.search.none'));
       return;
     }
     this.select(found.index, found.index + p.bytes.length - 1);
-    const { count, capped } = countMatches(d, p.bytes, this.ignoreCase());
+    const { count, capped } = countMatches(d, p.bytes, ignoreCase);
     const offset = '0x' + formatOffset(found.index, this.upper());
     const msg = this.i18n.t(capped ? 'hxv.search.foundMore' : 'hxv.search.found', { offset, n: count });
     this.status.set(found.wrapped ? msg + ' ' + this.i18n.t('hxv.search.wrapped') : msg);
@@ -266,7 +283,12 @@ export class HexViewerPage {
   }
 
   protected clearFile(): void {
+    this.loadId++;
     this.data.set(null);
+    this.searchText.set('');
+    this.gotoText.set('');
+    this.searchError.set('');
+    this.gotoError.set('');
     this.anchor.set(null);
     this.cursor.set(null);
     this.page.set(0);

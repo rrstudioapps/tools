@@ -23,7 +23,7 @@
           <dt>{{ i18n.t('hxv.info.type') }}</dt>
           <dd data-testid="hxv-type">
             @if (types().length) {
-              <strong>{{ types()[0].name }}</strong>
+              <strong>{{ typeNames()[0] }}</strong>
               @if (types()[0].ext) {
                 <span class="hint"> · {{ i18n.t('hxv.info.ext', { ext: types()[0].ext }) }}</span>
               }
@@ -38,6 +38,9 @@
         @if (truncated()) {
           <p class="hint" data-testid="hxv-truncated">{{ i18n.t('hxv.info.truncated') }}</p>
         }
+        <div class="actions">
+          <button type="button" class="btn small" data-shortcut="clear" data-testid="hxv-clear" (click)="clearFile()">{{ i18n.t('hxv.clear') }}</button>
+        </div>
       </section>
 
       <div class="tools-row">
@@ -66,7 +69,7 @@
             <button type="button" class="btn small primary" data-shortcut="run" data-testid="hxv-next" (click)="search(false)">{{ i18n.t('hxv.search.next') }}</button>
           </div>
           <label class="check">
-            <input type="checkbox" [checked]="ignoreCase()" (change)="ignoreCase.set($any($event.target).checked)" />
+            <input type="checkbox" [checked]="ignoreCase()" [disabled]="searchKind() !== 'text'" (change)="ignoreCase.set($any($event.target).checked)" />
             {{ i18n.t('hxv.search.ignoreCase') }}
           </label>
         </div>
@@ -127,7 +130,7 @@
             tabindex="0"
             [attr.aria-label]="i18n.t('hxv.grid')"
             aria-describedby="hxv-help"
-            [attr.aria-rowcount]="rows().length"
+            [attr.aria-rowcount]="totalRows()"
             [attr.aria-activedescendant]="activeId()"
             data-testid="hxv-grid"
             (keydown)="onKey($event)"
@@ -143,7 +146,7 @@
               <span class="ascii">{{ i18n.t('hxv.col.ascii') }}</span>
             </div>
             @for (r of rows(); track r.start) {
-              <div class="row" role="row">
+              <div class="row" role="row" [attr.aria-rowindex]="r.start / bytesPerRow + 1">
                 <span class="off" role="rowheader">{{ r.offset }}</span>
                 <span class="bytes">
                   @for (c of r.cells; track c.index) {
@@ -180,7 +183,10 @@
           @if (selFrom() < 0) {
             <p class="empty">{{ i18n.t('hxv.sel.none') }}</p>
           } @else {
-            <p class="sel-summary" data-testid="hxv-sel">{{ selSummary() }}</p>
+            <p class="sel-summary" aria-live="polite" data-testid="hxv-sel">{{ selSummary() }}</p>
+            @if (copyCapped()) {
+              <p class="hint">{{ i18n.t('hxv.sel.capped') }}</p>
+            }
             <table class="interp" data-testid="hxv-interp">
               <tbody>
                 @for (it of interpretation(); track it.id) {

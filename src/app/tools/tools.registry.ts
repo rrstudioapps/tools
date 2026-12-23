@@ -2576,4 +2576,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.cam.title', descriptionKey: 'seo.cam.desc' },
     loadComponent: () => import('./webcam-photo/webcam-photo.page').then((m) => m.WebcamPhotoPage),
   },
+  {
+    id: 'hex-viewer',
+    path: 'hex-viewer',
+    icon: 'binary',
+    category: 'dev',
+    added: '2026-12-23',
+    keywords: {
+      it: 'hex viewer visualizzatore esadecimale file byte magic number tipo di file offset ascii ricerca sequenza dump hexdump binario endian float',
+      en: 'hex viewer hexdump file bytes magic number file type offset ascii search sequence binary endian float inspector',
+    },
+    titleKey: 'tool.hxv.title',
+    descriptionKey: 'tool.hxv.desc',
+    seo: { titleKey: 'seo.hxv.title', descriptionKey: 'seo.hxv.desc' },
+    loadComponent: () => import('./hex-viewer/hex-viewer.page').then((m) => m.HexViewerPage),
+  },
 ];

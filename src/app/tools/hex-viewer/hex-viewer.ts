@@ -86,6 +86,9 @@ export function parsePattern(text: string, kind: 'hex' | 'text'): PatternResult 
   return { ok: true, bytes: out };
 }
 
+/** «Ignora maiuscole» vale solo per la ricerca di testo: una sequenza esadecimale va trovata byte per byte. */
+export const foldsCase = (kind: 'hex' | 'text', ignoreCase: boolean): boolean => kind === 'text' && ignoreCase;
+
 const fold = (b: number, ignoreCase: boolean): number => (ignoreCase && b >= 0x41 && b <= 0x5a ? b + 32 : b);
 
 function matchesAt(data: Uint8Array, pat: Uint8Array, at: number, ignoreCase: boolean): boolean {
@@ -129,6 +132,17 @@ export function findNext(data: Uint8Array, pat: Uint8Array, from: number, backwa
   return b >= 0 ? { index: b, wrapped: true } : null;
 }
 
+/**
+ * Posizione da passare a `findNext`. La selezione corrente viene saltata solo se è già un'occorrenza:
+ * altrimenti anche il byte selezionato può essere l'inizio di un risultato (subito dopo l'apertura, l'offset 0).
+ */
+export function searchFrom(data: Uint8Array, pat: Uint8Array, selFrom: number, selLength: number, backwards: boolean, ignoreCase = false): number {
+  if (selFrom < 0) return backwards ? data.length : -1;
+  const onMatch = selLength === pat.length && selFrom + pat.length <= data.length && matchesAt(data, pat, selFrom, ignoreCase);
+  if (onMatch) return selFrom;
+  return backwards ? selFrom + 1 : selFrom - 1;
+}
+
 /** Numero di occorrenze (anche sovrapposte) fino a un massimo; `capped` è true se ce ne sono altre. */
 export function countMatches(data: Uint8Array, pat: Uint8Array, ignoreCase = false, limit = 10000): { count: number; capped: boolean } {
   let count = 0;
@@ -156,8 +170,10 @@ export function parseOffset(text: string, length: number): number | null {
 // ---------- Magic number ----------
 
 export interface Signature {
-  /** Nome leggibile. */
+  /** Nome leggibile (in italiano). */
   name: string;
+  /** Nome inglese, solo se diverso. */
+  en?: string;
   /** Estensione tipica, senza punto. */
   ext: string;
   /** Byte da trovare. */
@@ -171,6 +187,13 @@ export interface Signature {
 const ascii = (s: string): number[] => Array.from(s, (c) => c.charCodeAt(0));
 const at = (d: Uint8Array, offset: number, s: string): boolean => s.length + offset <= d.length && ascii(s).every((c, i) => d[offset + i] === c);
 const brand = (...names: string[]) => (d: Uint8Array) => names.some((n) => at(d, 8, n));
+/** Come `brand`, ma guarda anche le marche compatibili del box `ftyp` (gli AVIF possono avere `mif1` come principale). */
+const anyBrand = (...names: string[]) => (d: Uint8Array) => {
+  if (brand(...names)(d)) return true;
+  const size = Math.min(d.length, d.length >= 4 ? d[0] * 0x1000000 + (d[1] << 16) + (d[2] << 8) + d[3] : 0, 256);
+  for (let o = 16; o + 4 <= size; o += 4) if (names.some((n) => at(d, o, n))) return true;
+  return false;
+};
 
 /** Elenco ordinato: i formati più specifici vengono prima di quelli generici con la stessa intestazione. */
 export const SIGNATURES: readonly Signature[] = [
@@ -182,16 +205,16 @@ export const SIGNATURES: readonly Signature[] = [
   { name: 'WAV', ext: 'wav', magic: ascii('RIFF'), test: (d) => at(d, 8, 'WAVE') },
   { name: 'AVI', ext: 'avi', magic: ascii('RIFF'), test: (d) => at(d, 8, 'AVI ') },
   { name: 'AIFF', ext: 'aiff', magic: ascii('FORM'), test: (d) => at(d, 8, 'AIFF') || at(d, 8, 'AIFC') },
-  { name: 'AVIF', ext: 'avif', magic: ascii('ftyp'), offset: 4, test: brand('avif', 'avis') },
+  { name: 'AVIF', ext: 'avif', magic: ascii('ftyp'), offset: 4, test: anyBrand('avif', 'avis') },
   { name: 'HEIC / HEIF', ext: 'heic', magic: ascii('ftyp'), offset: 4, test: brand('heic', 'heix', 'mif1', 'msf1', 'hevc') },
   { name: 'QuickTime (MOV)', ext: 'mov', magic: ascii('ftyp'), offset: 4, test: brand('qt  ') },
-  { name: 'M4A (audio MP4)', ext: 'm4a', magic: ascii('ftyp'), offset: 4, test: brand('M4A ', 'M4B ') },
+  { name: 'M4A (audio MP4)', en: 'M4A (MP4 audio)', ext: 'm4a', magic: ascii('ftyp'), offset: 4, test: brand('M4A ', 'M4B ') },
   { name: 'MP4 / ISO base media', ext: 'mp4', magic: ascii('ftyp'), offset: 4 },
   { name: 'Matroska / WebM', ext: 'mkv', magic: [0x1a, 0x45, 0xdf, 0xa3] },
   { name: 'PDF', ext: 'pdf', magic: ascii('%PDF-') },
   { name: 'PostScript', ext: 'ps', magic: ascii('%!PS') },
-  { name: 'ZIP (anche docx, xlsx, jar, apk, epub)', ext: 'zip', magic: [0x50, 0x4b, 0x03, 0x04] },
-  { name: 'ZIP (vuoto)', ext: 'zip', magic: [0x50, 0x4b, 0x05, 0x06] },
+  { name: 'ZIP (anche docx, xlsx, jar, apk, epub)', en: 'ZIP (also docx, xlsx, jar, apk, epub)', ext: 'zip', magic: [0x50, 0x4b, 0x03, 0x04] },
+  { name: 'ZIP (vuoto)', en: 'ZIP (empty)', ext: 'zip', magic: [0x50, 0x4b, 0x05, 0x06] },
   { name: 'GZIP', ext: 'gz', magic: [0x1f, 0x8b, 0x08] },
   { name: 'BZIP2', ext: 'bz2', magic: ascii('BZh') },
   { name: 'XZ', ext: 'xz', magic: [0xfd, 0x37, 0x7a, 0x58, 0x5a, 0x00] },
@@ -204,16 +227,16 @@ export const SIGNATURES: readonly Signature[] = [
   { name: 'ELF', ext: 'elf', magic: [0x7f, 0x45, 0x4c, 0x46] },
   { name: 'WebAssembly', ext: 'wasm', magic: [0x00, 0x61, 0x73, 0x6d] },
   { name: 'Java class', ext: 'class', magic: [0xca, 0xfe, 0xba, 0xbe], test: (d) => d.length >= 8 && ((d[6] << 8) | d[7]) >= 44 },
-  { name: 'Mach-O universale', ext: '', magic: [0xca, 0xfe, 0xba, 0xbe] },
+  { name: 'Mach-O universale', en: 'Mach-O universal', ext: '', magic: [0xca, 0xfe, 0xba, 0xbe], test: (d) => d.length < 8 || ((d[6] << 8) | d[7]) < 44 },
   { name: 'Mach-O 32 bit', ext: '', magic: [0xce, 0xfa, 0xed, 0xfe] },
   { name: 'Mach-O 64 bit', ext: '', magic: [0xcf, 0xfa, 0xed, 0xfe] },
   { name: 'Dalvik (DEX)', ext: 'dex', magic: [...ascii('dex\n'), 0x30, 0x33] },
-  { name: 'PE / eseguibile Windows (MZ)', ext: 'exe', magic: ascii('MZ') },
-  { name: 'Collegamento Windows (LNK)', ext: 'lnk', magic: [0x4c, 0x00, 0x00, 0x00, 0x01, 0x14, 0x02, 0x00] },
+  { name: 'PE / eseguibile Windows (MZ)', en: 'PE / Windows executable (MZ)', ext: 'exe', magic: ascii('MZ') },
+  { name: 'Collegamento Windows (LNK)', en: 'Windows shortcut (LNK)', ext: 'lnk', magic: [0x4c, 0x00, 0x00, 0x00, 0x01, 0x14, 0x02, 0x00] },
   { name: 'OLE2 (doc, xls, ppt, msi)', ext: 'doc', magic: [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1] },
   { name: 'SQLite', ext: 'sqlite', magic: [...ascii('SQLite format 3'), 0x00] },
-  { name: 'MP3 (con tag ID3)', ext: 'mp3', magic: ascii('ID3') },
-  { name: 'MP3 (frame MPEG)', ext: 'mp3', magic: [0xff], test: (d) => d.length > 1 && (d[1] & 0xfe) === 0xfa },
+  { name: 'MP3 (con tag ID3)', en: 'MP3 (with ID3 tag)', ext: 'mp3', magic: ascii('ID3') },
+  { name: 'MP3 (frame MPEG)', en: 'MP3 (MPEG frame)', ext: 'mp3', magic: [0xff], test: (d) => d.length > 1 && (d[1] & 0xe6) === 0xe2 && (d[1] & 0x18) !== 0x08 },
   { name: 'FLAC', ext: 'flac', magic: ascii('fLaC') },
   { name: 'Ogg', ext: 'ogg', magic: ascii('OggS') },
   { name: 'MIDI', ext: 'mid', magic: ascii('MThd') },
@@ -227,17 +250,17 @@ export const SIGNATURES: readonly Signature[] = [
   { name: 'OpenType (OTF)', ext: 'otf', magic: ascii('OTTO') },
   { name: 'TrueType (TTF)', ext: 'ttf', magic: [0x00, 0x01, 0x00, 0x00, 0x00] },
   { name: 'Flash (SWF)', ext: 'swf', magic: ascii('FWS') },
-  { name: 'Flash compresso (SWF)', ext: 'swf', magic: ascii('CWS') },
+  { name: 'Flash compresso (SWF)', en: 'Compressed Flash (SWF)', ext: 'swf', magic: ascii('CWS') },
   { name: 'PCAP (little endian)', ext: 'pcap', magic: [0xd4, 0xc3, 0xb2, 0xa1] },
   { name: 'PCAP (big endian)', ext: 'pcap', magic: [0xa1, 0xb2, 0xc3, 0xd4] },
   { name: 'ISO 9660', ext: 'iso', magic: ascii('CD001'), offset: 0x8001 },
   { name: 'RTF', ext: 'rtf', magic: ascii('{\\rtf') },
-  { name: 'Script con shebang', ext: 'sh', magic: ascii('#!') },
+  { name: 'Script con shebang', en: 'Script with shebang', ext: 'sh', magic: ascii('#!') },
   { name: 'XML', ext: 'xml', magic: ascii('<?xml') },
   { name: 'PEM', ext: 'pem', magic: ascii('-----BEGIN ') },
-  { name: 'Testo UTF-8 con BOM', ext: 'txt', magic: [0xef, 0xbb, 0xbf] },
-  { name: 'Testo UTF-16 LE con BOM', ext: 'txt', magic: [0xff, 0xfe] },
-  { name: 'Testo UTF-16 BE con BOM', ext: 'txt', magic: [0xfe, 0xff] },
+  { name: 'Testo UTF-8 con BOM', en: 'UTF-8 text with BOM', ext: 'txt', magic: [0xef, 0xbb, 0xbf] },
+  { name: 'Testo UTF-16 LE con BOM', en: 'UTF-16 LE text with BOM', ext: 'txt', magic: [0xff, 0xfe] },
+  { name: 'Testo UTF-16 BE con BOM', en: 'UTF-16 BE text with BOM', ext: 'txt', magic: [0xfe, 0xff] },
 ];
 
 function signatureMatches(d: Uint8Array, s: Signature): boolean {
@@ -256,6 +279,11 @@ export function detectTypes(data: Uint8Array): Signature[] {
 export function detectType(data: Uint8Array): Signature | null {
   return detectTypes(data)[0] ?? null;
 }
+
+export const typeName = (s: Signature, lang: 'it' | 'en'): string => (lang === 'en' ? (s.en ?? s.name) : s.name);
+
+/** Separatore decimale della lingua per i numeri in virgola mobile (gli interi non ne hanno). */
+export const localFloat = (value: string, lang: 'it' | 'en'): string => (lang === 'it' ? value.replace('.', ',') : value);
 
 // ---------- Interpretazione dei byte selezionati ----------
 
@@ -300,8 +328,11 @@ export function interpret(data: Uint8Array, start: number, selLength: number): I
   return out;
 }
 
+/** Massimo di byte copiati in una volta. */
+export const MAX_COPY_BYTES = 4096;
+
 /** Byte dell'intervallo [from, to] (estremi compresi, in qualsiasi ordine) come testo esadecimale separato da spazi. */
-export function rangeHex(data: Uint8Array, a: number, b: number, upper = true, max = 4096): string {
+export function rangeHex(data: Uint8Array, a: number, b: number, upper = true, max = MAX_COPY_BYTES): string {
   const from = Math.max(0, Math.min(a, b));
   const to = Math.min(data.length - 1, Math.max(a, b), from + max - 1);
   const parts: string[] = [];
