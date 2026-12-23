@@ -5,7 +5,7 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { PrivacyNote } from '../../shared/privacy-note';
 import { ShareLink, applyShare, snapshotShare } from '../../shared/share-link';
 import type { ShareData } from '../../shared/share-state';
-import { searchAll } from './http-reference';
+import { methodCacheKey, searchAll, statusCacheKey } from './http-reference';
 import { HTR_DICTIONARIES } from './http-reference.i18n';
 import { SHARE_SCHEMA } from './http-reference.share';
 
@@ -26,6 +26,9 @@ export class HttpReferencePage {
     const r = this.results();
     return this.i18n.t('htr.count', { s: r.status.length, m: r.mime.length, h: r.headers.length, k: r.methods.length });
   });
+
+  protected readonly statusCacheKey = statusCacheKey;
+  protected readonly methodCacheKey = methodCacheKey;
 
   protected readonly shareSchema = SHARE_SCHEMA;
   private readonly shared = { q: this.q };

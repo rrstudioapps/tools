@@ -30,7 +30,7 @@ export const HTTP_HEADERS: readonly HttpHeader[] = [
   h('Content-Type', 'both', 'application/json; charset=utf-8', 'Tipo MIME (e codifica) del corpo.', 'MIME type (and charset) of the body.'),
   h('Transfer-Encoding', 'both', 'chunked', 'Modo in cui il corpo è trasferito (per esempio a pezzi, senza Content-Length).', 'How the body is transferred (for example in chunks, without Content-Length).'),
   h('TE', 'request', 'trailers', 'Codifiche di trasferimento accettate dal client.', 'Transfer encodings the client accepts.'),
-  h('Trailer', 'response', 'Expires', 'Elenca le intestazioni inviate dopo il corpo.', 'Lists the headers sent after the body.'),
+  h('Trailer', 'both', 'Expires', 'Elenca le intestazioni inviate dopo il corpo.', 'Lists the headers sent after the body.'),
   // cache e condizionali
   h('Age', 'response', '120', 'Secondi trascorsi da quando la risposta è in una cache.', 'Seconds the response has been in a cache.'),
   h('Cache-Control', 'both', 'public, max-age=3600', 'Regole di memorizzazione in cache: durata, privata o pubblica, no-store, revalidazione.', 'Caching rules: lifetime, private or public, no-store, revalidation.'),
@@ -102,7 +102,7 @@ export const HTTP_HEADERS: readonly HttpHeader[] = [
   h('Server-Timing', 'response', 'db;dur=53, app;dur=47.2', 'Tempi di elaborazione lato server, visibili negli strumenti del browser.', 'Server-side timings, visible in the browser developer tools.'),
   h('User-Agent', 'request', 'Mozilla/5.0 (X11; Linux x86_64) …', 'Identifica il software del client (browser, app, bot).', 'Identifies the client software (browser, app, bot).'),
   h('X-Request-ID', 'both', 'f058ebd6-02f7-4d3f-942e-904344e8cde5', 'Identificatore della richiesta per seguirla nei log fra più servizi (non standard).', 'Request identifier to follow it in logs across services (non-standard).'),
-  h('RateLimit-Limit', 'response', '100', 'Quante richieste sono consentite nella finestra attuale (limiti di frequenza).', 'How many requests are allowed in the current window (rate limits).'),
+  h('RateLimit-Limit', 'response', '100', 'Quante richieste sono consentite nella finestra attuale (limiti di frequenza; bozza IETF, non ancora uno standard).', 'How many requests are allowed in the current window (rate limits; IETF draft, not yet a standard).'),
   h('RateLimit-Remaining', 'response', '42', 'Quante richieste restano nella finestra attuale.', 'How many requests remain in the current window.'),
   h('RateLimit-Reset', 'response', '30', 'Fra quanti secondi la finestra si azzera.', 'In how many seconds the window resets.'),
 ];

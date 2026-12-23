@@ -47,7 +47,7 @@
                 <td>{{ s.name }}</td>
                 <td class="text">{{ s.meaning[lang()] }}</td>
                 <td class="text">{{ s.use[lang()] }}</td>
-                <td>{{ i18n.t(s.cache ? 'htr.cache.yes' : 'htr.cache.no') }}</td>
+                <td>{{ i18n.t(statusCacheKey(s)) }}</td>
                 <td class="mono nowrap">{{ s.rfc }}</td>
               </tr>
             }
@@ -142,7 +142,7 @@
                 <th scope="row" class="code">{{ m.name }}</th>
                 <td>{{ i18n.t(m.safe ? 'htr.yes' : 'htr.no') }}</td>
                 <td>{{ i18n.t(m.idempotent ? 'htr.yes' : 'htr.no') }}</td>
-                <td>{{ i18n.t(m.cacheable === 'yes' ? 'htr.cache.yes' : m.cacheable === 'rare' ? 'htr.cache.rare' : 'htr.cache.no') }}</td>
+                <td>{{ i18n.t(methodCacheKey(m)) }}</td>
                 <td class="text">{{ m.meaning[lang()] }}</td>
                 <td class="mono nowrap">{{ m.rfc }}</td>
               </tr>

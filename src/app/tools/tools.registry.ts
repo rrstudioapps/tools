@@ -2606,4 +2606,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.bne.title', descriptionKey: 'seo.bne.desc' },
     loadComponent: () => import('./base-n-encoder/base-n-encoder.page').then((m) => m.BaseNEncoderPage),
   },
+  {
+    id: 'http-reference',
+    path: 'http-reference',
+    icon: 'globe',
+    category: 'dev',
+    added: '2026-12-23',
+    keywords: {
+      it: 'http codici stato status 404 500 301 302 mime tipi estensioni content-type intestazioni header metodi get post idempotente cache rfc riferimento',
+      en: 'http status codes 404 500 301 302 mime types extensions content-type headers methods get post idempotent cache rfc reference cheat sheet',
+    },
+    titleKey: 'tool.htr.title',
+    descriptionKey: 'tool.htr.desc',
+    seo: { titleKey: 'seo.htr.title', descriptionKey: 'seo.htr.desc' },
+    loadComponent: () => import('./http-reference/http-reference.page').then((m) => m.HttpReferencePage),
+  },
 ];

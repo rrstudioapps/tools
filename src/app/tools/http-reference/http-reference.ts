@@ -48,15 +48,6 @@ export const cleanExtension = (s: string): string => s.trim().replace(/^\*?\./, 
 /** Tipo MIME senza parametri e in minuscolo («Text/HTML; charset=utf-8» → «text/html»). */
 export const cleanMime = (s: string): string => s.split(';')[0].trim().toLowerCase();
 
-export const mimeForExtension = (ext: string): MimeType | undefined => {
-  const e = cleanExtension(ext);
-  return MIME_TYPES.find((m) => m.ext.includes(e));
-};
-export const extensionsForMime = (type: string): readonly string[] => {
-  const t = cleanMime(type);
-  return MIME_TYPES.find((m) => m.type === t)?.ext ?? [];
-};
-
 /** Ordina prima le corrispondenze esatte (estensione o tipo), poi quelle che cominciano con il termine. */
 function rank<T>(rows: Searchable<T>[], keys: (t: T) => string[], terms: string[]): T[] {
   const score = (item: T): number => {
@@ -72,7 +63,9 @@ function rank<T>(rows: Searchable<T>[], keys: (t: T) => string[], terms: string[
 }
 
 export function searchMime(query: string): MimeType[] {
-  const terms = tokenize(query).map((t) => t.replace(/^\*?\./, ''));
+  // un Content-Type incollato con i parametri («text/html; charset=utf-8») vale come il solo tipo
+  const q = /^\s*[\w.+-]+\/[\w.+-]+\s*;/.test(query) ? cleanMime(query) : query;
+  const terms = tokenize(q).map(cleanExtension);
   const rows = mimeIndex.filter(({ hay }) => terms.every((t) => hay.includes(t)));
   return rank(rows, (m) => [m.type, ...m.ext], terms);
 }
@@ -87,6 +80,17 @@ export function searchMethods(query: string): HttpMethod[] {
   const terms = tokenize(query);
   return methodIndex.filter(({ hay }) => terms.every((t) => hay.includes(t))).map((x) => x.item);
 }
+
+/** RFC 6585: queste risposte non vanno mai memorizzate; le 1xx sono provvisorie. */
+const NEVER_STORED = [428, 429, 431, 511];
+
+/** Chiave del testo «Cache» per un codice di stato. */
+export const statusCacheKey = (s: StatusCode): string =>
+  s.cache ? 'htr.cache.yes' : s.code < 200 || NEVER_STORED.includes(s.code) ? 'htr.cache.never' : 'htr.cache.no';
+
+/** Chiave del testo «Cache» per un metodo. */
+export const methodCacheKey = (m: HttpMethod): string =>
+  m.cacheable === 'yes' ? 'htr.cache.yes' : m.cacheable === 'rare' ? 'htr.cache.rare' : 'htr.cache.never';
 
 export interface SearchResults {
   status: StatusCode[];

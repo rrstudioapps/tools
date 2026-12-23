@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: riferimento HTTP con tutti i codici di stato, i tipi MIME e le estensioni, le intestazioni e i metodi, con ricerca.',
+        en: 'New tool: HTTP reference with all status codes, MIME types and extensions, headers and methods, with search.',
+        toolIds: ['http-reference'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: codifica e decodifica Base32, Base58, Base58Check, Ascii85, Z85 e Base16 di testo, byte in esadecimale e file, con errori che indicano il carattere sbagliato.',
         en: 'New tool: encode and decode Base32, Base58, Base58Check, Ascii85, Z85 and Base16 from text, hex bytes and files, with errors that point to the wrong character.',
         toolIds: ['base-n-encoder'],

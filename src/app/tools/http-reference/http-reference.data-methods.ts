@@ -26,5 +26,5 @@ export const HTTP_METHODS: readonly HttpMethod[] = [
   m('CONNECT', false, false, 'no', 'RFC 9110 §9.3.6', 'Apre un tunnel verso il server (usato dai proxy per HTTPS).', 'Opens a tunnel to the server (used by proxies for HTTPS).'),
   m('OPTIONS', true, true, 'no', 'RFC 9110 §9.3.7', 'Descrive le opzioni di comunicazione; è la richiesta di verifica (preflight) del CORS.', 'Describes the communication options; it is the CORS preflight request.'),
   m('TRACE', true, true, 'no', 'RFC 9110 §9.3.8', 'Restituisce la richiesta ricevuta, per diagnostica; di solito disabilitato.', 'Echoes the request received, for diagnostics; usually disabled.'),
-  m('PATCH', false, false, 'no', 'RFC 5789', 'Modifica parzialmente una risorsa; non è idempotente per definizione.', 'Partially modifies a resource; not idempotent by definition.'),
+  m('PATCH', false, false, 'rare', 'RFC 5789', 'Modifica parzialmente una risorsa; non è idempotente per definizione.', 'Partially modifies a resource; not idempotent by definition.'),
 ];

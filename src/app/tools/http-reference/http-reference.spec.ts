@@ -2,8 +2,8 @@
 // © 2026 rrstudio — rrstudio Tools
 // @vitest-environment jsdom
 import {
-  HTTP_HEADERS, HTTP_METHODS, MIME_TYPES, STATUS_CODES, cleanExtension, cleanMime, extensionsForMime, mimeForExtension,
-  normalize, searchAll, searchHeaders, searchMethods, searchMime, searchStatus,
+  HTTP_HEADERS, HTTP_METHODS, MIME_TYPES, STATUS_CODES, cleanExtension, cleanMime,
+  methodCacheKey, normalize, searchAll, searchHeaders, searchMethods, searchMime, searchStatus, statusCacheKey,
 } from './http-reference';
 
 /** Codici del registro IANA «HTTP Status Code Registry», più il 418 (riservato) e il 306 (non assegnato). */
@@ -140,10 +140,6 @@ describe('ricerca', () => {
     expect(searchMime('spreadsheet').length).toBeGreaterThan(1);
   });
   it('helper di conversione', () => {
-    expect(mimeForExtension('.MP3')?.type).toBe('audio/mpeg');
-    expect(mimeForExtension('xyz')).toBeUndefined();
-    expect(extensionsForMime('Text/HTML; charset=utf-8')).toEqual(['html', 'htm']);
-    expect(extensionsForMime('x/y')).toEqual([]);
     expect(cleanExtension('*.Tar')).toBe('tar');
     expect(cleanMime(' application/JSON ;q=1')).toBe('application/json');
   });
@@ -158,5 +154,27 @@ describe('ricerca', () => {
     expect(searchMethods('put').map((m) => m.name)).toEqual(['PUT']);
     expect(searchMethods('idempotente').map((m) => m.name)).toEqual(expect.arrayContaining(['GET', 'PUT', 'DELETE']));
     expect(searchMethods('idempotente').map((m) => m.name)).not.toContain('POST');
+  });
+});
+
+describe('correzioni di revisione', () => {
+  const cache = (code: number) => statusCacheKey(STATUS_CODES.find((s) => s.code === code)!);
+  const method = (name: string) => methodCacheKey(HTTP_METHODS.find((m) => m.name === name)!);
+
+  it('le risposte che non si possono memorizzare non dicono «con intestazioni»', () => {
+    for (const code of [100, 103, 428, 429, 431, 511]) expect(cache(code), String(code)).toBe('htr.cache.never');
+    expect(cache(200)).toBe('htr.cache.yes');
+    expect(cache(302)).toBe('htr.cache.no');
+  });
+
+  it('metodi: PUT e DELETE mai in cache, POST e PATCH solo con freschezza esplicita (RFC 9110, RFC 5789)', () => {
+    for (const n of ['PUT', 'DELETE', 'CONNECT', 'OPTIONS', 'TRACE']) expect(method(n), n).toBe('htr.cache.never');
+    expect(method('POST')).toBe('htr.cache.rare');
+    expect(method('PATCH')).toBe('htr.cache.rare');
+    expect(method('GET')).toBe('htr.cache.yes');
+  });
+
+  it('un Content-Type con parametri trova il tipo', () => {
+    expect(searchMime('Text/HTML; charset=utf-8')[0].type).toBe('text/html');
   });
 });
