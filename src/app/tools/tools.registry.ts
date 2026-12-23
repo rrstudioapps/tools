@@ -2501,4 +2501,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.rdb.title', descriptionKey: 'seo.rdb.desc' },
     loadComponent: () => import('./readability-score/readability-score.page').then((m) => m.ReadabilityScorePage),
   },
+  {
+    id: 'pace-calculator',
+    path: 'pace-calculator',
+    icon: 'clock',
+    category: 'calc',
+    added: '2026-12-23',
+    keywords: {
+      it: 'ritmo corsa passo velocità km/h mph tempo distanza maratona mezza maratona 10k 5k running passaggi split riegel previsione tempo gara miglia',
+      en: 'running pace speed km/h mph time distance marathon half marathon 10k 5k splits riegel race time prediction miles calculator',
+    },
+    titleKey: 'tool.pcc.title',
+    descriptionKey: 'tool.pcc.desc',
+    seo: { titleKey: 'seo.pcc.title', descriptionKey: 'seo.pcc.desc' },
+    loadComponent: () => import('./pace-calculator/pace-calculator.page').then((m) => m.PaceCalculatorPage),
+  },
 ];

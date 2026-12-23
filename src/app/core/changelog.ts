@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: calcolatore di ritmo di corsa con tempo, distanza e velocità, tabella dei passaggi ogni km o miglio e stima del tempo su altre distanze.',
+        en: 'New tool: running pace calculator with time, distance and speed, a splits table every km or mile and a time estimate for other distances.',
+        toolIds: ['pace-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: indice di leggibilità con Gulpease, Flesch e Flesch-Kincaid, tempi di lettura e parlato, frasi lunghe evidenziate e parole più frequenti.',
         en: 'New tool: readability score with Gulpease, Flesch and Flesch-Kincaid, reading and speaking time, highlighted long sentences and most frequent words.',
         toolIds: ['readability-score'],

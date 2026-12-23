@@ -89,6 +89,21 @@ describe('computeRun', () => {
   });
 });
 
+describe('ritmo di partenza', () => {
+  it('il ritmo digitato resta tale anche su distanze brevi, dove il tempo si arrotonda', () => {
+    const r = ok(computeRun('distance-pace', 'km', 100_000, 303)); // 100 m a 5:03/km: 30,3 s
+    expect(r.timeSec).toBe(30);
+    expect(r.paceKm).toBe(303);
+    expect(r.kmh100).toBe(1188);
+    const mi = ok(computeRun('distance-pace', 'mi', 160_934, 483));
+    expect(mi.paceMi).toBe(483);
+  });
+  it('lo stesso con tempo e ritmo', () => {
+    const r = ok(computeRun('time-pace', 'mi', 7, 601));
+    expect(r.paceMi).toBe(601);
+  });
+});
+
 describe('splits', () => {
   it('maratona a 5:00/km: 42 km interi più il tratto finale', () => {
     const r = ok(computeRun('distance-pace', 'km', PRESET_MM.marathon, 300));

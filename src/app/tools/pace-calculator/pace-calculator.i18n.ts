@@ -3,7 +3,7 @@
 import type { ToolDictionaries } from '../../core/i18n/i18n.service';
 
 const it = {
-  'pcc.lead': 'Dati due valori tra distanza, tempo e ritmo, calcola il terzo. In più la velocità in km/h e mph, la tabella dei passaggi a ritmo costante e la stima del tempo su altre distanze.',
+  'pcc.lead': 'Da due valori tra distanza, tempo e ritmo calcola il terzo, con passaggi e stime.',
   'pcc.unit': 'Unità di misura',
   'pcc.unit.km': 'Chilometri',
   'pcc.unit.mi': 'Miglia',
@@ -27,7 +27,7 @@ const it = {
   'pcc.perKm': 'min/km',
   'pcc.perMi': 'min/mi',
   'pcc.speed': 'Velocità',
-  'pcc.hint': 'Tempo come h:mm:ss o mm:ss (anche oltre 24 ore); ritmo come m:ss. Se cambi unità, il ritmo digitato si riferisce alla nuova unità.',
+  'pcc.hint': 'Tempo come h:mm:ss o mm:ss (anche oltre 24 ore); ritmo come m:ss. Se cambi unità, il ritmo e la distanza digitati si riferiscono alla nuova unità.',
   'pcc.err.distance': 'Inserisci una distanza valida, positiva e non oltre 10.000 miglia (esempio: 21,1).',
   'pcc.err.time': 'Inserisci un tempo valido come h:mm:ss o mm:ss, con minuti e secondi sotto 60 (massimo 999:59:59).',
   'pcc.err.pace': 'Inserisci un ritmo valido come m:ss, con i secondi sotto 60 (massimo 99:59).',
@@ -69,7 +69,7 @@ const it = {
 };
 
 const en: typeof it = {
-  'pcc.lead': 'Given two values from distance, time and pace, it works out the third. Plus speed in km/h and mph, an even-pace splits table and a time estimate for other distances.',
+  'pcc.lead': 'From two of distance, time and pace, get the third, with splits and estimates.',
   'pcc.unit': 'Units',
   'pcc.unit.km': 'Kilometres',
   'pcc.unit.mi': 'Miles',
@@ -93,7 +93,7 @@ const en: typeof it = {
   'pcc.perKm': 'min/km',
   'pcc.perMi': 'min/mi',
   'pcc.speed': 'Speed',
-  'pcc.hint': 'Time as h:mm:ss or mm:ss (over 24 hours too); pace as m:ss. If you change units, the pace you typed refers to the new unit.',
+  'pcc.hint': 'Time as h:mm:ss or mm:ss (over 24 hours too); pace as m:ss. If you change units, the pace and distance you typed refer to the new unit.',
   'pcc.err.distance': 'Enter a valid, positive distance of at most 10,000 miles (example: 21.1).',
   'pcc.err.time': 'Enter a valid time as h:mm:ss or mm:ss, with minutes and seconds below 60 (maximum 999:59:59).',
   'pcc.err.pace': 'Enter a valid pace as m:ss, with seconds below 60 (maximum 99:59).',

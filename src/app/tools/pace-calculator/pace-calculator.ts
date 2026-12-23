@@ -110,10 +110,16 @@ export interface Run {
 export type RunError = 'distance-zero' | 'time-zero' | 'pace-zero' | 'range';
 export type RunResult = { ok: true; value: Run } | { ok: false; error: RunError };
 
-function build(distanceMm: number, timeSec: number): RunResult {
+/**
+ * Se il ritmo è il dato di partenza (`given`), ritmi e velocità si ricavano da quello: ripartendo dal tempo arrotondato
+ * al secondo, su distanze brevi si leggerebbe un ritmo diverso da quello digitato (100 m a 5:03 → 5:00).
+ */
+function build(distanceMm: number, timeSec: number, given?: { sec: number; unitMm: number }): RunResult {
   if (distanceMm <= 0 || distanceMm > MAX_DISTANCE_MM || timeSec <= 0 || timeSec > MAX_TIME_SEC) return { ok: false, error: 'range' };
-  const paceKm = roundDiv(timeSec * MM_PER_KM, distanceMm);
-  const paceMi = roundDiv(timeSec * MM_PER_MI, distanceMm);
+  // coppia (secondi, millimetri) da cui si ricavano ritmi e velocità
+  const [sec, mm] = given ? [given.sec, given.unitMm] : [timeSec, distanceMm];
+  const paceKm = roundDiv(sec * MM_PER_KM, mm);
+  const paceMi = roundDiv(sec * MM_PER_MI, mm);
   if (paceKm <= 0 || paceKm > MAX_PACE_SEC * 1000 || paceMi <= 0) return { ok: false, error: 'range' };
   return {
     ok: true,
@@ -122,8 +128,8 @@ function build(distanceMm: number, timeSec: number): RunResult {
       timeSec,
       paceKm,
       paceMi,
-      kmh100: roundDiv(distanceMm * 360_000, timeSec * MM_PER_KM),
-      mph100: roundDiv(distanceMm * 360_000, timeSec * MM_PER_MI),
+      kmh100: roundDiv(mm * 360_000, sec * MM_PER_KM),
+      mph100: roundDiv(mm * 360_000, sec * MM_PER_MI),
     },
   };
 }
@@ -145,13 +151,13 @@ export function computeRun(mode: Mode, unit: Unit, a: number, b: number): RunRes
       if (a === 0) return { ok: false, error: 'distance-zero' };
       if (b === 0) return { ok: false, error: 'pace-zero' };
       if (a > MAX_DISTANCE_MM || b > MAX_PACE_SEC) return { ok: false, error: 'range' };
-      return build(a, roundDiv(b * a, u));
+      return build(a, roundDiv(b * a, u), { sec: b, unitMm: u });
     }
     case 'time-pace': {
       if (a === 0) return { ok: false, error: 'time-zero' };
       if (b === 0) return { ok: false, error: 'pace-zero' };
       if (a > MAX_TIME_SEC || b > MAX_PACE_SEC) return { ok: false, error: 'range' };
-      return build(roundDiv(a * u, b), a);
+      return build(roundDiv(a * u, b), a, { sec: b, unitMm: u });
     }
   }
 }

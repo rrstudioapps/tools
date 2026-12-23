@@ -89,7 +89,7 @@
       </div>
       @let v = view();
       @if (error(); as e) {
-        <p class="tool-error" role="alert" data-testid="pcc-error">{{ i18n.t(e) }}</p>
+        <p class="tool-error" data-testid="pcc-error">{{ i18n.t(e) }}</p>
       } @else if (!v) {
         <p class="empty">{{ i18n.t('pcc.empty') }}</p>
       } @else {
