@@ -2621,4 +2621,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.htr.title', descriptionKey: 'seo.htr.desc' },
     loadComponent: () => import('./http-reference/http-reference.page').then((m) => m.HttpReferencePage),
   },
+  {
+    id: 'user-agent-parser',
+    path: 'user-agent-parser',
+    icon: 'globe',
+    category: 'dev',
+    added: '2026-12-23',
+    keywords: {
+      it: 'user agent user-agent ua parser analizza browser versione motore sistema operativo dispositivo bot googlebot log access log chrome firefox safari',
+      en: 'user agent user-agent ua parser analyze browser version engine operating system device bot googlebot log access log chrome firefox safari',
+    },
+    titleKey: 'tool.uap.title',
+    descriptionKey: 'tool.uap.desc',
+    seo: { titleKey: 'seo.uap.title', descriptionKey: 'seo.uap.desc' },
+    loadComponent: () => import('./user-agent-parser/user-agent-parser.page').then((m) => m.UserAgentParserPage),
+  },
 ];

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio Tools
-import { MAX_LINES, analyzeLines, countBy, extractUa, label, parseUserAgent, rowsToTsv, type DeviceType } from './user-agent-parser';
+import { MAX_LINES, analyzeLines, countBy, extractUa, formatPct, label, parseUserAgent, rowsToTsv, type DeviceType } from './user-agent-parser';
 
 interface Case {
   id: string;
@@ -103,7 +103,7 @@ describe('extractUa', () => {
     expect(extractUa(line)).toBe('Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/115.0');
   });
   it('ignora il trattino dei log e toglie "User-Agent:"', () => {
-    expect(extractUa('1.2.3.4 "GET / HTTP/1.1" 200 "-" "-"')).toBe('GET / HTTP/1.1');
+    expect(extractUa('1.2.3.4 "GET / HTTP/1.1" 200 "-" "-"')).toBe('');
     expect(extractUa('User-Agent: curl/8.4.0')).toBe('curl/8.4.0');
     expect(extractUa('  curl/8.4.0  ')).toBe('curl/8.4.0');
   });
@@ -142,5 +142,43 @@ describe('analyzeLines e countBy', () => {
     const tsv = rowsToTsv(analyzeLines('curl/8.4.0\tx').rows).split('\n');
     expect(tsv[0].split('\t')).toHaveLength(7);
     expect(tsv[1].split('\t')).toHaveLength(7);
+  });
+});
+
+describe('correzioni di revisione', () => {
+  it('i telefoni CUBOT non sono bot', () => {
+    const p = parseUserAgent('Mozilla/5.0 (Linux; Android 9; CUBOT P20) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.99 Mobile Safari/537.36');
+    expect(p.bot).toBeNull();
+    expect(p.device).toBe('mobile');
+  });
+
+  it('valori fissi degli UA ridotti segnalati e non spacciati per veri', () => {
+    const android = parseUserAgent('Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36');
+    expect(label(android.os)).toBe('Android');
+    expect(android.notes).toContain('androidFrozen');
+    const ios = parseUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1');
+    expect(ios.notes).toContain('iosFrozen');
+    expect(parseUserAgent(CASES[6].ua).notes).toContain('macFrozen');
+  });
+
+  it('HeadlessChrome usa Blink; Opera Presto ha la versione in Version/', () => {
+    const h = parseUserAgent('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/120.0.0.0 Safari/537.36');
+    expect(label(h.engine)).toBe('Blink 120.0.0.0');
+    expect(h.browser?.name).toBe('Chrome');
+    expect(label(parseUserAgent('Opera/9.80 (Windows NT 6.1; WOW64) Presto/2.12.388 Version/12.16').browser)).toBe('Opera 12.16');
+  });
+
+  it('righe di log senza user-agent: saltate, mai richiesta o provenienza', () => {
+    expect(extractUa('1.2.3.4 - - [x] "GET / HTTP/1.1" 200 12 "https://a.example/" "-"')).toBe('');
+    expect(extractUa('1.2.3.4 - - [x] "GET / HTTP/1.1" 200 12')).toBe('');
+    expect(extractUa('1.2.3.4 - - [x] "GET / HTTP/1.1" 200 12 "-" "curl/8.4.0" "10.0.0.1"')).toBe('curl/8.4.0');
+  });
+
+  it('TSV e percentuali nella lingua della pagina', () => {
+    const tsv = rowsToTsv(analyzeLines('curl/8.4.0').rows, ['#', 'B', 'M', 'S', 'Dispositivo', 'Bot', 'UA'], () => 'Bot').split('\n');
+    expect(tsv[0]).toContain('Dispositivo');
+    expect(tsv[1].split('\t')[4]).toBe('Bot');
+    expect(formatPct(33.3, 'it')).toBe('33,3');
+    expect(formatPct(33.3, 'en')).toBe('33.3');
   });
 });

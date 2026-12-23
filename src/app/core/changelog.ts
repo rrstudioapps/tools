@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: analizzatore di user-agent, con browser, sistema operativo, dispositivo e bot, anche per molte righe di log con conteggi.',
+        en: 'New tool: user-agent parser, with browser, operating system, device and bots, also for many log lines with counts.',
+        toolIds: ['user-agent-parser'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: riferimento HTTP con tutti i codici di stato, i tipi MIME e le estensioni, le intestazioni e i metodi, con ricerca.',
         en: 'New tool: HTTP reference with all status codes, MIME types and extensions, headers and methods, with search.',
         toolIds: ['http-reference'],
