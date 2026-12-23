@@ -34,9 +34,9 @@
       </div>
       <div class="row">
         <label class="lbl" for="aart-width">{{ i18n.t('aart.width') }}</label>
-        <input id="aart-width" type="number" step="1" [min]="widthLimits.min" [max]="widthLimits.max" [value]="width()" data-testid="aart-width" (change)="setWidth($any($event.target).value)" />
+        <input id="aart-width" type="number" step="1" [min]="widthLimits.min" [max]="widthLimits.max" [value]="width()" data-testid="aart-width" (change)="setWidth($any($event.target))" />
         <label class="lbl" for="aart-spacing">{{ i18n.t('aart.spacing') }}</label>
-        <input id="aart-spacing" type="number" step="1" min="0" max="3" [value]="spacing()" data-testid="aart-spacing" (change)="setSpacing($any($event.target).value)" />
+        <input id="aart-spacing" type="number" step="1" min="0" max="3" [value]="spacing()" data-testid="aart-spacing" (change)="setSpacing($any($event.target))" />
       </div>
       @if (result().unsupported.length > 0) {
         <p class="tool-error" id="aart-unsup" data-testid="aart-unsupported">{{ i18n.t('aart.unsupported', { chars: unsupportedText() }) }}</p>
@@ -45,16 +45,19 @@
 
     <section class="panel" [attr.aria-label]="i18n.t('aart.result')">
       <h2 class="eyebrow">{{ i18n.t('aart.result') }}</h2>
-      <div aria-live="polite">
+      <div>
         @if (hasOutput()) {
           <pre class="art" tabindex="0" role="region" [attr.aria-label]="i18n.t('aart.result.label')" data-testid="aart-result">{{ result().text }}</pre>
         } @else {
           <p class="hint" data-testid="aart-empty">{{ i18n.t('aart.empty') }}</p>
         }
       </div>
-      @if (hasOutput()) {
-        <p class="hint mono" data-testid="aart-size">{{ i18n.t('aart.size', { cols: result().columns, rows: result().rows }) }}</p>
-      }
+      <!-- si annunciano le dimensioni, non migliaia di caratteri di riempimento a ogni tasto -->
+      <p class="hint mono" aria-live="polite" data-testid="aart-size">
+        @if (hasOutput()) {
+          {{ i18n.t('aart.size', { cols: result().columns, rows: result().rows }) }}
+        }
+      </p>
       <div class="row">
         <app-copy-button shortcut="copy" [text]="result().text" [disabled]="!hasOutput()" />
         <button type="button" class="btn" data-shortcut="download" data-testid="aart-txt" [disabled]="!hasOutput()" (click)="downloadTxt()">

@@ -3,7 +3,7 @@
 import type { ToolDictionaries } from '../../core/i18n/i18n.service';
 
 const it = {
-  'aart.lead': 'Trasforma una scritta in ASCII art con font a blocchi, a 5 o 3 righe. Scegli il carattere di riempimento, la larghezza e l\'allineamento, poi copia il testo o scaricalo come .txt o PNG.',
+  'aart.lead': 'Una scritta in ASCII art con font a blocchi: copia il testo o scaricalo in .txt e PNG.',
   'aart.settings': 'Impostazioni',
   'aart.text': 'Testo',
   'aart.text.ph': 'Scrivi qui la tua scritta',
@@ -47,7 +47,7 @@ const it = {
 };
 
 const en: typeof it = {
-  'aart.lead': 'Turn a line of text into ASCII art with block fonts of 5 or 3 rows. Choose the fill character, width and alignment, then copy the text or download it as .txt or PNG.',
+  'aart.lead': 'Text to ASCII art with block fonts: copy it or download it as .txt and PNG.',
   'aart.settings': 'Settings',
   'aart.text': 'Text',
   'aart.text.ph': 'Type your text here',

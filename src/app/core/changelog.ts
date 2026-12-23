@@ -28,6 +28,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     title: { it: 'Dodici strumenti nuovi, ruota della fortuna e tombola', en: 'Twelve new tools, a prize wheel and 90-ball bingo' },
     entries: [
       {
+        kind: 'new-tool',
+        it: 'Nuovo strumento: ASCII art da testo con tre font a blocchi, riempimento a scelta, a capo automatico e download in .txt o PNG.',
+        en: 'New tool: text to ASCII art with three block fonts, custom fill, automatic wrapping and .txt or PNG download.',
+        toolIds: ['ascii-art-text'],
+      },
+      {
         kind: 'feature',
         it: 'Numeri casuali e sorteggi: ruota della fortuna con nomi e pesi, e tombola con il tabellone dei 90 numeri.',
         en: 'Random numbers and draws: a wheel of names with weights, and 90-ball bingo with its board.',

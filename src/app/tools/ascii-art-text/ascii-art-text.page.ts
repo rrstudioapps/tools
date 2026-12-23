@@ -78,11 +78,14 @@ export class AsciiArtTextPage {
     this.text.set(v.slice(0, MAX_TEXT));
     this.status.set('');
   }
-  protected setWidth(v: string): void {
-    this.width.set(clampWidth(v, this.width()));
+  protected setWidth(field: HTMLInputElement): void {
+    this.width.set(clampWidth(field.value, this.width()));
+    // il campo mostra il valore usato, anche quando il segnale non cambia
+    field.value = String(this.width());
   }
-  protected setSpacing(v: string): void {
-    this.spacing.set(clampSpacing(v, this.spacing()));
+  protected setSpacing(field: HTMLInputElement): void {
+    this.spacing.set(clampSpacing(field.value, this.spacing()));
+    field.value = String(this.spacing());
   }
 
   protected clear(): void {

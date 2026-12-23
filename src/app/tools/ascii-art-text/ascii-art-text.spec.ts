@@ -127,6 +127,21 @@ describe('allineamento', () => {
   });
 });
 
+describe('allineamento delle lettere', () => {
+  it('a destra e al centro la lettera non si deforma (tutte le righe si spostano uguale)', () => {
+    const left = renderArt('L', opts({ font: 'small' })).text;
+    expect(renderArt('L', opts({ font: 'small', align: 'right' })).text).toBe(left);
+    expect(renderArt('L', opts({ font: 'small', align: 'center' })).text).toBe(left);
+    const two = renderArt('TT\nL', opts({ font: 'small', align: 'right' })).text.split('\n');
+    expect(two.slice(4)).toEqual(['    #', '    #', '    ###']);
+  });
+  it('campo vuoto: resta il valore precedente, non il minimo', () => {
+    expect(clampWidth('', 120)).toBe(120);
+    expect(clampWidth('  ', 120)).toBe(120);
+    expect(clampSpacing('', 2)).toBe(2);
+  });
+});
+
 describe('PNG e condivisione', () => {
   it('dimensioni del PNG e riduzione per tele enormi', () => {
     expect(pngLayout(10, 5, 8, 16, 4)).toEqual({ w: 88, h: 88, scale: 1 });

@@ -26,7 +26,7 @@ export interface ArtOptions {
 export const DEFAULT_OPTIONS: ArtOptions = { font: 'block', fill: DEFAULT_FILL, width: DEFAULT_WIDTH, align: 'left', spacing: 1 };
 
 export interface ArtResult {
-  /** Testo disegnato (righe separate da \n, senza spazi finali nell'allineamento a sinistra). */
+  /** Testo disegnato (righe separate da \n, senza spazi finali). */
   text: string;
   /** Larghezza della riga più lunga, in colonne. */
   columns: number;
@@ -35,14 +35,17 @@ export interface ArtResult {
   unsupported: string[];
 }
 
+/** Numero da un valore di campo: il campo vuoto non è zero. */
+const toNumber = (v: unknown): number => (typeof v === 'string' && v.trim() === '' ? NaN : Number(v));
+
 export function clampWidth(v: unknown, fallback = DEFAULT_WIDTH): number {
-  const n = typeof v === 'number' ? v : Number(v);
+  const n = toNumber(v);
   if (!Number.isFinite(n)) return fallback;
   return Math.min(WIDTH_LIMITS.max, Math.max(WIDTH_LIMITS.min, Math.round(n)));
 }
 
 export function clampSpacing(v: unknown, fallback = 1): number {
-  const n = typeof v === 'number' ? v : Number(v);
+  const n = toNumber(v);
   return Number.isFinite(n) ? Math.min(3, Math.max(0, Math.round(n))) : fallback;
 }
 
@@ -153,14 +156,15 @@ export function renderArt(input: string, opts: ArtOptions): ArtResult {
   const lines: string[] = [];
   blocks.forEach((b, bi) => {
     if (bi > 0) lines.push('');
+    // lo spostamento è uno solo per tutta la riga di testo: riga per riga le lettere si deformerebbero
+    const pad = columns - b.reduce((m, r) => Math.max(m, Array.from(r.trimEnd()).length), 0);
+    const shift = opts.align === 'center' ? Math.floor(pad / 2) : opts.align === 'right' ? pad : 0;
     for (const row of b) {
       const t = row.trimEnd();
-      const pad = columns - Array.from(t).length;
-      const shift = opts.align === 'center' ? Math.floor(pad / 2) : opts.align === 'right' ? pad : 0;
-      lines.push(' '.repeat(shift) + t);
+      lines.push(t === '' ? '' : ' '.repeat(shift) + t);
     }
   });
-  const out = lines.map((l) => l.replaceAll('#', fill)).map((l) => (opts.align === 'left' ? l.trimEnd() : l)).join('\n');
+  const out = lines.map((l) => l.replaceAll('#', fill)).join('\n');
   return { text: out, columns, rows: lines.length, unsupported };
 }
 

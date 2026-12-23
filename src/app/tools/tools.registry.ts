@@ -2456,4 +2456,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.arec.title', descriptionKey: 'seo.arec.desc' },
     loadComponent: () => import('./audio-recorder/audio-recorder.page').then((m) => m.AudioRecorderPage),
   },
+  {
+    id: 'ascii-art-text',
+    path: 'ascii-art-text',
+    icon: 'type',
+    category: 'text',
+    added: '2026-12-23',
+    keywords: {
+      it: 'ascii art testo scritta font blocchi figlet banner lettere grandi terminale commento codice png txt',
+      en: 'ascii art text font block figlet banner big letters terminal code comment png txt',
+    },
+    titleKey: 'tool.aart.title',
+    descriptionKey: 'tool.aart.desc',
+    seo: { titleKey: 'seo.aart.title', descriptionKey: 'seo.aart.desc' },
+    loadComponent: () => import('./ascii-art-text/ascii-art-text.page').then((m) => m.AsciiArtTextPage),
+  },
 ];
