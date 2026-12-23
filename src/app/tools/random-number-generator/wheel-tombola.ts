@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
-import { cryptoU32, randomInt, type U32 } from '../random-number-generator/random-number-generator';
+import { cryptoU32, randomInt, type U32 } from './random-number-generator';
 
 /**
- * Sorteggi a tema giochi: ruota con pesi, dadi, testa o croce e tombola. Ogni scelta usa `randomInt`
+ * Sorteggi a tema giochi: ruota con pesi e tombola. Ogni scelta usa `randomInt`
  * (`crypto.getRandomValues` con scarto dei valori che falserebbero la distribuzione). Logica pura, senza Angular.
  */
 
@@ -111,43 +111,6 @@ export function slicePath(cx: number, cy: number, r: number, start: number, end:
  */
 export function rotationFor(current: number, angle: number, turns: number): number {
   return Math.ceil(current / 360) * 360 + turns * 360 + (360 - angle);
-}
-
-// --- dadi -----------------------------------------------------------------------------------------------------------
-
-export const DICE_SIDES = [4, 6, 8, 10, 12, 20, 100] as const;
-export const MAX_DICE_COUNT = 20;
-export const MAX_DICE_MOD = 999;
-
-export interface DiceSpec {
-  count: number;
-  sides: number;
-  mod: number;
-}
-
-/** Controlla i parametri dei dadi; `null` se non sono validi. */
-export function normalizeDice(count: number, sides: number, mod: number): DiceSpec | null {
-  if (!Number.isInteger(count) || count < 1 || count > MAX_DICE_COUNT) return null;
-  if (!(DICE_SIDES as readonly number[]).includes(sides)) return null;
-  if (!Number.isInteger(mod) || Math.abs(mod) > MAX_DICE_MOD) return null;
-  return { count, sides, mod };
-}
-
-/** Notazione da tavolo: `2d6+3`, `d20`, `3d8-1`. */
-export function diceLabel(spec: DiceSpec): string {
-  return `${spec.count === 1 ? '' : spec.count}d${spec.sides}${spec.mod > 0 ? '+' + spec.mod : spec.mod < 0 ? String(spec.mod) : ''}`;
-}
-
-export function rollDice(spec: DiceSpec, u32: U32 = cryptoU32): { rolls: number[]; total: number } {
-  const rolls = Array.from({ length: spec.count }, () => randomInt(1, spec.sides, u32));
-  return { rolls, total: rolls.reduce((a, b) => a + b, 0) + spec.mod };
-}
-
-// --- testa o croce --------------------------------------------------------------------------------------------------
-
-/** `true` = testa. */
-export function flipCoin(u32: U32 = cryptoU32): boolean {
-  return randomInt(0, 1, u32) === 1;
 }
 
 // --- tombola --------------------------------------------------------------------------------------------------------

@@ -1,59 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio Tools
 
-/**
- * Calcolo dell'età e curiosità sulla data di nascita. Le date sono terne anno-mese-giorno (nessun fuso orario,
- * nessuna ora legale) e i calcoli di calendario si appoggiano alle funzioni pure di `date-calculator/dates.ts`.
- *
- * Regole: chi è nato il 29 febbraio compie gli anni il 28 febbraio negli anni non bisestili (come nel resto
- * dello strumento Calcolo date); la fine del mese segue la stessa regola dei mesi aggiunti (31 gennaio + 1 mese
- * = ultimo giorno di febbraio). Segno zodiacale e anno cinese sono solo una curiosità.
- */
-import { compareDates, computeAge, dateDifference, weekday, type Ymd } from '../date-calculator/dates';
-
-export interface AgeReport {
-  years: number;
-  months: number;
-  days: number;
-  /** Giorni totali vissuti (dal giorno di nascita al giorno di riferimento, escluso il secondo). */
-  totalDays: number;
-  /** Mesi interi vissuti (anni × 12 + mesi). */
-  totalMonths: number;
-  /** Settimane intere e giorni che avanzano. */
-  weeks: number;
-  weekDays: number;
-  nextBirthday: Ymd;
-  /** Giorni al prossimo compleanno (0 se è il giorno di riferimento). */
-  daysToBirthday: number;
-  /** Età che si compie al prossimo compleanno. */
-  turning: number;
-  isBirthdayToday: boolean;
-  /** Giorno della settimana della nascita (0 = domenica … 6 = sabato). */
-  birthWeekday: number;
-  /** Giorno della settimana del prossimo compleanno. */
-  nextBirthdayWeekday: number;
-}
-
-/** Età completa alla data di riferimento; null se la nascita è dopo il riferimento. */
-export function ageReport(birth: Ymd, ref: Ymd): AgeReport | null {
-  const age = computeAge(birth, ref);
-  if (!age) return null;
-  return {
-    years: age.years,
-    months: age.months,
-    days: age.days,
-    totalDays: age.totalDays,
-    totalMonths: age.years * 12 + age.months,
-    weeks: Math.floor(age.totalDays / 7),
-    weekDays: age.totalDays % 7,
-    nextBirthday: age.nextBirthday,
-    daysToBirthday: age.daysToBirthday,
-    turning: age.turning,
-    isBirthdayToday: age.isBirthdayToday,
-    birthWeekday: weekday(birth),
-    nextBirthdayWeekday: weekday(age.nextBirthday),
-  };
-}
+/** Curiosità sulla data di nascita (segno zodiacale, anno cinese) e differenza di età tra due persone. */
+import { type Ymd, compareDates, dateDifference } from './dates';
 
 // ---- Segno zodiacale occidentale (zodiaco tropicale, date di passaggio medie) ----
 

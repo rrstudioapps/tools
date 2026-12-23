@@ -11,9 +11,10 @@ import {
   flipCoins, formatDice, parseDice, parseList, pickFromList, randomNumbers, rollDice, splitTeams,
 } from './random-number-generator';
 import { RND_DICTIONARIES } from './random-number-generator.i18n';
+import { WheelTombola } from './wheel-tombola.component';
 import { SHARE_SCHEMA } from './random-number-generator.share';
 
-type Mode = 'number' | 'dice' | 'list' | 'coin';
+type Mode = 'number' | 'dice' | 'list' | 'coin' | 'wheel' | 'tombola';
 type Action = 'pick' | 'teams';
 
 /** Risultato mostrato: sempre l'ultimo ottenuto con il pulsante, mai ricalcolato mentre si cambiano i campi. */
@@ -28,7 +29,7 @@ const toNumber = (text: string): number => (text.trim() === '' ? NaN : Number(te
 
 @Component({
   selector: 'app-random-number-generator',
-  imports: [ShareLink, PrivacyNote, CopyButton, Segmented],
+  imports: [ShareLink, PrivacyNote, CopyButton, Segmented, WheelTombola],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './random-number-generator.page.html',
   styleUrl: './random-number-generator.page.scss',
@@ -42,7 +43,14 @@ export class RandomNumberGeneratorPage {
     { value: 'dice', label: this.i18n.t('rnd.mode.dice') },
     { value: 'list', label: this.i18n.t('rnd.mode.list') },
     { value: 'coin', label: this.i18n.t('rnd.mode.coin') },
+    { value: 'wheel', label: this.i18n.t('rnd.mode.wheel') },
+    { value: 'tombola', label: this.i18n.t('rnd.mode.tombola') },
   ]);
+  /** Ruota e tombola hanno comandi e riquadro propri (WheelTombola). */
+  protected readonly extra = computed<'wheel' | 'tombola' | null>(() => {
+    const m = this.mode();
+    return m === 'wheel' || m === 'tombola' ? m : null;
+  });
 
   // numeri
   protected readonly min = signal('1');

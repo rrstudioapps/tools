@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
-import type { U32 } from '../random-number-generator/random-number-generator';
+import type { U32 } from './random-number-generator';
 import {
-  DICE_SIDES, diceLabel, drawTombola, flipCoin, normalizeDice, parseEntries, pickIndex, rollDice, rotationFor, sliceBounds, slicePath, TOMBOLA_MAX,
+  drawTombola, parseEntries, pickIndex, rotationFor, sliceBounds, slicePath, TOMBOLA_MAX,
   type WheelEntry,
-} from './random-picker';
+} from './wheel-tombola';
 
 /** Sorgente ripetibile (mulberry32). */
 function seeded(seed: number): U32 {
@@ -109,56 +109,6 @@ describe('geometria della ruota', () => {
     expect(slicePath(100, 100, 90, 0, 360)).toContain('A 90 90 0 1 1');
     expect(slicePath(100, 100, 90, 0, 270)).toMatch(/A 90 90 0 1 1 /);
     expect(slicePath(100, 100, 90, 0, 90)).toMatch(/A 90 90 0 0 1 /);
-  });
-});
-
-describe('dadi', () => {
-  it('valida i parametri', () => {
-    expect(normalizeDice(2, 6, 3)).toEqual({ count: 2, sides: 6, mod: 3 });
-    expect(normalizeDice(0, 6, 0)).toBeNull();
-    expect(normalizeDice(21, 6, 0)).toBeNull();
-    expect(normalizeDice(1, 7, 0)).toBeNull();
-    expect(normalizeDice(1, 20, 1000)).toBeNull();
-    expect(normalizeDice(1.5, 20, 0)).toBeNull();
-    expect(DICE_SIDES).toContain(100);
-  });
-  it('etichetta in notazione da tavolo', () => {
-    expect(diceLabel({ count: 1, sides: 20, mod: 0 })).toBe('d20');
-    expect(diceLabel({ count: 2, sides: 6, mod: 3 })).toBe('2d6+3');
-    expect(diceLabel({ count: 3, sides: 8, mod: -1 })).toBe('3d8-1');
-  });
-  it('la somma include il modificatore e i tiri restano tra 1 e le facce', () => {
-    const u = seeded(5);
-    for (let i = 0; i < 200; i++) {
-      const r = rollDice({ count: 4, sides: 10, mod: -2 }, u);
-      expect(r.rolls).toHaveLength(4);
-      expect(r.rolls.every((x) => x >= 1 && x <= 10)).toBe(true);
-      expect(r.total).toBe(r.rolls.reduce((a, b) => a + b, 0) - 2);
-    }
-  });
-  it('con una sorgente fissa il risultato è prevedibile', () => {
-    // 0 -> faccia 1, 5 -> faccia 6 (range 6)
-    expect(rollDice({ count: 2, sides: 6, mod: 3 }, fixed(0, 5)).total).toBe(1 + 6 + 3);
-  });
-  it('raggiunge tutte le facce del d100', () => {
-    const u = seeded(9);
-    const seen = new Set<number>();
-    for (let i = 0; i < 5000; i++) seen.add(rollDice({ count: 1, sides: 100, mod: 0 }, u).rolls[0]);
-    expect(seen.size).toBe(100);
-  });
-});
-
-describe('testa o croce', () => {
-  it('0 è croce e 1 è testa', () => {
-    expect(flipCoin(fixed(0))).toBe(false);
-    expect(flipCoin(fixed(1))).toBe(true);
-  });
-  it('le due facce sono quasi equiprobabili', () => {
-    const u = seeded(21);
-    let heads = 0;
-    for (let i = 0; i < 4000; i++) if (flipCoin(u)) heads++;
-    expect(heads / 4000).toBeGreaterThan(0.47);
-    expect(heads / 4000).toBeLessThan(0.53);
   });
 });
 

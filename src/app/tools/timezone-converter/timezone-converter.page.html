@@ -10,15 +10,19 @@
   <div class="inputs">
     <div class="field">
       <label for="tz-date">{{ i18n.t('tz.date') }}</label>
-      <input id="tz-date" type="date" min="0001-01-01" max="9999-12-31" [value]="dateText()" [attr.aria-invalid]="inputError()" (input)="dateText.set($any($event.target).value)" />
+      <input id="tz-date" type="date" min="0001-01-01" max="9999-12-31" [value]="dateText()" [attr.aria-invalid]="inputError()" (input)="edit('dateText', $any($event.target).value)" />
     </div>
     <div class="field">
       <label for="tz-time">{{ i18n.t('tz.time') }}</label>
-      <input id="tz-time" type="time" [value]="timeText()" [attr.aria-invalid]="inputError()" (input)="timeText.set($any($event.target).value)" />
+      <input id="tz-time" type="time" [value]="timeText()" [attr.aria-invalid]="inputError()" (input)="edit('timeText', $any($event.target).value)" />
     </div>
     <button type="button" class="btn small" (click)="setNow()">
       <app-icon name="clock" /> {{ i18n.t('tz.now') }}
     </button>
+    <label class="check">
+      <input type="checkbox" data-testid="tz-live" [checked]="live()" (change)="setLive($any($event.target).checked)" />
+      {{ i18n.t('tz.live') }}
+    </label>
     <p class="src" aria-live="polite">
       <span class="eyebrow">{{ i18n.t('tz.source') }}</span>
       {{ zoneLabel(source()) }}

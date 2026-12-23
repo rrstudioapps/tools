@@ -11,6 +11,9 @@
     <app-segmented [label]="i18n.t('rnd.mode')" [options]="modes()" [value]="mode()" (valueChange)="setMode($event)" />
   </div>
 
+  @if (extra(); as kind) {
+    <app-wheel-tombola [mode]="kind" [(list)]="list" />
+  } @else {
   <div class="rnd-layout">
     <div class="controls">
       @switch (mode()) {
@@ -184,6 +187,7 @@
       }
     </section>
   </div>
+  }
 
   <div class="tool-foot">
     <app-share-link toolId="random-number-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />

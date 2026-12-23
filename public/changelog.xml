@@ -3,10 +3,17 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="it">
   <id>https://tools.rrstudio.app/novita</id>
   <title>rrstudio tools: Novità</title>
-  <updated>2026-12-22T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://tools.rrstudio.app/changelog.xml"/>
   <link rel="alternate" type="text/html" href="https://tools.rrstudio.app/novita"/>
   <author><name>rrstudio</name></author>
+  <entry>
+    <id>https://tools.rrstudio.app/novita#2026-12-23</id>
+    <title>Dodici strumenti nuovi, ruota della fortuna e tombola</title>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://tools.rrstudio.app/novita#v-2026-12-23"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Funzione&lt;/strong&gt;: Numeri casuali e sorteggi: ruota della fortuna con nomi e pesi, e tombola con il tabellone dei 90 numeri.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Funzione&lt;/strong&gt;: Calcolo date ed età: giorno della settimana di nascita, segno zodiacale, anno cinese e differenza di età tra due persone. Nei fusi orari c'è l'orologio in tempo reale.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://tools.rrstudio.app/novita#2026-12-22</id>
     <title>Ricerca più intelligente e strumenti subito a portata di mano</title>

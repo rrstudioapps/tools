@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
-import { ChangeDetectionStrategy, Component, afterNextRender, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { CopyButton } from '../../shared/copy-button';
 import { Icon } from '../../shared/icon';
@@ -57,6 +57,10 @@ export class TimezoneConverterPage {
   protected readonly dateText = signal('');
   protected readonly timeText = signal('');
   protected readonly query = signal('');
+  /** Orologio in tempo reale: aggiorna l'ora ogni secondo finché l'utente non cambia data o ora. */
+  protected readonly live = signal(false);
+  private readonly seconds = signal(0);
+  private liveTimer: ReturnType<typeof setInterval> | null = null;
 
   // Link di condivisione: lo stato sta nell'hash dell'URL (vedi shared/share-link.ts)
   protected readonly shareSchema = SHARE_SCHEMA;
@@ -69,11 +73,13 @@ export class TimezoneConverterPage {
   protected readonly shareState = (): ShareData => snapshotShare(this.shared);
 
   protected restoreShared(data: ShareData): void {
+    this.setLive(false);
     applyShare(data, this.shared);
   }
 
   constructor() {
     this.i18n.register(TZ_DICTIONARIES);
+    inject(DestroyRef).onDestroy(() => this.setLive(false));
     // il fuso e l'ora del visitatore esistono solo nel browser: il prerender resta uguale per tutti
     afterNextRender(() => {
       const own = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -83,6 +89,25 @@ export class TimezoneConverterPage {
       }
       this.setNow();
     });
+  }
+
+  protected setLive(on: boolean): void {
+    if (this.liveTimer !== null) clearInterval(this.liveTimer);
+    this.liveTimer = null;
+    this.live.set(on);
+    if (!on) return;
+    const tick = () => {
+      this.seconds.set(new Date().getSeconds());
+      this.setNow();
+    };
+    tick();
+    this.liveTimer = setInterval(tick, 1000);
+  }
+
+  /** Cambio a mano di data o ora: l'orologio si ferma, altrimenti riscriverebbe il campo. */
+  protected edit(field: 'dateText' | 'timeText', value: string): void {
+    if (this.live()) this.setLive(false);
+    this[field].set(value);
   }
 
   /** Ricava data e ora locali del fuso di partenza dall'istante attuale. */
@@ -130,7 +155,7 @@ export class TimezoneConverterPage {
         zone,
         city: cityOf(zone),
         region: regionOf(zone),
-        time: `${pad(p.h)}:${pad(p.mi)}`,
+        time: `${pad(p.h)}:${pad(p.mi)}` + (this.live() ? `:${pad(this.seconds())}` : ''),
         date: new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: zone }).format(r.ms),
         dayDiff: diff === 0 ? this.i18n.t('tz.sameDay') : diff > 0 ? t(n === 1 ? 'tz.dayPlus' : 'tz.dayPlusMany') : t(n === 1 ? 'tz.dayMinus' : 'tz.dayMinusMany'),
         offset: formatOffset(offsetMinutes(zone, r.ms)),

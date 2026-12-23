@@ -1,0 +1,118 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="wt-layout">
+  <div class="controls">
+    @switch (mode()) {
+      @case ('wheel') {
+        <div class="field">
+          <label for="wt-list">{{ i18n.t('rnd.wheel.list') }}</label>
+          <textarea
+            id="wt-list"
+            rows="8"
+            spellcheck="false"
+            autocomplete="off"
+            [value]="list()"
+            [readOnly]="spinning()"
+            [placeholder]="i18n.t('rnd.wheel.ph')"
+            [attr.aria-invalid]="wheelError() ? 'true' : null"
+            [attr.aria-describedby]="wheelError() ? 'wt-list-err wt-list-hint' : 'wt-list-hint'"
+            data-testid="wt-list"
+            (input)="setList($any($event.target).value)"
+          ></textarea>
+          <p id="wt-list-hint" class="hint">{{ i18n.t('rnd.wheel.hint') }}</p>
+          @if (wheelError()) {
+            <p id="wt-list-err" class="tool-error" data-testid="wt-list-error">{{ wheelError() }}</p>
+          }
+        </div>
+        <label class="check">
+          <input type="checkbox" [checked]="unique()" data-testid="wt-unique" (change)="unique.set($any($event.target).checked)" />
+          {{ i18n.t('rnd.wheel.unique') }}
+        </label>
+        <div class="actions">
+          <button type="button" class="btn primary" data-shortcut="run" data-testid="wt-spin" [disabled]="spinning()" (click)="spin()">{{ i18n.t('rnd.wheel.spin') }}</button>
+          <button type="button" class="btn" data-shortcut="clear" data-testid="wt-reset" [disabled]="spinning() || left() === entries().length" (click)="resetWheel()">{{ i18n.t('rnd.wheel.reset') }}</button>
+        </div>
+      }
+      @case ('tombola') {
+        <div class="actions">
+          <button type="button" class="btn primary" data-shortcut="run" data-testid="wt-draw" [disabled]="tombola().length >= 90" (click)="drawNumber()">{{ i18n.t('rnd.tombola.draw') }}</button>
+          <button type="button" class="btn" data-shortcut="clear" data-testid="wt-tombola-new" [disabled]="tombola().length === 0" (click)="newTombola()">{{ i18n.t('rnd.tombola.new') }}</button>
+        </div>
+      }
+    }
+    @if (error()) {
+      <p class="tool-error" data-testid="wt-error">{{ error() }}</p>
+    }
+    <p class="hint">{{ i18n.t('rnd.note') }}</p>
+  </div>
+
+  <section class="result" [attr.aria-label]="i18n.t('rnd.result')">
+    <div class="result-head">
+      <h2 class="eyebrow">{{ i18n.t('rnd.result') }}</h2>
+      @if (copyText()) {
+        <app-copy-button shortcut="copy" [text]="copyText()" />
+      }
+    </div>
+
+    <p class="big" role="status" aria-live="polite" data-testid="wt-result">
+      @if (spinning()) {
+        {{ i18n.t('rnd.wheel.spinning') }}
+      } @else if (announce()) {
+        {{ announce() }}
+      } @else if (mode() === 'tombola') {
+        {{ i18n.t('rnd.tombola.waiting') }}
+      }
+    </p>
+
+    @switch (mode()) {
+      @case ('wheel') {
+        @if (entries().length === 0) {
+          <p class="empty">{{ i18n.t('rnd.wheel.empty') }}</p>
+        } @else {
+          <svg class="wheel" viewBox="0 -12 200 214" role="img" [attr.aria-label]="i18n.t('rnd.wheel.aria', { n: entries().length })" data-testid="wt-wheel">
+            <g class="rot" [style.transform]="'rotate(' + rotation() + 'deg)'" [style.transition]="transition()">
+              @for (s of slices(); track $index) {
+                <path [attr.d]="s.d" [attr.fill]="s.fill" [class.drawn]="s.drawn" stroke="#1b1b1b" stroke-width="0.6" />
+                @if (s.label) {
+                  <text class="slice-label" [class.drawn]="s.drawn" [attr.transform]="s.textTransform" x="186" y="100" text-anchor="end" dominant-baseline="central">{{ s.label }}</text>
+                }
+              }
+            </g>
+            <polygon class="pointer" points="92,-10 108,-10 100,10"><title>{{ i18n.t('rnd.wheel.pointer') }}</title></polygon>
+          </svg>
+          @if (unique()) {
+            <p class="label" data-testid="wt-left">{{ i18n.t('rnd.wheel.left', { n: left() }) }}</p>
+          }
+        }
+      }
+      @case ('tombola') {
+        <p class="label" data-testid="wt-count">{{ i18n.t('rnd.tombola.count', { n: tombola().length }) }}</p>
+        <ol class="board" [attr.aria-label]="i18n.t('rnd.tombola.board')" data-testid="wt-board">
+          @for (n of board; track n) {
+            <li [class.on]="tombolaSet().has(n)">
+              {{ n }}
+              @if (tombolaSet().has(n)) {
+                <span class="visually-hidden"> ({{ i18n.t('rnd.tombola.out') }})</span>
+              }
+            </li>
+          }
+        </ol>
+        @if (lastDrawn().length > 0) {
+          <p class="label">{{ i18n.t('rnd.tombola.last') }}: {{ lastDrawn().join(', ') }}</p>
+        }
+      }
+    }
+
+    @if (mode() === 'wheel') {
+      <h3 class="eyebrow">{{ i18n.t('rnd.history') }}</h3>
+      @if (wheelHistory().length === 0) {
+        <p class="empty">{{ i18n.t('rnd.history.empty') }}</p>
+      } @else {
+        <ol class="history" data-testid="wt-history">
+          @for (h of wheelHistory(); track $index) {
+            <li>{{ h }}</li>
+          }
+        </ol>
+      }
+    }
+  </section>
+</div>

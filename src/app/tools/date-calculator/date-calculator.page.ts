@@ -7,6 +7,7 @@ import { formatNumber } from '../../shared/decimal';
 import { PrintButton, PrintParam } from '../../shared/print-button';
 import { PrivacyNote } from '../../shared/privacy-note';
 import { Segmented, SegmentOption } from '../../shared/segmented';
+import { chineseYear, personGap, zodiacSign } from './age-extra';
 import { DC_DICTIONARIES } from './date-calculator.i18n';
 import { Ymd, addInterval, computeAge, dateDifference, formatIso, isLeapYear, parseIso, ymdToUtcMs } from './dates';
 import { ShareLink, applyShare, snapshotShare } from '../../shared/share-link';
@@ -55,6 +56,8 @@ export class DateCalculatorPage {
   // età
   protected readonly birth = signal('');
   protected readonly ref = signal('');
+  /** Seconda data di nascita, facoltativa: differenza di età tra due persone. */
+  protected readonly birth2 = signal('');
 
   protected readonly modes = computed<SegmentOption<Mode>[]>(() => [
     { value: 'diff', label: this.i18n.t('dc.mode.diff') },
@@ -87,7 +90,7 @@ export class DateCalculatorPage {
         );
         break;
       default:
-        out.push(p(t('dc.age.birth'), this.birth()), p(t('dc.age.ref'), this.ref()));
+        out.push(p(t('dc.age.birth'), this.birth()), p(t('dc.age.ref'), this.ref()), p(t('dc.age.birth2'), this.birth2()));
     }
     return out;
   });
@@ -107,6 +110,7 @@ export class DateCalculatorPage {
     days: this.days,
     birth: this.birth,
     ref: this.ref,
+    birth2: this.birth2,
   };
   protected readonly shareState = (): ShareData => snapshotShare(this.shared);
 
@@ -142,6 +146,10 @@ export class DateCalculatorPage {
 
   private dateText(d: Ymd): string {
     return new Intl.DateTimeFormat(this.i18n.locale(), { dateStyle: 'full', timeZone: 'UTC' }).format(ymdToUtcMs(d));
+  }
+
+  private weekdayName(d: Ymd): string {
+    return new Intl.DateTimeFormat(this.i18n.locale(), { weekday: 'long', timeZone: 'UTC' }).format(ymdToUtcMs(d));
   }
 
   private num(n: number): string {
@@ -195,7 +203,22 @@ export class DateCalculatorPage {
         value: age.isBirthdayToday ? t('dc.age.today', { n: age.turning }) : t(age.daysToBirthday === 1 ? 'dc.age.untilOne' : 'dc.age.untilValue', { n: this.num(age.daysToBirthday) }) + ' · ' + t('dc.age.turning', { n: age.turning }),
       },
     ];
-    return { lines, notes: birth.m === 2 && birth.d === 29 && !isLeapYear(age.nextBirthday.y) ? [t('dc.age.leap')] : [], error: '' };
+    const cn = chineseYear(birth);
+    lines.push(
+      { label: t('dc.age.weekday'), value: this.weekdayName(birth) },
+      { label: t('dc.age.zodiac'), value: t('dc.age.zodiac.' + zodiacSign(birth.m, birth.d)) },
+      { label: t('dc.age.chinese'), value: cn.animals.map((a) => t('dc.age.animal.' + a)).join(' / ') },
+    );
+    const other = parseIso(this.birth2());
+    if (other) {
+      const g = personGap(birth, other);
+      const v = t(g.years === 1 ? 'dc.diff.ymdOne' : 'dc.diff.ymd', { y: g.years, m: g.months, d: g.days });
+      lines.splice(1, 0, { label: t('dc.age.gap'), value: g.older === 'same' ? t('dc.age.gapSame') : t(g.older === 'a' ? 'dc.age.gapFirst' : 'dc.age.gapSecond', { v }) });
+    }
+    const notes = [t('dc.age.funNote')];
+    if (cn.uncertain) notes.unshift(t('dc.age.chinese.uncertain'));
+    if (birth.m === 2 && birth.d === 29 && !isLeapYear(age.nextBirthday.y)) notes.unshift(t('dc.age.leap'));
+    return { lines, notes, error: '' };
   });
 
   protected readonly copyText = computed(() => {

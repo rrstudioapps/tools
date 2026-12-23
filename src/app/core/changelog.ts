@@ -24,6 +24,24 @@ export interface ChangelogVersion {
 /** Novità del sito, dalla più recente. Testi per gli utenti, non per gli sviluppatori. */
 export const CHANGELOG: readonly ChangelogVersion[] = [
   {
+    date: '2026-12-23',
+    title: { it: 'Dodici strumenti nuovi, ruota della fortuna e tombola', en: 'Twelve new tools, a prize wheel and 90-ball bingo' },
+    entries: [
+      {
+        kind: 'feature',
+        it: 'Numeri casuali e sorteggi: ruota della fortuna con nomi e pesi, e tombola con il tabellone dei 90 numeri.',
+        en: 'Random numbers and draws: a wheel of names with weights, and 90-ball bingo with its board.',
+        toolIds: ['random-number-generator'],
+      },
+      {
+        kind: 'feature',
+        it: 'Calcolo date ed età: giorno della settimana di nascita, segno zodiacale, anno cinese e differenza di età tra due persone. Nei fusi orari c\'è l\'orologio in tempo reale.',
+        en: 'Date and age calculator: weekday of birth, zodiac sign, Chinese year and the age difference between two people. The time zone converter has a live clock.',
+        toolIds: ['date-calculator', 'timezone-converter'],
+      },
+    ],
+  },
+  {
     date: '2026-12-22',
     title: { it: 'Ricerca più intelligente e strumenti subito a portata di mano', en: 'Smarter search and tools within easy reach' },
     entries: [

@@ -16,4 +16,5 @@ export const SHARE_SCHEMA: Schema = {
   days: { type: 'string', max: 10 },
   birth: { type: 'string', max: 30 },
   ref: { type: 'string', max: 30 },
+  birth2: { type: 'string', max: 30 },
 };

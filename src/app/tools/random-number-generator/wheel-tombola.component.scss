@@ -1,16 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
-.bar {
-  margin-bottom: var(--space-4);
-}
-.rpk-layout {
+.wt-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-5);
   align-items: start;
 }
 @media (max-width: 860px) {
-  .rpk-layout {
+  .wt-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -19,11 +16,6 @@
   flex-direction: column;
   gap: var(--space-4);
   min-width: 0;
-}
-.row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
 }
 .field {
   display: flex;
@@ -41,7 +33,7 @@
   }
   textarea {
     padding: var(--space-3);
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-control);
     border-radius: var(--radius-sm);
     background: transparent;
     color: var(--ink);
@@ -54,11 +46,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-}
-.chips .btn.on {
-  border-color: var(--ink);
-  font-weight: 700;
-  text-decoration: underline;
 }
 .hint,
 .empty,
@@ -123,39 +110,6 @@
 @media (prefers-reduced-motion: reduce) {
   .wheel .rot {
     transition: none !important;
-  }
-}
-.dice {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  li {
-    min-width: 3rem;
-    padding: var(--space-2) var(--space-3);
-    border: 2px solid var(--ink);
-    border-radius: var(--radius-sm);
-    font-family: var(--mono);
-    font-size: 1.5rem;
-    text-align: center;
-    font-variant-numeric: tabular-nums;
-  }
-}
-.coin {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 8rem;
-  height: 8rem;
-  margin-inline: auto;
-  border: 4px solid var(--ink);
-  border-radius: 50%;
-  font-weight: 700;
-  font-size: 1.1rem;
-  &.tails {
-    border-style: dashed;
   }
 }
 .board {

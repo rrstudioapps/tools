@@ -1007,8 +1007,8 @@ export const TOOLS: readonly ToolDefinition[] = [
     category: 'calc',
     added: '2026-11-15',
     keywords: {
-      it: 'date calcolo differenza tra date giorni tra due date aggiungi togli giorni mesi anni settimane età compleanno quanti anni ho bisestile calendario',
-      en: 'date calculator difference between dates days between add subtract days months years weeks age birthday how old leap year calendar',
+      it: 'date calcolo differenza tra date giorni tra due date aggiungi togli giorni mesi anni settimane età compleanno quanti anni ho bisestile calendario segno zodiacale differenza di età',
+      en: 'date calculator difference between dates days between add subtract days months years weeks age birthday how old leap year calendar zodiac sign age difference',
     },
     titleKey: 'tool.dc.title',
     descriptionKey: 'tool.dc.desc',
@@ -1773,8 +1773,8 @@ export const TOOLS: readonly ToolDefinition[] = [
     category: 'calc',
     added: '2026-11-18',
     keywords: {
-      it: 'numero casuale random dadi d20 2d6 estrazione sorteggio nomi squadre testa o croce moneta lotto lancio',
-      en: 'random number generator dice roller d20 2d6 draw raffle pick names teams coin flip heads tails lottery',
+      it: 'numero casuale random dadi d20 2d6 estrazione sorteggio nomi squadre testa o croce moneta lotto lancio ruota della fortuna ruota dei nomi tombola tabellone 90',
+      en: 'random number generator dice roller d20 2d6 draw raffle pick names teams coin flip heads tails lottery wheel of names spin the wheel prize wheel bingo caller 90',
     },
     titleKey: 'tool.rnd.title',
     descriptionKey: 'tool.rnd.desc',

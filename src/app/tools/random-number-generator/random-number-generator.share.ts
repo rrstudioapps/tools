@@ -4,7 +4,7 @@ import type { Schema } from '../../shared/share-state';
 
 /** Impostazioni nel link di condivisione (mai i risultati: sono casuali, chi apre il link ne genera di nuovi). */
 export const SHARE_SCHEMA: Schema = {
-  mode: { type: 'enum', values: ['number', 'dice', 'list', 'coin'] },
+  mode: { type: 'enum', values: ['number', 'dice', 'list', 'coin', 'wheel', 'tombola'] },
   min: { type: 'string', max: 20 },
   max: { type: 'string', max: 20 },
   count: { type: 'string', max: 5 },
