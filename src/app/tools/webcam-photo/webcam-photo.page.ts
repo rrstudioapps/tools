@@ -10,7 +10,7 @@ import { Segmented, type SegmentOption } from '../../shared/segmented';
 import { ShareLink } from '../../shared/share-link';
 import type { ShareData } from '../../shared/share-state';
 import {
-  MAX_SHOTS, MIME, PHOTO_FORMATS, TIMERS, buildConstraints, classifyError, deviceName, fitSize, nextCount, photoName, qualityValue, zipTree,
+  MAX_SHOTS, MIME, PHOTO_FORMATS, TIMERS, classifyError, deviceName, fitSize, nextCount, onStreamEnded, openStream, photoName, qualityValue, zipTree,
   type CamError, type PhotoFormat,
 } from './webcam-photo';
 import { CAM_DICTIONARIES } from './webcam-photo.i18n';
@@ -111,7 +111,7 @@ export class WebcamPhotoPage {
   }
 
   /** Accende la fotocamera (serve un gesto dell'utente: il browser chiede il permesso). */
-  protected async start(retry = true): Promise<void> {
+  protected async start(): Promise<void> {
     if (!this.browser || this.status() === 'starting') return;
     this.cancelCountdown();
     this.releaseStream();
@@ -125,28 +125,30 @@ export class WebcamPhotoPage {
     }
     this.status.set('starting');
     try {
-      const stream = await md.getUserMedia(buildConstraints(this.deviceId()));
-      if (this.destroyed) {
-        stream.getTracks().forEach((t) => t.stop());
-        return;
-      }
+      const stream = await openStream(
+        (c) => md.getUserMedia(c),
+        () => this.deviceId(),
+        () => this.deviceId.set(''),
+        () => !this.destroyed,
+      );
+      if (!stream) return;
       this.stream = stream;
+      onStreamEnded(stream, () => {
+        if (this.stream !== stream) return;
+        this.stop();
+        this.error.set('ended');
+      });
       const el = this.video()?.nativeElement;
       if (el) {
         el.srcObject = stream;
         await el.play().catch(() => undefined);
       }
+      // nel frattempo la pagina può essere stata lasciata o il video essersi interrotto
+      if (this.destroyed || this.stream !== stream) return;
       this.status.set('live');
       await this.refreshCams();
     } catch (e) {
-      const kind = classifyError(e);
-      // la fotocamera scelta non c'è più (scollegata): si riprova con quella predefinita
-      if (kind === 'notFound' && this.deviceId() && retry) {
-        this.deviceId.set('');
-        this.status.set('idle');
-        return this.start(false);
-      }
-      this.error.set(kind);
+      this.error.set(classifyError(e));
       this.status.set('idle');
     }
   }

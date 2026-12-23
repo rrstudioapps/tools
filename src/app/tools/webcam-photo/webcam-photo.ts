@@ -12,7 +12,7 @@ export const MAX_SHOTS = 24;
 /** Lato massimo della foto salvata: oltre si riduce, per non consumare troppa memoria. */
 export const MAX_SIDE = 4096;
 
-export type CamError = 'denied' | 'notFound' | 'busy' | 'insecure' | 'unsupported' | 'other';
+export type CamError = 'denied' | 'notFound' | 'busy' | 'insecure' | 'unsupported' | 'ended' | 'other';
 
 /** Riconosce il tipo di errore di `getUserMedia` dal nome (DOMException o simili). */
 export function classifyError(err: unknown): CamError {
@@ -47,6 +47,41 @@ export function buildConstraints(deviceId: string): MediaConstraints {
     video: { ...(deviceId ? { deviceId: { exact: deviceId } } : {}), width: { ideal: 1920 }, height: { ideal: 1080 } },
     audio: false,
   };
+}
+
+interface StoppableStream {
+  getTracks(): { stop(): void }[];
+}
+
+/**
+ * Apre la fotocamera. Il permesso può arrivare tardi: se nel frattempo si è lasciata la pagina lo stream viene chiuso
+ * (null); se si è scelta un'altra fotocamera si riapre con quella; se quella scelta non c'è più si passa alla predefinita.
+ */
+export async function openStream<S extends StoppableStream>(
+  get: (c: MediaConstraints) => Promise<S>,
+  wanted: () => string,
+  forget: () => void,
+  alive: () => boolean,
+): Promise<S | null> {
+  for (;;) {
+    if (!alive()) return null;
+    const id = wanted();
+    try {
+      const stream = await get(buildConstraints(id));
+      if (alive() && wanted() === id) return stream;
+      stream.getTracks().forEach((t) => t.stop());
+    } catch (e) {
+      if (!alive()) return null;
+      if (wanted() !== id) continue;
+      if (!id || classifyError(e) !== 'notFound') throw e;
+      forget();
+    }
+  }
+}
+
+/** Avvisa quando il video si interrompe da solo (fotocamera scollegata, permesso revocato): `stop()` non genera l'evento. */
+export function onStreamEnded(stream: { getVideoTracks(): EventTarget[] }, ended: () => void): void {
+  for (const t of stream.getVideoTracks()) t.addEventListener('ended', ended, { once: true });
 }
 
 export interface Dim {

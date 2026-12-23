@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio Tools
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
-import { MAX_SIDE, buildConstraints, classifyError, deviceName, fitSize, nextCount, photoName, qualityValue, zipTree } from './webcam-photo';
+import { MAX_SIDE, buildConstraints, classifyError, deviceName, fitSize, nextCount, onStreamEnded, openStream, photoName, qualityValue, zipTree } from './webcam-photo';
 
 describe('classifyError', () => {
   it('riconosce i casi principali', () => {
@@ -79,5 +79,79 @@ describe('zipTree', () => {
     const files = unzipSync(zipSync(tree));
     expect(strFromU8(files['a-2.png'])).toBe('due');
     expect(strFromU8(files['b-2'])).toBe('quattro');
+  });
+});
+
+describe('openStream', () => {
+  const fake = () => {
+    const s = { stopped: false, getTracks: () => [{ stop: () => void (s.stopped = true) }] };
+    return s;
+  };
+
+  it('pagina lasciata durante la richiesta di permesso: la camera si spegne', async () => {
+    let alive = true;
+    const s = fake();
+    const out = await openStream(async () => ((alive = false), s), () => '', () => undefined, () => alive);
+    expect(out).toBeNull();
+    expect(s.stopped).toBe(true);
+  });
+
+  it('pagina lasciata e richiesta fallita: non si richiede di nuovo', async () => {
+    let alive = true;
+    let calls = 0;
+    const out = await openStream(
+      async (): Promise<ReturnType<typeof fake>> => {
+        calls++;
+        alive = false;
+        throw { name: 'NotFoundError' };
+      },
+      () => 'x',
+      () => undefined,
+      () => alive,
+    );
+    expect(out).toBeNull();
+    expect(calls).toBe(1);
+  });
+
+  it('fotocamera cambiata mentre si apriva: si chiude la prima e si apre quella scelta', async () => {
+    let id = 'a';
+    const streams = [fake(), fake()];
+    const asked: (string | undefined)[] = [];
+    const out = await openStream(
+      async (c) => {
+        asked.push(c.video.deviceId?.exact);
+        id = 'b';
+        return streams[asked.length - 1];
+      },
+      () => id,
+      () => (id = ''),
+      () => true,
+    );
+    expect(asked).toEqual(['a', 'b']);
+    expect(streams[0].stopped).toBe(true);
+    expect(out).toBe(streams[1]);
+  });
+
+  it('fotocamera scollegata: passa alla predefinita, poi l’errore esce', async () => {
+    let id = 'a';
+    let calls = 0;
+    const get = async (): Promise<ReturnType<typeof fake>> => {
+      calls++;
+      throw { name: 'OverconstrainedError' };
+    };
+    await expect(openStream(get, () => id, () => (id = ''), () => true)).rejects.toEqual({ name: 'OverconstrainedError' });
+    expect(calls).toBe(2);
+    expect(id).toBe('');
+  });
+});
+
+describe('onStreamEnded', () => {
+  it('segnala il video interrotto, una volta sola', () => {
+    const track = new EventTarget();
+    let n = 0;
+    onStreamEnded({ getVideoTracks: () => [track] }, () => n++);
+    track.dispatchEvent(new Event('ended'));
+    track.dispatchEvent(new Event('ended'));
+    expect(n).toBe(1);
   });
 });

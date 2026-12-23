@@ -58,15 +58,6 @@
   color: #fff;
   text-shadow: 0 0 12px #000, 0 0 2px #000;
 }
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
 .field {
   display: flex;
   flex-direction: column;
@@ -154,5 +145,10 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-1);
+  }
+}
+@media (max-width: 640px) {
+  .shot .btn.small {
+    height: var(--control-h);
   }
 }

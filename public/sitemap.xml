@@ -2368,6 +2368,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/placeholder-image-generator"/>
   </url>
   <url>
+    <loc>https://tools.rrstudio.app/webcam-photo</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/webcam-photo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/webcam-photo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/webcam-photo"/>
+  </url>
+  <url>
+    <loc>https://tools.rrstudio.app/en/webcam-photo</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/webcam-photo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/webcam-photo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/webcam-photo"/>
+  </url>
+  <url>
     <loc>https://tools.rrstudio.app/privacy</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/privacy"/>

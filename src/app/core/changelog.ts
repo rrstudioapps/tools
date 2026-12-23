@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: scatta foto con la webcam, con scelta della fotocamera, specchio, timer, PNG, JPG o WebP e galleria da scaricare in ZIP; tutto nel browser.',
+        en: 'New tool: take photos with your webcam, with camera choice, mirror, timer, PNG, JPG or WebP and a gallery to download as ZIP; all in your browser.',
+        toolIds: ['webcam-photo'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: immagini segnaposto con dimensioni, colori e testo a scelta, controllo del contrasto, data URI e snippet HTML, e serie di dimensioni in uno ZIP.',
         en: 'New tool: placeholder images with the size, colors and text you choose, contrast check, data URI and HTML snippet, and a series of sizes in a ZIP.',
         toolIds: ['placeholder-image-generator'],

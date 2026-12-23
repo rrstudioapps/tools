@@ -2561,4 +2561,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.plh.title', descriptionKey: 'seo.plh.desc' },
     loadComponent: () => import('./placeholder-image-generator/placeholder-image-generator.page').then((m) => m.PlaceholderImageGeneratorPage),
   },
+  {
+    id: 'webcam-photo',
+    path: 'webcam-photo',
+    icon: 'image',
+    category: 'media',
+    added: '2026-12-23',
+    keywords: {
+      it: 'webcam fotocamera foto scatta selfie autoscatto timer specchio galleria zip png jpg webp',
+      en: 'webcam camera photo take picture selfie self-timer timer mirror gallery zip png jpg webp',
+    },
+    titleKey: 'tool.cam.title',
+    descriptionKey: 'tool.cam.desc',
+    seo: { titleKey: 'seo.cam.title', descriptionKey: 'seo.cam.desc' },
+    loadComponent: () => import('./webcam-photo/webcam-photo.page').then((m) => m.WebcamPhotoPage),
+  },
 ];
