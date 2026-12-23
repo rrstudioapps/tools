@@ -34,7 +34,7 @@
   input[aria-invalid='true'],
   textarea[aria-invalid='true'] {
     border-style: dashed;
-    border-color: var(--ink);
+    border-color: var(--danger);
   }
   input[type='text'],
   textarea {
@@ -163,4 +163,16 @@
 ul.tool-error {
   padding-left: var(--space-4);
   margin: 0;
+}
+.swatch {
+  height: var(--control-h);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-sm);
+  background: transparent;
+}
+@media (max-width: 640px) {
+  .panel .btn.small {
+    height: auto;
+    min-height: var(--control-h);
+  }
 }

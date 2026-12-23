@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: immagini segnaposto con dimensioni, colori e testo a scelta, controllo del contrasto, data URI e snippet HTML, e serie di dimensioni in uno ZIP.',
+        en: 'New tool: placeholder images with the size, colors and text you choose, contrast check, data URI and HTML snippet, and a series of sizes in a ZIP.',
+        toolIds: ['placeholder-image-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: generatore di layout CSS Grid e Flexbox con anteprima live e codice CSS e HTML da copiare.',
         en: 'New tool: CSS Grid and Flexbox layout generator with a live preview and CSS and HTML code to copy.',
         toolIds: ['css-layout-generator'],

@@ -13,7 +13,7 @@ import type { ShareData } from '../../shared/share-state';
 import { bindSvgPreview } from '../../shared/svg-preview';
 import {
   FONT_STACK, FORMATS, MAX_BATCH, MAX_DATA_URI_AREA, MAX_SIDE, MAX_TEXT, MIME, PRESETS, bestTextColor, buildSvg, checkBatch, checkSize,
-  contrastLevel, contrastRatio, fileName, fontSizeFor, htmlSnippet, labelFor, normalizeHex, parseSizeList, svgDataUri, uniqueNames,
+  contrastLevel, contrastRatio, fileName, fontSizeFor, formatRatio, htmlSnippet, labelFor, normalizeHex, parseSizeList, svgDataUri, uniqueNames,
   type Format, type Size,
 } from './placeholder-image-generator';
 import { PLH_DICTIONARIES } from './placeholder-image-generator.i18n';
@@ -86,7 +86,7 @@ export class PlaceholderImageGeneratorPage {
   });
   protected readonly ratioText = computed(() => {
     const r = this.ratio();
-    return r === null ? '' : r.toFixed(2).replace('.', this.i18n.lang() === 'it' ? ',' : '.');
+    return r === null ? '' : formatRatio(r, this.i18n.lang());
   });
   protected readonly level = computed(() => {
     const r = this.ratio();
@@ -153,6 +153,7 @@ export class PlaceholderImageGeneratorPage {
   // --- condivisione ---
   protected readonly shareSchema = SHARE_SCHEMA;
   protected readonly shareState = (): ShareData => ({
+    mode: this.mode(),
     w: this.size()?.w ?? 800,
     h: this.size()?.h ?? 600,
     bg: this.bg() ?? '#2563eb',
@@ -164,6 +165,7 @@ export class PlaceholderImageGeneratorPage {
   });
   protected restoreShared(data: ShareData): void {
     const s = data as Partial<Record<string, unknown>>;
+    if (s['mode'] === 'single' || s['mode'] === 'batch') this.mode.set(s['mode']);
     if (typeof s['w'] === 'number') this.wText.set(String(s['w']));
     if (typeof s['h'] === 'number') this.hText.set(String(s['h']));
     if (typeof s['bg'] === 'string') this.bgText.set(s['bg']);
@@ -185,16 +187,17 @@ export class PlaceholderImageGeneratorPage {
       const fmt = this.format();
       const q = this.quality();
       const t = this.text();
+      // il data URI di prima non deve restare con le dimensioni o i colori nuovi mentre si ridisegna
+      this.rasterUri.set('');
       if (!this.browser || fmt === 'svg' || !s || !b || !f || s.w * s.h > MAX_DATA_URI_AREA) {
-        this.rasterUri.set('');
         return;
       }
       let stale = false;
       onCleanup(() => (stale = true));
-      void this.renderBlob(s, b, f, t, fmt, q).then(
-        (blob) => blobToDataUri(blob).then((uri) => { if (!stale) this.rasterUri.set(uri); }),
-        () => { if (!stale) this.rasterUri.set(''); },
-      );
+      this.renderBlob(s, b, f, t, fmt, q)
+        .then(blobToDataUri)
+        .then((uri) => { if (!stale) this.rasterUri.set(uri); })
+        .catch(() => undefined); // senza data URI lo snippet resta vuoto
     });
   }
 
@@ -242,6 +245,7 @@ export class PlaceholderImageGeneratorPage {
     this.text.set('');
     this.format.set('png');
     this.quality.set(90);
+    this.listText.set('1280x720\n800x600\n600x600\n728x90');
     this.notice.set('');
   }
 

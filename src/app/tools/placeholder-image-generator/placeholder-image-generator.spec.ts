@@ -3,7 +3,7 @@
 // @vitest-environment jsdom
 import {
   MAX_AREA, MAX_BATCH, bestTextColor, buildSvg, checkBatch, contrastLevel, contrastRatio, defaultText, escapeXml, fileName,
-  fontSizeFor, htmlSnippet, labelFor, normalizeHex, parseSize, parseSizeList, svgDataUri, uniqueNames,
+  fontSizeFor, formatRatio, htmlSnippet, labelFor, normalizeHex, parseSize, parseSizeList, svgDataUri, uniqueNames,
 } from './placeholder-image-generator';
 
 describe('parseSize', () => {
@@ -101,5 +101,20 @@ describe('testo e SVG', () => {
   it('nomi di file', () => {
     expect(fileName(800, 600, 'jpg')).toBe('placeholder-800x600.jpg');
     expect(uniqueNames(['a.png', 'a.png', 'b.png', 'a.png'])).toEqual(['a.png', 'a-2.png', 'b.png', 'a-3.png']);
+  });
+});
+
+describe('difetti corretti', () => {
+  it('un’emoji sul limite non viene spezzata e il data URI non lancia', () => {
+    const text = 'x'.repeat(79) + '\u{1F600}';
+    expect(labelFor(text, 1, 1)).toBe(text);
+    expect(() => svgDataUri(buildSvg(10, 10, '#000000', '#ffffff', text))).not.toThrow();
+    expect(() => svgDataUri(buildSvg(10, 10, '#000000', '#ffffff', 'a\ud800b\uffff'))).not.toThrow();
+    expect(labelFor('a\ud800b', 1, 1)).toBe('a b');
+  });
+  it('il rapporto di contrasto non si arrotonda per eccesso', () => {
+    expect(formatRatio(4.4978, 'it')).toBe('4,49');
+    expect(formatRatio(contrastRatio('#777777', '#ffffff')!, 'en')).toBe('4.47');
+    expect(formatRatio(21, 'en')).toBe('21.00');
   });
 });

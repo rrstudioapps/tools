@@ -40,18 +40,20 @@
       } @else {
         <div class="field">
           <label for="plh-list">{{ i18n.t('plh.list', { max: maxBatch }) }}</label>
-          <textarea id="plh-list" rows="6" spellcheck="false" [value]="listText()" [attr.aria-invalid]="batchErrors().length > 0 || batchProblem() !== ''" [attr.aria-describedby]="'plh-list-hint'" data-testid="plh-list" (input)="listText.set($any($event.target).value)"></textarea>
+          <textarea id="plh-list" rows="6" spellcheck="false" [value]="listText()" [attr.aria-invalid]="batchErrors().length > 0 || batchProblem() !== ''" [attr.aria-describedby]="batchErrors().length > 0 || batchProblem() ? 'plh-list-hint plh-list-err' : 'plh-list-hint'" data-testid="plh-list" (input)="listText.set($any($event.target).value)"></textarea>
           <p id="plh-list-hint" class="hint">{{ i18n.t('plh.list.hint', { max: maxSide }) }}</p>
-          @if (batchErrors().length > 0) {
-            <ul class="tool-error" data-testid="plh-list-errors">
-              @for (e of batchErrors(); track $index) {
-                <li>{{ i18n.t('plh.list.line', { n: e.line, text: e.text, msg: e.message }) }}</li>
-              }
-            </ul>
-          }
-          @if (batchProblem()) {
-            <p class="tool-error" data-testid="plh-batch-error">{{ batchProblem() }}</p>
-          }
+          <div id="plh-list-err" aria-live="polite">
+            @if (batchErrors().length > 0) {
+              <ul class="tool-error" data-testid="plh-list-errors">
+                @for (e of batchErrors(); track $index) {
+                  <li>{{ i18n.t('plh.list.line', { n: e.line, text: e.text, msg: e.message }) }}</li>
+                }
+              </ul>
+            }
+            @if (batchProblem()) {
+              <p class="tool-error" data-testid="plh-batch-error">{{ batchProblem() }}</p>
+            }
+          </div>
         </div>
       }
 

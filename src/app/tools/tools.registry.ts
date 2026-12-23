@@ -2546,4 +2546,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.cly.title', descriptionKey: 'seo.cly.desc' },
     loadComponent: () => import('./css-layout-generator/css-layout-generator.page').then((m) => m.CssLayoutGeneratorPage),
   },
+  {
+    id: 'placeholder-image-generator',
+    path: 'placeholder-image-generator',
+    icon: 'image',
+    category: 'media',
+    added: '2026-12-23',
+    keywords: {
+      it: 'immagine segnaposto placeholder dummy mockup dimensioni 16:9 banner data uri svg png jpg webp colore contrasto serie zip',
+      en: 'placeholder image dummy mockup size 16:9 banner data uri svg png jpg webp color contrast batch zip',
+    },
+    titleKey: 'tool.plh.title',
+    descriptionKey: 'tool.plh.desc',
+    seo: { titleKey: 'seo.plh.title', descriptionKey: 'seo.plh.desc' },
+    loadComponent: () => import('./placeholder-image-generator/placeholder-image-generator.page').then((m) => m.PlaceholderImageGeneratorPage),
+  },
 ];

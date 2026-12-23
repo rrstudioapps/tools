@@ -4,6 +4,7 @@ import type { Schema } from '../../shared/share-state';
 
 /** Solo impostazioni: dimensioni, colori, testo, formato. Mai file né immagini. */
 export const SHARE_SCHEMA: Schema = {
+  mode: { type: 'enum', values: ['single', 'batch'] },
   w: { type: 'number', min: 1, max: 8000, int: true },
   h: { type: 'number', min: 1, max: 8000, int: true },
   bg: { type: 'string', max: 7 },

@@ -126,6 +126,12 @@ export function contrastRatio(a: string, b: string): number | null {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
+/** Rapporto con due decimali, troncato: 4,497 non deve leggersi «4,50» (WCAG non arrotonda). */
+export function formatRatio(ratio: number, lang: string): string {
+  const text = (Math.floor(ratio * 100 + 1e-9) / 100).toFixed(2);
+  return lang === 'it' ? text.replace('.', ',') : text;
+}
+
 export type ContrastLevel = 'aaa' | 'aa' | 'large' | 'fail';
 
 /** Livello: AAA da 7, AA da 4,5, solo testo grande da 3, altrimenti insufficiente. */
@@ -151,8 +157,11 @@ export function defaultText(w: number, h: number): string {
 
 /** Testo da scrivere: quello dell'utente (ripulito e accorciato) o «L×A». */
 export function labelFor(text: string, w: number, h: number): string {
+  // surrogati spaiati e non-caratteri: in XML non sono ammessi e `encodeURIComponent` lancerebbe
   // eslint-disable-next-line no-control-regex
-  const t = text.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, MAX_TEXT);
+  const clean = text.replace(/[\u0000-\u001f\u007f\ufffe\uffff]|\p{Surrogate}/gu, ' ').replace(/\s+/g, ' ').trim();
+  // per code point, per non spezzare a metà un'emoji
+  const t = Array.from(clean).slice(0, MAX_TEXT).join('').trim();
   return t || defaultText(w, h);
 }
 
