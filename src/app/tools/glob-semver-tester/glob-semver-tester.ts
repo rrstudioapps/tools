@@ -69,13 +69,24 @@ export function expandBraces(pattern: string): Result<string[]> {
       const body = p.slice(i + 1, end);
       let alts: string[] | null = null;
       const range = /^(-?\d+)\.\.(-?\d+)$/.exec(body);
-      if (range) {
+      const letters = /^([a-zA-Z])\.\.([a-zA-Z])$/.exec(body);
+      if (letters) {
+        const a = letters[1].charCodeAt(0);
+        const b = letters[2].charCodeAt(0);
+        const step = a <= b ? 1 : -1;
+        alts = [];
+        for (let n = a; step > 0 ? n <= b : n >= b; n += step) alts.push(String.fromCharCode(n));
+      } else if (range) {
         const a = Number(range[1]);
         const b = Number(range[2]);
         if (Math.abs(b - a) >= MAX_BRACE_ALTERNATIVES) throw new Error('braces');
         alts = [];
         const step = a <= b ? 1 : -1;
-        for (let n = a; step > 0 ? n <= b : n >= b; n += step) alts.push(String(n));
+        // `{01..10}`: se un estremo ha uno zero davanti, tutti i numeri hanno la stessa larghezza
+        const width = [range[1], range[2]].some((x) => /^-?0\d/.test(x)) ? Math.max(range[1].length, range[2].length) : 0;
+        for (let n = a; step > 0 ? n <= b : n >= b; n += step) {
+          alts.push((n < 0 ? '-' : '') + String(Math.abs(n)).padStart(width - (n < 0 ? 1 : 0), '0'));
+        }
       } else if (commas.length > 0) {
         alts = [];
         let from = i + 1;
@@ -89,13 +100,12 @@ export function expandBraces(pattern: string): Result<string[]> {
       const post = p.slice(end + 1);
       const out: string[] = [];
       for (const alt of alts) {
-        for (const r of walk(pre + alt + post)) {
-          out.push(r);
-          if (++count > MAX_BRACE_ALTERNATIVES) throw new Error('braces');
-        }
+        for (const r of walk(pre + alt + post)) out.push(r);
       }
       return out;
     }
+    // si contano le alternative finali, non i passaggi intermedi
+    if (++count > MAX_BRACE_ALTERNATIVES) throw new Error('braces');
     return [p];
   };
   try {
@@ -105,8 +115,23 @@ export function expandBraces(pattern: string): Result<string[]> {
   }
 }
 
-function parseSegment(s: string): Result<Seg> {
-  if (/^\*{2,}$/.test(s)) return { ok: true, value: { globstar: true } };
+/** Classi POSIX dentro le parentesi quadre (solo ASCII). */
+const POSIX: Record<string, [string, string][]> = {
+  alnum: [['0', '9'], ['A', 'Z'], ['a', 'z']],
+  alpha: [['A', 'Z'], ['a', 'z']],
+  digit: [['0', '9']],
+  lower: [['a', 'z']],
+  upper: [['A', 'Z']],
+  space: [['\t', '\r'], [' ', ' ']],
+  punct: [['!', '/'], [':', '@'], ['[', '`'], ['{', '~']],
+  word: [['0', '9'], ['A', 'Z'], ['_', '_'], ['a', 'z']],
+  xdigit: [['0', '9'], ['A', 'F'], ['a', 'f']],
+};
+
+function parseSegment(segment: string): Result<Seg> {
+  if (/^\*{2,}$/.test(segment)) return { ok: true, value: { globstar: true } };
+  // per code point, così `?` vale un carattere anche fuori dal BMP
+  const s = Array.from(segment);
   const toks: Tok[] = [];
   for (let i = 0; i < s.length; i++) {
     const c = s[i];
@@ -118,28 +143,43 @@ function parseSegment(s: string): Result<Seg> {
     } else if (c === '?') {
       toks.push({ t: 'any' });
     } else if (c === '[') {
-      let k = i + 1;
-      const neg = s[k] === '!' || s[k] === '^';
-      if (neg) k++;
-      let j = k;
-      if (s[j] === ']') j++;
-      while (j < s.length && s[j] !== ']') j += s[j] === '\\' ? 2 : 1;
+      let j = i + 1;
+      const neg = s[j] === '!' || s[j] === '^';
+      if (neg) j++;
+      const first = j;
+      const items: ({ c: string; esc: boolean } | { set: [string, string][] })[] = [];
+      while (j < s.length && (s[j] !== ']' || j === first)) {
+        if (s[j] === '[' && s[j + 1] === ':') {
+          const end = s.indexOf(':', j + 2);
+          const set = end > 0 && s[end + 1] === ']' ? POSIX[s.slice(j + 2, end).join('')] : undefined;
+          if (set) {
+            items.push({ set });
+            j = end + 2;
+            continue;
+          }
+        }
+        const esc = s[j] === '\\' && j + 1 < s.length;
+        if (esc) j++;
+        items.push({ c: s[j++], esc });
+      }
       if (j >= s.length) {
         toks.push({ t: 'lit', c: '[' });
         continue;
       }
-      const chars: string[] = [];
-      for (let m = k; m < j; m++) {
-        if (s[m] === '\\' && m + 1 < j) m++;
-        chars.push(s[m]);
-      }
       const ranges: [string, string][] = [];
-      for (let m = 0; m < chars.length; m++) {
-        if (chars[m + 1] === '-' && m + 2 < chars.length) {
-          if (chars[m] > chars[m + 2]) return { ok: false, error: 'range' };
-          ranges.push([chars[m], chars[m + 2]]);
+      for (let m = 0; m < items.length; m++) {
+        const lo = items[m];
+        if ('set' in lo) {
+          ranges.push(...lo.set);
+          continue;
+        }
+        const dash = items[m + 1];
+        const hi = items[m + 2];
+        if (dash && 'c' in dash && dash.c === '-' && !dash.esc && hi && 'c' in hi) {
+          if (lo.c > hi.c) return { ok: false, error: 'range' };
+          ranges.push([lo.c, hi.c]);
           m += 2;
-        } else ranges.push([chars[m], chars[m]]);
+        } else ranges.push([lo.c, lo.c]);
       }
       toks.push({ t: 'class', neg, ranges });
       i = j;
@@ -162,8 +202,9 @@ function tokMatches(tok: Tok, ch: string): boolean {
 }
 
 /** Confronto di un segmento: `*` con un solo punto di ripartenza (tempo O(n·m)). */
-function matchSegment(toks: readonly Tok[], str: string, dot: boolean): boolean {
-  if (!dot && str.startsWith('.') && !(toks[0]?.t === 'lit' && toks[0].c === '.')) return false;
+function matchSegment(toks: readonly Tok[], name: string, dot: boolean): boolean {
+  const str = Array.from(name);
+  if (!dot && str[0] === '.' && !(toks[0]?.t === 'lit' && toks[0].c === '.')) return false;
   let ti = 0;
   let si = 0;
   let starTi = -1;
@@ -217,7 +258,8 @@ export function compileGlob(input: string, options: GlobOptions): Result<GlobMat
   let pattern = negated ? input.slice(1) : input;
   if (pattern.trim() === '') return { ok: false, error: 'empty' };
   if (options.ignoreCase) pattern = pattern.toLowerCase();
-  const expanded = expandBraces(pattern);
+  // git non espande le graffe
+  const expanded: Result<string[]> = options.gitignore ? { ok: true, value: [pattern] } : expandBraces(pattern);
   if (!expanded.ok) return expanded;
   const dot = options.dot || options.gitignore;
   const alts: { segs: Seg[]; dirOnly: boolean }[] = [];
@@ -374,6 +416,8 @@ function parsePartial(text: string): Partial | null {
   const p = num(m[3]);
   if (M === undefined || mi === undefined || p === undefined) return null;
   if (![M, mi, p].every((n) => n === null || Number.isSafeInteger(n))) return null;
+  // come node-semver: prerelease e build solo dopo major.minor.patch
+  if (m[3] === undefined && /[-+]/.test(text)) return null;
   let pre: (string | number)[] = [];
   if (m[4] !== undefined) {
     const parsed = parsePre(m[4]);
@@ -390,11 +434,14 @@ const ver = (major: number, minor: number, patch: number, pre: (string | number)
 const lt0 = (major: number, minor: number, patch: number): Comparator => ({ op: '<', v: ver(major, minor, patch, [0]) });
 const ge = (major: number, minor: number, patch: number, pre: (string | number)[] = []): Comparator => ({ op: '>=', v: ver(major, minor, patch, pre) });
 
-function caret(q: Partial): ComparatorSet {
+/** Estremo inferiore di una versione parziale: con le prerelease incluse node-semver parte da `-0`. */
+const floor = (incl: boolean): number[] => (incl ? [0] : []);
+
+function caret(q: Partial, incl: boolean): ComparatorSet {
   const { M, m, p, pre } = q;
   if (M === null) return [];
-  if (m === null) return [ge(M, 0, 0), lt0(M + 1, 0, 0)];
-  if (p === null) return M === 0 ? [ge(M, m, 0), lt0(M, m + 1, 0)] : [ge(M, m, 0), lt0(M + 1, 0, 0)];
+  if (m === null) return [ge(M, 0, 0, floor(incl)), lt0(M + 1, 0, 0)];
+  if (p === null) return [ge(M, m, 0, floor(incl)), M === 0 ? lt0(M, m + 1, 0) : lt0(M + 1, 0, 0)];
   if (M === 0) return m === 0 ? [ge(M, m, p, pre), lt0(M, m, p + 1)] : [ge(M, m, p, pre), lt0(M, m + 1, 0)];
   return [ge(M, m, p, pre), lt0(M + 1, 0, 0)];
 }
@@ -407,21 +454,21 @@ function tilde(q: Partial): ComparatorSet {
   return [ge(M, m, p, pre), lt0(M, m + 1, 0)];
 }
 
-function xrange(op: Op, q: Partial): ComparatorSet {
+function xrange(op: Op, q: Partial, incl: boolean): ComparatorSet {
   const { M, m, p, pre } = q;
   if (M === null) return op === '>' || op === '<' ? [lt0(0, 0, 0)] : [];
   if (op === '=') {
-    if (m === null) return [ge(M, 0, 0), lt0(M + 1, 0, 0)];
-    if (p === null) return [ge(M, m, 0), lt0(M, m + 1, 0)];
+    if (m === null) return [ge(M, 0, 0, floor(incl)), lt0(M + 1, 0, 0)];
+    if (p === null) return [ge(M, m, 0, floor(incl)), lt0(M, m + 1, 0)];
     return [{ op, v: ver(M, m, p, pre) }];
   }
   if (m !== null && p !== null) return [{ op, v: ver(M, m, p, pre) }];
   // parziale (1 o 1.2) con un operatore di confronto
   switch (op) {
     case '>':
-      return m === null ? [ge(M + 1, 0, 0)] : [ge(M, m + 1, 0)];
+      return m === null ? [ge(M + 1, 0, 0, floor(incl))] : [ge(M, m + 1, 0, floor(incl))];
     case '>=':
-      return [ge(M, m ?? 0, 0)];
+      return [ge(M, m ?? 0, 0, floor(incl))];
     case '<':
       return [lt0(M, m ?? 0, 0)];
     default: // '<='
@@ -429,22 +476,22 @@ function xrange(op: Op, q: Partial): ComparatorSet {
   }
 }
 
-function parseToken(token: string): ComparatorSet | null {
+function parseToken(token: string, incl: boolean): ComparatorSet | null {
   const m = /^(\^|~>?|>=|<=|>|<|=)?(.*)$/.exec(token);
   if (!m) return null;
   const q = parsePartial(m[2]);
   if (!q) return null;
   const op = m[1] ?? '';
-  if (op === '^') return caret(q);
+  if (op === '^') return caret(q, incl);
   if (op === '~' || op === '~>') return tilde(q);
-  return xrange((op || '=') as Op, q);
+  return xrange((op || '=') as Op, q, incl);
 }
 
-function hyphen(from: string, to: string): string | null {
+function hyphen(from: string, to: string, incl: boolean): string | null {
   const a = parsePartial(from);
   const b = parsePartial(to);
   if (!a || !b) return null;
-  const lo = a.M === null ? '' : `>=${a.M}.${a.m ?? 0}.${a.p ?? 0}${a.pre.length ? '-' + a.pre.join('.') : ''}`;
+  const lo = a.M === null ? '' : `>=${a.M}.${a.m ?? 0}.${a.p ?? 0}${a.pre.length ? '-' + a.pre.join('.') : incl ? '-0' : ''}`;
   let hi: string;
   if (b.M === null) hi = '';
   else if (b.m === null) hi = `<${b.M + 1}.0.0-0`;
@@ -454,14 +501,14 @@ function hyphen(from: string, to: string): string | null {
 }
 
 /** Intervallo npm → insiemi di comparatori in OR; errore `range` se non valido. */
-export function parseRange(text: string): Result<ComparatorSet[]> {
+export function parseRange(text: string, includePrerelease = false): Result<ComparatorSet[]> {
   if (text.length > MAX_RANGE_LENGTH) return { ok: false, error: 'long' };
   const sets: ComparatorSet[] = [];
   for (const part of text.split('||')) {
     let s = part.trim();
     let bad = false;
     s = s.replace(/(\S+)\s+-\s+(\S+)/g, (_all, a: string, b: string) => {
-      const h = hyphen(a, b);
+      const h = hyphen(a, b, includePrerelease);
       if (h === null) bad = true;
       return h ?? '';
     });
@@ -469,7 +516,7 @@ export function parseRange(text: string): Result<ComparatorSet[]> {
     s = s.replace(/(<=|>=|<|>|=|~>|~|\^)\s+/g, '$1');
     const set: ComparatorSet = [];
     for (const tok of s.split(/\s+/).filter((t) => t !== '')) {
-      const cs = parseToken(tok);
+      const cs = parseToken(tok, includePrerelease);
       if (!cs) return { ok: false, error: 'range' };
       set.push(...cs);
     }
@@ -524,7 +571,7 @@ export interface SemverResult {
 }
 
 export function testSemver(rangeText: string, versionsText: string, includePrerelease: boolean): Result<SemverResult> {
-  const r = parseRange(rangeText);
+  const r = parseRange(rangeText, includePrerelease);
   if (!r.ok) return r;
   const { lines, truncated } = splitLines(versionsText);
   const rows: VersionRow[] = lines.map((text) => {

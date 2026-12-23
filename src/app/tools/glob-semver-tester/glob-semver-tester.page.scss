@@ -116,3 +116,11 @@
     overflow-wrap: anywhere;
   }
 }
+input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+@media (max-width: 640px) {
+  .tabs .btn.small {
+    height: var(--control-h);
+  }
+}

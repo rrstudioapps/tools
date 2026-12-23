@@ -252,3 +252,39 @@ describe('semver: elenco', () => {
     expect(testSemver('^^', '1.0.0', false)).toEqual({ ok: false, error: 'range' });
   });
 });
+
+describe('difetti corretti', () => {
+  it('gitignore: le graffe sono letterali', () => {
+    expect(g('*.{js,ts}', 'a.ts', { gitignore: true })).toBe(false);
+    expect(g('*.{js,ts}', 'a.{js,ts}', { gitignore: true })).toBe(true);
+  });
+  it('graffe: lettere, zeri iniziali, alternative contate una volta', () => {
+    expect(g('v{a..c}', 'vb')).toBe(true);
+    expect(g('f{08..10}', 'f08')).toBe(true);
+    expect(g('f{08..10}', 'f8')).toBe(false);
+    expect(g('x{1..300}{a,b}', 'x300b')).toBe(true);
+  });
+  it('classi POSIX, trattino protetto e caratteri fuori dal BMP', () => {
+    expect(g('[[:digit:]].txt', '7.txt')).toBe(true);
+    expect(g('[[:digit:]].txt', 'd.txt')).toBe(false);
+    expect(g('[![:alpha:]]', '1')).toBe(true);
+    expect(g('[a\\-c]', 'b')).toBe(false);
+    expect(g('a?b', 'a\u{1F600}b')).toBe(true);
+  });
+  it('prerelease solo dopo major.minor.patch (node-semver)', () => {
+    expect(parseRange('1.2-beta').ok).toBe(false);
+    expect(parseRange('^1-rc').ok).toBe(false);
+  });
+  it('con le prerelease incluse le versioni parziali partono da -0 (vettori di node-semver)', () => {
+    const match = (range: string, v: string) => {
+      const r = testSemver(range, v, true);
+      return r.ok && r.value.rows[0].match;
+    };
+    expect(match('1.x', '1.0.0-pre')).toBe(true);
+    expect(match('1 - 2', '1.0.0-pre')).toBe(true);
+    expect(match('1 - 2', '2.0.0-pre')).toBe(true);
+    expect(match('1 - 2', '3.0.0-pre')).toBe(false);
+    expect(match('>=1.2', '1.2.0-rc.1')).toBe(true);
+    expect(match('^1.2', '1.2.0-rc.1')).toBe(true);
+  });
+});

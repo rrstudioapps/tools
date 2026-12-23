@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: tester di pattern glob e di intervalli semver, con evidenza di cosa corrisponde, versione massima e motivo di ogni esclusione.',
+        en: 'New tool: glob pattern and semver range tester, showing what matches, the highest version and the reason for each exclusion.',
+        toolIds: ['glob-semver-tester'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: calcolatore di ritmo di corsa con tempo, distanza e velocità, tabella dei passaggi ogni km o miglio e stima del tempo su altre distanze.',
         en: 'New tool: running pace calculator with time, distance and speed, a splits table every km or mile and a time estimate for other distances.',
         toolIds: ['pace-calculator'],

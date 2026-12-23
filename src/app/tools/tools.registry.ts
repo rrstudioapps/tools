@@ -2516,4 +2516,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.pcc.title', descriptionKey: 'seo.pcc.desc' },
     loadComponent: () => import('./pace-calculator/pace-calculator.page').then((m) => m.PaceCalculatorPage),
   },
+  {
+    id: 'glob-semver-tester',
+    path: 'glob-semver-tester',
+    icon: 'regex',
+    category: 'dev',
+    added: '2026-12-23',
+    keywords: {
+      it: 'glob pattern gitignore minimatch semver intervallo versioni npm node-semver caret tilde prerelease percorsi file wildcard tester prova package.json dipendenze',
+      en: 'glob pattern gitignore minimatch semver version range npm node-semver caret tilde prerelease paths files wildcard tester test package.json dependencies',
+    },
+    titleKey: 'tool.gsv.title',
+    descriptionKey: 'tool.gsv.desc',
+    seo: { titleKey: 'seo.gsv.title', descriptionKey: 'seo.gsv.desc' },
+    loadComponent: () => import('./glob-semver-tester/glob-semver-tester.page').then((m) => m.GlobSemverTesterPage),
+  },
 ];

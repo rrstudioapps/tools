@@ -82,6 +82,16 @@ export class GlobSemverTesterPage {
   });
   protected readonly semverCopy = computed(() => this.semverRows().filter((r) => r.match).map((r) => r.text).join('\n'));
 
+  /** Riassunto annunciato dagli screen reader: l'elenco intero sarebbe troppo lungo. */
+  protected readonly summary = computed(() => {
+    const glob = this.tab() === 'glob';
+    const n = (glob ? this.globRows() : this.semverRows()).length;
+    if (!n) return '';
+    const count = this.i18n.t('gsv.glob.count', { m: glob ? this.globMatches() : this.semverMatches(), n });
+    if (glob) return count;
+    return `${this.maxText() ? this.i18n.t('gsv.max', { v: this.maxText() }) : this.i18n.t('gsv.max.none')}. ${count}`;
+  });
+
   /** Motivo dell'esclusione di una riga (un messaggio per ogni insieme dell'intervallo, separati da « · »). */
   protected why(row: VersionRow): string {
     if (!row.version) return this.i18n.t('gsv.sv.invalid');

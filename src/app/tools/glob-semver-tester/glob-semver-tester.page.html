@@ -26,7 +26,7 @@
             [value]="pattern()"
             data-testid="gsv-pattern"
             [attr.aria-invalid]="globError() ? 'true' : null"
-            aria-describedby="gsv-pattern-hint gsv-pattern-err"
+            [attr.aria-describedby]="globError() ? 'gsv-pattern-hint gsv-pattern-err' : 'gsv-pattern-hint'"
             (input)="pattern.set($any($event.target).value)"
           />
           <p id="gsv-pattern-hint" class="hint">{{ i18n.t('gsv.pattern.hint') }}</p>
@@ -58,7 +58,7 @@
         </div>
       </div>
 
-      <section class="result" [attr.aria-label]="i18n.t('gsv.result')" aria-live="polite">
+      <section class="result" [attr.aria-label]="i18n.t('gsv.result')">
         <div class="result-head">
           <h2 class="eyebrow">{{ i18n.t('gsv.result') }}</h2>
           @if (globMatches() > 0) {
@@ -97,7 +97,7 @@
             [value]="range()"
             data-testid="gsv-range"
             [attr.aria-invalid]="semverError() ? 'true' : null"
-            aria-describedby="gsv-range-hint gsv-range-err"
+            [attr.aria-describedby]="semverError() ? 'gsv-range-hint gsv-range-err' : 'gsv-range-hint'"
             (input)="range.set($any($event.target).value)"
           />
           <p id="gsv-range-hint" class="hint">{{ i18n.t('gsv.range.hint') }}</p>
@@ -126,7 +126,7 @@
         </div>
       </div>
 
-      <section class="result" [attr.aria-label]="i18n.t('gsv.result')" aria-live="polite">
+      <section class="result" [attr.aria-label]="i18n.t('gsv.result')">
         <div class="result-head">
           <h2 class="eyebrow">{{ i18n.t('gsv.result') }}</h2>
           @if (semverMatches() > 0) {
@@ -167,6 +167,8 @@
       </section>
     </div>
   }
+
+  <p class="visually-hidden" aria-live="polite">{{ summary() }}</p>
 
   <div class="tool-foot">
     <app-share-link toolId="glob-semver-tester" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />

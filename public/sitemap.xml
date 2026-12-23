@@ -2326,6 +2326,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/pace-calculator"/>
   </url>
   <url>
+    <loc>https://tools.rrstudio.app/glob-semver-tester</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/glob-semver-tester"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/glob-semver-tester"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/glob-semver-tester"/>
+  </url>
+  <url>
+    <loc>https://tools.rrstudio.app/en/glob-semver-tester</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/glob-semver-tester"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/glob-semver-tester"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/glob-semver-tester"/>
+  </url>
+  <url>
     <loc>https://tools.rrstudio.app/privacy</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/privacy"/>
