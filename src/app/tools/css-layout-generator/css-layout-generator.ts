@@ -96,20 +96,29 @@ export type Result =
 
 // ---------------- validazione ----------------
 
-const TEMPLATE_CHARS = /^[A-Za-z0-9\s().,%\-+*/_]+$/;
+const TEMPLATE_CHARS = /^[A-Za-z0-9\s()[\].,%\-+*/_]+$/;
 const BASIS = /^(auto|content|0|\d{1,5}(\.\d{1,3})?(px|%|rem|em|ch|vw|vh))$/;
 const AREA_NAME = /^[A-Za-z_][A-Za-z0-9_-]*$/;
+/** Parole che CSS non accetta come nome di area (`grid-area: auto` significa altro). */
+const RESERVED_NAMES = new Set(['auto', 'span', 'initial', 'inherit', 'unset', 'revert', 'revert-layer', 'default']);
 
 /** Un template di tracce è accettato se ha solo caratteri CSS innocui e parentesi bilanciate. */
 export function isValidTemplate(text: string): boolean {
   const t = text.trim();
-  if (t === '' || t.length > MAX_TEMPLATE || !TEMPLATE_CHARS.test(t)) return false;
+  // `/*` aprirebbe un commento e si mangerebbe il resto del CSS
+  if (t === '' || t.length > MAX_TEMPLATE || !TEMPLATE_CHARS.test(t) || t.includes('/*')) return false;
   let depth = 0;
+  let line = false;
   for (const c of t) {
     if (c === '(') depth++;
     else if (c === ')' && --depth < 0) return false;
+    else if (c === '[' || c === ']') {
+      // nomi di linea `[inizio]`: non si annidano
+      if (line === (c === '[')) return false;
+      line = !line;
+    }
   }
-  return depth === 0;
+  return depth === 0 && !line;
 }
 
 export function isValidBasis(text: string): boolean {
@@ -137,7 +146,7 @@ export function parseAreas(text: string): AreaParse {
   for (const [y, row] of rows.entries()) {
     for (const [x, name] of row.entries()) {
       if (name === '.') continue;
-      if (!AREA_NAME.test(name) || name.length > 30) return { ok: false, error: 'areasName' };
+      if (!AREA_NAME.test(name) || RESERVED_NAMES.has(name.toLowerCase()) || name.length > 30) return { ok: false, error: 'areasName' };
       if (!cells.has(name)) {
         cells.set(name, []);
         names.push(name);
@@ -157,10 +166,45 @@ export function parseAreas(text: string): AreaParse {
 
 // ---------------- generazione ----------------
 
-function tracks(t: Tracks, auto: number | null): string | null | 'invalid' {
+/** Controllo del browser (`CSS.supports`): assente nel prerender e nei test. */
+export type Supports = (property: string, value: string) => boolean;
+
+/**
+ * Valore di un campo numerico; `fallback` se vuoto o non valido. Il campo è vuoto anche mentre si scrive («0.»):
+ * in quel caso non va riscritto con il minimo.
+ */
+export function fieldNumber(raw: string, min: number, max: number, fallback: number, integer = false): number {
+  const v = Number(raw);
+  if (raw.trim() === '' || !Number.isFinite(v)) return fallback;
+  return Math.min(max, Math.max(min, integer ? Math.round(v) : v));
+}
+
+/** Eccezioni Flex in una stringa per il link: `2:3,1,auto;4:0,0,100px`. */
+export function encodeOverrides(overrides: Record<number, FlexItem>): string {
+  return Object.entries(overrides)
+    .map(([n, f]) => `${n}:${f.grow},${f.shrink},${f.basis.trim()}`)
+    .join(';');
+}
+
+/** Inverso di `encodeOverrides`: le voci non valide si scartano. */
+export function decodeOverrides(text: string): Record<number, FlexItem> {
+  const out: Record<number, FlexItem> = {};
+  for (const part of text.split(';')) {
+    const m = /^(\d{1,2}):([\d.]+),([\d.]+),(.+)$/.exec(part);
+    if (!m) continue;
+    const n = Number(m[1]);
+    const item = { grow: Number(m[2]), shrink: Number(m[3]), basis: m[4] };
+    if (n >= 1 && n <= MAX_COUNT && !checkItem(item)) out[n] = item;
+  }
+  return out;
+}
+
+function tracks(t: Tracks, auto: number | null, property: string, supports?: Supports): string | null | 'invalid' {
   if (t.mode === 'auto') return auto === null ? null : `repeat(${auto}, 1fr)`;
   if (t.mode === 'count') return `repeat(${auto ?? clampInt(t.count, 1, MAX_TRACKS)}, 1fr)`;
-  return isValidTemplate(t.template) ? t.template.trim().replace(/\s+/g, ' ') : 'invalid';
+  if (!isValidTemplate(t.template)) return 'invalid';
+  const value = t.template.trim().replace(/\s+/g, ' ');
+  return !supports || supports(property, value) ? value : 'invalid';
 }
 
 function flexValue(f: FlexItem): string {
@@ -169,7 +213,7 @@ function flexValue(f: FlexItem): string {
 
 const isDefaultItem = (f: FlexItem): boolean => f.grow === 0 && f.shrink === 1 && f.basis.trim() === 'auto';
 
-function checkItem(f: FlexItem): LayoutError | null {
+export function checkItem(f: FlexItem): LayoutError | null {
   if (!Number.isFinite(f.grow) || !Number.isFinite(f.shrink) || f.grow < 0 || f.shrink < 0 || f.grow > 100 || f.shrink > 100) return 'grow';
   return isValidBasis(f.basis) ? null : 'basis';
 }
@@ -180,7 +224,7 @@ function gapValue(row: number, col: number): string | null {
 }
 
 /** Costruisce codice e anteprima. Restituisce l'errore della prima impostazione non valida. */
-export function generate(options: Partial<Options>): Result {
+export function generate(options: Partial<Options>, supports?: Supports): Result {
   const o: Options = { ...DEFAULT_OPTIONS, ...options };
   if (!Number.isFinite(o.count) || o.count < 1 || o.count > MAX_COUNT) return { ok: false, error: 'count' };
   const count = Math.floor(o.count);
@@ -201,9 +245,9 @@ export function generate(options: Partial<Options>): Result {
       areaRows = a.rows;
       itemLabels = a.names;
     }
-    const cols = tracks(o.cols, areaRows ? areaRows[0].length : null);
+    const cols = tracks(o.cols, areaRows ? areaRows[0].length : null, 'grid-template-columns', supports);
     if (cols === 'invalid') return { ok: false, error: 'cols' };
-    const rows = tracks(o.rows, areaRows && o.rows.mode === 'count' ? areaRows.length : null);
+    const rows = tracks(o.rows, areaRows && o.rows.mode === 'count' ? areaRows.length : null, 'grid-template-rows', supports);
     if (rows === 'invalid') return { ok: false, error: 'rows' };
     decl.push(['display', 'grid']);
     if (cols) decl.push(['grid-template-columns', cols]);

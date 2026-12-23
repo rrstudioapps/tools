@@ -51,7 +51,7 @@
           @if (colsMode() === 'template') {
             <div class="field">
               <label for="cly-cols-template">{{ i18n.t('cly.template') }}</label>
-              <input id="cly-cols-template" type="text" autocomplete="off" spellcheck="false" maxlength="200" [value]="colsTemplate()" [attr.aria-invalid]="tracksError() ? 'true' : null" aria-describedby="cly-tracks-error" data-testid="cly-cols-template" (input)="colsTemplate.set($any($event.target).value)" />
+              <input id="cly-cols-template" type="text" autocomplete="off" spellcheck="false" maxlength="200" [value]="colsTemplate()" [attr.aria-invalid]="tracksError() ? 'true' : null" [attr.aria-describedby]="tracksError() ? 'cly-tracks-error' : null" data-testid="cly-cols-template" (input)="colsTemplate.set($any($event.target).value)" />
             </div>
             <div class="chips">
               @for (ex of colsExamples; track ex) {
@@ -82,7 +82,7 @@
           @if (rowsMode() === 'template') {
             <div class="field">
               <label for="cly-rows-template">{{ i18n.t('cly.template') }}</label>
-              <input id="cly-rows-template" type="text" autocomplete="off" spellcheck="false" maxlength="200" [value]="rowsTemplate()" [attr.aria-invalid]="tracksError() ? 'true' : null" aria-describedby="cly-tracks-error" data-testid="cly-rows-template" (input)="rowsTemplate.set($any($event.target).value)" />
+              <input id="cly-rows-template" type="text" autocomplete="off" spellcheck="false" maxlength="200" [value]="rowsTemplate()" [attr.aria-invalid]="tracksError() ? 'true' : null" [attr.aria-describedby]="tracksError() ? 'cly-tracks-error' : null" data-testid="cly-rows-template" (input)="rowsTemplate.set($any($event.target).value)" />
             </div>
           }
           @if (tracksError()) {
@@ -94,7 +94,7 @@
           <legend>{{ i18n.t('cly.areas') }}</legend>
           <div class="field">
             <label for="cly-areas">{{ i18n.t('cly.areas.label') }}</label>
-            <textarea id="cly-areas" rows="4" spellcheck="false" autocomplete="off" [placeholder]="i18n.t('cly.areas.ph')" [value]="areas()" [attr.aria-invalid]="areasError() ? 'true' : null" aria-describedby="cly-areas-hint cly-areas-error" data-testid="cly-areas" (input)="areas.set($any($event.target).value)"></textarea>
+            <textarea id="cly-areas" rows="4" spellcheck="false" autocomplete="off" [placeholder]="i18n.t('cly.areas.ph')" [value]="areas()" [attr.aria-invalid]="areasError() ? 'true' : null" [attr.aria-describedby]="areasError() ? 'cly-areas-hint cly-areas-error' : 'cly-areas-hint'" data-testid="cly-areas" (input)="areas.set($any($event.target).value)"></textarea>
             <p id="cly-areas-hint" class="hint">{{ i18n.t('cly.areas.hint') }}</p>
             @if (areasError()) {
               <p id="cly-areas-error" class="tool-error" data-testid="cly-error-areas">{{ areasError() }}</p>
@@ -189,15 +189,15 @@
           <div class="grid2">
             <div class="field">
               <label for="cly-grow">{{ i18n.t('cly.f.grow') }}</label>
-              <input id="cly-grow" type="number" inputmode="decimal" min="0" max="100" step="any" [value]="grow()" data-testid="cly-grow" (input)="grow.set(num($event, 0, 100, grow()))" />
+              <input id="cly-grow" type="number" inputmode="decimal" min="0" max="100" step="any" [value]="grow()" data-testid="cly-grow" (input)="grow.set(num($event, 0, 100, grow(), false))" />
             </div>
             <div class="field">
               <label for="cly-shrink">{{ i18n.t('cly.f.shrink') }}</label>
-              <input id="cly-shrink" type="number" inputmode="decimal" min="0" max="100" step="any" [value]="shrink()" data-testid="cly-shrink" (input)="shrink.set(num($event, 0, 100, shrink()))" />
+              <input id="cly-shrink" type="number" inputmode="decimal" min="0" max="100" step="any" [value]="shrink()" data-testid="cly-shrink" (input)="shrink.set(num($event, 0, 100, shrink(), false))" />
             </div>
             <div class="field">
               <label for="cly-basis">{{ i18n.t('cly.f.basis') }}</label>
-              <input id="cly-basis" type="text" autocomplete="off" spellcheck="false" maxlength="12" [value]="basis()" [attr.aria-invalid]="itemError() ? 'true' : null" aria-describedby="cly-items-error" data-testid="cly-basis" (input)="basis.set($any($event.target).value)" />
+              <input id="cly-basis" type="text" autocomplete="off" spellcheck="false" maxlength="12" [value]="basis()" [attr.aria-invalid]="itemError() ? 'true' : null" [attr.aria-describedby]="itemError() ? 'cly-items-error' : null" data-testid="cly-basis" (input)="basis.set($any($event.target).value)" />
             </div>
           </div>
           <p class="hint">{{ i18n.t('cly.items.hint') }}</p>
@@ -211,27 +211,30 @@
           <div class="grid2">
             <div class="field">
               <label for="cly-ov-n">{{ i18n.t('cly.override.item') }}</label>
-              <select id="cly-ov-n" [value]="ovIndex()" data-testid="cly-ov-n" (change)="ovIndex.set(+$any($event.target).value)">
+              <select id="cly-ov-n" [value]="ovSelected()" data-testid="cly-ov-n" (change)="ovIndex.set(+$any($event.target).value)">
                 @for (n of itemNumbers(); track n) {
-                  <option [value]="n" [selected]="n === ovIndex()">{{ n }}</option>
+                  <option [value]="n" [selected]="n === ovSelected()">{{ n }}</option>
                 }
               </select>
             </div>
             <div class="field">
               <label for="cly-ov-grow">{{ i18n.t('cly.f.grow') }}</label>
-              <input id="cly-ov-grow" type="number" inputmode="decimal" min="0" max="100" step="any" [value]="ovGrow()" data-testid="cly-ov-grow" (input)="ovGrow.set(num($event, 0, 100, ovGrow()))" />
+              <input id="cly-ov-grow" type="number" inputmode="decimal" min="0" max="100" step="any" [value]="ovGrow()" data-testid="cly-ov-grow" (input)="ovGrow.set(num($event, 0, 100, ovGrow(), false))" />
             </div>
             <div class="field">
               <label for="cly-ov-shrink">{{ i18n.t('cly.f.shrink') }}</label>
-              <input id="cly-ov-shrink" type="number" inputmode="decimal" min="0" max="100" step="any" [value]="ovShrink()" data-testid="cly-ov-shrink" (input)="ovShrink.set(num($event, 0, 100, ovShrink()))" />
+              <input id="cly-ov-shrink" type="number" inputmode="decimal" min="0" max="100" step="any" [value]="ovShrink()" data-testid="cly-ov-shrink" (input)="ovShrink.set(num($event, 0, 100, ovShrink(), false))" />
             </div>
             <div class="field">
               <label for="cly-ov-basis">{{ i18n.t('cly.f.basis') }}</label>
-              <input id="cly-ov-basis" type="text" autocomplete="off" spellcheck="false" maxlength="12" [value]="ovBasis()" data-testid="cly-ov-basis" (input)="ovBasis.set($any($event.target).value)" />
+              <input id="cly-ov-basis" type="text" autocomplete="off" spellcheck="false" maxlength="12" [value]="ovBasis()" [attr.aria-invalid]="ovError() ? 'true' : null" [attr.aria-describedby]="ovError() ? 'cly-ov-error' : null" data-testid="cly-ov-basis" (input)="ovBasis.set($any($event.target).value)" />
             </div>
           </div>
+          @if (ovError()) {
+            <p id="cly-ov-error" class="tool-error" data-testid="cly-ov-error">{{ ovError() }}</p>
+          }
           <div class="chips">
-            <button type="button" class="btn small" data-testid="cly-ov-apply" (click)="setOverride()">{{ i18n.t('cly.override.apply') }}</button>
+            <button type="button" class="btn small" data-testid="cly-ov-apply" [disabled]="!!ovError()" (click)="setOverride()">{{ i18n.t('cly.override.apply') }}</button>
             @if (overrideCount() > 0) {
               <button type="button" class="btn small" data-testid="cly-ov-clear" (click)="clearOverrides()">{{ i18n.t('cly.override.clear') }}</button>
             }

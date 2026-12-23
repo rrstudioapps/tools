@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: generatore di layout CSS Grid e Flexbox con anteprima live e codice CSS e HTML da copiare.',
+        en: 'New tool: CSS Grid and Flexbox layout generator with a live preview and CSS and HTML code to copy.',
+        toolIds: ['css-layout-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: tester di pattern glob e di intervalli semver, con evidenza di cosa corrisponde, versione massima e motivo di ogni esclusione.',
         en: 'New tool: glob pattern and semver range tester, showing what matches, the highest version and the reason for each exclusion.',
         toolIds: ['glob-semver-tester'],

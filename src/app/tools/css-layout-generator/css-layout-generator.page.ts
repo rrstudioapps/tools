@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio Tools
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, PLATFORM_ID, computed, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { CopyButton } from '../../shared/copy-button';
 import { PrivacyNote } from '../../shared/privacy-note';
@@ -9,7 +10,7 @@ import { ShareLink, applyShare, snapshotShare } from '../../shared/share-link';
 import type { ShareData } from '../../shared/share-state';
 import {
   DEFAULT_OPTIONS, DIRECTIONS, FLEX_ALIGN_CONTENT, FLEX_ALIGN_ITEMS, FLEX_JUSTIFY, GRID_ALIGN_ITEMS, GRID_CONTENT, GRID_JUSTIFY_ITEMS,
-  MAX_COUNT, MAX_GAP, MAX_TRACKS, WRAPS, generate, type FlexItem, type Mode, type TrackMode,
+  MAX_COUNT, MAX_GAP, MAX_TRACKS, WRAPS, checkItem, decodeOverrides, encodeOverrides, fieldNumber, generate, type FlexItem, type Mode, type TrackMode,
 } from './css-layout-generator';
 import { CLY_DICTIONARIES } from './css-layout-generator.i18n';
 import { SHARE_SCHEMA } from './css-layout-generator.share';
@@ -60,6 +61,13 @@ export class CssLayoutGeneratorPage {
   protected readonly ovShrink = signal(1);
   protected readonly ovBasis = signal('auto');
   protected readonly overrides = signal<Record<number, FlexItem>>({});
+  /** Elemento scelto per l'eccezione, mai oltre quelli presenti. */
+  protected readonly ovSelected = computed(() => Math.min(this.ovIndex(), this.count()));
+  protected readonly ovError = computed(() => {
+    const e = checkItem({ grow: this.ovGrow(), shrink: this.ovShrink(), basis: this.ovBasis() });
+    return e ? this.i18n.t('cly.err.' + e) : '';
+  });
+  private readonly supports = isPlatformBrowser(inject(PLATFORM_ID)) && typeof CSS !== 'undefined' ? (p: string, v: string) => CSS.supports(p, v) : undefined;
   protected readonly overrideCount = computed(() => Object.keys(this.overrides()).length);
 
   protected readonly modes = computed<SegmentOption<Mode>[]>(() => [
@@ -90,7 +98,7 @@ export class CssLayoutGeneratorPage {
       wrap: this.wrap(),
       item: { grow: this.grow(), shrink: this.shrink(), basis: this.basis() },
       overrides: Object.fromEntries(Object.entries(this.overrides()).filter(([n]) => Number(n) <= this.count())),
-    }),
+    }, this.supports),
   );
   /** Ultimo risultato valido: l'anteprima non sparisce mentre si scrive un valore incompleto. */
   private last: { css: string; html: string; container: Record<string, string>; items: { label: string; extraClass: string; style: Record<string, string> }[] } | null = null;
@@ -125,9 +133,11 @@ export class CssLayoutGeneratorPage {
     areas: this.areas, justifyItems: this.justifyItems, alignItems: this.alignItems, justifyContent: this.justifyContent,
     alignContent: this.alignContent, direction: this.direction, wrap: this.wrap, grow: this.grow, shrink: this.shrink, basis: this.basis,
   };
-  protected readonly shareState = (): ShareData => snapshotShare(this.shared);
+  protected readonly shareState = (): ShareData => ({ ...snapshotShare(this.shared), overrides: encodeOverrides(this.overrides()) });
   protected restoreShared(data: ShareData): void {
     applyShare(data, this.shared);
+    const ov = (data as Partial<Record<string, unknown>>)['overrides'];
+    if (typeof ov === 'string') this.overrides.set(decodeOverrides(ov));
     this.fixKeywords();
   }
 
@@ -147,13 +157,13 @@ export class CssLayoutGeneratorPage {
     this.fixKeywords();
   }
 
-  protected num(event: Event, min: number, max: number, fallback: number): number {
-    const v = Number((event.target as HTMLInputElement).value);
-    return Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : fallback;
+  protected num(event: Event, min: number, max: number, fallback: number, integer = true): number {
+    return fieldNumber((event.target as HTMLInputElement).value, min, max, fallback, integer);
   }
 
   protected setOverride(): void {
-    this.overrides.update((o) => ({ ...o, [this.ovIndex()]: { grow: this.ovGrow(), shrink: this.ovShrink(), basis: this.ovBasis() } }));
+    if (this.ovError()) return;
+    this.overrides.update((o) => ({ ...o, [this.ovSelected()]: { grow: this.ovGrow(), shrink: this.ovShrink(), basis: this.ovBasis() } }));
   }
 
   protected clearOverrides(): void {

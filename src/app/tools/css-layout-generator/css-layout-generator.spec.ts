@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio Tools
-import { DEFAULT_OPTIONS, generate, isValidBasis, isValidTemplate, parseAreas, type Options } from './css-layout-generator';
+import { DEFAULT_OPTIONS, decodeOverrides, encodeOverrides, fieldNumber, generate, isValidBasis, isValidTemplate, parseAreas, type Options } from './css-layout-generator';
 
 const ok = (o: Partial<Options>) => {
   const r = generate(o);
@@ -134,5 +134,33 @@ describe('css-layout-generator: Flexbox', () => {
 describe('css-layout-generator: predefiniti', () => {
   it('le opzioni predefinite generano senza errori', () => {
     expect(generate(DEFAULT_OPTIONS).ok).toBe(true);
+  });
+});
+
+describe('css-layout-generator: difetti corretti', () => {
+  it('un campo vuoto (anche mentre si scrive «0.») non diventa il minimo', () => {
+    expect(fieldNumber('', 1, 24, 6, true)).toBe(6);
+    expect(fieldNumber('0.5', 0, 100, 1)).toBe(0.5);
+    expect(fieldNumber('2.6', 1, 24, 6, true)).toBe(3);
+    expect(fieldNumber('99', 1, 24, 6, true)).toBe(24);
+  });
+  it('nomi di area riservati da CSS', () => {
+    for (const name of ['auto', 'span', 'inherit']) expect(parseAreas(`a ${name}`)).toEqual({ ok: false, error: 'areasName' });
+  });
+  it('template: niente commenti, nomi di linea ammessi', () => {
+    expect(isValidTemplate('1fr /* 2fr')).toBe(false);
+    expect(isValidTemplate('[inizio] 1fr [fine]')).toBe(true);
+    expect(isValidTemplate('[a 1fr')).toBe(false);
+    expect(isValidTemplate('[[a]] 1fr')).toBe(false);
+  });
+  it('template che il browser non accetta: errore', () => {
+    const o: Partial<Options> = { cols: { mode: 'template', count: 1, template: 'pippo' } };
+    expect(generate(o, () => false)).toEqual({ ok: false, error: 'cols' });
+    expect(generate(o, () => true).ok).toBe(true);
+  });
+  it('le eccezioni Flex passano nel link', () => {
+    const ov = { 2: { grow: 3, shrink: 1, basis: 'auto' }, 4: { grow: 0.5, shrink: 0, basis: '10.5rem' } };
+    expect(decodeOverrides(encodeOverrides(ov))).toEqual(ov);
+    expect(decodeOverrides('99:1,1,auto;1:1,1,url(x);x')).toEqual({});
   });
 });

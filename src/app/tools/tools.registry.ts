@@ -2531,4 +2531,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.gsv.title', descriptionKey: 'seo.gsv.desc' },
     loadComponent: () => import('./glob-semver-tester/glob-semver-tester.page').then((m) => m.GlobSemverTesterPage),
   },
+  {
+    id: 'css-layout-generator',
+    path: 'css-layout-generator',
+    icon: 'columns',
+    category: 'web',
+    added: '2026-12-23',
+    keywords: {
+      it: 'css layout grid flexbox generatore griglia colonne righe aree gap allineamento justify align flex-direction wrap grow shrink basis template anteprima',
+      en: 'css layout grid flexbox generator columns rows areas gap alignment justify align flex-direction wrap grow shrink basis template preview',
+    },
+    titleKey: 'tool.cly.title',
+    descriptionKey: 'tool.cly.desc',
+    seo: { titleKey: 'seo.cly.title', descriptionKey: 'seo.cly.desc' },
+    loadComponent: () => import('./css-layout-generator/css-layout-generator.page').then((m) => m.CssLayoutGeneratorPage),
+  },
 ];

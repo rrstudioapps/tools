@@ -27,4 +27,5 @@ export const SHARE_SCHEMA: Schema = {
   grow: { type: 'number', min: 0, max: 100 },
   shrink: { type: 'number', min: 0, max: 100 },
   basis: { type: 'string', max: 12 },
+  overrides: { type: 'string', max: MAX_COUNT * 30 },
 };

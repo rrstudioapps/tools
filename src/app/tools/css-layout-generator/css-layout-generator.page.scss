@@ -52,7 +52,7 @@
   input[aria-invalid='true'],
   textarea[aria-invalid='true'] {
     border-style: dashed;
-    border-color: var(--ink);
+    border-color: var(--danger);
   }
 }
 .group {
@@ -130,4 +130,10 @@
   font-size: var(--fs-sm);
   max-height: 360px;
   overflow: auto;
+}
+@media (max-width: 640px) {
+  .btn.small {
+    height: auto;
+    min-height: var(--control-h);
+  }
 }
