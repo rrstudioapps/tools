@@ -57,8 +57,8 @@ describe('filterTools', () => {
     expect(filterTools(TOOLS, null, 'json zzzz', texts)).toEqual([]);
   });
   it('combina categoria e ricerca', () => {
-    // tra gli strumenti per sviluppatori parlano di JSON il decodificatore JWT, le entità, l'escape di stringhe, il convertitore di app.config e quello di TOML e .env, i tipi TypeScript e il codice da JSON e il generatore di JWT; YAML/XML sono in Dati
-    expect(filterTools(TOOLS, 'dev', 'json', texts).map((t) => t.id).sort()).toEqual(['config-format-converter', 'config-to-appsettings', 'html-entities', 'json-to-code', 'json-to-typescript', 'jwt-decoder', 'jwt-generator', 'schema-test-data', 'string-escape']);
+    // tra gli strumenti per sviluppatori parlano di JSON il decodificatore JWT, le entità, l'escape di stringhe, il convertitore di app.config e quello di TOML e .env, il tester di versioni (package.json), i tipi TypeScript e il codice da JSON e il generatore di JWT; YAML/XML sono in Dati
+    expect(filterTools(TOOLS, 'dev', 'json', texts).map((t) => t.id).sort()).toEqual(['config-format-converter', 'config-to-appsettings', 'glob-semver-tester', 'html-entities', 'json-to-code', 'json-to-typescript', 'jwt-decoder', 'jwt-generator', 'schema-test-data', 'string-escape']);
     expect(filterTools(TOOLS, 'data', 'json', texts).map((t) => t.id)).toContain('xml-formatter');
     expect(filterTools(TOOLS, 'data', 'json', texts).length).toBeGreaterThanOrEqual(3);
   });
