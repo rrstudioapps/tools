@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio Tools
-import { decode, encode, parseHexInput, bytesToUtf8, wrapLines, type Variant } from './base-n-encoder';
+import { BASE58_MAX_BYTES, decode, encode, parseHexInput, bytesToUtf8, lineWidthOption, wrapLines, type Variant } from './base-n-encoder';
 
 const t = (s: string) => new TextEncoder().encode(s);
 const enc = async (v: Variant, s: Uint8Array, o = {}) => {
@@ -153,5 +153,27 @@ describe('Ritorno a capo, ingresso hex, limiti', () => {
 
   it('oltre 10 MB rifiuta', async () => {
     expect(await encode('base16', new Uint8Array(10 * 1024 * 1024 + 1))).toMatchObject({ ok: false, error: 'too-big' });
+  });
+});
+
+describe('correzioni di revisione', () => {
+  it('non accetta lettere non ASCII che diventano valide in maiuscolo', async () => {
+    expect(await decode('base32', 'MZXW6YTſ')).toMatchObject({ ok: false, error: 'invalid-char', pos: 8 });
+    expect(await decode('base32', 'ﬆ')).toMatchObject({ ok: false, error: 'invalid-char' });
+    expect(await decode('crockford', 'ſ0')).toMatchObject({ ok: false, error: 'invalid-char', pos: 1 });
+  });
+
+  it('Base58Check accetta tutto il limite dichiarato', async () => {
+    expect(await encode('base58check', new Uint8Array(BASE58_MAX_BYTES))).toMatchObject({ ok: true });
+    expect(await encode('base58check', new Uint8Array(BASE58_MAX_BYTES + 1))).toMatchObject({ ok: false, error: 'too-big' });
+  });
+
+  it('conserva il BOM decodificato', () => {
+    expect(bytesToUtf8(Uint8Array.from([0xef, 0xbb, 0xbf, 0x61]))).toBe('\ufeffa');
+  });
+
+  it('larghezza di riga da un link: solo quelle offerte', () => {
+    expect(lineWidthOption(76)).toBe(76);
+    expect(lineWidthOption(10)).toBe(0);
   });
 });

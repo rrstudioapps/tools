@@ -11,7 +11,7 @@ import { Segmented, type SegmentOption } from '../../shared/segmented';
 import { ShareLink, applyShare, snapshotShare } from '../../shared/share-link';
 import type { ShareData } from '../../shared/share-state';
 import {
-  MAX_BYTES, VARIANTS, bytesToUtf8, decode, encode, encodeBase16, parseHexInput,
+  LINE_WIDTHS, MAX_BYTES, VARIANTS, bytesToUtf8, decode, encode, encodeBase16, lineWidthOption, parseHexInput,
   type CodecError, type Variant,
 } from './base-n-encoder';
 import { BNE_DICTIONARIES } from './base-n-encoder.i18n';
@@ -53,7 +53,7 @@ export class BaseNEncoderPage {
   protected readonly pad = signal(true);
   protected readonly wrap = signal(false);
   protected readonly lineWidth = signal(0);
-  protected readonly lineOptions = [0, 64, 76];
+  protected readonly lineOptions = LINE_WIDTHS;
   protected readonly text = signal('');
   protected readonly file = signal<Uint8Array | null>(null);
   protected readonly fileName = signal('');
@@ -108,8 +108,8 @@ export class BaseNEncoderPage {
   protected readonly shareState = (): ShareData => snapshotShare(this.shared);
   protected restoreShared(data: ShareData): void {
     applyShare(data, this.shared);
-    this.file.set(null);
-    this.fileName.set('');
+    this.lineWidth.update(lineWidthOption);
+    this.removeFile();
   }
 
   private seq = 0;
@@ -171,28 +171,36 @@ export class BaseNEncoderPage {
 
   protected setMode(m: Mode): void {
     this.mode.set(m);
-    this.file.set(null);
-    this.fileName.set('');
+    this.removeFile();
     this.fileError.set('');
   }
 
+  /** Cresce a ogni file scelto o tolto: una lettura superata (anche da un cambio di operazione) si scarta. */
+  private loadId = 0;
+
   protected async onFile(f: File): Promise<void> {
+    const id = ++this.loadId;
     this.fileError.set('');
     try {
       if (this.mode() === 'decode') {
         if (f.size > MAX_BYTES * 2) return this.fileError.set(this.i18n.t('bne.file.toobig'));
-        this.text.set(await f.text());
+        const content = await f.text();
+        if (id === this.loadId) this.text.set(content);
         return;
       }
       if (f.size > MAX_BYTES) return this.fileError.set(this.i18n.t('bne.file.toobig'));
-      this.file.set(new Uint8Array(await f.arrayBuffer()));
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      if (id !== this.loadId) return;
+      this.file.set(bytes);
       this.fileName.set(f.name);
     } catch {
+      if (id !== this.loadId) return;
       this.fileError.set(this.i18n.t('bne.file.error'));
     }
   }
 
   protected removeFile(): void {
+    this.loadId++;
     this.file.set(null);
     this.fileName.set('');
   }

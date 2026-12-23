@@ -35,7 +35,7 @@
   }
   textarea {
     padding: var(--space-3);
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-control);
     border-radius: var(--radius-sm);
     background: transparent;
     color: var(--ink);
@@ -81,7 +81,14 @@
 .out {
   width: 100%;
   min-height: 12rem;
+  padding: var(--space-3);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--mono);
+  resize: vertical;
 }
 .crosslink {
-  margin-top: var(--space-5);
+  margin: var(--space-5) 0;
 }

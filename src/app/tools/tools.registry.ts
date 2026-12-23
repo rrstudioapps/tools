@@ -2591,4 +2591,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.hxv.title', descriptionKey: 'seo.hxv.desc' },
     loadComponent: () => import('./hex-viewer/hex-viewer.page').then((m) => m.HexViewerPage),
   },
+  {
+    id: 'base-n-encoder',
+    path: 'base-n-encoder',
+    icon: 'binary',
+    category: 'dev',
+    added: '2026-12-23',
+    keywords: {
+      it: 'base32 base58 base85 ascii85 z85 base16 crockford base58check bitcoin rfc 4648 codifica decodifica esadecimale hex file testo',
+      en: 'base32 base58 base85 ascii85 z85 base16 crockford base58check bitcoin rfc 4648 encode decode hex file text',
+    },
+    titleKey: 'tool.bne.title',
+    descriptionKey: 'tool.bne.desc',
+    seo: { titleKey: 'seo.bne.title', descriptionKey: 'seo.bne.desc' },
+    loadComponent: () => import('./base-n-encoder/base-n-encoder.page').then((m) => m.BaseNEncoderPage),
+  },
 ];

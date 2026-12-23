@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: codifica e decodifica Base32, Base58, Base58Check, Ascii85, Z85 e Base16 di testo, byte in esadecimale e file, con errori che indicano il carattere sbagliato.',
+        en: 'New tool: encode and decode Base32, Base58, Base58Check, Ascii85, Z85 and Base16 from text, hex bytes and files, with errors that point to the wrong character.',
+        toolIds: ['base-n-encoder'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: visualizzatore esadecimale con ricerca, vai a offset, riconoscimento del tipo di file e valore dei byte selezionati come numeri e stringhe.',
         en: 'New tool: hex viewer with search, go to offset, file type detection and the value of selected bytes as numbers and strings.',
         toolIds: ['hex-viewer'],

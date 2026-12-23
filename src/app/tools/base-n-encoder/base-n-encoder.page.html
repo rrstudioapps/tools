@@ -123,12 +123,12 @@
     </section>
   </div>
 
-  <div class="tool-foot">
-    <app-share-link toolId="base-n-encoder" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
-  </div>
-
   <p class="hint crosslink">
     {{ i18n.t('bne.crosslink') }} <a [routerLink]="i18n.link('base64')">{{ i18n.t('bne.crosslink.link') }}</a>.
     {{ i18n.t('bne.crosslink.nbc') }} <a [routerLink]="i18n.link('number-base-converter')">{{ i18n.t('bne.crosslink.nbc.link') }}</a>.
   </p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="base-n-encoder" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
 </div>

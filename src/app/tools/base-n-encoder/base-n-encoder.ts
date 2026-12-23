@@ -53,6 +53,13 @@ function symbols(text: string): { ch: string; pos: number }[] {
   return out;
 }
 
+/** Maiuscole solo per le lettere ASCII: `toUpperCase` trasformerebbe anche «ſ» in S e «ﬆ» in ST, accettando caratteri non validi. */
+const upperAscii = (ch: string): string => (/^[a-z]$/.test(ch) ? ch.toUpperCase() : ch);
+
+export const LINE_WIDTHS: readonly number[] = [0, 64, 76];
+/** Larghezza di riga fra quelle offerte (un link condiviso potrebbe contenerne altre). */
+export const lineWidthOption = (n: number): number => (LINE_WIDTHS.includes(n) ? n : 0);
+
 export function wrapLines(text: string, width: number): string {
   if (!width || width < 1 || text.length <= width) return text;
   const lines: string[] = [];
@@ -133,10 +140,10 @@ function decodeBase32(text: string, alphabet: string, crockford: boolean): Resul
     if (padStart >= 0) return fail('padding', syms[i].pos, ch);
     if (crockford) {
       if (ch === '-') continue;
-      ch = ch.toUpperCase();
+      ch = upperAscii(ch);
       if (ch === 'O') ch = '0';
       else if (ch === 'I' || ch === 'L') ch = '1';
-    } else ch = ch.toUpperCase();
+    } else ch = upperAscii(ch);
     const v = alphabet.indexOf(ch);
     if (v < 0) return fail('invalid-char', syms[i].pos, syms[i].ch);
     values.push(v);
@@ -164,6 +171,11 @@ function decodeBase32(text: string, alphabet: string, crockford: boolean): Resul
 
 export function encodeBase58(bytes: Uint8Array): Result<string> {
   if (bytes.length > BASE58_MAX_BYTES) return fail('too-big');
+  return { ok: true, value: base58(bytes) };
+}
+
+/** Senza limite: Base58Check lo controlla sul payload, prima di aggiungere i 4 byte. */
+function base58(bytes: Uint8Array): string {
   const digits: number[] = []; // cifre in base 58, meno significativa per prima
   for (const b of bytes) {
     let carry = b;
@@ -180,7 +192,7 @@ export function encodeBase58(bytes: Uint8Array): Result<string> {
   let out = '';
   for (let i = 0; i < bytes.length && bytes[i] === 0; i++) out += '1';
   for (let i = digits.length - 1; i >= 0; i--) out += ALPHABETS.base58[digits[i]];
-  return { ok: true, value: out };
+  return out;
 }
 
 export function decodeBase58(text: string): Result<Uint8Array> {
@@ -225,7 +237,7 @@ export async function encodeBase58Check(payload: Uint8Array, sha: Sha256 = webSh
   const full = new Uint8Array(payload.length + 4);
   full.set(payload);
   full.set(await checksum(payload, sha), payload.length);
-  return encodeBase58(full);
+  return { ok: true, value: base58(full) };
 }
 
 export async function decodeBase58Check(text: string, sha: Sha256 = webSha256): Promise<Result<Uint8Array>> {
@@ -361,7 +373,8 @@ export async function decode(variant: Variant, text: string): Promise<Result<Uin
 /** Byte → testo UTF-8, oppure null se non è UTF-8 valido. */
 export function bytesToUtf8(bytes: Uint8Array): string | null {
   try {
-    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    // ignoreBOM: il BOM è un dato come gli altri, non va tolto dal risultato
+    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
   } catch {
     return null;
   }
