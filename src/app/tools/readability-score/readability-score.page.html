@@ -15,6 +15,7 @@
           id="rdb-text"
           rows="12"
           spellcheck="false"
+          [attr.maxlength]="maxText"
           [placeholder]="i18n.t('rdb.text.ph')"
           [value]="text()"
           data-testid="rdb-text"
@@ -77,29 +78,33 @@
       </label>
     </div>
 
-    <section class="result" [attr.aria-label]="i18n.t('rdb.result')" aria-live="polite">
+    <section class="result" [attr.aria-label]="i18n.t('rdb.result')">
+      <!-- si annunciano solo gli indici: elenchi e conteggi a ogni tasto coprirebbero la scrittura -->
+      <div aria-live="polite">
+        @if (result(); as r) {
+          <div class="indices">
+            @if (lang() === 'it') {
+              <div class="index" data-testid="rdb-gulpease-box">
+                <span class="eyebrow">{{ i18n.t('rdb.gulpease') }}</span>
+                <span class="big" data-testid="rdb-gulpease">{{ num(r.gulpease) }}</span>
+                <span class="verdict" data-testid="rdb-gulpease-level">{{ i18n.t('rdb.gulpease.' + gulpeaseInfo()!.level) }}</span>
+              </div>
+            } @else {
+              <div class="index" data-testid="rdb-flesch-box">
+                <span class="eyebrow">{{ i18n.t('rdb.flesch') }}</span>
+                <span class="big" data-testid="rdb-flesch">{{ num(r.flesch) }}</span>
+                <span class="verdict" data-testid="rdb-flesch-level">{{ i18n.t('rdb.flesch.' + fleschLevel()) }}</span>
+              </div>
+              <div class="index">
+                <span class="eyebrow">{{ i18n.t('rdb.fk') }}</span>
+                <span class="big" data-testid="rdb-fk">{{ num(r.fleschKincaid) }}</span>
+                <span class="verdict">{{ i18n.t('rdb.fk.note') }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
       @if (result(); as r) {
-        <div class="indices">
-          @if (lang() === 'it') {
-            <div class="index" data-testid="rdb-gulpease-box">
-              <span class="eyebrow">{{ i18n.t('rdb.gulpease') }}</span>
-              <span class="big" data-testid="rdb-gulpease">{{ num(r.gulpease) }}</span>
-              <span class="verdict" data-testid="rdb-gulpease-level">{{ i18n.t('rdb.gulpease.' + gulpeaseInfo()!.level) }}</span>
-            </div>
-          } @else {
-            <div class="index" data-testid="rdb-flesch-box">
-              <span class="eyebrow">{{ i18n.t('rdb.flesch') }}</span>
-              <span class="big" data-testid="rdb-flesch">{{ num(r.flesch) }}</span>
-              <span class="verdict" data-testid="rdb-flesch-level">{{ i18n.t('rdb.flesch.' + fleschLevel()) }}</span>
-            </div>
-            <div class="index">
-              <span class="eyebrow">{{ i18n.t('rdb.fk') }}</span>
-              <span class="big" data-testid="rdb-fk">{{ num(r.fleschKincaid) }}</span>
-              <span class="verdict">{{ i18n.t('rdb.fk.note') }}</span>
-            </div>
-          }
-        </div>
-
         @if (lang() === 'it') {
           <table class="bands" data-testid="rdb-bands">
             <caption class="eyebrow">{{ i18n.t('rdb.bands') }}</caption>

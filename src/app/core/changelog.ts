@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: indice di leggibilità con Gulpease, Flesch e Flesch-Kincaid, tempi di lettura e parlato, frasi lunghe evidenziate e parole più frequenti.',
+        en: 'New tool: readability score with Gulpease, Flesch and Flesch-Kincaid, reading and speaking time, highlighted long sentences and most frequent words.',
+        toolIds: ['readability-score'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: testo in 14 stili Unicode (grassetto, corsivo, gotico, cerchiato, capovolto, barrato…) da copiare, con avviso sull\'accessibilità.',
         en: 'New tool: text in 14 Unicode styles (bold, italic, gothic, circled, upside-down, strikethrough…) to copy, with an accessibility warning.',
         toolIds: ['fancy-text-generator'],

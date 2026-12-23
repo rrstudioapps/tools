@@ -3,7 +3,7 @@
 import type { ToolDictionaries } from '../../core/i18n/i18n.service';
 
 const it = {
-  'rdb.lead': 'Incolla un testo e scopri quanto è facile da leggere: indice Gulpease per l\'italiano, Flesch e Flesch-Kincaid per l\'inglese, con tempi di lettura, frasi troppo lunghe e parole più frequenti.',
+  'rdb.lead': 'Quanto è facile il tuo testo: Gulpease, Flesch, tempi di lettura e frasi troppo lunghe.',
   'rdb.text': 'Testo da analizzare',
   'rdb.text.ph': 'Incolla o scrivi qui il testo',
   'rdb.text.hint': 'Massimo {n} caratteri. Il testo non viene salvato né inserito nel link di condivisione.',
@@ -74,7 +74,7 @@ const it = {
 };
 
 const en: typeof it = {
-  'rdb.lead': 'Paste a text and see how easy it is to read: Gulpease index for Italian, Flesch and Flesch-Kincaid for English, with reading time, overly long sentences and most frequent words.',
+  'rdb.lead': 'How easy your text is to read: Gulpease, Flesch, reading time and overlong sentences.',
   'rdb.text': 'Text to analyse',
   'rdb.text.ph': 'Paste or type your text here',
   'rdb.text.hint': 'Up to {n} characters. The text is never saved or put in the share link.',

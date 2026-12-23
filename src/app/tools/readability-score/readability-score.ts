@@ -26,11 +26,11 @@ export const LONG_RANGE = { min: 5, max: 200 } as const;
 export const MAX_LONG_SHOWN = 20;
 export const TOP_WORDS = 10;
 
-const WORD_RE = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
+const WORD_RE = /[\p{L}\p{N}]+(?:(?:['’-]|(?<=\p{N})[.,](?=\p{N}))[\p{L}\p{N}]+)*/gu;
 const ENDERS = '.!?…';
-const CLOSERS = '"»”\')]';
+const CLOSERS = '"»”’\')]}';
 
-/** Parole come sequenze di lettere e cifre; apostrofo e trattino interni non spezzano («l'amico», «well-known»). */
+/** Parole come sequenze di lettere e cifre; apostrofo e trattino interni non spezzano, e neppure il separatore fra cifre («3,5», «1.000»). */
 export function tokenize(text: string): string[] {
   return text.match(WORD_RE) ?? [];
 }
@@ -136,6 +136,8 @@ export function fleschKincaidRaw(words: number, sentences: number, syllables: nu
   return 0.39 * (words / sentences) + 11.8 * (syllables / words) - 15.59;
 }
 
+const oneDecimal = (n: number): number => Math.round(n * 10) / 10;
+
 export type GulpeaseLevel = 'easy' | 'medium' | 'hard' | 'veryHard';
 export interface GulpeaseBand {
   level: GulpeaseLevel;
@@ -146,7 +148,8 @@ export interface GulpeaseBand {
 }
 
 /** Fasce di Gulpease: ≥80 facile per la licenza elementare, ≥60 per la media, ≥40 per il diploma superiore. */
-export function gulpeaseBand(score: number): GulpeaseBand {
+export function gulpeaseBand(raw: number): GulpeaseBand {
+  const score = oneDecimal(raw); // la fascia deve concordare col numero mostrato
   const level: GulpeaseLevel = score >= 80 ? 'easy' : score >= 60 ? 'medium' : score >= 40 ? 'hard' : 'veryHard';
   return { level, elementary: score >= 80, middle: score >= 60, high: score >= 40 };
 }
@@ -154,7 +157,8 @@ export function gulpeaseBand(score: number): GulpeaseBand {
 export type FleschLevel = 'veryEasy' | 'easy' | 'fairlyEasy' | 'standard' | 'fairlyDifficult' | 'difficult' | 'veryDifficult';
 
 /** Fasce di Flesch Reading Ease. */
-export function fleschBand(score: number): FleschLevel {
+export function fleschBand(raw: number): FleschLevel {
+  const score = oneDecimal(raw);
   if (score >= 90) return 'veryEasy';
   if (score >= 80) return 'easy';
   if (score >= 70) return 'fairlyEasy';
@@ -190,11 +194,14 @@ const STOP: Record<ReadLang, ReadonlySet<string>> = {
   it: new Set(
     ('il lo la i gli le un uno una di a da in con su per tra fra del dello della dei degli delle al allo alla ai agli alle dal dallo dalla dai dagli dalle nel nello nella nei negli nelle sul sullo sulla sui sugli sulle ' +
       'e ed o ma se che chi cui non più come anche già sono è era erano essere ha hanno ho abbiamo hai ma però quindi perché quando dove mi ti ci vi si ne lo li lui lei noi voi loro questo questa questi queste quello quella ' +
-      'del suo sua suoi sue mio mia miei mie tuo tua tuoi tue molto poco tutto tutti ogni così può fa').split(' '),
+      'del suo sua suoi sue mio mia miei mie tuo tua tuoi tue molto poco tutto tutti ogni così può fa ' +
+      // forme elise, che restano dopo aver diviso all'apostrofo («dell'anno»)
+      'dell nell all sull dall coll quell quest').split(' '),
   ),
   en: new Set(
     ('the a an and or but if of to in on at by for with from as is are was were be been being it its this that these those i you he she we they me him her us them my your his our their ' +
-      'not no so than then there here have has had do does did will would can could should may might must about into over out up down off just also very more most some any all each which who whom what when where why how').split(' '),
+      'not no so than then there here have has had do does did will would can could should may might must about into over out up down off just also very more most some any all each which who whom what when where why how ' +
+      "don't doesn't didn't isn't aren't wasn't weren't can't won't wouldn't couldn't shouldn't haven't hasn't hadn't i'm i've i'll i'd you're you've you'll we're we've we'll they're they've they'll").split(' '),
   ),
 };
 
@@ -203,11 +210,15 @@ export interface WordCount {
   count: number;
 }
 
-/** Parole più frequenti (minuscole, almeno 3 lettere, senza numeri); l'apostrofo divide le elisioni («l'amico» → «amico»). */
+/**
+ * Parole più frequenti (minuscole, almeno 3 lettere, senza numeri). In italiano l'apostrofo divide le elisioni
+ * («l'amico» → «amico»); in inglese la parola resta intera («don't») e si toglie solo il possessivo «'s».
+ */
 export function frequentWords(tokens: string[], lang: ReadLang, ignoreCommon: boolean, limit = TOP_WORDS): WordCount[] {
   const counts = new Map<string, number>();
   for (const token of tokens) {
-    for (const part of token.toLowerCase().split(/['’]/)) {
+    const lower = token.toLowerCase().replace(/’/g, "'");
+    for (const part of lang === 'it' ? lower.split("'") : [lower.replace(/'s$/, '')]) {
       if (Array.from(part).length < 3 || !/\p{L}/u.test(part)) continue;
       if (ignoreCommon && STOP[lang].has(part)) continue;
       counts.set(part, (counts.get(part) ?? 0) + 1);
@@ -246,7 +257,8 @@ export interface AnalyzeOptions {
 
 /** Analisi completa; `null` per un testo senza parole. Il testo oltre `MAX_TEXT` caratteri è ignorato dopo il limite. */
 export function analyze(input: string, opts: AnalyzeOptions): Analysis | null {
-  const text = input.slice(0, MAX_TEXT);
+  // NFC: un testo con accenti scomposti (copiato da PDF o macOS) non deve spezzare le parole
+  const text = input.slice(0, MAX_TEXT).normalize('NFC');
   const tokens = tokenize(text);
   if (tokens.length === 0) return null;
   const words = tokens.length;

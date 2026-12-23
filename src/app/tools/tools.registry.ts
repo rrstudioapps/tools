@@ -2486,4 +2486,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.fnc.title', descriptionKey: 'seo.fnc.desc' },
     loadComponent: () => import('./fancy-text-generator/fancy-text-generator.page').then((m) => m.FancyTextGeneratorPage),
   },
+  {
+    id: 'readability-score',
+    path: 'readability-score',
+    icon: 'chart',
+    category: 'text',
+    added: '2026-12-23',
+    keywords: {
+      it: 'leggibilità indice gulpease flesch kincaid testo difficoltà facile sillabe tempo lettura parlato frasi lunghe parole frequenti',
+      en: 'readability score gulpease flesch kincaid reading ease grade level text difficulty syllables reading time speaking time long sentences frequent words',
+    },
+    titleKey: 'tool.rdb.title',
+    descriptionKey: 'tool.rdb.desc',
+    seo: { titleKey: 'seo.rdb.title', descriptionKey: 'seo.rdb.desc' },
+    loadComponent: () => import('./readability-score/readability-score.page').then((m) => m.ReadabilityScorePage),
+  },
 ];

@@ -38,7 +38,8 @@ describe('formule', () => {
 
 describe('parole, lettere e frasi', () => {
   it('parole con apostrofo e trattino interni restano intere', () => {
-    expect(tokenize("L'amico well-known, 3.5 kg!")).toEqual(["L'amico", 'well-known', '3', '5', 'kg']);
+    expect(tokenize("L'amico well-known, 3.5 kg!")).toEqual(["L'amico", 'well-known', '3.5', 'kg']);
+    expect(tokenize('1.000,50 euro, 2. Poi 3.')).toEqual(['1.000,50', 'euro', '2', 'Poi', '3']);
   });
   it('lettere: solo lettere e cifre', () => {
     expect(countLetters('Il gatto dorme.')).toBe(12);
@@ -131,6 +132,26 @@ describe('parole frequenti', () => {
   });
   it('niente numeri né parole di due lettere', () => {
     expect(frequentWords(tokenize('12 12 ok ok casa'), 'it', true)).toEqual([{ word: 'casa', count: 1 }]);
+  });
+});
+
+describe('casi limite di testo e fasce', () => {
+  it('virgolette singole tipografiche dopo il punto chiudono la frase', () => {
+    expect(splitSentences('He said ‘go.’ Then left.').map((s) => s.words)).toEqual([3, 2]);
+  });
+  it('accenti scomposti (NFD) contano come quelli composti', () => {
+    const testo = 'La sàgoma è però lì.';
+    expect(analyze(testo.normalize('NFD'), OPT_IT)).toEqual(analyze(testo, OPT_IT));
+  });
+  it('le forme elise non finiscono fra le parole frequenti', () => {
+    expect(frequentWords(tokenize("dell'anno nell'anno all'alba"), 'it', true).map((w) => w.word)).toEqual(['anno', 'alba']);
+  });
+  it('in inglese le contrazioni non producono «don» o «isn»', () => {
+    expect(frequentWords(tokenize("Don't stop, it isn’t Anna's cat. Anna agrees."), 'en', true).map((w) => w.word)).toEqual(['anna', 'agrees', 'cat', 'stop']);
+  });
+  it('la fascia concorda col numero mostrato (una cifra decimale)', () => {
+    expect(gulpeaseBand(79.96)).toMatchObject({ level: 'easy', elementary: true });
+    expect(fleschBand(89.97)).toBe('veryEasy');
   });
 });
 
