@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Mappa mentale: scrivi un elenco e diventa una mappa da richiudere e scaricare.',
+        en: 'Mind map maker: write a list and get a map you can fold and download.',
+        toolIds: ['mind-map-maker'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Diagramma di sequenza: scrivi chi parla con chi e il disegno si crea da solo.',
         en: 'Sequence diagram: write who talks to whom and the drawing builds itself.',
         toolIds: ['sequence-diagram'],

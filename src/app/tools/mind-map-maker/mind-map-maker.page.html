@@ -1,0 +1,87 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.mmp.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('mmp.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('mmp.drop')" accept=".opml,.xml" (fileSelected)="importFile($event)">
+    <div class="field">
+      <label for="mmp-text">{{ i18n.t('mmp.text') }}</label>
+      <textarea
+        id="mmp-text"
+        data-testid="mmp-text"
+        rows="10"
+        spellcheck="false"
+        [attr.maxlength]="maxText"
+        [placeholder]="i18n.t('mmp.ph')"
+        [value]="text()"
+        [attr.aria-invalid]="error() !== ''"
+        [attr.aria-describedby]="error() ? 'mmp-error' : null"
+        (input)="setText($any($event.target).value)"
+      ></textarea>
+    </div>
+  </app-file-drop>
+
+  <div class="actions">
+    <button type="button" class="btn small" data-testid="mmp-example" (click)="example()">{{ i18n.t('mmp.example.load') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" (click)="clear()">{{ i18n.t('mmp.clear') }}</button>
+    <app-segmented [label]="i18n.t('mmp.sides')" [options]="sideOptions()" [(value)]="sides" />
+    <label class="check"><input type="checkbox" [checked]="colors()" (change)="colors.set($any($event.target).checked)" /> {{ i18n.t('mmp.colors') }}</label>
+  </div>
+
+  @if (error()) {
+    <p class="tool-error" id="mmp-error" role="alert" data-testid="mmp-error">{{ error() }}</p>
+  }
+
+  <section class="result" aria-live="polite" [attr.aria-label]="i18n.t('mmp.result')">
+    @if (drawing()) {
+      <p class="hint" data-testid="mmp-count">{{ i18n.t('mmp.count', { n: total() }) }}</p>
+    } @else if (!error()) {
+      <p class="hint">{{ i18n.t('mmp.empty') }}</p>
+    }
+  </section>
+
+  @if (drawing(); as d) {
+    <div class="actions">
+      <label class="check"><input type="checkbox" [checked]="fit()" (change)="fit.set($any($event.target).checked)" /> {{ i18n.t('mmp.fit') }}</label>
+      <button type="button" class="btn small" data-testid="mmp-expand" (click)="expandAll()">{{ i18n.t('mmp.expand') }}</button>
+      <button type="button" class="btn small" data-testid="mmp-collapse" (click)="collapseMain()">{{ i18n.t('mmp.collapse') }}</button>
+    </div>
+    <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('mmp.result')">
+      <div class="canvas" [class.fit]="fit()" [style.width.px]="d.width">
+        <img data-testid="mmp-preview" [src]="d.src" [width]="d.width" [height]="d.height" [alt]="i18n.t('mmp.alt')" />
+        @for (h of d.handles; track h.id) {
+          <button
+            type="button"
+            class="handle"
+            data-testid="mmp-branch"
+            [attr.aria-label]="i18n.t('mmp.branch', { name: h.name })"
+            [attr.aria-expanded]="h.open"
+            [style.left.%]="h.left"
+            [style.top.%]="h.top"
+            [style.width.%]="h.width"
+            [style.height.%]="h.height"
+            (click)="toggle(h.id)"
+          ></button>
+        }
+      </div>
+    </div>
+    <p class="hint">{{ i18n.t('mmp.help') }}</p>
+    <div class="actions">
+      <button type="button" class="btn" (click)="downloadSvg()">{{ i18n.t('mmp.download.svg') }}</button>
+      <button type="button" class="btn" (click)="downloadPng()">{{ i18n.t('mmp.download.png') }}</button>
+      <button type="button" class="btn" (click)="downloadMarkdown()">{{ i18n.t('mmp.download.md') }}</button>
+      <button type="button" class="btn" (click)="downloadOpml()">{{ i18n.t('mmp.download.opml') }}</button>
+    </div>
+    @if (pngFailed()) {
+      <p class="tool-error" role="alert">{{ i18n.t('mmp.err.png') }}</p>
+    }
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="mind-map-maker" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

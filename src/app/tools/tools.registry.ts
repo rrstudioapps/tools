@@ -5381,4 +5381,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.sqd.title', descriptionKey: 'seo.sqd.desc' },
     loadComponent: () => import('./sequence-diagram/sequence-diagram.page').then((m) => m.SequenceDiagramPage),
   },
+  {
+    id: 'mind-map-maker',
+    path: 'mind-map-maker',
+    icon: 'tree',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'mappa mentale concettuale elenco markdown opml idee brainstorming albero',
+      en: 'mind map concept outline markdown opml ideas brainstorming tree',
+    },
+    titleKey: 'tool.mmp.title',
+    descriptionKey: 'tool.mmp.desc',
+    seo: { titleKey: 'seo.mmp.title', descriptionKey: 'seo.mmp.desc' },
+    loadComponent: () => import('./mind-map-maker/mind-map-maker.page').then((m) => m.MindMapMakerPage),
+  },
 ];
