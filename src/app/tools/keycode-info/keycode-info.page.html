@@ -1,0 +1,100 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.kci.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('kci.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="field">
+    <label for="kci-capture">{{ i18n.t('kci.capture') }}</label>
+    <input
+      #capture
+      id="kci-capture"
+      class="capture"
+      type="text"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      [placeholder]="i18n.t('kci.capture.ph')"
+      aria-describedby="kci-hint"
+      data-testid="kci-capture"
+      (keydown)="onKeyDown($event)"
+      (keyup)="onKeyUp($event)"
+      (input)="capture.value = ''"
+      (blur)="release()"
+    />
+    <p id="kci-hint" class="hint">{{ i18n.t('kci.capture.hint') }}</p>
+  </div>
+
+  <div class="actions">
+    <label class="check">
+      <input type="checkbox" [checked]="block()" data-testid="kci-block" (change)="block.set($any($event.target).checked)" />
+      {{ i18n.t('kci.block') }}
+    </label>
+    <button type="button" class="btn" data-shortcut="clear" data-testid="kci-clear" (click)="clear()">{{ i18n.t('kci.clear') }}</button>
+  </div>
+
+  <div class="result" aria-live="polite">
+    @if (info()) {
+      <p class="eyebrow">{{ i18n.t('kci.combo') }}</p>
+      <p class="combo" data-testid="kci-combo">{{ combo() }}</p>
+    } @else {
+      <p class="hint" data-testid="kci-empty">{{ i18n.t('kci.empty') }}</p>
+    }
+  </div>
+
+  @if (info()) {
+    <table class="props">
+      <thead>
+        <tr>
+          <th scope="col">{{ i18n.t('kci.prop') }}</th>
+          <th scope="col">{{ i18n.t('kci.value') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of rows(); track r.id) {
+          <tr>
+            <th scope="row">{{ r.name }}</th>
+            <td [attr.data-testid]="'kci-' + r.id">{{ r.value }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    @if (pressed().length > 0) {
+      <p class="hint">{{ i18n.t('kci.pressed') }}: <span class="mono">{{ pressed().join(' + ') }}</span></p>
+    }
+
+    <div class="actions">
+      <app-copy-button shortcut="copy" [text]="json()" [label]="i18n.t('kci.json.copy')" />
+    </div>
+
+    <section class="snippets">
+      <h2 class="eyebrow">{{ i18n.t('kci.snippets') }}</h2>
+      @for (s of snippets(); track s.id) {
+        <div class="snippet">
+          <div class="snippet-head">
+            <h3>{{ i18n.t('kci.snippet.' + s.id) }}</h3>
+            <app-copy-button [compact]="true" [text]="s.text" [ariaLabel]="i18n.t('kci.snippet.copy', { name: i18n.t('kci.snippet.' + s.id) })" />
+          </div>
+          <pre [attr.data-testid]="'kci-snippet-' + s.id">{{ s.text }}</pre>
+        </div>
+      }
+    </section>
+
+    <section>
+      <h2 class="eyebrow">{{ i18n.t('kci.history') }}</h2>
+      <ol class="history">
+        @for (h of historyRows(); track h.n) {
+          <li data-testid="kci-history-row"><span>{{ h.combo }}</span> <span class="muted">{{ h.code }} · {{ h.keyCode }}</span></li>
+        }
+      </ol>
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="keycode-info" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

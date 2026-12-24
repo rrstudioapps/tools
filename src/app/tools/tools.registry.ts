@@ -3176,4 +3176,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.asn.title', descriptionKey: 'seo.asn.desc' },
     loadComponent: () => import('./asn1-viewer/asn1-viewer.page').then((m) => m.Asn1ViewerPage),
   },
+  {
+    id: 'keycode-info',
+    path: 'keycode-info',
+    icon: 'keyboard',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'tasto tastiera keycode codice key code evento keydown javascript',
+      en: 'key keyboard keycode code event keydown javascript',
+    },
+    titleKey: 'tool.kci.title',
+    descriptionKey: 'tool.kci.desc',
+    seo: { titleKey: 'seo.kci.title', descriptionKey: 'seo.kci.desc' },
+    loadComponent: () => import('./keycode-info/keycode-info.page').then((m) => m.KeycodeInfoPage),
+  },
 ];

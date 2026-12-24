@@ -1,0 +1,114 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 640px;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+}
+.capture {
+  width: 100%;
+  min-height: 88px;
+  text-align: center;
+  border: 1px dashed var(--line-control);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  &:focus {
+    border-style: solid;
+    border-color: var(--ink);
+  }
+}
+.hint,
+.muted {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-3) 0;
+}
+.actions .btn {
+  min-height: 40px;
+}
+.result {
+  margin-bottom: var(--space-4);
+  p {
+    margin: 0;
+  }
+}
+.combo {
+  font-family: var(--mono);
+  font-size: clamp(1.75rem, 8vw, 3rem);
+  overflow-wrap: anywhere;
+}
+.mono {
+  font-family: var(--mono);
+}
+.props {
+  width: 100%;
+  max-width: 640px;
+  border-collapse: collapse;
+  th,
+  td {
+    padding: var(--space-1) var(--space-3);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-size: var(--fs-sm);
+    overflow-wrap: anywhere;
+  }
+  th {
+    color: var(--ink-2);
+    font-weight: var(--fw-medium);
+  }
+  td {
+    font-family: var(--mono);
+  }
+}
+.snippets {
+  max-width: 640px;
+}
+.snippet {
+  margin-bottom: var(--space-3);
+  min-width: 0;
+  pre {
+    margin: 0;
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+.snippet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  h3 {
+    margin: 0;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+  }
+}
+.history {
+  list-style: none;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  li {
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+}

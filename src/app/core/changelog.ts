@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: premi un tasto e scopri i suoi codici, con il codice pronto da copiare.',
+        en: 'New tool: press a key and see its codes, with code ready to copy.',
+        toolIds: ['keycode-info'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: visualizzatore ASN.1 per guardare dentro certificati, chiavi e altri file DER o PEM.',
         en: 'New tool: ASN.1 viewer to look inside certificates, keys and other DER or PEM files.',
         toolIds: ['asn1-viewer'],
