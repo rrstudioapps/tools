@@ -2861,4 +2861,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.isp.title', descriptionKey: 'seo.isp.desc' },
     loadComponent: () => import('./image-split/image-split.page').then((m) => m.ImageSplitPage),
   },
+  {
+    id: 'image-compare',
+    path: 'image-compare',
+    icon: 'contrast',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'confronta immagini differenze foto prima dopo cursore sovrapposizione pixel diff screenshot',
+      en: 'compare images difference photos before after slider overlay pixel diff screenshot',
+    },
+    titleKey: 'tool.imc.title',
+    descriptionKey: 'tool.imc.desc',
+    seo: { titleKey: 'seo.imc.title', descriptionKey: 'seo.imc.desc' },
+    loadComponent: () => import('./image-compare/image-compare.page').then((m) => m.ImageComparePage),
+  },
 ];

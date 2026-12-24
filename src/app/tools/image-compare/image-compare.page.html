@@ -1,0 +1,105 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.imc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('imc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="inputs">
+    @for (side of sides; track side) {
+      <section class="input" [attr.aria-label]="i18n.t('imc.side.' + side)" [attr.data-testid]="'imc-input-' + side">
+        <h2 class="eyebrow">{{ i18n.t('imc.side.' + side) }}</h2>
+        <app-file-drop [hint]="i18n.t('imc.drop.' + side)" accept="image/*" (fileSelected)="onFile(side, $event)">
+          @if (images()[side]; as img) {
+            <p class="tool-ok" [attr.data-testid]="'imc-source-' + side">{{ i18n.t('imc.source', { name: img.name, w: img.width, h: img.height }) }}</p>
+          }
+          @if (errors()[side]) {
+            <p class="tool-error" role="alert">{{ errors()[side] }}</p>
+          }
+        </app-file-drop>
+      </section>
+    }
+  </div>
+
+  <div class="row">
+    <app-segmented [label]="i18n.t('imc.view')" [options]="views()" [(value)]="view" />
+    <button type="button" class="btn small" data-testid="imc-swap" [disabled]="!images().a && !images().b" (click)="swap()">
+      <app-icon name="swap" /> {{ i18n.t('imc.swap') }}
+    </button>
+  </div>
+
+  @if (sizesDiffer()) {
+    <div class="row">
+      <span class="hint">{{ i18n.t('imc.sizes') }}</span>
+      <app-segmented [label]="i18n.t('imc.align')" [options]="aligns()" [(value)]="align" />
+    </div>
+  }
+
+  @if (error()) {
+    <p class="tool-error" role="alert" data-testid="imc-error">{{ error() }}</p>
+  }
+
+  <div class="result" aria-live="polite">
+    @if (diff()) {
+      <p class="summary" data-testid="imc-result">{{ resultText() }}</p>
+      @if (boxText()) {
+        <p class="hint" data-testid="imc-box">{{ boxText() }}</p>
+      }
+    } @else {
+      <p class="hint">{{ i18n.t('imc.empty') }}</p>
+    }
+  </div>
+
+  @if (ready()) {
+    @if (view() === 'slider') {
+      <label class="range" for="imc-position">
+        <span>{{ i18n.t('imc.position', { n: position() }) }}</span>
+        <input id="imc-position" type="range" min="0" max="100" data-testid="imc-position" [value]="position()" (input)="position.set(+$any($event.target).value)" />
+      </label>
+    } @else if (view() === 'overlay') {
+      <label class="range" for="imc-opacity">
+        <span>{{ i18n.t('imc.opacity', { n: opacity() }) }}</span>
+        <input id="imc-opacity" type="range" min="0" max="100" data-testid="imc-opacity" [value]="opacity()" (input)="opacity.set(+$any($event.target).value)" />
+      </label>
+    }
+    <label class="range" for="imc-threshold">
+      <span>{{ i18n.t('imc.threshold', { n: threshold() }) }}</span>
+      <input id="imc-threshold" type="range" min="0" max="255" data-testid="imc-threshold" [value]="threshold()" (change)="threshold.set(+$any($event.target).value)" />
+    </label>
+
+    <div
+      class="stage"
+      data-testid="imc-stage"
+      [class.drag]="view() === 'slider'"
+      [style]="stageStyle()"
+      (pointerdown)="onPointerDown($event)"
+      (pointermove)="onPointerMove($event)"
+      (pointerup)="onPointerUp()"
+      (pointercancel)="onPointerUp()"
+    >
+      <!-- B sotto, A sopra nel cursore (A a sinistra); in sovrapposizione è B che sta sopra -->
+      <canvas #canvasB class="layer" role="img" data-testid="imc-canvas-b" [attr.aria-label]="i18n.t('imc.side.b')" [class.top]="view() === 'overlay'"
+        [style.opacity]="view() === 'overlay' ? opacity() / 100 : 1"
+        [style.clip-path]="view() === 'slider' ? 'inset(0 0 0 ' + position() + '%)' : null" [hidden]="view() === 'diff'"></canvas>
+      <canvas #canvasA class="layer" role="img" data-testid="imc-canvas-a" [attr.aria-label]="i18n.t('imc.side.a')"
+        [style.clip-path]="view() === 'slider' ? 'inset(0 ' + (100 - position()) + '% 0 0)' : null" [hidden]="view() === 'diff'"></canvas>
+      <canvas #canvasDiff class="layer" role="img" data-testid="imc-canvas-diff" [attr.aria-label]="i18n.t('imc.diffAria')" [hidden]="view() !== 'diff'"></canvas>
+      @if (view() === 'slider') {
+        <span class="divider" aria-hidden="true" [style.left.%]="position()"></span>
+      }
+    </div>
+
+    <div class="row">
+      <button type="button" class="btn primary" data-shortcut="download" data-testid="imc-download" [disabled]="working()" (click)="download()">
+        <app-icon name="download" /> {{ i18n.t('imc.download') }}
+      </button>
+    </div>
+    <p class="tool-ok" role="status" aria-live="polite" data-testid="imc-status">{{ status() }}</p>
+  }
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="image-compare" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

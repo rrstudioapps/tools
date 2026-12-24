@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: confronta due immagini con cursore, sovrapposizione e differenze evidenziate.',
+        en: 'New tool: compare two images with a slider, an overlay and highlighted differences.',
+        toolIds: ['image-compare'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: dividi immagine in righe e colonne o in riquadri, con griglie per il profilo e download in ZIP.',
         en: 'New tool: split an image into rows and columns or tiles, with profile grid presets and ZIP download.',
         toolIds: ['image-split'],
