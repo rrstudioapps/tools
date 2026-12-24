@@ -82,6 +82,15 @@ describe('appiattimento e ricostruzione', () => {
   });
 });
 
+describe('intestazioni pericolose', () => {
+  it('«__proto__.x» non tocca il prototipo e la colonna non va persa', () => {
+    const rec = rowToRecord(['__proto__.x', 'a.__proto__.y', '__proto__'], ['1', '2', '3'], true);
+    expect(({} as Record<string, unknown>)['x']).toBeUndefined();
+    expect(({} as Record<string, unknown>)['y']).toBeUndefined();
+    expect(Object.keys(rec)).toEqual(['__proto__.x', 'a.__proto__.y', '__proto__']);
+  });
+});
+
 describe('forme JSON in ingresso', () => {
   it('array di array con e senza intestazione', () => {
     const h = tableFromJson('[["n","v"],["a",1]]', { flatten: true, header: true });

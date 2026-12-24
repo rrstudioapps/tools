@@ -113,6 +113,8 @@ export function flattenValue(value: unknown, prefix = '', out: Record<string, Ce
 
 /** Scrive `value` nel percorso a punti; i segmenti numerici creano array. False se il percorso entra in conflitto con un valore già presente. */
 function setPath(root: Record<string, unknown>, path: string[], value: unknown): boolean {
+  // «__proto__.x» scriverebbe nel prototipo di tutti gli oggetti della pagina: la colonna resta con il suo nome intero
+  if (path.includes('__proto__')) return false;
   let node: Record<string, unknown> | unknown[] = root;
   for (let i = 0; i < path.length; i++) {
     const key = path[i];
@@ -148,7 +150,8 @@ export function rowToRecord(columns: readonly string[], row: readonly Cell[], un
   columns.forEach((col, i) => {
     const v = row[i] ?? null;
     if (!unflatten || !col.includes('.')) {
-      rec[col] = v;
+      // defineProperty: con `rec[col] = v` una colonna «__proto__» andrebbe persa
+      Object.defineProperty(rec, col, { value: v, writable: true, enumerable: true, configurable: true });
       return;
     }
     // le celle vuote dei percorsi annidati si omettono (un array più corto di un altro non deve avere buchi)
