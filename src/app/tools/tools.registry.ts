@@ -2711,4 +2711,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.c2s.title', descriptionKey: 'seo.c2s.desc' },
     loadComponent: () => import('./csv-to-sql/csv-to-sql.page').then((m) => m.CsvToSqlPage),
   },
+  {
+    id: 'jsonl-converter',
+    path: 'jsonl-converter',
+    icon: 'paragraph',
+    category: 'data',
+    added: '2026-12-24',
+    keywords: {
+      it: 'jsonl ndjson json lines array csv convertire convertitore log righe validare statistiche campi',
+      en: 'jsonl ndjson json lines array csv convert converter log lines validate field statistics',
+    },
+    titleKey: 'tool.jnl.title',
+    descriptionKey: 'tool.jnl.desc',
+    seo: { titleKey: 'seo.jnl.title', descriptionKey: 'seo.jnl.desc' },
+    loadComponent: () => import('./jsonl-converter/jsonl-converter.page').then((m) => m.JsonlConverterPage),
+  },
 ];

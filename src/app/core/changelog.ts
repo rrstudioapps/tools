@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: convertitore JSONL (NDJSON), array JSON e CSV, con righe errate segnalate e statistiche dei campi.',
+        en: 'New tool: JSONL (NDJSON), JSON array and CSV converter, with bad lines reported and field statistics.',
+        toolIds: ['jsonl-converter'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: da CSV a SQL, con CREATE TABLE e INSERT per quattro database e tipi riconosciuti dai dati.',
         en: 'New tool: CSV to SQL, with CREATE TABLE and INSERT for four databases and types detected from the data.',
         toolIds: ['csv-to-sql'],

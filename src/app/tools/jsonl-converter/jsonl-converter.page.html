@@ -1,0 +1,138 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.jnl.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('jnl.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('jnl.drop')" accept=".jsonl,.ndjson,.json,.csv,.tsv,.txt,.log" (fileSelected)="onFile($event)">
+    <div class="field">
+      <label for="jnl-input">{{ i18n.t('jnl.input') }}</label>
+      <textarea
+        id="jnl-input"
+        rows="8"
+        spellcheck="false"
+        data-testid="jnl-input"
+        [placeholder]="i18n.t('jnl.placeholder')"
+        [value]="input()"
+        [attr.aria-invalid]="errorText() !== ''"
+        [attr.aria-describedby]="errorText() ? 'jnl-error' : null"
+        (input)="onInput($any($event.target).value)"
+      ></textarea>
+    </div>
+    @if (file()) {
+      <p class="hint">{{ i18n.t('jnl.file', { name: file()!.name }) }}</p>
+    }
+  </app-file-drop>
+
+  <div class="options">
+    <div class="field from">
+      <label for="jnl-from">{{ i18n.t('jnl.from') }}</label>
+      <select id="jnl-from" data-testid="jnl-from" (change)="setFrom($any($event.target).value)">
+        <option value="auto" [selected]="from() === 'auto'">{{ i18n.t('jnl.from.auto') }}</option>
+        @for (f of formats; track f) {
+          <option [value]="f" [selected]="from() === f">{{ f.toUpperCase() }}</option>
+        }
+      </select>
+    </div>
+    <div class="to">
+      <span class="eyebrow">{{ i18n.t('jnl.to') }}</span>
+      <app-segmented [label]="i18n.t('jnl.to')" [options]="formatOptions" [value]="to()" (valueChange)="setTo($event)" />
+    </div>
+    @if (to() === 'csv') {
+      <div class="field from">
+        <label for="jnl-delim">{{ i18n.t('jnl.delimiter') }}</label>
+        <select id="jnl-delim" (change)="setDelimiter($any($event.target).value)">
+          <option value="," [selected]="delimiter() === ','">{{ i18n.t('jnl.delim.comma') }}</option>
+          <option value=";" [selected]="delimiter() === ';'">{{ i18n.t('jnl.delim.semi') }}</option>
+          <option [value]="'\t'" [selected]="delimiter() === '\t'">{{ i18n.t('jnl.delim.tab') }}</option>
+        </select>
+      </div>
+    }
+  </div>
+  <div class="checks">
+    @for (k of inputToggles(); track k) {
+      <label class="check"><input type="checkbox" [checked]="toggles()[k]" (change)="setToggle(k, $any($event.target).checked)" /> {{ i18n.t('jnl.opt.' + k) }}</label>
+    }
+    @for (k of outputToggles(); track k) {
+      <label class="check"><input type="checkbox" [attr.data-testid]="'jnl-' + k" [checked]="toggles()[k]" (change)="setToggle(k, $any($event.target).checked)" /> {{ i18n.t('jnl.opt.' + k) }}</label>
+    }
+  </div>
+
+  <section class="out" [attr.aria-label]="i18n.t('jnl.output')">
+    <h2 class="eyebrow">{{ i18n.t('jnl.output') }}</h2>
+    <div aria-live="polite">
+      @if (progress() !== null) {
+        <p class="hint">{{ i18n.t('jnl.reading', { percent: progress()! }) }}</p>
+      } @else if (errorText()) {
+        <p id="jnl-error" class="tool-error" data-testid="jnl-error">{{ errorText() }}</p>
+      } @else if (summary()) {
+        <p class="hint" data-testid="jnl-summary">{{ summary() }}</p>
+      } @else {
+        <p class="hint">{{ i18n.t('jnl.empty') }}</p>
+      }
+    </div>
+    @if (errorCount() > 0) {
+      <div class="tool-error" data-testid="jnl-line-errors">
+        <strong>{{ i18n.t('jnl.lineErrors') }}</strong>
+        <ul>
+          @for (e of lineErrors(); track $index) {
+            <li>{{ e }}</li>
+          }
+        </ul>
+        @if (errorCount() > lineErrors().length) {
+          <p class="hint">{{ i18n.t('jnl.moreErrors', { shown: lineErrors().length, total: errorCount() }) }}</p>
+        }
+      </div>
+    }
+    @if (output()) {
+      <pre class="code" tabindex="0" [attr.aria-label]="i18n.t('jnl.output')" data-testid="jnl-output">{{ preview() }}</pre>
+      @if (truncated()) {
+        <p class="hint">{{ i18n.t('jnl.truncated') }}</p>
+      }
+    }
+    <div class="actions">
+      <app-copy-button shortcut="copy" [text]="output()" [disabled]="output() === ''" />
+      <button type="button" class="btn primary" data-shortcut="download" data-testid="jnl-download" [disabled]="output() === ''" (click)="download()">{{ i18n.t('jnl.download') }}</button>
+      <button type="button" class="btn small" data-shortcut="clear" data-testid="jnl-clear" (click)="clear()">{{ i18n.t('jnl.clear') }}</button>
+    </div>
+    @if (stats(); as s) {
+      @if (s.fields.length > 0) {
+        <h2 class="eyebrow">{{ i18n.t('jnl.stats') }}</h2>
+        <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('jnl.stats')">
+          <table data-testid="jnl-stats">
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('jnl.col.field') }}</th>
+                <th scope="col">{{ i18n.t('jnl.col.present') }}</th>
+                <th scope="col">{{ i18n.t('jnl.col.types') }}</th>
+                <th scope="col">{{ i18n.t('jnl.col.distinct') }}</th>
+                <th scope="col">{{ i18n.t('jnl.col.example') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (f of s.fields; track f.path) {
+                <tr>
+                  <th scope="row">{{ f.path }}</th>
+                  <td>{{ f.present }} / {{ s.records }}</td>
+                  <td>{{ typesText(f) }}</td>
+                  <td>{{ f.distinct }}</td>
+                  <td>{{ f.example }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (s.truncated) {
+          <p class="hint">{{ i18n.t('jnl.statsTruncated') }}</p>
+        }
+      }
+    }
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="jsonl-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
