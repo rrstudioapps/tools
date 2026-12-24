@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: genera e controlla i record SPF, DKIM e DMARC per la posta del tuo dominio.',
+        en: 'New tool: make and check the SPF, DKIM and DMARC records for your domain\'s email.',
+        toolIds: ['email-dns-records'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: generatore di badge SVG per README e siti, con colori leggibili, tre stili, icona e codice Markdown e HTML.',
         en: 'New tool: SVG badge generator for READMEs and sites, with readable colours, three styles, an icon and Markdown and HTML code.',
         toolIds: ['svg-badge-generator'],

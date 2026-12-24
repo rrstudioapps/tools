@@ -1,0 +1,196 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.edr.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('edr.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('edr.kind')" [options]="kinds" [(value)]="kind" />
+    <app-segmented [label]="i18n.t('edr.action')" [options]="actions()" [(value)]="action" />
+  </div>
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('edr.settings')">
+      @if (action() === 'make' || kind() === 'dmarc') {
+        <div class="field">
+          <label for="edr-domain">{{ i18n.t('edr.domain') }}</label>
+          <input id="edr-domain" type="text" autocomplete="off" spellcheck="false" maxlength="253" placeholder="example.com" [value]="domain()" [attr.aria-invalid]="has('domain')" [attr.aria-describedby]="has('domain') ? 'edr-issues' : null" data-testid="edr-domain" (input)="domain.set($any($event.target).value)" />
+        </div>
+      }
+
+      @if (action() === 'check') {
+        <div class="field">
+          <label for="edr-text">{{ i18n.t('edr.text') }}</label>
+          <textarea
+            id="edr-text"
+            rows="6"
+            spellcheck="false"
+            [attr.aria-describedby]="invalid() ? 'edr-issues edr-text-hint' : 'edr-text-hint'"
+            [attr.maxlength]="maxInput"
+            [attr.aria-invalid]="invalid()"
+            [placeholder]="i18n.t('edr.text.ph.' + kind())"
+            [value]="text()"
+            data-testid="edr-text"
+            (input)="text.set($any($event.target).value)"
+          ></textarea>
+          <p id="edr-text-hint" class="hint">{{ i18n.t('edr.text.hint') }}</p>
+        </div>
+      } @else {
+        @switch (kind()) {
+          @case ('spf') {
+            <div class="checks">
+              <label class="check"><input type="checkbox" [checked]="mx()" data-testid="edr-mx" (change)="mx.set($any($event.target).checked)" /> {{ i18n.t('edr.mx') }}</label>
+              <label class="check"><input type="checkbox" [checked]="a()" (change)="a.set($any($event.target).checked)" /> {{ i18n.t('edr.a') }}</label>
+            </div>
+            @for (f of spfLists; track f.id) {
+              <div class="field">
+                <label [for]="f.id">{{ i18n.t(f.label) }}</label>
+                <input [id]="f.id" type="text" autocomplete="off" spellcheck="false" maxlength="2000" [attr.aria-invalid]="has(f.error)" [attr.aria-describedby]="has(f.error) ? 'edr-issues' : null" [placeholder]="f.ph" [value]="f.value()" (input)="f.value.set($any($event.target).value)" />
+              </div>
+            }
+            <div class="field">
+              <label for="edr-all">{{ i18n.t('edr.all') }}</label>
+              <select id="edr-all" (change)="setAll($any($event.target).value)">
+                <option value="~all" [selected]="all() === '~all'">{{ i18n.t('edr.all.soft') }}</option>
+                <option value="-all" [selected]="all() === '-all'">{{ i18n.t('edr.all.fail') }}</option>
+                <option value="?all" [selected]="all() === '?all'">{{ i18n.t('edr.all.neutral') }}</option>
+              </select>
+            </div>
+          }
+          @case ('dkim') {
+            <div class="field">
+              <label for="edr-selector">{{ i18n.t('edr.selector') }}</label>
+              <input id="edr-selector" type="text" autocomplete="off" spellcheck="false" maxlength="100" [attr.aria-invalid]="has('dkim.selector')" [attr.aria-describedby]="has('dkim.selector') ? 'edr-issues' : null" placeholder="mail" [value]="selector()" (input)="selector.set($any($event.target).value)" />
+            </div>
+            <div class="field">
+              <label for="edr-key">{{ i18n.t('edr.key') }}</label>
+              <textarea
+                id="edr-key"
+                rows="6"
+                spellcheck="false"
+                [attr.aria-describedby]="has('key.', 'dkim.tooShort') ? 'edr-issues edr-key-hint' : 'edr-key-hint'"
+                [attr.maxlength]="maxKey"
+                [attr.aria-invalid]="has('key.', 'dkim.tooShort')"
+                placeholder="-----BEGIN PUBLIC KEY-----"
+                [value]="key()"
+                data-testid="edr-key"
+                (input)="key.set($any($event.target).value)"
+              ></textarea>
+              <p id="edr-key-hint" class="hint">{{ i18n.t('edr.key.hint') }}</p>
+            </div>
+            <div class="checks">
+              <label class="check"><input type="checkbox" [checked]="testing()" (change)="testing.set($any($event.target).checked)" /> {{ i18n.t('edr.testing') }}</label>
+              <label class="check"><input type="checkbox" [checked]="strict()" (change)="strict.set($any($event.target).checked)" /> {{ i18n.t('edr.strict') }}</label>
+            </div>
+          }
+          @case ('dmarc') {
+            <div class="grid">
+              <div class="field">
+                <label for="edr-p">{{ i18n.t('edr.p') }}</label>
+                <select id="edr-p" (change)="setPolicy($any($event.target).value)">
+                  @for (x of policies; track x) {
+                    <option [value]="x" [selected]="p() === x">{{ i18n.t('edr.policy.' + x) }}</option>
+                  }
+                </select>
+              </div>
+              <div class="field">
+                <label for="edr-sp">{{ i18n.t('edr.sp') }}</label>
+                <select id="edr-sp" (change)="setSubPolicy($any($event.target).value)">
+                  <option value="" [selected]="sp() === ''">{{ i18n.t('edr.sp.same') }}</option>
+                  @for (x of policies; track x) {
+                    <option [value]="x" [selected]="sp() === x">{{ i18n.t('edr.policy.' + x) }}</option>
+                  }
+                </select>
+              </div>
+              <div class="field">
+                <label for="edr-adkim">{{ i18n.t('edr.adkim') }}</label>
+                <select id="edr-adkim" (change)="setAlignment('adkim', $any($event.target).value)">
+                  <option value="r" [selected]="adkim() === 'r'">{{ i18n.t('edr.relaxed') }}</option>
+                  <option value="s" [selected]="adkim() === 's'">{{ i18n.t('edr.strictAlign') }}</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="edr-aspf">{{ i18n.t('edr.aspf') }}</label>
+                <select id="edr-aspf" (change)="setAlignment('aspf', $any($event.target).value)">
+                  <option value="r" [selected]="aspf() === 'r'">{{ i18n.t('edr.relaxed') }}</option>
+                  <option value="s" [selected]="aspf() === 's'">{{ i18n.t('edr.strictAlign') }}</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="edr-rua">{{ i18n.t('edr.rua') }}</label>
+              <input id="edr-rua" type="text" autocomplete="off" spellcheck="false" maxlength="1000" [attr.aria-invalid]="has('dmarc.email')" [attr.aria-describedby]="has('dmarc.email') ? 'edr-issues' : null" placeholder="dmarc@example.com" [value]="rua()" data-testid="edr-rua" (input)="rua.set($any($event.target).value)" />
+            </div>
+            <div class="field">
+              <label for="edr-ruf">{{ i18n.t('edr.ruf') }}</label>
+              <input id="edr-ruf" type="text" [attr.aria-invalid]="has('dmarc.email')" [attr.aria-describedby]="has('dmarc.email') ? 'edr-issues' : null" autocomplete="off" spellcheck="false" maxlength="1000" [value]="ruf()" (input)="ruf.set($any($event.target).value)" />
+            </div>
+          }
+        }
+      }
+      <div class="actions">
+        <button type="button" class="btn" data-shortcut="clear" data-testid="edr-clear" (click)="clear()">{{ i18n.t('edr.clear') }}</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-live="polite" [attr.aria-label]="i18n.t('edr.result')">
+      @if (outcome().value) {
+        <div class="out">
+          <h2 class="eyebrow">{{ i18n.t('edr.name') }}</h2>
+          <pre class="code" tabindex="0" data-testid="edr-name">{{ outcome().name }}</pre>
+          <app-copy-button [text]="outcome().name" [label]="i18n.t('edr.copy.name')" />
+        </div>
+        <div class="out">
+          <h2 class="eyebrow">{{ i18n.t('edr.value') }}</h2>
+          <pre class="code" tabindex="0" data-testid="edr-value">{{ outcome().value }}</pre>
+          <app-copy-button [text]="outcome().value" [label]="i18n.t('edr.copy.value')" shortcut="copy" />
+        </div>
+        <div class="out">
+          <h2 class="eyebrow">{{ i18n.t('edr.zone') }}</h2>
+          <pre class="code" tabindex="0" data-testid="edr-zone">{{ zone() }}</pre>
+          <app-copy-button [text]="zone()" [label]="i18n.t('edr.copy.zone')" />
+        </div>
+        @if (strings() > 1) {
+          <p class="hint">{{ i18n.t('edr.strings', { n: strings() }) }}</p>
+        }
+      } @else if (outcome().record) {
+        <div class="out">
+          <h2 class="eyebrow">{{ i18n.t('edr.read') }}</h2>
+          <pre class="code" tabindex="0" data-testid="edr-record">{{ outcome().record }}</pre>
+        </div>
+      } @else if (action() === 'check' && !text().trim()) {
+        <p class="hint">{{ i18n.t('edr.empty') }}</p>
+      }
+
+      @if (outcome().lookups !== null) {
+        <p data-testid="edr-lookups">{{ i18n.t('edr.lookups', { n: outcome().lookups ?? 0, max: maxLookups }) }}</p>
+      }
+
+      @if (outcome().issues.length) {
+        <ul id="edr-issues" class="issues" data-testid="edr-issues">
+          @for (i of outcome().issues; track $index) {
+            <li [class]="i.level"><strong>{{ i18n.t('edr.level.' + i.level) }}:</strong>&ngsp;{{ issueText(i) }}</li>
+          }
+        </ul>
+      } @else if (outcome().record) {
+        <p data-testid="edr-ok">{{ i18n.t('edr.ok') }}</p>
+      }
+
+      @for (x of outcome().external; track x.name) {
+        <div class="out">
+          <h2 class="eyebrow">{{ i18n.t('edr.external') }}</h2>
+          <pre class="code" tabindex="0">{{ x.name }} TXT "{{ x.value }}"</pre>
+        </div>
+      }
+    </section>
+  </div>
+
+  <p class="hint">{{ i18n.t('edr.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="email-dns-records" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

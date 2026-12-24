@@ -4811,4 +4811,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.sbg.title', descriptionKey: 'seo.sbg.desc' },
     loadComponent: () => import('./svg-badge-generator/svg-badge-generator.page').then((m) => m.SvgBadgeGeneratorPage),
   },
+  {
+    id: 'email-dns-records',
+    path: 'email-dns-records',
+    icon: 'shield',
+    category: 'security',
+    added: '2026-12-24',
+    keywords: {
+      it: 'spf dkim dmarc record dns txt email posta spoofing phishing autenticazione dominio selettore chiave genera controlla',
+      en: 'spf dkim dmarc dns txt record email mail spoofing phishing authentication domain selector key generate check',
+    },
+    titleKey: 'tool.edr.title',
+    descriptionKey: 'tool.edr.desc',
+    seo: { titleKey: 'seo.edr.title', descriptionKey: 'seo.edr.desc' },
+    loadComponent: () => import('./email-dns-records/email-dns-records.page').then((m) => m.EmailDnsRecordsPage),
+  },
 ];
