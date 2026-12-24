@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuove mappe di Karnaugh: clicca le caselle e ottieni la funzione semplificata.',
+        en: 'New Karnaugh map solver: click the cells and get the simplified function.',
+        toolIds: ['karnaugh-map'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo convertitore tra file a larghezza fissa e CSV, con tracciato che puoi salvare e riusare.',
         en: 'New converter between fixed-width files and CSV, with a layout you can save and reuse.',
         toolIds: ['fixed-width-converter'],

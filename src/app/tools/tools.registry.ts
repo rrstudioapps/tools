@@ -5441,4 +5441,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.fxw.title', descriptionKey: 'seo.fxw.desc' },
     loadComponent: () => import('./fixed-width-converter/fixed-width-converter.page').then((m) => m.FixedWidthConverterPage),
   },
+  {
+    id: 'karnaugh-map',
+    path: 'karnaugh-map',
+    icon: 'table',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'mappa di karnaugh minimizzazione booleana quine mccluskey mintermini porte logiche elettronica digitale',
+      en: 'karnaugh map k-map boolean minimisation quine mccluskey minterms logic gates digital electronics',
+    },
+    titleKey: 'tool.kmp.title',
+    descriptionKey: 'tool.kmp.desc',
+    seo: { titleKey: 'seo.kmp.title', descriptionKey: 'seo.kmp.desc' },
+    loadComponent: () => import('./karnaugh-map/karnaugh-map.page').then((m) => m.KarnaughMapPage),
+  },
 ];
