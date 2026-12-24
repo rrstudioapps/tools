@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: visualizzatore ASN.1 per guardare dentro certificati, chiavi e altri file DER o PEM.',
+        en: 'New tool: ASN.1 viewer to look inside certificates, keys and other DER or PEM files.',
+        toolIds: ['asn1-viewer'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: leggi dati CBOR e MessagePack come JSON e notazione diagnostica, e crea i byte partendo da un JSON.',
         en: 'New tool: read CBOR and MessagePack data as JSON and diagnostic notation, and produce the bytes from JSON.',
         toolIds: ['cbor-msgpack-decoder'],

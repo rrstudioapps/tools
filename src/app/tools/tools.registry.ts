@@ -3161,4 +3161,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.cbm.title', descriptionKey: 'seo.cbm.desc' },
     loadComponent: () => import('./cbor-msgpack-decoder/cbor-msgpack-decoder.page').then((m) => m.CborMsgpackDecoderPage),
   },
+  {
+    id: 'asn1-viewer',
+    path: 'asn1-viewer',
+    icon: 'tree',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'asn1 asn.1 der ber pem visualizzatore albero certificato chiave oid tag offset x509 pkcs openssl asn1parse',
+      en: 'asn1 asn.1 der ber pem viewer decoder tree certificate key oid tag offset x509 pkcs openssl asn1parse',
+    },
+    titleKey: 'tool.asn.title',
+    descriptionKey: 'tool.asn.desc',
+    seo: { titleKey: 'seo.asn.title', descriptionKey: 'seo.asn.desc' },
+    loadComponent: () => import('./asn1-viewer/asn1-viewer.page').then((m) => m.Asn1ViewerPage),
+  },
 ];
