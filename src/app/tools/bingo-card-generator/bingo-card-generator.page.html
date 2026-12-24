@@ -1,0 +1,189 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.bcg.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('bcg.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('bcg.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('bcg.settings')">
+      <div class="grid">
+        @if (mode() === 'tombola') {
+          <div class="field">
+            <label for="bcg-series">{{ i18n.t('bcg.series') }}</label>
+            <input
+              id="bcg-series"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              maxlength="2"
+              [value]="seriesText()"
+              [attr.aria-invalid]="series() === null"
+              [attr.aria-describedby]="series() === null ? 'bcg-count-error' : null"
+              data-testid="bcg-series"
+              (input)="seriesText.set($any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label for="bcg-per-tombola">{{ i18n.t('bcg.perPage') }}</label>
+            <select id="bcg-per-tombola" (change)="perTombola.set(+$any($event.target).value)">
+              @for (n of [6, 3]; track n) {
+                <option [value]="n" [selected]="perTombola() === n">{{ n }}</option>
+              }
+            </select>
+          </div>
+        } @else {
+          <div class="field">
+            <label for="bcg-cards">{{ i18n.t('bcg.cards') }}</label>
+            <input
+              id="bcg-cards"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              maxlength="3"
+              [value]="cardsText()"
+              [attr.aria-invalid]="cardCount() === null"
+              [attr.aria-describedby]="cardCount() === null ? 'bcg-count-error' : null"
+              data-testid="bcg-cards"
+              (input)="cardsText.set($any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label for="bcg-per-bingo">{{ i18n.t('bcg.perPage') }}</label>
+            <select id="bcg-per-bingo" (change)="perBingo.set(+$any($event.target).value)">
+              @for (n of [1, 2, 4, 6]; track n) {
+                <option [value]="n" [selected]="perBingo() === n">{{ n }}</option>
+              }
+            </select>
+          </div>
+        }
+        @if (mode() === 'words') {
+          <div class="field">
+            <label for="bcg-size">{{ i18n.t('bcg.size') }}</label>
+            <select id="bcg-size" data-testid="bcg-size" (change)="size.set(+$any($event.target).value)">
+              @for (n of wordSizes; track n) {
+                <option [value]="n" [selected]="size() === n">{{ n }} × {{ n }}</option>
+              }
+            </select>
+          </div>
+        }
+        <div class="field">
+          <label for="bcg-seed">{{ i18n.t('bcg.seed') }}</label>
+          <input
+            id="bcg-seed"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="6"
+            [value]="seedText()"
+            [attr.aria-invalid]="seed() === null"
+            [attr.aria-describedby]="seed() === null ? 'bcg-seed-error' : null"
+            data-testid="bcg-seed"
+            (input)="seedText.set($any($event.target).value)"
+          />
+        </div>
+        <div class="field">
+          <label for="bcg-format">{{ i18n.t('bcg.format') }}</label>
+          <select id="bcg-format" (change)="setFormat($any($event.target).value)">
+            <option value="a4" [selected]="format() === 'a4'">A4</option>
+            <option value="letter" [selected]="format() === 'letter'">Letter</option>
+          </select>
+        </div>
+      </div>
+      @if (countError()) {
+        <p class="tool-error" id="bcg-count-error" data-testid="bcg-error">{{ countError() }}</p>
+      }
+      @if (seed() === null) {
+        <p class="tool-error" id="bcg-seed-error">{{ i18n.t('bcg.err.seed') }}</p>
+      }
+      @if (mode() === 'words') {
+        <div class="field">
+          <label for="bcg-words">{{ i18n.t('bcg.words') }}</label>
+          <textarea
+            id="bcg-words"
+            rows="8"
+            [attr.maxlength]="maxText"
+            [placeholder]="i18n.t('bcg.words.placeholder')"
+            [value]="words()"
+            aria-describedby="bcg-words-count"
+            data-testid="bcg-words"
+            (input)="words.set($any($event.target).value)"
+          ></textarea>
+          <p class="hint" id="bcg-words-count" data-testid="bcg-words-count">{{ i18n.t('bcg.words.count', { n: parsed().items.length, min: needed() }) }}</p>
+          @for (note of notes(); track note) {
+            <p class="hint">{{ note }}</p>
+          }
+        </div>
+      }
+      @if (mode() === 'bingo75' || (mode() === 'words' && size() % 2 === 1)) {
+        <label class="check">
+          <input type="checkbox" [checked]="freeCenter()" data-testid="bcg-free" (change)="freeCenter.set($any($event.target).checked)" />
+          {{ i18n.t('bcg.freeCenter') }}
+        </label>
+      }
+      <div class="field">
+        <label for="bcg-title">{{ i18n.t('bcg.titleField') }}</label>
+        <input id="bcg-title" type="text" autocomplete="off" [attr.maxlength]="maxTitle" [value]="title()" data-testid="bcg-title" (input)="title.set($any($event.target).value)" />
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" data-shortcut="run" data-testid="bcg-new" (click)="newSeed()">{{ i18n.t('bcg.new') }}</button>
+        @if (mode() === 'words') {
+          <button type="button" class="btn" data-testid="bcg-example" (click)="example()">{{ i18n.t('bcg.useExample') }}</button>
+        }
+        <button type="button" class="btn" data-shortcut="clear" (click)="clear()">{{ i18n.t('bcg.clear') }}</button>
+      </div>
+    </section>
+
+    <section class="panel" [attr.aria-label]="i18n.t('bcg.output')">
+      @if (cards().length) {
+        <p class="hint" aria-live="polite" data-testid="bcg-summary">{{ i18n.t('bcg.summary', { n: cards().length, pages: pages() }) }}</p>
+        <div class="actions">
+          <button type="button" class="btn primary" data-shortcut="download" data-testid="bcg-pdf" [disabled]="busy()" (click)="download()">{{ i18n.t('bcg.download') }}</button>
+        </div>
+        @if (failed()) {
+          <p class="tool-error" role="alert">{{ i18n.t('bcg.err.pdf') }}</p>
+        }
+        @for (card of preview(); track card.index) {
+          <table class="card" [class.words]="mode() === 'words'" data-testid="bcg-card">
+            <caption>{{ card.caption }}</caption>
+            @if (mode() === 'bingo75') {
+              <thead>
+                <tr>
+                  @for (h of heads; track h) {
+                    <th scope="col">{{ h }}</th>
+                  }
+                </tr>
+              </thead>
+            }
+            <tbody>
+              @for (row of card.rows; track $index) {
+                <tr>
+                  @for (cell of row; track cell.at) {
+                    <td [class.blank]="!cell.value && cell.at !== card.free">{{ cell.at === card.free ? i18n.t('bcg.free') : cell.value }}</td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+        @if (hidden() > 0) {
+          <p class="hint">{{ i18n.t('bcg.more', { n: hidden() }) }}</p>
+        }
+      } @else {
+        <p class="hint" aria-live="polite" data-testid="bcg-empty">
+          {{ mode() === 'words' && count() !== null && seed() !== null ? i18n.t('bcg.empty.words', { min: needed() }) : i18n.t('bcg.empty') }}
+        </p>
+      }
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="bingo-card-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

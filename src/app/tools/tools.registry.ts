@@ -4301,4 +4301,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.cws.title', descriptionKey: 'seo.cws.desc' },
     loadComponent: () => import('./crossword-wordsearch-generator/crossword-wordsearch-generator.page').then((m) => m.CrosswordWordsearchGeneratorPage),
   },
+  {
+    id: 'bingo-card-generator',
+    path: 'bingo-card-generator',
+    icon: 'table',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'tombola cartelle bingo generatore stampare pdf natale festa gioco',
+      en: 'bingo card generator tombola printable pdf word bingo party game',
+    },
+    titleKey: 'tool.bcg.title',
+    descriptionKey: 'tool.bcg.desc',
+    seo: { titleKey: 'seo.bcg.title', descriptionKey: 'seo.bcg.desc' },
+    loadComponent: () => import('./bingo-card-generator/bingo-card-generator.page').then((m) => m.BingoCardGeneratorPage),
+  },
 ];
