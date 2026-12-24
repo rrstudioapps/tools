@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: miscela per motori a 2 tempi, con la correzione di una miscela sbagliata e le diluizioni.',
+        en: 'New: 2-stroke fuel mix, with a fix for a wrong mix and dilutions.',
+        toolIds: ['fuel-mix-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: taglie di anelli, scarpe e vestiti, con le tabelle di Italia, Europa, Regno Unito e Stati Uniti.',
         en: 'New: ring, shoe and clothing sizes, with charts for Italy, Europe, the UK and the US.',
         toolIds: ['clothing-ring-sizes'],

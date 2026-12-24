@@ -4151,4 +4151,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.crs.title', descriptionKey: 'seo.crs.desc' },
     loadComponent: () => import('./clothing-ring-sizes/clothing-ring-sizes.page').then((m) => m.ClothingRingSizesPage),
   },
+  {
+    id: 'fuel-mix-calculator',
+    path: 'fuel-mix-calculator',
+    icon: 'sliders',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'miscela 2 tempi olio benzina rapporto percentuale decespugliatore motosega diluizione concentrato acqua',
+      en: '2-stroke fuel mix oil petrol gas ratio percentage chainsaw strimmer dilution concentrate water',
+    },
+    titleKey: 'tool.fmx.title',
+    descriptionKey: 'tool.fmx.desc',
+    seo: { titleKey: 'seo.fmx.title', descriptionKey: 'seo.fmx.desc' },
+    loadComponent: () => import('./fuel-mix-calculator/fuel-mix-calculator.page').then((m) => m.FuelMixCalculatorPage),
+  },
 ];

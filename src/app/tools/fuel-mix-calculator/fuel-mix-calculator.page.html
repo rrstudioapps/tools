@@ -1,0 +1,123 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.fmx.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('fmx.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('fmx.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  <div class="layout">
+    <div class="controls">
+      @if (mode() === 'mix') {
+        <div class="field">
+          <label for="fmx-unknown">{{ i18n.t('fmx.unknown') }}</label>
+          <select id="fmx-unknown" (change)="unknown.set($any($event.target).value)">
+            @for (u of unknowns; track u) {
+              <option [value]="u" [selected]="u === unknown()">{{ i18n.t('fmx.unknown.' + u) }}</option>
+            }
+          </select>
+        </div>
+      }
+      @if (mode() === 'ratio') {
+        <div class="field">
+          <label for="fmx-convention">{{ i18n.t('fmx.convention') }}</label>
+          <select id="fmx-convention" (change)="convention.set($any($event.target).value)">
+            @for (c of conventions; track c) {
+              <option [value]="c" [selected]="c === convention()">{{ i18n.t('fmx.convention.' + c) }}</option>
+            }
+          </select>
+        </div>
+      }
+      <div class="row">
+        @for (f of fields(); track f) {
+          <div class="field">
+            <label [attr.for]="'fmx-' + f">{{ i18n.t('fmx.field.' + f) }}</label>
+            <input
+              [id]="'fmx-' + f"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              [value]="values[f]()"
+              [attr.aria-invalid]="result().invalid === f"
+              [attr.aria-describedby]="result().invalid === f ? 'fmx-error' : null"
+              [attr.data-testid]="'fmx-' + f"
+              (input)="values[f].set($any($event.target).value)"
+            />
+          </div>
+        }
+      </div>
+      @if (fields().includes('ratio')) {
+        <div>
+          <span class="eyebrow">{{ i18n.t('fmx.presets') }}</span>
+          <div class="actions">
+            @for (p of presets; track p) {
+              <button type="button" class="btn small" (click)="values.ratio.set('' + p)">1:{{ p }}</button>
+            }
+          </div>
+        </div>
+      }
+      @if (mode() === 'fix') {
+        <p class="hint">{{ i18n.t('fmx.fix.hint') }}</p>
+      }
+      <div class="actions">
+        <button type="button" class="btn" data-shortcut="clear" (click)="clear()">{{ i18n.t('fmx.clear') }}</button>
+      </div>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('fmx.result')" aria-live="polite">
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('fmx.result') }}</h2>
+        @if (result().items.length) {
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        }
+      </div>
+      <p id="fmx-error" class="tool-error" data-testid="fmx-error" [hidden]="!result().error">{{ result().error }}</p>
+      @if (result().note) {
+        <p class="note">{{ result().note }}</p>
+      }
+      @if (result().items.length) {
+        <dl class="values">
+          @for (i of result().items; track i.id) {
+            <div>
+              <dt>{{ i.label }}</dt>
+              <dd [attr.data-testid]="'fmx-out-' + i.id">{{ i.value }}</dd>
+            </div>
+          }
+        </dl>
+      } @else if (!result().error) {
+        <p class="hint">{{ i18n.t('fmx.empty') }}</p>
+      }
+    </section>
+  </div>
+
+  @if ((mode() === 'mix' || mode() === 'fix') && table().length) {
+    <table>
+      <caption>{{ i18n.t('fmx.table', { ratio: tableRatio() }) }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ i18n.t('fmx.table.fuel') }}</th>
+          <th scope="col">{{ i18n.t('fmx.table.oil') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of table(); track r.litres) {
+          <tr>
+            <th scope="row">{{ r.litres }} l</th>
+            <td>{{ r.oil }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  <p class="hint">{{ i18n.t('fmx.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="fuel-mix-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
