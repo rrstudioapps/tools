@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: crea i file systemd per far partire un programma da solo, anche a orari prestabiliti.',
+        en: 'New: create the systemd files to run a program automatically, also on a schedule.',
+        toolIds: ['systemd-unit-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: tabella di verità con forma semplificata e confronto tra due espressioni logiche.',
         en: 'New tool: truth table with simplified form and comparison of two logic expressions.',
         toolIds: ['truth-table'],

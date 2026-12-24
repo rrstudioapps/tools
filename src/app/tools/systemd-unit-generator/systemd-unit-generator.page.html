@@ -1,0 +1,283 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.sdu.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('sdu.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('sdu.scope')" [options]="scopes()" [value]="cfg().scope" (valueChange)="set('scope', $event)" />
+  </div>
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('sdu.settings')">
+      <div class="field">
+        <label for="sdu-name">{{ i18n.t('sdu.name') }}</label>
+        <input id="sdu-name" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" data-testid="sdu-name" [value]="cfg().name"
+          [attr.aria-invalid]="hasError('nameEmpty', 'nameChars')" [attr.aria-describedby]="hasError('nameEmpty', 'nameChars') ? 'sdu-errors' : null" (input)="text('name', $event)" />
+      </div>
+      <div class="field">
+        <label for="sdu-exec">{{ i18n.t('sdu.execStart') }}</label>
+        <textarea id="sdu-exec" rows="2" spellcheck="false" autocapitalize="off" data-testid="sdu-exec" [value]="cfg().execStart"
+          [attr.aria-invalid]="hasError('execMissing', 'execEmpty', 'execRelative', 'execMany')"
+          [attr.aria-describedby]="hasError('execMissing', 'execEmpty', 'execRelative', 'execMany') ? 'sdu-errors' : 'sdu-exec-hint'" (input)="text('execStart', $event)"></textarea>
+        <p id="sdu-exec-hint" class="hint">{{ i18n.t('sdu.execStart.hint') }}</p>
+      </div>
+      <div class="field">
+        <label for="sdu-desc">{{ i18n.t('sdu.description') }}</label>
+        <input id="sdu-desc" type="text" data-testid="sdu-desc" [value]="cfg().description" [attr.aria-invalid]="invalid('Description')" [attr.aria-describedby]="invalid('Description') ? 'sdu-errors' : null" (input)="text('description', $event)" />
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="sdu-type">{{ i18n.t('sdu.type') }}</label>
+          <select id="sdu-type" data-testid="sdu-type" (change)="text('type', $event)">
+            @for (t of types; track t) {
+              <option [value]="t" [selected]="t === cfg().type">{{ i18n.t('sdu.type.' + t) }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="sdu-restart">{{ i18n.t('sdu.restart') }}</label>
+          <select id="sdu-restart" data-testid="sdu-restart" (change)="text('restart', $event)">
+            @for (r of restarts; track r) {
+              <option [value]="r" [selected]="r === cfg().restart">{{ i18n.t('sdu.restart.' + r) }}</option>
+            }
+          </select>
+        </div>
+        @if (cfg().restart !== 'no') {
+          <div class="field">
+            <label for="sdu-restartsec">{{ i18n.t('sdu.restartSec') }}</label>
+            <input id="sdu-restartsec" type="text" autocomplete="off" [value]="cfg().restartSec" [attr.aria-invalid]="invalid('RestartSec')" [attr.aria-describedby]="invalid('RestartSec') ? 'sdu-errors' : null" (input)="text('restartSec', $event)" />
+          </div>
+        }
+        @if (cfg().scope === 'system') {
+          <div class="field">
+            <label for="sdu-user">{{ i18n.t('sdu.user') }}</label>
+            <input id="sdu-user" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" data-testid="sdu-user" [value]="cfg().user" [attr.aria-invalid]="invalid('User')" [attr.aria-describedby]="invalid('User') ? 'sdu-errors' : null" (input)="text('user', $event)" />
+          </div>
+          <div class="field">
+            <label for="sdu-group">{{ i18n.t('sdu.group') }}</label>
+            <input id="sdu-group" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" [value]="cfg().group" [attr.aria-invalid]="invalid('Group')" [attr.aria-describedby]="invalid('Group') ? 'sdu-errors' : null" (input)="text('group', $event)" />
+          </div>
+        }
+        <div class="field">
+          <label for="sdu-dir">{{ i18n.t('sdu.workingDirectory') }}</label>
+          <input id="sdu-dir" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" data-testid="sdu-dir" [value]="cfg().workingDirectory" [attr.aria-invalid]="invalid('WorkingDirectory')" [attr.aria-describedby]="invalid('WorkingDirectory') ? 'sdu-errors' : null" (input)="text('workingDirectory', $event)" />
+        </div>
+        @if (cfg().type === 'forking') {
+          <div class="field">
+            <label for="sdu-pid">{{ i18n.t('sdu.pidFile') }}</label>
+            <input id="sdu-pid" type="text" autocomplete="off" spellcheck="false" [value]="cfg().pidFile" [attr.aria-invalid]="invalid('PIDFile')" [attr.aria-describedby]="invalid('PIDFile') ? 'sdu-errors' : null" (input)="text('pidFile', $event)" />
+          </div>
+        }
+      </div>
+      <div class="checks">
+        <label class="check">
+          <input type="checkbox" [checked]="cfg().waitNetwork" data-testid="sdu-network" (change)="set('waitNetwork', $any($event.target).checked)" />
+          {{ i18n.t('sdu.waitNetwork') }}
+        </label>
+        @if (cfg().type === 'oneshot') {
+          <label class="check">
+            <input type="checkbox" [checked]="cfg().remainAfterExit" (change)="set('remainAfterExit', $any($event.target).checked)" />
+            {{ i18n.t('sdu.remainAfterExit') }}
+          </label>
+        }
+        <label class="check">
+          <input type="checkbox" [checked]="cfg().timer" data-testid="sdu-timer" (change)="set('timer', $any($event.target).checked)" />
+          {{ i18n.t('sdu.timer') }}
+        </label>
+      </div>
+
+      @if (cfg().timer) {
+        <fieldset class="group">
+          <legend class="eyebrow">{{ i18n.t('sdu.timer.title') }}</legend>
+          <app-segmented [label]="i18n.t('sdu.schedule')" [options]="schedules()" [value]="cfg().schedule" (valueChange)="set('schedule', $event)" />
+          @if (cfg().schedule === 'calendar') {
+            <div class="field">
+              <label for="sdu-calendar">{{ i18n.t('sdu.onCalendar') }}</label>
+              <input id="sdu-calendar" type="text" autocomplete="off" spellcheck="false" data-testid="sdu-calendar" [value]="cfg().onCalendar"
+                [attr.aria-invalid]="hasError('calendar')" [attr.aria-describedby]="hasError('calendar') ? 'sdu-errors' : 'sdu-calendar-hint'" (input)="text('onCalendar', $event)" />
+              <p id="sdu-calendar-hint" class="hint">{{ i18n.t('sdu.onCalendar.hint') }}</p>
+            </div>
+            <label class="check">
+              <input type="checkbox" [checked]="cfg().persistent" (change)="set('persistent', $any($event.target).checked)" />
+              {{ i18n.t('sdu.persistent') }}
+            </label>
+          } @else {
+            <div class="grid">
+              <div class="field">
+                <label for="sdu-boot">{{ i18n.t('sdu.onBootSec') }}</label>
+                <input id="sdu-boot" type="text" autocomplete="off" [value]="cfg().onBootSec" [attr.aria-invalid]="invalid('OnBootSec')" [attr.aria-describedby]="invalid('OnBootSec') ? 'sdu-errors' : null" (input)="text('onBootSec', $event)" />
+              </div>
+              <div class="field">
+                <label for="sdu-every">{{ i18n.t('sdu.onUnitActiveSec') }}</label>
+                <input id="sdu-every" type="text" autocomplete="off" [value]="cfg().onUnitActiveSec" [attr.aria-invalid]="invalid('OnUnitActiveSec')" [attr.aria-describedby]="invalid('OnUnitActiveSec') ? 'sdu-errors' : null" (input)="text('onUnitActiveSec', $event)" />
+              </div>
+            </div>
+          }
+          <div class="field">
+            <label for="sdu-delay">{{ i18n.t('sdu.randomDelay') }}</label>
+            <input id="sdu-delay" type="text" autocomplete="off" [value]="cfg().randomizedDelaySec" [attr.aria-invalid]="invalid('RandomizedDelaySec')" [attr.aria-describedby]="invalid('RandomizedDelaySec') ? 'sdu-errors' : null" (input)="text('randomizedDelaySec', $event)" />
+          </div>
+        </fieldset>
+      }
+
+      <div>
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="sdu-clear" (click)="clear()">{{ i18n.t('sdu.clear') }}</button>
+      </div>
+
+      <details>
+        <summary>{{ i18n.t('sdu.more') }}</summary>
+        <div class="more">
+          <div class="field">
+            <label for="sdu-env">{{ i18n.t('sdu.environment') }}</label>
+            <textarea id="sdu-env" rows="3" spellcheck="false" autocapitalize="off" data-testid="sdu-env" [value]="cfg().environment"
+              [attr.aria-invalid]="hasError('env')" [attr.aria-describedby]="hasError('env') ? 'sdu-errors' : null" (input)="text('environment', $event)"></textarea>
+          </div>
+          <div class="field">
+            <label for="sdu-envfile">{{ i18n.t('sdu.environmentFile') }}</label>
+            <input id="sdu-envfile" type="text" autocomplete="off" spellcheck="false" [value]="cfg().environmentFile" [attr.aria-invalid]="invalid('EnvironmentFile')" [attr.aria-describedby]="invalid('EnvironmentFile') ? 'sdu-errors' : null" (input)="text('environmentFile', $event)" />
+          </div>
+          <div class="field">
+            <label for="sdu-pre">{{ i18n.t('sdu.execStartPre') }}</label>
+            <input id="sdu-pre" type="text" autocomplete="off" spellcheck="false" [value]="cfg().execStartPre" [attr.aria-invalid]="invalid('ExecStartPre')" [attr.aria-describedby]="invalid('ExecStartPre') ? 'sdu-errors' : null" (input)="text('execStartPre', $event)" />
+          </div>
+          <div class="field">
+            <label for="sdu-reload">{{ i18n.t('sdu.execReload') }}</label>
+            <input id="sdu-reload" type="text" autocomplete="off" spellcheck="false" [value]="cfg().execReload" [attr.aria-invalid]="invalid('ExecReload')" [attr.aria-describedby]="invalid('ExecReload') ? 'sdu-errors' : null" (input)="text('execReload', $event)" />
+          </div>
+          <div class="grid">
+            <div class="field">
+              <label for="sdu-stop">{{ i18n.t('sdu.timeoutStopSec') }}</label>
+              <input id="sdu-stop" type="text" autocomplete="off" [value]="cfg().timeoutStopSec" [attr.aria-invalid]="invalid('TimeoutStopSec')" [attr.aria-describedby]="invalid('TimeoutStopSec') ? 'sdu-errors' : null" (input)="text('timeoutStopSec', $event)" />
+            </div>
+            <div class="field">
+              <label for="sdu-memory">{{ i18n.t('sdu.memoryMax') }}</label>
+              <input id="sdu-memory" type="text" autocomplete="off" data-testid="sdu-memory" [value]="cfg().memoryMax" [attr.aria-invalid]="invalid('memory')" [attr.aria-describedby]="invalid('memory') ? 'sdu-errors' : null" (input)="text('memoryMax', $event)" />
+            </div>
+            <div class="field">
+              <label for="sdu-cpu">{{ i18n.t('sdu.cpuQuota') }}</label>
+              <input id="sdu-cpu" type="text" autocomplete="off" [value]="cfg().cpuQuota" [attr.aria-invalid]="invalid('cpu')" [attr.aria-describedby]="invalid('cpu') ? 'sdu-errors' : null" (input)="text('cpuQuota', $event)" />
+            </div>
+            <div class="field">
+              <label for="sdu-nofile">{{ i18n.t('sdu.limitNofile') }}</label>
+              <input id="sdu-nofile" type="text" autocomplete="off" inputmode="numeric" [value]="cfg().limitNofile" [attr.aria-invalid]="invalid('nofile')" [attr.aria-describedby]="invalid('nofile') ? 'sdu-errors' : null" (input)="text('limitNofile', $event)" />
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>{{ i18n.t('sdu.security') }}</summary>
+        <div class="more">
+          <div class="grid">
+            @for (h of hardening; track h) {
+              <label class="check">
+                <input type="checkbox" [checked]="cfg().hardening.includes(h)" [attr.data-testid]="'sdu-h-' + h" (change)="toggleHardening(h, $any($event.target).checked)" />
+                <span class="mono">{{ h }}</span>
+              </label>
+            }
+          </div>
+          <div class="grid">
+            <div class="field">
+              <label for="sdu-psystem">ProtectSystem</label>
+              <select id="sdu-psystem" data-testid="sdu-psystem" (change)="text('protectSystem', $event)">
+                @for (p of protectSystem; track p) {
+                  <option [value]="p" [selected]="p === cfg().protectSystem">{{ p }}</option>
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label for="sdu-phome">ProtectHome</label>
+              <select id="sdu-phome" (change)="text('protectHome', $event)">
+                @for (p of protectHome; track p) {
+                  <option [value]="p" [selected]="p === cfg().protectHome">{{ p }}</option>
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label for="sdu-caps">{{ i18n.t('sdu.capabilities') }}</label>
+              <select id="sdu-caps" (change)="text('capabilities', $event)">
+                @for (c of capabilities; track c) {
+                  <option [value]="c" [selected]="c === cfg().capabilities">{{ i18n.t('sdu.capabilities.' + c) }}</option>
+                }
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="sdu-rw">{{ i18n.t('sdu.readWritePaths') }}</label>
+            <input id="sdu-rw" type="text" autocomplete="off" spellcheck="false" [value]="cfg().readWritePaths" [attr.aria-invalid]="invalid('ReadWritePaths')" [attr.aria-describedby]="invalid('ReadWritePaths') ? 'sdu-errors' : null" (input)="text('readWritePaths', $event)" />
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="panel" [attr.aria-label]="i18n.t('sdu.out')">
+      <div class="out" aria-live="polite">
+        @if (untouched()) {
+          <p class="hint" data-testid="sdu-empty">{{ i18n.t('sdu.empty') }}</p>
+        } @else {
+          @if (errors().length) {
+            <div id="sdu-errors" class="tool-error" data-testid="sdu-error">
+              <strong>{{ i18n.t('sdu.errors') }}</strong>
+              <ul>
+                @for (e of errors(); track $index) {
+                  <li>{{ e }}</li>
+                }
+              </ul>
+            </div>
+          }
+          @if (warnings().length) {
+            <div class="tool-warn" data-testid="sdu-warnings">
+              <strong>{{ i18n.t('sdu.warnings') }}</strong>
+              <ul>
+                @for (w of warnings(); track $index) {
+                  <li>{{ w }}</li>
+                }
+              </ul>
+            </div>
+          }
+        }
+      </div>
+
+      @if (result().service) {
+        <h2 class="eyebrow">{{ result().name }}.service</h2>
+        <pre class="code" tabindex="0" data-testid="sdu-service">{{ result().service }}</pre>
+        <div class="actions">
+          <app-copy-button shortcut="copy" [text]="result().service" [label]="i18n.t('sdu.copyService')" />
+          <button type="button" class="btn primary" [attr.data-shortcut]="result().timer ? null : 'download'" data-testid="sdu-download" (click)="download('service')">
+            {{ i18n.t('sdu.downloadService') }}
+          </button>
+        </div>
+        @if (result().timer) {
+          <h2 class="eyebrow">{{ result().name }}.timer</h2>
+          <pre class="code" tabindex="0" data-testid="sdu-timer-out">{{ result().timer }}</pre>
+          <div class="actions">
+            <app-copy-button [text]="result().timer" [label]="i18n.t('sdu.copyTimer')" />
+            <button type="button" class="btn" data-testid="sdu-download-timer" (click)="download('timer')">{{ i18n.t('sdu.downloadTimer') }}</button>
+          </div>
+        }
+        <h2 class="eyebrow">{{ i18n.t('sdu.commands') }}</h2>
+        <pre class="code" tabindex="0" data-testid="sdu-commands">{{ result().commands }}</pre>
+        <div class="actions">
+          <app-copy-button [text]="result().commands" [label]="i18n.t('sdu.copyCommands')" />
+        </div>
+        <h2 class="eyebrow">{{ i18n.t('sdu.explain') }}</h2>
+        <dl class="explain" data-testid="sdu-explain">
+          @for (d of result().directives; track d) {
+            <div>
+              <dt class="mono">{{ d }}</dt>
+              <dd>{{ i18n.t('sdu.ex.' + d) }}</dd>
+            </div>
+          }
+        </dl>
+      }
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="systemd-unit-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

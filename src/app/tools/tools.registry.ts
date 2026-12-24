@@ -3206,4 +3206,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.tru.title', descriptionKey: 'seo.tru.desc' },
     loadComponent: () => import('./truth-table/truth-table.page').then((m) => m.TruthTablePage),
   },
+  {
+    id: 'systemd-unit-generator',
+    path: 'systemd-unit-generator',
+    icon: 'sliders',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'systemd service timer unit linux demone avvio cron server systemctl',
+      en: 'systemd service timer unit linux daemon boot cron server systemctl',
+    },
+    titleKey: 'tool.sdu.title',
+    descriptionKey: 'tool.sdu.desc',
+    seo: { titleKey: 'seo.sdu.title', descriptionKey: 'seo.sdu.desc' },
+    loadComponent: () => import('./systemd-unit-generator/systemd-unit-generator.page').then((m) => m.SystemdUnitGeneratorPage),
+  },
 ];
