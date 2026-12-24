@@ -24,6 +24,18 @@ export interface ChangelogVersion {
 /** Novità del sito, dalla più recente. Testi per gli utenti, non per gli sviluppatori. */
 export const CHANGELOG: readonly ChangelogVersion[] = [
   {
+    date: '2026-12-24',
+    title: { it: 'Strumenti nuovi per CSV, JSON, email, calendari e PDF', en: 'New tools for CSV, JSON, email, calendars and PDF' },
+    entries: [
+      {
+        kind: 'new-tool',
+        it: 'Nuovo: validatore JSON Schema, per controllare un documento contro il suo schema e vedere dove sbaglia.',
+        en: 'New: JSON Schema validator, to check a document against its schema and see where it fails.',
+        toolIds: ['json-schema-validator'],
+      },
+    ],
+  },
+  {
     date: '2026-12-23',
     title: { it: 'Dodici strumenti nuovi, ruota della fortuna e tombola', en: 'Twelve new tools, a prize wheel and 90-ball bingo' },
     entries: [

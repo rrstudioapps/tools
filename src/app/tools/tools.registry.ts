@@ -2636,4 +2636,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.uap.title', descriptionKey: 'seo.uap.desc' },
     loadComponent: () => import('./user-agent-parser/user-agent-parser.page').then((m) => m.UserAgentParserPage),
   },
+  {
+    id: 'json-schema-validator',
+    path: 'json-schema-validator',
+    icon: 'check',
+    category: 'data',
+    added: '2026-12-24',
+    keywords: {
+      it: 'json schema valida validatore draft 7 2020-12 controllo ref errori',
+      en: 'json schema validate validator draft 7 2020-12 check ref errors',
+    },
+    titleKey: 'tool.jsv.title',
+    descriptionKey: 'tool.jsv.desc',
+    seo: { titleKey: 'seo.jsv.title', descriptionKey: 'seo.jsv.desc' },
+    loadComponent: () => import('./json-schema-validator/json-schema-validator.page').then((m) => m.JsonSchemaValidatorPage),
+  },
 ];
