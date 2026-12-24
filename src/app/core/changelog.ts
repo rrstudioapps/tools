@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo generatore di dati strutturati: compila il modulo e copia il codice JSON-LD per la tua pagina.',
+        en: 'New structured data generator: fill in the form and copy the JSON-LD code for your page.',
+        toolIds: ['schema-org-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo generatore di meta tag: titolo, descrizione, anteprime e codice pronto da incollare.',
         en: 'New meta tag generator: title, description, previews and code ready to paste.',
         toolIds: ['meta-tag-generator'],

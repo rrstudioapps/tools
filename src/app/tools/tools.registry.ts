@@ -3281,4 +3281,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.mtg.title', descriptionKey: 'seo.mtg.desc' },
     loadComponent: () => import('./meta-tag-generator/meta-tag-generator.page').then((m) => m.MetaTagGeneratorPage),
   },
+  {
+    id: 'schema-org-generator',
+    path: 'schema-org-generator',
+    icon: 'braces',
+    category: 'web',
+    added: '2026-12-24',
+    keywords: {
+      it: 'schema.org json-ld dati strutturati generatore articolo prodotto faq attività locale evento ricetta breadcrumb offerta di lavoro seo',
+      en: 'schema.org json-ld structured data generator article product faq local business event recipe breadcrumb job posting seo',
+    },
+    titleKey: 'tool.sog.title',
+    descriptionKey: 'tool.sog.desc',
+    seo: { titleKey: 'seo.sog.title', descriptionKey: 'seo.sog.desc' },
+    loadComponent: () => import('./schema-org-generator/schema-org-generator.page').then((m) => m.SchemaOrgGeneratorPage),
+  },
 ];

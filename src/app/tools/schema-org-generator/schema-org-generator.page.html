@@ -1,0 +1,140 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.sog.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('sog.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('sog.form')">
+      <div class="field">
+        <label for="sog-type">{{ i18n.t('sog.type') }}</label>
+        <select id="sog-type" data-testid="sog-type" (change)="setType($any($event.target).value)">
+          @for (t of types; track t) {
+            <option [value]="t" [selected]="type() === t">{{ i18n.t('sog.type.' + t) }}</option>
+          }
+        </select>
+      </div>
+
+      @for (d of fields(); track type() + d.key) {
+        <div class="field">
+          <label [for]="'sog-f-' + d.key">
+            {{ i18n.t('sog.f.' + d.key) }}
+            @if (d.required) {
+              <span class="req">({{ i18n.t('sog.required') }})</span>
+            }
+          </label>
+          @switch (d.kind) {
+            @case ('select') {
+              <select [id]="'sog-f-' + d.key" (change)="setValue(d.key, $any($event.target).value)">
+                @for (o of d.options; track o) {
+                  <option [value]="o" [selected]="value(d) === o">{{ optionLabel(d.key, o) }}</option>
+                }
+              </select>
+            }
+            @case ('textarea') {
+              <textarea
+                [id]="'sog-f-' + d.key"
+                rows="3"
+                [maxLength]="maxLength(d)"
+                [value]="value(d)"
+                [attr.aria-required]="d.required || null"
+                (input)="setValue(d.key, $any($event.target).value)"
+              ></textarea>
+            }
+            @case ('lines') {
+              <textarea
+                [id]="'sog-f-' + d.key"
+                rows="4"
+                [maxLength]="maxLength(d)"
+                [value]="value(d)"
+                [attr.aria-invalid]="bad(d.key)"
+                [attr.aria-describedby]="bad(d.key) ? 'sog-errors' : d.hint ? 'sog-h-' + d.key : null"
+                (input)="setValue(d.key, $any($event.target).value)"
+              ></textarea>
+            }
+            @default {
+              <input
+                [id]="'sog-f-' + d.key"
+                [type]="d.kind === 'number' ? 'text' : d.kind"
+                [attr.inputmode]="d.kind === 'number' ? 'decimal' : null"
+                autocomplete="off"
+                [maxLength]="maxLength(d)"
+                [value]="value(d)"
+                [attr.aria-required]="d.required || null"
+                [attr.aria-invalid]="bad(d.key)"
+                [attr.aria-describedby]="bad(d.key) ? 'sog-errors' : d.hint ? 'sog-h-' + d.key : null"
+                (input)="setValue(d.key, $any($event.target).value)"
+              />
+            }
+          }
+          @if (d.hint) {
+            <p [id]="'sog-h-' + d.key" class="hint">{{ i18n.t('sog.h.' + d.key) }}</p>
+          }
+        </div>
+      }
+
+      @if (list(); as l) {
+        @for (p of pairs(); track $index) {
+          <fieldset class="group">
+            <legend class="eyebrow">{{ i18n.t('sog.item.' + l, { n: $index + 1 }) }}</legend>
+            <div class="field">
+              <label [for]="'sog-a-' + $index">{{ i18n.t('sog.a.' + l) }}</label>
+              <input [id]="'sog-a-' + $index" type="text" autocomplete="off" maxlength="500" [value]="p.a" [attr.aria-describedby]="bad(l) ? 'sog-errors' : null" (input)="setPair($index, 'a', $any($event.target).value)" />
+            </div>
+            <div class="field">
+              <label [for]="'sog-b-' + $index">{{ i18n.t('sog.b.' + l) }}</label>
+              @if (l === 'faq') {
+                <textarea [id]="'sog-b-' + $index" rows="3" maxlength="5000" [value]="p.b" [attr.aria-describedby]="bad(l) ? 'sog-errors' : null" (input)="setPair($index, 'b', $any($event.target).value)"></textarea>
+              } @else {
+                <input [id]="'sog-b-' + $index" type="url" autocomplete="off" maxlength="2000" [value]="p.b" [attr.aria-describedby]="bad(l) ? 'sog-errors' : null" (input)="setPair($index, 'b', $any($event.target).value)" />
+              }
+            </div>
+            <button type="button" class="btn small" [attr.aria-label]="i18n.t('sog.remove.label', { n: $index + 1 })" (click)="removePair($index)">
+              {{ i18n.t('sog.remove') }}
+            </button>
+          </fieldset>
+        }
+        <div class="actions">
+          <button type="button" class="btn small" data-testid="sog-add" [disabled]="pairs().length >= maxPairs" (click)="addPair()">{{ i18n.t('sog.add.' + l) }}</button>
+        </div>
+      }
+
+      <div class="actions">
+        <button type="button" class="btn" data-shortcut="clear" data-testid="sog-clear" (click)="clear()">{{ i18n.t('sog.clear') }}</button>
+      </div>
+    </section>
+
+    <section class="panel out" [attr.aria-label]="i18n.t('sog.result')">
+      <div aria-live="polite">
+        @if (missing()) {
+          <p class="tool-error" data-testid="sog-missing">{{ i18n.t('sog.missing') }} {{ missing() }}</p>
+        }
+        @if (errors().length > 0) {
+          <ul id="sog-errors" class="tool-error" data-testid="sog-errors">
+            @for (e of errors(); track $index) {
+              <li>{{ e }}</li>
+            }
+          </ul>
+        }
+        @if (!missing() && errors().length === 0) {
+          <p class="ok" data-testid="sog-ok">{{ i18n.t('sog.ok') }}</p>
+        }
+      </div>
+
+      <h2 class="eyebrow">{{ i18n.t('sog.code') }}</h2>
+      <pre class="code" tabindex="0" data-testid="sog-output">{{ output() }}</pre>
+      <div class="actions">
+        <app-copy-button shortcut="copy" [text]="output()" [label]="i18n.t('sog.copy')" />
+        <button type="button" class="btn small" data-shortcut="download" data-testid="sog-download" (click)="download()">{{ i18n.t('sog.download') }}</button>
+      </div>
+      <p class="hint">{{ i18n.t('sog.disclaimer') }}</p>
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="schema-org-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
