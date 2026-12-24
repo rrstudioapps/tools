@@ -4316,4 +4316,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.bcg.title', descriptionKey: 'seo.bcg.desc' },
     loadComponent: () => import('./bingo-card-generator/bingo-card-generator.page').then((m) => m.BingoCardGeneratorPage),
   },
+  {
+    id: 'sudoku-generator',
+    path: 'sudoku-generator',
+    icon: 'table',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'sudoku generatore risolutore schema gioco enigmistica stampare pdf soluzione facile difficile',
+      en: 'sudoku generator solver puzzle game printable pdf solution easy hard',
+    },
+    titleKey: 'tool.sdk.title',
+    descriptionKey: 'tool.sdk.desc',
+    seo: { titleKey: 'seo.sdk.title', descriptionKey: 'seo.sdk.desc' },
+    loadComponent: () => import('./sudoku-generator/sudoku-generator.page').then((m) => m.SudokuGeneratorPage),
+  },
 ];

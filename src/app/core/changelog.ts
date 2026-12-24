@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: sudoku da generare, giocare, risolvere e stampare in PDF.',
+        en: 'New tool: sudoku to generate, play, solve and print as PDF.',
+        toolIds: ['sudoku-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: crea le cartelle della tombola e del bingo, anche con le tue parole, e stampale.',
         en: 'New tool: create tombola and bingo cards, even with your own words, and print them.',
         toolIds: ['bingo-card-generator'],
