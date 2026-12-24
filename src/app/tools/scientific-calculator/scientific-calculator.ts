@@ -254,18 +254,32 @@ class Parser {
   }
 }
 
+/** Prepara un'espressione da valutare con molti valori di `ans`: il testo si legge una volta sola. Non lancia mai. */
+export function prepare(expr: string, angle: AngleMode = 'deg'): (ans: number) => CalcResult {
+  const failed = (error: CalcError, detail?: string) => () => ({ ok: false as const, error, detail });
+  if (expr.trim() === '') return () => ({ ok: false, error: 'empty' });
+  if (expr.length > MAX_LENGTH) return () => ({ ok: false, error: 'tooLong' });
+  let tokens: Tok[];
+  try {
+    tokens = tokenize(expr);
+  } catch (e) {
+    return e instanceof CalcFail ? failed(e.code, e.detail) : () => ({ ok: false, error: 'syntax' });
+  }
+  return (ans) => {
+    try {
+      const value = new Parser(tokens, angle, ans).parse();
+      if (!Number.isFinite(value)) return { ok: false, error: 'overflow' };
+      return { ok: true, value: tidy(value) };
+    } catch (e) {
+      if (e instanceof CalcFail) return { ok: false, error: e.code, detail: e.detail };
+      return { ok: false, error: 'syntax' };
+    }
+  };
+}
+
 /** Valuta un'espressione. `ans` è il risultato precedente (0 se non c'è). Non lancia mai: gli errori sono nel risultato. */
 export function evaluate(expr: string, opts: { angle?: AngleMode; ans?: number } = {}): CalcResult {
-  if (expr.trim() === '') return { ok: false, error: 'empty' };
-  if (expr.length > MAX_LENGTH) return { ok: false, error: 'tooLong' };
-  try {
-    const value = new Parser(tokenize(expr), opts.angle ?? 'deg', opts.ans ?? 0).parse();
-    if (!Number.isFinite(value)) return { ok: false, error: 'overflow' };
-    return { ok: true, value: tidy(value) };
-  } catch (e) {
-    if (e instanceof CalcFail) return { ok: false, error: e.code, detail: e.detail };
-    return { ok: false, error: 'syntax' };
-  }
+  return prepare(expr, opts.angle)(opts.ans ?? 0);
 }
 
 /** Testo del risultato nella lingua: fino a 12 cifre significative, notazione scientifica per numeri molto grandi o piccoli. */
