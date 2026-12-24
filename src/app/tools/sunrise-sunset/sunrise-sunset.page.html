@@ -1,0 +1,186 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.snr.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('snr.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <section class="panel" [attr.aria-label]="i18n.t('snr.inputs')">
+    <div class="grid">
+      <div class="field">
+        <label for="snr-city">{{ i18n.t('snr.city') }}</label>
+        <select id="snr-city" data-testid="snr-city" (change)="selectCity($any($event.target).value)">
+          <option [value]="custom" [selected]="cityId() === custom">{{ i18n.t('snr.city.custom') }}</option>
+          <optgroup [label]="i18n.t('snr.group.it')">
+            @for (c of italian(); track c.id) {
+              <option [value]="c.id" [selected]="cityId() === c.id">{{ c.name }}</option>
+            }
+          </optgroup>
+          <optgroup [label]="i18n.t('snr.group.world')">
+            @for (c of worldwide(); track c.id) {
+              <option [value]="c.id" [selected]="cityId() === c.id">{{ c.name }}</option>
+            }
+          </optgroup>
+        </select>
+      </div>
+      <div class="field">
+        <label for="snr-date">{{ i18n.t('snr.date') }}</label>
+        <input
+          id="snr-date"
+          type="date"
+          min="1900-01-01"
+          max="2100-12-31"
+          [value]="dateText()"
+          [attr.aria-invalid]="dateError()"
+          [attr.aria-describedby]="dateError() ? 'snr-date-error' : null"
+          data-testid="snr-date"
+          (input)="dateText.set($any($event.target).value)"
+        />
+      </div>
+      <div class="field">
+        <label for="snr-lat">{{ i18n.t('snr.lat') }}</label>
+        <input
+          id="snr-lat"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          [value]="latText()"
+          [attr.aria-invalid]="lat() === null"
+          [attr.aria-describedby]="lat() === null ? 'snr-lat-error' : 'snr-coord-hint'"
+          data-testid="snr-lat"
+          (input)="editCoordinate('lat', $any($event.target).value)"
+        />
+      </div>
+      <div class="field">
+        <label for="snr-lon">{{ i18n.t('snr.lon') }}</label>
+        <input
+          id="snr-lon"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          [value]="lonText()"
+          [attr.aria-invalid]="lon() === null"
+          [attr.aria-describedby]="lon() === null ? 'snr-lon-error' : 'snr-coord-hint'"
+          data-testid="snr-lon"
+          (input)="editCoordinate('lon', $any($event.target).value)"
+        />
+      </div>
+      <div class="field">
+        <label for="snr-zone">{{ i18n.t('snr.zone') }}</label>
+        <select id="snr-zone" data-testid="snr-zone" (change)="chooseZone($any($event.target).value)">
+          @for (z of zones(); track z) {
+            <option [value]="z" [selected]="zone() === z">{{ z }}</option>
+          }
+        </select>
+      </div>
+    </div>
+    <p class="hint" id="snr-coord-hint">{{ i18n.t('snr.coordHint') }}</p>
+    <div class="actions">
+      <button type="button" class="btn small" data-testid="snr-today" data-shortcut="clear" (click)="today()">{{ i18n.t('snr.today') }}</button>
+      <button type="button" class="btn small" data-testid="snr-locate" [disabled]="geo() === 'asking'" (click)="locate()">{{ i18n.t('snr.locate') }}</button>
+    </div>
+    <p class="hint" role="status" data-testid="snr-geo">
+      @if (geo() !== 'idle') {
+        {{ i18n.t('snr.geo.' + geo()) }}
+      }
+    </p>
+    @if (lat() === null) {
+      <p class="tool-error" id="snr-lat-error" data-testid="snr-error">{{ i18n.t('snr.err.lat') }}</p>
+    }
+    @if (lon() === null) {
+      <p class="tool-error" id="snr-lon-error" data-testid="snr-error">{{ i18n.t('snr.err.lon') }}</p>
+    }
+    @if (dateError()) {
+      <p class="tool-error" id="snr-date-error" data-testid="snr-error">{{ i18n.t('snr.err.date') }}</p>
+    }
+  </section>
+
+  <div class="results" aria-live="polite">
+    @if (summary(); as s) {
+      @if (s.polar) {
+        <p class="polar" data-testid="snr-polar">{{ i18n.t(s.polar) }}</p>
+      }
+      <dl class="cards">
+        <div>
+          <dt class="eyebrow">{{ i18n.t('snr.col.sunrise') }}</dt>
+          <dd data-testid="snr-sunrise">{{ s.rise }}</dd>
+        </div>
+        <div>
+          <dt class="eyebrow">{{ i18n.t('snr.col.noon') }}</dt>
+          <dd data-testid="snr-noon">{{ s.noon }}</dd>
+        </div>
+        <div>
+          <dt class="eyebrow">{{ i18n.t('snr.col.sunset') }}</dt>
+          <dd data-testid="snr-sunset">{{ s.set }}</dd>
+        </div>
+        <div>
+          <dt class="eyebrow">{{ i18n.t('snr.col.length') }}</dt>
+          <dd data-testid="snr-length">{{ s.length }}</dd>
+        </div>
+      </dl>
+      <div class="scroll">
+        <table>
+          <caption>{{ i18n.t('snr.twilight') }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('snr.twilight.kind') }}</th>
+              <th scope="col">{{ i18n.t('snr.twilight.dawn') }}</th>
+              <th scope="col">{{ i18n.t('snr.twilight.dusk') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (t of twilights(); track t.kind) {
+              <tr>
+                <th scope="row">{{ i18n.t('snr.kind.' + t.kind) }}</th>
+                <td [attr.data-testid]="'snr-dawn-' + t.kind">{{ t.dawn }}</td>
+                <td [attr.data-testid]="'snr-dusk-' + t.kind">{{ t.dusk }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+  @if (monthRows().length) {
+    <section class="month">
+      <h2>{{ i18n.t('snr.month', { month: monthLabel() }) }}</h2>
+      <div class="actions">
+        <app-copy-button [text]="tableText()" shortcut="copy" />
+        <button type="button" class="btn small" data-testid="snr-csv" data-shortcut="download" (click)="download()">{{ i18n.t('snr.csv') }}</button>
+      </div>
+      <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('snr.month', { month: monthLabel() })">
+        <table data-testid="snr-month">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('snr.col.day') }}</th>
+              <th scope="col">{{ i18n.t('snr.col.sunrise') }}</th>
+              <th scope="col">{{ i18n.t('snr.col.noon') }}</th>
+              <th scope="col">{{ i18n.t('snr.col.sunset') }}</th>
+              <th scope="col">{{ i18n.t('snr.col.length') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of monthRows(); track r.date) {
+              <tr [class.on]="r.date === dateText()" [attr.aria-current]="r.date === dateText() ? 'date' : null">
+                <th scope="row">{{ r.day }}</th>
+                <td>{{ r.rise }}</td>
+                <td>{{ r.noon }}</td>
+                <td>{{ r.set }}</td>
+                <td>{{ r.length }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  <p class="hint">{{ i18n.t('snr.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="sunrise-sunset" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Alba e tramonto: orari del sole, crepuscoli e durata del giorno per città, coordinate o la tua posizione.',
+        en: 'Sunrise and sunset: sun times, twilight and day length for a city, coordinates or your location.',
+        toolIds: ['sunrise-sunset'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: numero della settimana, con le date di ogni settimana e il giorno giuliano.',
         en: 'New: week number, with the dates of every week and the Julian day.',
         toolIds: ['week-number'],

@@ -3686,4 +3686,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.wkn.title', descriptionKey: 'seo.wkn.desc' },
     loadComponent: () => import('./week-number/week-number.page').then((m) => m.WeekNumberPage),
   },
+  {
+    id: 'sunrise-sunset',
+    path: 'sunrise-sunset',
+    icon: 'sun',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'alba tramonto sole crepuscolo mezzogiorno solare durata del giorno ora d\'oro effemeridi coordinate',
+      en: 'sunrise sunset sun twilight dawn dusk solar noon day length daylight coordinates',
+    },
+    titleKey: 'tool.snr.title',
+    descriptionKey: 'tool.snr.desc',
+    seo: { titleKey: 'seo.snr.title', descriptionKey: 'seo.snr.desc' },
+    loadComponent: () => import('./sunrise-sunset/sunrise-sunset.page').then((m) => m.SunriseSunsetPage),
+  },
 ];
