@@ -1,0 +1,143 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.dlt.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('dlt.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="form">
+    <div class="pair">
+      <div class="field">
+        <label for="dlt-size">{{ i18n.t('dlt.size') }}</label>
+        <input
+          id="dlt-size"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          [value]="size()"
+          [attr.aria-invalid]="sizeError()"
+          [attr.aria-describedby]="sizeError() ? 'dlt-size-error' : null"
+          data-testid="dlt-size"
+          (input)="size.set($any($event.target).value)"
+        />
+      </div>
+      <div class="field">
+        <label for="dlt-size-unit">{{ i18n.t('dlt.sizeUnit') }}</label>
+        <select id="dlt-size-unit" data-testid="dlt-size-unit" (change)="setSizeUnit($any($event.target).value)">
+          @for (u of sizeUnits; track u) {
+            <option [value]="u" [selected]="u === sizeUnit()">{{ u }}</option>
+          }
+        </select>
+      </div>
+      @if (sizeError()) {
+        <p id="dlt-size-error" class="tool-error" data-testid="dlt-size-error">{{ i18n.t('dlt.err.size') }}</p>
+      }
+    </div>
+    <div class="pair">
+      <div class="field">
+        <label for="dlt-speed">{{ i18n.t('dlt.speed') }}</label>
+        <input
+          id="dlt-speed"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          [value]="speed()"
+          [attr.aria-invalid]="speedError()"
+          [attr.aria-describedby]="speedError() ? 'dlt-speed-error' : null"
+          data-testid="dlt-speed"
+          (input)="speed.set($any($event.target).value)"
+        />
+      </div>
+      <div class="field">
+        <label for="dlt-speed-unit">{{ i18n.t('dlt.speedUnit') }}</label>
+        <select id="dlt-speed-unit" data-testid="dlt-speed-unit" (change)="setSpeedUnit($any($event.target).value)">
+          @for (u of speedUnits; track u) {
+            <option [value]="u" [selected]="u === speedUnit()">{{ u }}</option>
+          }
+        </select>
+      </div>
+      @if (speedError()) {
+        <p id="dlt-speed-error" class="tool-error" data-testid="dlt-speed-error">{{ i18n.t('dlt.err.speed') }}</p>
+      }
+    </div>
+    <div class="field">
+      <label for="dlt-overhead">{{ i18n.t('dlt.overhead') }}</label>
+      <input
+        id="dlt-overhead"
+        type="text"
+        inputmode="decimal"
+        autocomplete="off"
+        [value]="overhead()"
+        [attr.aria-invalid]="overheadError()"
+        [attr.aria-describedby]="overheadError() ? 'dlt-overhead-error' : 'dlt-overhead-hint'"
+        data-testid="dlt-overhead"
+        (input)="overhead.set($any($event.target).value)"
+      />
+      @if (overheadError()) {
+        <p id="dlt-overhead-error" class="tool-error" data-testid="dlt-overhead-error">{{ i18n.t('dlt.err.overhead') }}</p>
+      } @else {
+        <p id="dlt-overhead-hint" class="hint">{{ i18n.t('dlt.overhead.hint') }}</p>
+      }
+    </div>
+    <div>
+      <button type="button" class="btn small" data-shortcut="clear" data-testid="dlt-clear" (click)="clear()">{{ i18n.t('dlt.clear') }}</button>
+    </div>
+  </div>
+
+  <section class="result" [attr.aria-label]="i18n.t('dlt.result')" aria-live="polite">
+    <div class="result-head">
+      <h2 class="eyebrow">{{ i18n.t('dlt.result') }}</h2>
+      @if (result()) {
+        <app-copy-button shortcut="copy" [text]="copyText()" />
+      }
+    </div>
+    @if (result(); as r) {
+      <p class="time" data-testid="dlt-time">{{ r.time }}</p>
+      <p class="hint" data-testid="dlt-effective">{{ r.effective }}</p>
+    } @else {
+      <p class="hint">{{ i18n.t('dlt.empty') }}</p>
+    }
+    @if (equivalents().length) {
+      <h3>{{ i18n.t('dlt.sizeAs') }}</h3>
+      <dl class="units">
+        @for (e of equivalents(); track e.label) {
+          <div>
+            <dt>{{ e.label }}</dt>
+            <dd>{{ e.value }}</dd>
+          </div>
+        }
+      </dl>
+    }
+  </section>
+
+  @if (table().length) {
+    <section class="connections">
+      <h2 class="eyebrow">{{ i18n.t('dlt.table') }}</h2>
+      <table data-testid="dlt-table">
+        <thead>
+          <tr>
+            <th scope="col">{{ i18n.t('dlt.col.connection') }}</th>
+            <th scope="col">{{ i18n.t('dlt.col.speed') }}</th>
+            <th scope="col">{{ i18n.t('dlt.col.time') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of table(); track c.id) {
+            <tr>
+              <th scope="row">{{ c.name }}</th>
+              <td>{{ c.speed }}</td>
+              <td [attr.data-testid]="'dlt-time-' + c.id">{{ c.time }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <p class="hint">{{ i18n.t('dlt.table.hint') }}</p>
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="download-time" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

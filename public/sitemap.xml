@@ -3348,6 +3348,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/electricity-cost"/>
   </url>
   <url>
+    <loc>https://tools.rrstudio.app/download-time</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/download-time"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/download-time"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/download-time"/>
+  </url>
+  <url>
+    <loc>https://tools.rrstudio.app/en/download-time</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/download-time"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/download-time"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/download-time"/>
+  </url>
+  <url>
     <loc>https://tools.rrstudio.app/privacy</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/privacy"/>

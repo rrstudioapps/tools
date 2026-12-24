@@ -3611,4 +3611,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.elc.title', descriptionKey: 'seo.elc.desc' },
     loadComponent: () => import('./electricity-cost/electricity-cost.page').then((m) => m.ElectricityCostPage),
   },
+  {
+    id: 'download-time',
+    path: 'download-time',
+    icon: 'download',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'tempo download scaricare trasferimento velocita connessione mbit mb mib banda fibra',
+      en: 'download time transfer speed calculator bandwidth mbit mb mib upload connection',
+    },
+    titleKey: 'tool.dlt.title',
+    descriptionKey: 'tool.dlt.desc',
+    seo: { titleKey: 'seo.dlt.title', descriptionKey: 'seo.dlt.desc' },
+    loadComponent: () => import('./download-time/download-time.page').then((m) => m.DownloadTimePage),
+  },
 ];

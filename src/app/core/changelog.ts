@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: scopri quanto ci vuole a scaricare un file con la tua connessione e con altre.',
+        en: 'New tool: see how long a file takes to download on your connection and on others.',
+        toolIds: ['download-time'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: calcola quanto ti costano gli elettrodomestici, al mese e all\'anno, standby compreso.',
         en: 'New tool: see what your appliances cost you per month and per year, standby included.',
         toolIds: ['electricity-cost'],
