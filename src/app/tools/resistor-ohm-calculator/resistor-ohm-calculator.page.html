@@ -1,0 +1,213 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.roc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('roc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('roc.mode')" [options]="modes()" [value]="mode()" (valueChange)="mode.set($event)" />
+  </div>
+
+  <div class="roc-layout">
+    <div class="controls">
+      @switch (mode()) {
+        @case ('colors') {
+          <div class="field">
+            <label for="roc-count">{{ i18n.t('roc.count') }}</label>
+            <select id="roc-count" data-testid="roc-count" (change)="setCount(+$any($event.target).value)">
+              @for (n of counts; track n) {
+                <option [value]="n" [selected]="n === count()">{{ i18n.t('roc.count.n', { n: n }) }}</option>
+              }
+            </select>
+          </div>
+          <div class="row">
+            @for (f of bandFields(); track f.index) {
+              <div class="field">
+                <label [for]="'roc-band-' + f.index">{{ i18n.t('roc.band', { n: f.index + 1 }) }}: {{ i18n.t('roc.role.' + f.role) }}</label>
+                <select [id]="'roc-band-' + f.index" (change)="setBand(f.index, $any($event.target).value)">
+                  @for (c of f.options; track c) {
+                    <option [value]="c" [selected]="c === f.color">{{ optionLabel(f.role, c) }}</option>
+                  }
+                </select>
+              </div>
+            }
+          </div>
+        }
+        @case ('reverse') {
+          <div class="field">
+            <label for="roc-value">{{ i18n.t('roc.value') }}</label>
+            <input id="roc-value" type="text" autocomplete="off" spellcheck="false" maxlength="20" placeholder="4k7" [value]="value()" data-testid="roc-value"
+              aria-describedby="roc-si-hint roc-err" [attr.aria-invalid]="output().state === 'error'" (input)="value.set($any($event.target).value)" />
+            <p id="roc-si-hint" class="hint">{{ i18n.t('roc.si.hint') }}</p>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="roc-count-r">{{ i18n.t('roc.count') }}</label>
+              <select id="roc-count-r" (change)="setCount(+$any($event.target).value)">
+                @for (n of counts; track n) {
+                  <option [value]="n" [selected]="n === count()">{{ i18n.t('roc.count.n', { n: n }) }}</option>
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label for="roc-tol">{{ i18n.t('roc.role.tolerance') }}</label>
+              <select id="roc-tol" (change)="tolerance.set($any($event.target).value)">
+                @for (c of toleranceColors; track c) {
+                  <option [value]="c" [selected]="c === tolerance()">{{ optionLabel('tolerance', c) }}</option>
+                }
+              </select>
+            </div>
+            @if (count() === 6) {
+              <div class="field">
+                <label for="roc-tc">{{ i18n.t('roc.role.tempco') }}</label>
+                <select id="roc-tc" (change)="tempco.set($any($event.target).value)">
+                  @for (c of tempcoColors; track c) {
+                    <option [value]="c" [selected]="c === tempco()">{{ optionLabel('tempco', c) }}</option>
+                  }
+                </select>
+              </div>
+            }
+          </div>
+        }
+        @case ('smd') {
+          <div class="field">
+            <label for="roc-smd">{{ i18n.t('roc.smd') }}</label>
+            <input id="roc-smd" type="text" autocomplete="off" spellcheck="false" maxlength="6" placeholder="472" [value]="smd()" data-testid="roc-smd"
+              aria-describedby="roc-smd-hint roc-err" [attr.aria-invalid]="output().state === 'error'" (input)="smd.set($any($event.target).value)" />
+            <p id="roc-smd-hint" class="hint">{{ i18n.t('roc.smd.hint') }}</p>
+          </div>
+        }
+        @case ('ohm') {
+          <p id="roc-ohm-hint" class="hint">{{ i18n.t('roc.ohm.hint') }}</p>
+          <div class="row">
+            @for (f of ohmFields; track f.id) {
+              <div class="field">
+                <label [for]="'roc-' + f.id">{{ i18n.t('roc.in.' + f.id) }}</label>
+                <input [id]="'roc-' + f.id" type="text" autocomplete="off" spellcheck="false" maxlength="20" [value]="f.signal()"
+                  aria-describedby="roc-ohm-hint roc-err" (input)="f.signal.set($any($event.target).value)" />
+              </div>
+            }
+          </div>
+        }
+        @case ('combine') {
+          <div class="field">
+            <label for="roc-list">{{ i18n.t('roc.list') }}</label>
+            <textarea id="roc-list" rows="6" spellcheck="false" maxlength="1500" placeholder="100&#10;220&#10;4k7" [value]="list()" data-testid="roc-list"
+              aria-describedby="roc-list-hint roc-err" [attr.aria-invalid]="output().state === 'error'" (input)="list.set($any($event.target).value)"></textarea>
+            <p id="roc-list-hint" class="hint">{{ i18n.t('roc.list.hint') }}</p>
+          </div>
+        }
+        @case ('divider') {
+          <div class="row">
+            <div class="field">
+              <label for="roc-vin">{{ i18n.t('roc.in.vin') }}</label>
+              <input id="roc-vin" type="text" autocomplete="off" maxlength="20" [value]="vin()" (input)="vin.set($any($event.target).value)" />
+            </div>
+            <div class="field">
+              <label for="roc-r1">{{ i18n.t('roc.in.r1') }}</label>
+              <input id="roc-r1" type="text" autocomplete="off" maxlength="20" [value]="r1()" (input)="r1.set($any($event.target).value)" />
+            </div>
+            <div class="field">
+              <label for="roc-r2">{{ i18n.t('roc.in.r2') }}</label>
+              <input id="roc-r2" type="text" autocomplete="off" maxlength="20" [value]="r2()" (input)="r2.set($any($event.target).value)" />
+            </div>
+          </div>
+          <p class="hint">{{ i18n.t('roc.divider.hint') }}</p>
+        }
+        @case ('series') {
+          <div class="row">
+            <div class="field">
+              <label for="roc-target">{{ i18n.t('roc.target') }}</label>
+              <input id="roc-target" type="text" autocomplete="off" maxlength="20" placeholder="5k" [value]="target()" data-testid="roc-target"
+                [attr.aria-invalid]="output().state === 'error'" (input)="target.set($any($event.target).value)" />
+            </div>
+            <div class="field">
+              <label for="roc-series">{{ i18n.t('roc.series') }}</label>
+              <select id="roc-series" (change)="series.set($any($event.target).value)">
+                @for (s of seriesNames; track s) {
+                  <option [value]="s" [selected]="s === series()">{{ s }}</option>
+                }
+              </select>
+            </div>
+          </div>
+          <div>
+            <span class="eyebrow">{{ i18n.t('roc.series.values', { name: series() }) }}</span>
+            <p class="decade">{{ seriesValues() }}</p>
+          </div>
+        }
+        @case ('led') {
+          <div class="row">
+            <div class="field">
+              <label for="roc-supply">{{ i18n.t('roc.in.supply') }}</label>
+              <input id="roc-supply" type="text" autocomplete="off" maxlength="20" placeholder="12" [value]="supply()" (input)="supply.set($any($event.target).value)" />
+            </div>
+            <div class="field">
+              <label for="roc-forward">{{ i18n.t('roc.in.forward') }}</label>
+              <input id="roc-forward" type="text" autocomplete="off" maxlength="20" placeholder="2" [value]="forward()" (input)="forward.set($any($event.target).value)" />
+            </div>
+            <div class="field">
+              <label for="roc-current">{{ i18n.t('roc.in.current') }}</label>
+              <input id="roc-current" type="text" inputmode="decimal" autocomplete="off" maxlength="20" placeholder="20" [value]="current()" (input)="current.set($any($event.target).value)" />
+            </div>
+            <div class="field">
+              <label for="roc-leds">{{ i18n.t('roc.in.leds') }}</label>
+              <input id="roc-leds" type="text" inputmode="numeric" autocomplete="off" maxlength="3" [value]="leds()" (input)="leds.set($any($event.target).value)" />
+            </div>
+          </div>
+        }
+      }
+      <div class="actions">
+        <button type="button" class="btn" data-shortcut="clear" data-testid="roc-clear" (click)="clear()">{{ i18n.t('roc.clear') }}</button>
+      </div>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('roc.result')" aria-live="polite">
+      @let o = output();
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('roc.result') }}</h2>
+        @if (o.state === 'ok') {
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        }
+      </div>
+      @switch (o.state) {
+        @case ('empty') {
+          <p class="empty">{{ i18n.t('roc.empty') }}</p>
+        }
+        @case ('error') {
+          <p class="tool-error" id="roc-err" data-testid="roc-error">{{ o.message }}</p>
+        }
+        @case ('ok') {
+          @if (o.bands; as list) {
+            <svg class="resistor" viewBox="0 0 280 70" aria-hidden="true" focusable="false">
+              <line x1="0" y1="35" x2="280" y2="35" class="lead" />
+              <rect x="50" y="10" width="180" height="50" rx="14" class="body" />
+              @for (c of list; track $index) {
+                @if (c !== 'none') {
+                  <rect [attr.x]="bandX($index, list.length)" y="10" width="14" height="50" class="band" [attr.fill]="paint(c)" />
+                }
+              }
+            </svg>
+          }
+          <dl class="rows" data-testid="roc-result">
+            @for (row of o.rows; track row.label) {
+              <div>
+                <dt>{{ row.label }}</dt>
+                <dd>{{ row.value }}</dd>
+              </div>
+            }
+          </dl>
+          @if (o.note) {
+            <p class="hint">{{ o.note }}</p>
+          }
+        }
+      }
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="resistor-ohm-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

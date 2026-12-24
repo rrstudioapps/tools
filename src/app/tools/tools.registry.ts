@@ -3656,4 +3656,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.ptc.title', descriptionKey: 'seo.ptc.desc' },
     loadComponent: () => import('./paint-tile-calculator/paint-tile-calculator.page').then((m) => m.PaintTileCalculatorPage),
   },
+  {
+    id: 'resistor-ohm-calculator',
+    path: 'resistor-ohm-calculator',
+    icon: 'sliders',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'resistenza resistore codice colori bande smd eia-96 legge di ohm serie parallelo partitore e12 e24 e96 led elettronica',
+      en: 'resistor colour color code bands smd eia-96 ohm law series parallel voltage divider e12 e24 e96 led electronics',
+    },
+    titleKey: 'tool.roc.title',
+    descriptionKey: 'tool.roc.desc',
+    seo: { titleKey: 'seo.roc.title', descriptionKey: 'seo.roc.desc' },
+    loadComponent: () => import('./resistor-ohm-calculator/resistor-ohm-calculator.page').then((m) => m.ResistorOhmCalculatorPage),
+  },
 ];

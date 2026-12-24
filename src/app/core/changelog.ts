@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: calcolatore per resistenze (codice colori, sigle SMD, legge di Ohm, serie e parallelo, LED).',
+        en: 'New: resistor calculator (colour code, SMD markings, Ohm’s law, series and parallel, LED).',
+        toolIds: ['resistor-ohm-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo calcolatore per lavori in casa: pittura, piastrelle, carta da parati e battiscopa.',
         en: 'New home improvement calculator: paint, tiles, wallpaper and skirting.',
         toolIds: ['paint-tile-calculator'],
