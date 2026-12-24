@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: Ripara JSON, per correggere un JSON rotto e vedere riga per riga cosa è stato cambiato.',
+        en: 'New: JSON repair, to fix broken JSON and see line by line what changed.',
+        toolIds: ['json-repair'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: validatore JSON Schema, per controllare un documento contro il suo schema e vedere dove sbaglia.',
         en: 'New: JSON Schema validator, to check a document against its schema and see where it fails.',
         toolIds: ['json-schema-validator'],

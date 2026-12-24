@@ -2651,4 +2651,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.jsv.title', descriptionKey: 'seo.jsv.desc' },
     loadComponent: () => import('./json-schema-validator/json-schema-validator.page').then((m) => m.JsonSchemaValidatorPage),
   },
+  {
+    id: 'json-repair',
+    path: 'json-repair',
+    icon: 'braces',
+    category: 'data',
+    added: '2026-12-24',
+    keywords: {
+      it: 'json ripara correggi rotto non valido virgole apici commenti fix',
+      en: 'json repair fix broken invalid commas quotes comments',
+    },
+    titleKey: 'tool.jrp.title',
+    descriptionKey: 'tool.jrp.desc',
+    seo: { titleKey: 'seo.jrp.title', descriptionKey: 'seo.jrp.desc' },
+    loadComponent: () => import('./json-repair/json-repair.page').then((m) => m.JsonRepairPage),
+  },
 ];
