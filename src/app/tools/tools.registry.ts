@@ -3101,4 +3101,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.lic.title', descriptionKey: 'seo.lic.desc' },
     loadComponent: () => import('./license-generator/license-generator.page').then((m) => m.LicenseGeneratorPage),
   },
+  {
+    id: 'checksum-calculator',
+    path: 'checksum-calculator',
+    icon: 'hash',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'checksum crc crc32 crc16 adler fletcher somma di controllo cifra di controllo luhn verhoeff damm ean mod 97',
+      en: 'checksum crc crc32 crc16 adler fletcher check digit luhn verhoeff damm ean gtin mod 97',
+    },
+    titleKey: 'tool.cks.title',
+    descriptionKey: 'tool.cks.desc',
+    seo: { titleKey: 'seo.cks.title', descriptionKey: 'seo.cks.desc' },
+    loadComponent: () => import('./checksum-calculator/checksum-calculator.page').then((m) => m.ChecksumCalculatorPage),
+  },
 ];

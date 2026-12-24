@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: calcola CRC e checksum e verifica le cifre di controllo.',
+        en: 'New tool: compute CRCs and checksums and verify check digits.',
+        toolIds: ['checksum-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: genera il testo di una licenza software con anno e nome.',
         en: 'New tool: generate a software license text with year and name.',
         toolIds: ['license-generator'],

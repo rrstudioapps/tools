@@ -1,0 +1,136 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.stack,
+.field,
+.progress {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.stack {
+  gap: var(--space-4);
+}
+.field,
+.progress {
+  gap: var(--space-1);
+  label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+}
+input[type='text'],
+select,
+textarea,
+progress {
+  width: 100%;
+}
+input[type='text'],
+select,
+textarea {
+  border-color: var(--line-control);
+}
+input[type='text'],
+textarea {
+  font-family: var(--mono);
+}
+textarea {
+  padding: var(--space-3);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  resize: vertical;
+}
+progress {
+  accent-color: var(--ink);
+}
+.file,
+.result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.fname,
+code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+code {
+  font-family: var(--mono);
+}
+.hint,
+.label {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+@media (max-width: 860px) {
+  dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  &.match {
+    border: 2px solid var(--ink);
+    background: var(--surface-2);
+  }
+}
+dt {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+.badge {
+  margin-left: var(--space-2);
+  font-weight: 700;
+}
+dd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+}
+.big {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .btn {
+    min-height: 40px;
+  }
+}

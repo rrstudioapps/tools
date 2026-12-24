@@ -1,0 +1,159 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cks.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cks.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('cks.mode')" [options]="modes()" [(value)]="mode" />
+    <button type="button" class="btn small" data-shortcut="clear" (click)="clear()">{{ i18n.t('cks.clear') }}</button>
+  </div>
+
+  @if (mode() === 'sum') {
+    <div class="stack">
+      <app-file-drop [hint]="i18n.t('cks.drop')" (fileSelected)="onFile($event)">
+        @if (fileName()) {
+          <div class="file">
+            <span class="fname" data-testid="cks-file">{{ fileName() }} · {{ meta() }}</span>
+            <button type="button" class="btn small" data-testid="cks-remove" (click)="removeFile()">
+              {{ i18n.t(progress() === null ? 'cks.file.remove' : 'cks.file.cancel') }}
+            </button>
+          </div>
+        } @else {
+          <app-segmented [label]="i18n.t('cks.format')" [options]="formats()" [(value)]="format" />
+          <div class="field">
+            <label for="cks-in">{{ i18n.t(format() === 'hex' ? 'cks.in.hex' : 'cks.in.text') }}</label>
+            <textarea
+              id="cks-in"
+              rows="5"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              data-testid="cks-in"
+              [placeholder]="format() === 'hex' ? '31 32 33' : i18n.t('cks.in.ph')"
+              [value]="text()"
+              [attr.aria-invalid]="!!inputError()"
+              [attr.aria-describedby]="inputError() ? 'cks-in-error' : null"
+              (input)="onText($any($event.target).value)"
+            ></textarea>
+            <p class="hint" data-testid="cks-meta">{{ meta() }}</p>
+          </div>
+        }
+      </app-file-drop>
+
+      <div aria-live="polite">
+        @if (inputError()) {
+          <p id="cks-in-error" class="tool-error" data-testid="cks-error">{{ inputError() }}</p>
+        }
+      </div>
+      @if (progress() !== null) {
+        <div class="progress">
+          <label for="cks-progress">{{ i18n.t('cks.progress') }} {{ progress() }}%</label>
+          <progress id="cks-progress" max="100" [value]="progress()"></progress>
+        </div>
+      }
+
+      <div class="field">
+        <label for="cks-expected">{{ i18n.t('cks.cmp.label') }}</label>
+        <input
+          id="cks-expected"
+          type="text"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          data-testid="cks-expected"
+          [value]="expected()"
+          (input)="expected.set($any($event.target).value)"
+        />
+        <p class="hint" aria-live="polite" data-testid="cks-cmp">{{ compareMessage() }}</p>
+      </div>
+
+      <section class="result" [attr.aria-label]="i18n.t('cks.results')" aria-live="polite">
+        <div class="result-head">
+          <h2 class="eyebrow">{{ i18n.t('cks.results') }}</h2>
+          @if (rows().length) {
+            <app-copy-button shortcut="copy" [text]="copyAll()" />
+          }
+        </div>
+        @if (rows().length) {
+          <dl>
+            @for (r of rows(); track r.id) {
+              <div class="row" [class.match]="r.match">
+                <dt>
+                  {{ r.label }}
+                  @if (r.match) {
+                    <span class="badge">{{ i18n.t('cks.cmp.badge') }}</span>
+                  }
+                </dt>
+                <dd>
+                  <code [attr.data-testid]="'cks-' + r.id">{{ r.value }}</code>
+                  <app-copy-button [text]="r.value" [compact]="true" [ariaLabel]="i18n.t('cks.copy', { algo: r.label })" />
+                </dd>
+              </div>
+            }
+          </dl>
+        } @else {
+          <p class="hint">{{ i18n.t('cks.empty') }}</p>
+        }
+      </section>
+      <p class="hint">{{ i18n.t('cks.disclaimer') }}</p>
+    </div>
+  } @else {
+    <div class="stack">
+      <div class="field">
+        <label for="cks-algo">{{ i18n.t('cks.algo') }}</label>
+        <select id="cks-algo" data-testid="cks-algo" (change)="algo.set($any($event.target).value)">
+          @for (id of checkIds; track id) {
+            <option [value]="id" [selected]="id === algo()">{{ i18n.t('cks.algo.' + id) }}</option>
+          }
+        </select>
+        <p class="hint">{{ i18n.t('cks.about.' + algo()) }}</p>
+      </div>
+      <div class="field">
+        <label for="cks-number">{{ i18n.t('cks.number') }}</label>
+        <input
+          id="cks-number"
+          type="text"
+          spellcheck="false"
+          autocomplete="off"
+          data-testid="cks-number"
+          [attr.maxlength]="maxNumber * 2"
+          [value]="number()"
+          [attr.aria-invalid]="!!checkError()"
+          [attr.aria-describedby]="checkError() ? 'cks-number-error' : null"
+          (input)="number.set($any($event.target).value)"
+        />
+        @if (checkError()) {
+          <p id="cks-number-error" class="tool-error" data-testid="cks-number-error">{{ checkError() }}</p>
+        }
+      </div>
+
+      <section class="result" [attr.aria-label]="i18n.t('cks.results')" aria-live="polite">
+        <h2 class="eyebrow">{{ i18n.t('cks.results') }}</h2>
+        @if (report(); as r) {
+          <p class="label">{{ i18n.t('cks.verify') }}</p>
+          <p class="big" data-testid="cks-valid">{{ i18n.t(r.valid === null ? 'cks.na' : r.valid ? 'cks.valid' : 'cks.invalid') }}</p>
+          <p class="label">{{ i18n.t('cks.compute') }}</p>
+          @if (r.digit !== null) {
+            <p class="big" data-testid="cks-digit">{{ r.digit }}</p>
+            <div class="result-head">
+              <code data-testid="cks-full">{{ r.clean + r.digit }}</code>
+              <app-copy-button shortcut="copy" [text]="r.clean + r.digit" />
+            </div>
+          } @else {
+            <p class="hint">{{ i18n.t('cks.ean.length') }}</p>
+          }
+        } @else {
+          <p class="hint">{{ i18n.t('cks.empty.digit') }}</p>
+        }
+      </section>
+    </div>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="checksum-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
