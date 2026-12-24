@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: convertitore di rubriche da .vcf a CSV (Google, Outlook) e da CSV a .vcf, con unione dei doppioni.',
+        en: 'New tool: address book converter from .vcf to CSV (Google, Outlook) and from CSV to .vcf, with duplicate merging.',
+        toolIds: ['vcf-csv-converter'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: lettore di email .eml con allegati, intestazioni, percorso del messaggio e immagini remote bloccate.',
         en: 'New tool: .eml email viewer with attachments, headers, delivery path and remote images blocked.',
         toolIds: ['eml-viewer'],

@@ -1,0 +1,139 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.v2c.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('v2c.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop accept=".vcf,.vcard,.csv,text/vcard,text/csv" [hint]="i18n.t('v2c.drop')" (fileSelected)="loadFile($event)">
+    <div class="field">
+      <label for="v2c-in">{{ i18n.t('v2c.input') }}</label>
+      <textarea
+        id="v2c-in"
+        rows="6"
+        spellcheck="false"
+        [value]="input()"
+        [attr.aria-invalid]="errorKey() ? true : null"
+        [attr.aria-describedby]="errorKey() ? 'v2c-error' : null"
+        data-testid="v2c-in"
+        (input)="input.set($any($event.target).value)"
+      ></textarea>
+    </div>
+  </app-file-drop>
+
+  <div class="actions">
+    <button type="button" class="btn primary" data-shortcut="run" data-testid="v2c-open" [disabled]="!input().trim()" (click)="openPasted()">{{ i18n.t('v2c.open') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" data-testid="v2c-clear" (click)="clear()">{{ i18n.t('v2c.clear') }}</button>
+  </div>
+
+  <div aria-live="polite">
+    @if (errorKey()) {
+      <p id="v2c-error" class="tool-error" data-testid="v2c-error">{{ i18n.t(errorKey(), { n: maxContacts }) }}</p>
+    }
+
+    @if (source(); as s) {
+      <div class="result">
+        <p class="summary" data-testid="v2c-summary">{{ i18n.t(s.kind === 'vcf' ? 'v2c.summary.vcf' : 'v2c.summary.csv', { n: contacts().length }) }}</p>
+
+        @if (s.kind === 'csv') {
+          <details class="panel" open>
+            <summary>{{ i18n.t('v2c.mapping', { n: mapped(), total: columns().length }) }}</summary>
+            <div class="mapping">
+              @for (col of columns(); track $index; let i = $index) {
+                <div class="field">
+                  <label [for]="'v2c-map-' + i">{{ col.header }}</label>
+                  <select [id]="'v2c-map-' + i" [attr.data-testid]="'v2c-map-' + i" (change)="setTarget(i, $any($event.target).value)">
+                    @if (isExtra(col.target)) {
+                      <option [value]="col.target" selected>{{ targetLabel(col.target) }}</option>
+                    }
+                    @for (t of targets; track t) {
+                      <option [value]="t" [selected]="t === col.target">{{ targetLabel(t) }}</option>
+                    }
+                  </select>
+                  <span class="hint">{{ col.sample }}</span>
+                </div>
+              }
+            </div>
+          </details>
+        }
+
+        <div class="options">
+          @if (s.kind === 'vcf') {
+            <app-segmented [label]="i18n.t('v2c.style')" [options]="styles" [(value)]="style" />
+            <div class="field">
+              <label for="v2c-delimiter">{{ i18n.t('v2c.delimiter') }}</label>
+              <select id="v2c-delimiter" (change)="delimiter.set($any($event.target).value)">
+                @for (d of delimiters; track d) {
+                  <option [value]="d" [selected]="d === delimiter()">{{ i18n.t(d === ',' ? 'v2c.delim.comma' : 'v2c.delim.semicolon') }}</option>
+                }
+              </select>
+            </div>
+            <label class="check">
+              <input type="checkbox" [checked]="neutralize()" (change)="neutralize.set($any($event.target).checked)" />
+              {{ i18n.t('v2c.neutralize') }}
+            </label>
+          } @else {
+            <app-segmented [label]="i18n.t('v2c.version')" [options]="versions" [(value)]="version" />
+            <label class="check">
+              <input type="checkbox" [checked]="monthFirst()" data-testid="v2c-month-first" (change)="monthFirst.set($any($event.target).checked)" />
+              {{ i18n.t('v2c.monthFirst') }}
+            </label>
+          }
+          <label class="check">
+            <input type="checkbox" [checked]="merge()" data-testid="v2c-merge" (change)="merge.set($any($event.target).checked)" />
+            {{ i18n.t('v2c.merge', { n: duplicates() }) }}
+          </label>
+        </div>
+
+        @if (truncated()) {
+          <p class="tool-error">{{ i18n.t('v2c.truncated', { n: maxContacts }) }}</p>
+        }
+        @if (photos() > 0) {
+          <p class="hint">{{ i18n.t('v2c.photos', { n: photos() }) }}</p>
+        }
+        @if (lost() > 0) {
+          <p class="hint" data-testid="v2c-lost">{{ i18n.t('v2c.lost', { n: lost() }) }}</p>
+        }
+
+        <div class="actions">
+          <button type="button" class="btn primary" data-shortcut="download" data-testid="v2c-download" [disabled]="contacts().length === 0" (click)="download()">
+            {{ i18n.t(s.kind === 'vcf' ? 'v2c.download.csv' : 'v2c.download.vcf') }}
+          </button>
+        </div>
+
+        <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('v2c.preview')">
+          <table data-testid="v2c-preview">
+            <caption class="eyebrow">{{ i18n.t('v2c.preview') }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('v2c.col.name') }}</th>
+                <th scope="col">{{ i18n.t('v2c.col.phone') }}</th>
+                <th scope="col">{{ i18n.t('v2c.col.email') }}</th>
+                <th scope="col">{{ i18n.t('v2c.col.org') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of preview(); track $index) {
+                <tr>
+                  <td>{{ r.name }}</td>
+                  <td>{{ r.phones }}</td>
+                  <td>{{ r.emails }}</td>
+                  <td>{{ r.org }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (hidden() > 0) {
+          <p class="hint">{{ i18n.t('v2c.more', { n: hidden() }) }}</p>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="vcf-csv-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

@@ -2741,4 +2741,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.eml.title', descriptionKey: 'seo.eml.desc' },
     loadComponent: () => import('./eml-viewer/eml-viewer.page').then((m) => m.EmlViewerPage),
   },
+  {
+    id: 'vcf-csv-converter',
+    path: 'vcf-csv-converter',
+    icon: 'users',
+    category: 'data',
+    added: '2026-12-24',
+    keywords: {
+      it: 'vcf vcard csv rubrica contatti convertitore google outlook importa esporta doppioni telefono',
+      en: 'vcf vcard csv address book contacts converter google outlook import export duplicates phone',
+    },
+    titleKey: 'tool.v2c.title',
+    descriptionKey: 'tool.v2c.desc',
+    seo: { titleKey: 'seo.v2c.title', descriptionKey: 'seo.v2c.desc' },
+    loadComponent: () => import('./vcf-csv-converter/vcf-csv-converter.page').then((m) => m.VcfCsvConverterPage),
+  },
 ];
