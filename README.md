@@ -182,6 +182,7 @@ Percentages, units, dates, time zones and number bases.
 | [**Invoice, quote and receipt PDF generator**](https://tools.rrstudio.app/invoice-generator) | Fill in the details and download an invoice, quote or receipt as a PDF, with totals computed in whole cents and VAT split by rate. |
 | [**Running pace calculator**](https://tools.rrstudio.app/pace-calculator) | From two of distance, time and pace, work out the third, with speed, a splits table and a time estimate for other distances. |
 | [**Printable calendar**](https://tools.rrstudio.app/printable-calendar) | Monthly or yearly PDF calendar for any year, with week numbers, Italian holidays and your events. |
+| [**Truth table**](https://tools.rrstudio.app/truth-table) | Truth table of a logic expression, minimal form, DNF and CNF and equivalence of two expressions. |
 
 ### Developers
 
@@ -232,6 +233,9 @@ Encode, decode and compute.
 | [**Checksum and CRC calculator**](https://tools.rrstudio.app/checksum-calculator) | CRC, Adler-32 and Fletcher of text and files, plus Luhn, Verhoeff, Damm and EAN check digits. |
 | [**CBOR and MessagePack**](https://tools.rrstudio.app/cbor-msgpack-decoder) | Decode CBOR and MessagePack from hex, Base64 or a file into JSON and diagnostic notation, or encode JSON. |
 | [**ASN.1 viewer**](https://tools.rrstudio.app/asn1-viewer) | Browse DER and PEM files or hex and Base64 bytes as a tree: tags, lengths, offsets and named OIDs. |
+| [**Keycode info**](https://tools.rrstudio.app/keycode-info) | Press a key and read key, code, keyCode, location and modifiers, with ready-made code. |
+| [**systemd unit generator**](https://tools.rrstudio.app/systemd-unit-generator) | Create .service and .timer files with hardening options, explanations and install commands. |
+| [**SSH config generator**](https://tools.rrstudio.app/ssh-config-generator) | Write ~/.ssh/config with several hosts, jumps and port forwards, or check the file you already have. |
 
 ### Web & design
 
@@ -253,6 +257,14 @@ Colors, CSS, SVG and icons.
 | [**robots.txt and sitemap.xml generator**](https://tools.rrstudio.app/robots-txt-generator) | Write robots.txt with per-user-agent rules, block AI crawlers and build sitemap.xml from a list of addresses, with error checks. |
 | [**Color palette generator**](https://tools.rrstudio.app/color-palette-generator) | From a base color build harmonies and a 50-900 shade scale with WCAG contrast on white and black, ready to export as CSS, JSON or Tailwind. |
 | [**CSS Grid and Flexbox layout generator**](https://tools.rrstudio.app/css-layout-generator) | Build a Grid or Flexbox layout with controls, see it in the preview and copy the CSS and HTML. |
+| [**hreflang tag generator**](https://tools.rrstudio.app/hreflang-generator) | Turn a language-address list into hreflang tags for HTML, HTTP headers or a sitemap, check ISO codes and verify return links. |
+| [**301 redirect generator**](https://tools.rrstudio.app/redirect-generator) | Turn a list of old and new addresses into rules for Apache, nginx, Cloudflare or Netlify, and find chains, loops and duplicates. |
+| [**Meta tag generator**](https://tools.rrstudio.app/meta-tag-generator) | Create title, description, canonical, Open Graph, Twitter and robots tags, with character counts and preview. |
+| [**Structured data generator**](https://tools.rrstudio.app/schema-org-generator) | schema.org JSON-LD for articles, products, FAQs, businesses, events, recipes and more, with required fields flagged. |
+| [**CSS specificity calculator**](https://tools.rrstudio.app/css-specificity) | Calculate and compare the specificity of CSS selectors, with every part explained. |
+| [**Email signature generator**](https://tools.rrstudio.app/email-signature-generator) | Create your HTML email signature with four templates and a preview, and copy it into Gmail or Outlook. |
+| [**CSS easing generator**](https://tools.rrstudio.app/css-easing-generator) | Draw cubic-bezier curves and build springs and bounces with linear(), with preview and ready CSS. |
+| [**CSS shape generator**](https://tools.rrstudio.app/css-shape-generator) | Eight-value border-radius, SVG blobs and waves, clip-path cut-outs: copy the CSS or SVG. |
 
 ### Security
 
