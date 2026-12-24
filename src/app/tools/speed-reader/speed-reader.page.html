@@ -1,0 +1,97 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.spr.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('spr.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="field">
+    <label for="spr-text">{{ i18n.t('spr.text') }}</label>
+    <textarea
+      id="spr-text"
+      rows="6"
+      [placeholder]="i18n.t('spr.text.ph')"
+      [value]="text()"
+      data-testid="spr-text"
+      [attr.aria-invalid]="tooLong()"
+      [attr.aria-describedby]="tooLong() ? 'spr-err' : null"
+      (input)="setText($any($event.target).value)"
+    ></textarea>
+    @if (tooLong()) {
+      <p class="tool-error" id="spr-err" data-testid="spr-error">{{ tooLongText() }}</p>
+    }
+  </div>
+  <div class="row">
+    <button type="button" class="btn small" data-testid="spr-example" (click)="example()">{{ i18n.t('spr.example') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" (click)="clear()">{{ i18n.t('spr.clear') }}</button>
+  </div>
+
+  <div class="settings">
+    <div class="field wpm">
+      <label for="spr-wpm">{{ i18n.t('spr.wpm') }}</label>
+      <input
+        id="spr-wpm"
+        type="number"
+        inputmode="numeric"
+        step="10"
+        [min]="minWpm"
+        [max]="maxWpm"
+        [value]="wpm()"
+        data-testid="spr-wpm"
+        aria-describedby="spr-wpm-hint"
+        (change)="setWpm($any($event.target).value); $any($event.target).value = wpm()"
+      />
+      <p class="hint" id="spr-wpm-hint">{{ i18n.t('spr.wpm.range', { min: minWpm, max: maxWpm }) }}</p>
+    </div>
+    <label class="check">
+      <input type="checkbox" [checked]="punctuation()" (change)="punctuation.set($any($event.target).checked)" />
+      {{ i18n.t('spr.punct') }}
+    </label>
+    <label class="check">
+      <input type="checkbox" [checked]="longWords()" (change)="longWords.set($any($event.target).checked)" />
+      {{ i18n.t('spr.long') }}
+    </label>
+  </div>
+
+  @if (reduced()) {
+    <p class="hint">{{ i18n.t('spr.reduced') }}</p>
+  }
+
+  <div class="stage" tabindex="0" role="group" [attr.aria-label]="i18n.t('spr.stage')" data-testid="spr-stage" (keydown)="onKey($event)">
+    @if (parts(); as p) {
+      <p class="word" data-testid="spr-word"><span class="before">{{ p[0] }}</span><span class="pivot">{{ p[1] }}</span><span class="after">{{ p[2] }}</span></p>
+    } @else {
+      <p class="hint">{{ i18n.t('spr.stage.empty') }}</p>
+    }
+  </div>
+
+  <div class="row controls">
+    <button type="button" class="btn primary" data-shortcut="run" data-testid="spr-play" [disabled]="!parts()" (click)="toggle()">
+      {{ i18n.t(playing() ? 'spr.pause' : 'spr.play') }}
+    </button>
+    <button type="button" class="btn small" data-testid="spr-prev-sentence" [disabled]="!parts()" (click)="sentence(-1)">{{ i18n.t('spr.prevSentence') }}</button>
+    <button type="button" class="btn small" data-shortcut="prev" data-testid="spr-prev" [disabled]="!parts()" (click)="step(-1)">{{ i18n.t('spr.prev') }}</button>
+    <button type="button" class="btn small" data-shortcut="next" data-testid="spr-next" [disabled]="!parts()" (click)="step(1)">{{ i18n.t('spr.next') }}</button>
+    <button type="button" class="btn small" data-testid="spr-next-sentence" [disabled]="!parts()" (click)="sentence(1)">{{ i18n.t('spr.nextSentence') }}</button>
+    <button type="button" class="btn small" data-testid="spr-restart" [disabled]="!parts()" (click)="restart()">{{ i18n.t('spr.restart') }}</button>
+  </div>
+
+  @if (parts()) {
+    <div class="field">
+      <label for="spr-pos">{{ i18n.t('spr.position') }}</label>
+      <input id="spr-pos" type="range" min="1" [max]="tokens().length" [value]="index() + 1" (input)="seek($any($event.target).value)" />
+      <p class="hint">
+        <span data-testid="spr-count">{{ i18n.t('spr.word', { i: index() + 1, n: tokens().length }) }}</span> ·
+        <span data-testid="spr-left">{{ i18n.t('spr.left', { t: left() }) }}</span>
+      </p>
+    </div>
+  }
+  <p class="visually-hidden" aria-live="polite">{{ status() }}</p>
+  <p class="hint">{{ i18n.t('spr.keys') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="speed-reader" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

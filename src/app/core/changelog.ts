@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: lettura veloce una parola alla volta, con velocità regolabile.',
+        en: 'New tool: speed reader that shows one word at a time, at an adjustable speed.',
+        toolIds: ['speed-reader'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: controlla anagrammi, palindromi, pangrammi e isogrammi, con conteggio e mescolamento delle lettere.',
         en: 'New tool: check anagrams, palindromes, pangrams and isograms, with letter counting and shuffling.',
         toolIds: ['anagram-palindrome'],

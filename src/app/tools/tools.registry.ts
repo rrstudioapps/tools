@@ -4271,4 +4271,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.agr.title', descriptionKey: 'seo.agr.desc' },
     loadComponent: () => import('./anagram-palindrome/anagram-palindrome.page').then((m) => m.AnagramPalindromePage),
   },
+  {
+    id: 'speed-reader',
+    path: 'speed-reader',
+    icon: 'eye',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'lettura veloce rsvp parole al minuto leggere più velocemente una parola alla volta',
+      en: 'speed reading rsvp reader words per minute wpm one word at a time',
+    },
+    titleKey: 'tool.spr.title',
+    descriptionKey: 'tool.spr.desc',
+    seo: { titleKey: 'seo.spr.title', descriptionKey: 'seo.spr.desc' },
+    loadComponent: () => import('./speed-reader/speed-reader.page').then((m) => m.SpeedReaderPage),
+  },
 ];
