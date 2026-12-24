@@ -1,0 +1,122 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.m3t.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('m3t.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('m3t.drop')" accept=".mp3,audio/mpeg" [multiple]="true" (filesSelected)="addFiles($event)" />
+
+  @if (errors().length) {
+    <ul class="tool-error" role="alert" data-testid="m3t-errors">
+      @for (e of errors(); track $index) {
+        <li>{{ e }}</li>
+      }
+    </ul>
+  }
+
+  @if (items().length) {
+    <div class="layout">
+      <section class="panel" aria-labelledby="m3t-files-title">
+        <h2 class="eyebrow" id="m3t-files-title">{{ i18n.t('m3t.files') }}</h2>
+        <ul class="files" data-testid="m3t-files">
+          @for (item of items(); track item.id) {
+            <li [class.current]="item.id === selectedId()">
+              <button type="button" class="pick" [attr.aria-pressed]="item.id === selectedId()" (click)="selectedId.set(item.id)">
+                <strong>{{ item.name }}</strong>
+                <span class="hint">{{ badges(item) }}</span>
+              </button>
+              <button type="button" class="btn small" (click)="remove(item.id)">{{ i18n.t('m3t.remove') }}<span class="visually-hidden">&ngsp;{{ item.name }}</span></button>
+            </li>
+          }
+        </ul>
+        @if (items().length > 1) {
+          <button type="button" class="btn small" data-testid="m3t-apply-all" (click)="applyToAll()">{{ i18n.t('m3t.all.apply') }}</button>
+          <button type="button" class="btn small" data-testid="m3t-number" (click)="numberTracks()">{{ i18n.t('m3t.all.number') }}</button>
+        }
+        <button type="button" class="btn small" data-shortcut="clear" (click)="clear()">{{ i18n.t('m3t.clear') }}</button>
+      </section>
+
+      @if (selected(); as item) {
+        <section class="panel" [attr.aria-label]="i18n.t('m3t.edit', { name: item.name })">
+          @if (item.mp3.lost.length) {
+            <p class="hint">{{ i18n.t('m3t.lost', { list: item.mp3.lost.join(', ') }) }}</p>
+          }
+          <div class="grid">
+            @for (f of fields; track f) {
+              <div class="field" [class.wide]="f === 'title' || f === 'comment'">
+                <label [for]="'m3t-' + f">{{ i18n.t('m3t.field.' + f) }}</label>
+                @if (f === 'comment') {
+                  <textarea [id]="'m3t-' + f" rows="2" [value]="item.fields[f]" [attr.data-testid]="'m3t-' + f" (input)="setField(f, $any($event.target).value)"></textarea>
+                } @else {
+                  <input [id]="'m3t-' + f" type="text" autocomplete="off" [attr.list]="f === 'genre' ? 'm3t-genres' : null" [value]="item.fields[f]" [attr.data-testid]="'m3t-' + f" (input)="setField(f, $any($event.target).value)" />
+                }
+              </div>
+            }
+          </div>
+          <datalist id="m3t-genres">
+            @for (g of genres; track g) {
+              <option [value]="g"></option>
+            }
+          </datalist>
+
+          <h3>{{ i18n.t('m3t.cover') }}</h3>
+          <div class="cover">
+            @if (coverUrl()) {
+              <img [src]="coverUrl()" [alt]="i18n.t('m3t.cover.alt', { name: item.name })" width="120" height="120" />
+            } @else {
+              <p class="hint">{{ i18n.t(hasCover() ? 'm3t.cover.hidden' : 'm3t.cover.none') }}</p>
+            }
+            <label class="btn small file">
+              {{ i18n.t('m3t.cover.choose') }}
+              <input type="file" class="visually-hidden" accept="image/jpeg,image/png" data-testid="m3t-cover" (change)="chooseCover($event)" />
+            </label>
+            @if (hasCover()) {
+              <button type="button" class="btn small" (click)="removeCover()">{{ i18n.t('m3t.cover.remove') }}</button>
+            }
+          </div>
+        </section>
+      }
+    </div>
+  }
+
+  <section class="panel" aria-labelledby="m3t-options-title">
+    <h2 class="eyebrow" id="m3t-options-title">{{ i18n.t('m3t.options') }}</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="m3t-version">{{ i18n.t('m3t.version') }}</label>
+        <select id="m3t-version" data-testid="m3t-version" (change)="version.set($any($event.target).value === '4' ? 4 : 3)">
+          <option value="3" [selected]="version() === 3">{{ i18n.t('m3t.version.3') }}</option>
+          <option value="4" [selected]="version() === 4">{{ i18n.t('m3t.version.4') }}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="m3t-v1">{{ i18n.t('m3t.v1') }}</label>
+        <select id="m3t-v1" (change)="v1.set($any($event.target).value)">
+          <option value="keep" [selected]="v1() === 'keep'">{{ i18n.t('m3t.v1.keep') }}</option>
+          <option value="add" [selected]="v1() === 'add'">{{ i18n.t('m3t.v1.add') }}</option>
+          <option value="remove" [selected]="v1() === 'remove'">{{ i18n.t('m3t.v1.remove') }}</option>
+        </select>
+      </div>
+      <div class="field wide">
+        <label for="m3t-template">{{ i18n.t('m3t.template') }}</label>
+        <input id="m3t-template" type="text" autocomplete="off" maxlength="200" placeholder="{track} - {artist} - {title}" [value]="template()" aria-describedby="m3t-template-hint" data-testid="m3t-template" (input)="template.set($any($event.target).value)" />
+        <p class="hint" id="m3t-template-hint">{{ i18n.t('m3t.template.hint') }}</p>
+      </div>
+    </div>
+    @if (preview()) {
+      <p class="hint" data-testid="m3t-preview">{{ i18n.t('m3t.template.preview', { name: preview() }) }}</p>
+    }
+    <div class="actions">
+      <button type="button" class="btn primary" data-testid="m3t-download" data-shortcut="download" [disabled]="!selected()" (click)="download()">{{ i18n.t('m3t.download') }}</button>
+      <button type="button" class="btn" data-testid="m3t-zip" [disabled]="items().length < 2" (click)="downloadZip()">{{ i18n.t('m3t.zip') }}</button>
+    </div>
+    <p class="status" role="status" data-testid="m3t-status">{{ status() }}</p>
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="mp3-tag-editor" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

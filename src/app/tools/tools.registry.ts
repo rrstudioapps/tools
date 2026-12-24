@@ -5456,4 +5456,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.kmp.title', descriptionKey: 'seo.kmp.desc' },
     loadComponent: () => import('./karnaugh-map/karnaugh-map.page').then((m) => m.KarnaughMapPage),
   },
+  {
+    id: 'mp3-tag-editor',
+    path: 'mp3-tag-editor',
+    icon: 'speaker',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'mp3 tag id3 editor titolo artista album copertina metadati musica rinominare',
+      en: 'mp3 id3 tag editor title artist album cover art metadata music rename',
+    },
+    titleKey: 'tool.m3t.title',
+    descriptionKey: 'tool.m3t.desc',
+    seo: { titleKey: 'seo.m3t.title', descriptionKey: 'seo.m3t.desc' },
+    loadComponent: () => import('./mp3-tag-editor/mp3-tag-editor.page').then((m) => m.Mp3TagEditorPage),
+  },
 ];

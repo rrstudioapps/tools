@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo editor di tag MP3: correggi titoli, artisti e copertine di più brani insieme, direttamente nel browser.',
+        en: 'New MP3 tag editor: fix titles, artists and cover art of many tracks at once, right in your browser.',
+        toolIds: ['mp3-tag-editor'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuove mappe di Karnaugh: clicca le caselle e ottieni la funzione semplificata.',
         en: 'New Karnaugh map solver: click the cells and get the simplified function.',
         toolIds: ['karnaugh-map'],
