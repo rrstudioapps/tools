@@ -92,6 +92,9 @@ Tables and structured formats.
 | [**Merge and split CSV**](https://tools.rrstudio.app/csv-merge-split) | Merge several CSV files, split one by rows or column value, or join two files on a column. |
 | [**CSV to SQL**](https://tools.rrstudio.app/csv-to-sql) | Generate CREATE TABLE and INSERT statements from a CSV, with inferred types for PostgreSQL, MySQL, SQLite and SQL Server. |
 | [**JSONL converter**](https://tools.rrstudio.app/jsonl-converter) | Convert between JSONL (NDJSON), JSON arrays and CSV, with per-line errors and field statistics. |
+| [**.eml email viewer**](https://tools.rrstudio.app/eml-viewer) | Open a saved .eml email: body, attachments, headers, delivery path and SPF, DKIM and DMARC results, with remote resources blocked. |
+| [**VCF and CSV contact converter**](https://tools.rrstudio.app/vcf-csv-converter) | Convert a .vcf address book to Google or Outlook CSV and back, with column mapping, duplicate merging and preview. |
+| [**ICS file viewer**](https://tools.rrstudio.app/ics-viewer) | Open an .ics calendar: events in a table, time zones, repetitions explained in words and CSV export. |
 
 ### Images, PDF & codes
 
@@ -138,6 +141,9 @@ Images, PDFs, QR codes and barcodes.
 | [**Audio recorder**](https://tools.rrstudio.app/audio-recorder) | Record your voice from the microphone in the browser: pick the device, pause, live level, preview and download (WAV too). |
 | [**Placeholder images**](https://tools.rrstudio.app/placeholder-image-generator) | Create placeholder images with the size, colors and text you choose, check the contrast and download PNG, JPG, WebP or SVG, also as a series in a ZIP. |
 | [**Webcam photo**](https://tools.rrstudio.app/webcam-photo) | Take photos with your webcam: pick the camera, use mirror and timer, save as PNG, JPG or WebP and download your shots as a ZIP. |
+| [**Split PDF by bookmarks or size**](https://tools.rrstudio.app/pdf-split) | Splits a PDF by bookmarks, by maximum size in MB or at blank pages and downloads the parts as a ZIP file. |
+| [**Letterhead and stamps on PDF**](https://tools.rrstudio.app/pdf-overlay) | Puts a letterhead under a PDF, or a stamp on top, on all pages or just some, with preview. |
+| [**Compare PDF**](https://tools.rrstudio.app/pdf-compare) | Compare two versions of a PDF: changed lines, highlighted pixels and added or removed pages. |
 
 ### Calculators
 
