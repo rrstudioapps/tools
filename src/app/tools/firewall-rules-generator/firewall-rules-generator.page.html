@@ -1,0 +1,202 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.fwr.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('fwr.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <div class="column">
+      <section class="panel" [attr.aria-label]="i18n.t('fwr.base')">
+        <h2 class="eyebrow">{{ i18n.t('fwr.base') }}</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="fwr-in">{{ i18n.t('fwr.inPolicy') }}</label>
+            <select id="fwr-in" data-testid="fwr-in" (change)="set('inPolicy', $any($event.target).value)">
+              @for (p of inPolicies; track p) {
+                <option [value]="p" [selected]="p === settings().inPolicy">{{ i18n.t('fwr.policy.' + p) }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="fwr-out">{{ i18n.t('fwr.outPolicy') }}</label>
+            <select id="fwr-out" data-testid="fwr-out" (change)="set('outPolicy', $any($event.target).value)">
+              @for (p of outPolicies; track p) {
+                <option [value]="p" [selected]="p === settings().outPolicy">{{ i18n.t('fwr.policy.' + p) }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <label class="check">
+          <input type="checkbox" [checked]="settings().ssh" data-testid="fwr-ssh" (change)="set('ssh', $any($event.target).checked)" />
+          {{ i18n.t('fwr.ssh') }}
+        </label>
+        @if (settings().ssh) {
+          <div class="grid">
+            <div class="field">
+              <label for="fwr-ssh-port">{{ i18n.t('fwr.sshPort') }}</label>
+              <input
+                id="fwr-ssh-port"
+                type="text"
+                inputmode="numeric"
+                [value]="settings().sshPort"
+                [attr.aria-invalid]="hasError('sshPort')"
+                [attr.aria-describedby]="hasError('sshPort') ? 'fwr-errors' : null"
+                data-testid="fwr-ssh-port"
+                (input)="set('sshPort', $any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label for="fwr-ssh-source">{{ i18n.t('fwr.sshSource') }}</label>
+              <input
+                id="fwr-ssh-source"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                [value]="settings().sshSource"
+                [attr.aria-invalid]="hasError('sshSource')"
+                [attr.aria-describedby]="hasError('sshSource') ? 'fwr-errors' : null"
+                data-testid="fwr-ssh-source"
+                (input)="set('sshSource', $any($event.target).value)"
+              />
+            </div>
+          </div>
+          <label class="check">
+            <input type="checkbox" [checked]="settings().sshLimit" data-testid="fwr-ssh-limit" (change)="set('sshLimit', $any($event.target).checked)" />
+            {{ i18n.t('fwr.sshLimit') }}
+          </label>
+        }
+        <label class="check">
+          <input type="checkbox" [checked]="settings().ping" data-testid="fwr-ping" (change)="set('ping', $any($event.target).checked)" />
+          {{ i18n.t('fwr.ping') }}
+        </label>
+        <label class="check">
+          <input type="checkbox" [checked]="settings().blockForward" data-testid="fwr-forward" (change)="set('blockForward', $any($event.target).checked)" />
+          {{ i18n.t('fwr.blockForward') }}
+        </label>
+        <label class="check">
+          <input type="checkbox" [checked]="settings().ufwReset" data-testid="fwr-reset-ufw" (change)="set('ufwReset', $any($event.target).checked)" />
+          {{ i18n.t('fwr.ufwReset') }}
+        </label>
+      </section>
+
+      <section class="panel" [attr.aria-label]="i18n.t('fwr.rules')">
+        <h2 class="eyebrow">{{ i18n.t('fwr.rules') }}</h2>
+        <p class="hint">{{ i18n.t('fwr.rules.hint') }}</p>
+        @for (r of rules(); track r.id; let i = $index) {
+          <fieldset class="group">
+            <legend class="eyebrow">{{ i18n.t('fwr.rule', { n: i + 1 }) }}</legend>
+            <div class="grid">
+              <div class="field">
+                <label [for]="'fwr-action-' + i">{{ i18n.t('fwr.action') }}</label>
+                <select [id]="'fwr-action-' + i" [attr.data-testid]="'fwr-action-' + i" (change)="setRule(r.id, 'action', $any($event.target).value)">
+                  @for (a of actions; track a) {
+                    <option [value]="a" [selected]="a === r.action">{{ i18n.t('fwr.action.' + a) }}</option>
+                  }
+                </select>
+              </div>
+              <div class="field">
+                <label [for]="'fwr-dir-' + i">{{ i18n.t('fwr.dir') }}</label>
+                <select [id]="'fwr-dir-' + i" [attr.data-testid]="'fwr-dir-' + i" (change)="setRule(r.id, 'dir', $any($event.target).value)">
+                  @for (d of directions; track d) {
+                    <option [value]="d" [selected]="d === r.dir">{{ i18n.t('fwr.dir.' + d) }}</option>
+                  }
+                </select>
+              </div>
+              <div class="field">
+                <label [for]="'fwr-proto-' + i">{{ i18n.t('fwr.proto') }}</label>
+                <select [id]="'fwr-proto-' + i" [attr.data-testid]="'fwr-proto-' + i" (change)="setRule(r.id, 'proto', $any($event.target).value)">
+                  @for (p of protos; track p) {
+                    <option [value]="p" [selected]="p === r.proto">{{ i18n.t('fwr.proto.' + p) }}</option>
+                  }
+                </select>
+              </div>
+              <div class="field">
+                <label [for]="'fwr-ports-' + i">{{ i18n.t('fwr.ports') }}</label>
+                <input
+                  [id]="'fwr-ports-' + i"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="80, 443, 6000-6010"
+                  [value]="r.ports"
+                  [attr.aria-invalid]="hasError('ports', i + 1) || hasError('portsNeedProto', i + 1) || hasError('empty', i + 1) || hasError('sshBlocked', i + 1)"
+                  [attr.aria-describedby]="hasError('ports', i + 1) || hasError('portsNeedProto', i + 1) || hasError('empty', i + 1) || hasError('sshBlocked', i + 1) ? 'fwr-errors' : null"
+                  [attr.data-testid]="'fwr-ports-' + i"
+                  (input)="setRule(r.id, 'ports', $any($event.target).value)"
+                />
+              </div>
+              <div class="field">
+                <label [for]="'fwr-address-' + i">{{ i18n.t(r.dir === 'in' ? 'fwr.source' : 'fwr.destination') }}</label>
+                <input
+                  [id]="'fwr-address-' + i"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  [value]="r.address"
+                  [attr.aria-invalid]="hasError('address', i + 1)"
+                  [attr.aria-describedby]="hasError('address', i + 1) ? 'fwr-errors' : null"
+                  [attr.data-testid]="'fwr-address-' + i"
+                  (input)="setRule(r.id, 'address', $any($event.target).value)"
+                />
+              </div>
+              <div class="field">
+                <label [for]="'fwr-comment-' + i">{{ i18n.t('fwr.comment') }}</label>
+                <input
+                  [id]="'fwr-comment-' + i"
+                  type="text"
+                  autocomplete="off"
+                  [maxLength]="maxComment"
+                  [value]="r.comment"
+                  [attr.data-testid]="'fwr-comment-' + i"
+                  (input)="setRule(r.id, 'comment', $any($event.target).value)"
+                />
+              </div>
+            </div>
+            <div>
+              <button type="button" class="btn small" [attr.data-testid]="'fwr-remove-' + i" (click)="removeRule(r.id)">{{ i18n.t('fwr.remove') }}<span class="visually-hidden">&ngsp;{{ i18n.t('fwr.rule', { n: i + 1 }) }}</span></button>
+            </div>
+          </fieldset>
+        }
+        <div class="actions">
+          <button type="button" class="btn small" data-testid="fwr-add" [disabled]="rules().length >= maxRules" (click)="addRule()">{{ i18n.t('fwr.add') }}</button>
+          <button type="button" class="btn small" data-shortcut="clear" data-testid="fwr-reset" (click)="reset()">{{ i18n.t('fwr.reset') }}</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel out" [attr.aria-label]="i18n.t('fwr.out')">
+      <h2 class="eyebrow">{{ i18n.t('fwr.out') }}</h2>
+      <app-segmented [label]="i18n.t('fwr.format')" [options]="targets" [(value)]="target" />
+      <p class="warn">{{ i18n.t('fwr.lockout') }}</p>
+      <div aria-live="polite">
+        @if (errors().length > 0) {
+          <div id="fwr-errors" class="tool-error" data-testid="fwr-error">
+            <ul>
+              @for (e of errors(); track $index) {
+                <li>{{ e.rule ? i18n.t('fwr.rule', { n: e.rule }) + ': ' : '' }}{{ i18n.t('fwr.err.' + e.code) }}</li>
+              }
+            </ul>
+          </div>
+        }
+        @for (w of warnings(); track w) {
+          <p class="warn" [attr.data-testid]="'fwr-warn-' + w">{{ i18n.t('fwr.warn.' + w) }}</p>
+        }
+      </div>
+      @if (output()) {
+        <p class="hint">{{ i18n.t('fwr.how.' + target(), { file: fileName() }) }}</p>
+        <pre class="code" tabindex="0" [attr.aria-label]="fileName()" data-testid="fwr-output">{{ output() }}</pre>
+        <div class="actions">
+          <app-copy-button shortcut="copy" [text]="output()" [label]="i18n.t('fwr.copy')" />
+          <button type="button" class="btn primary" data-shortcut="download" data-testid="fwr-download" (click)="download()">{{ i18n.t('fwr.download') }}</button>
+        </div>
+      }
+      <p class="hint">{{ i18n.t('fwr.docker') }}</p>
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="firewall-rules-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

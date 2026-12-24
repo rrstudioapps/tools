@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: prepara le regole del firewall di un server Linux senza chiuderti fuori.',
+        en: 'New: prepare the firewall rules of a Linux server without locking yourself out.',
+        toolIds: ['firewall-rules-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: prepara una VPN WireGuard con chiavi, file per server e dispositivi e codice QR.',
         en: 'New: set up a WireGuard VPN with keys, files for server and devices and a QR code.',
         toolIds: ['wireguard-config'],

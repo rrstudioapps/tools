@@ -4916,4 +4916,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.wgc.title', descriptionKey: 'seo.wgc.desc' },
     loadComponent: () => import('./wireguard-config/wireguard-config.page').then((m) => m.WireguardConfigPage),
   },
+  {
+    id: 'firewall-rules-generator',
+    path: 'firewall-rules-generator',
+    icon: 'shield',
+    category: 'security',
+    added: '2026-12-24',
+    keywords: {
+      it: 'firewall regole ufw iptables ip6tables nftables porte ssh server linux politica ipv6 generatore',
+      en: 'firewall rules generator ufw iptables ip6tables nftables ports ssh linux server policy ipv6',
+    },
+    titleKey: 'tool.fwr.title',
+    descriptionKey: 'tool.fwr.desc',
+    seo: { titleKey: 'seo.fwr.title', descriptionKey: 'seo.fwr.desc' },
+    loadComponent: () => import('./firewall-rules-generator/firewall-rules-generator.page').then((m) => m.FirewallRulesGeneratorPage),
+  },
 ];
