@@ -2921,4 +2921,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.ppp.title', descriptionKey: 'seo.ppp.desc' },
     loadComponent: () => import('./printable-paper/printable-paper.page').then((m) => m.PrintablePaperPage),
   },
+  {
+    id: 'printable-calendar',
+    path: 'printable-calendar',
+    icon: 'calendar',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'calendario da stampare pdf mensile annuale festività settimane iso planner mese anno',
+      en: 'printable calendar pdf monthly yearly holidays week numbers planner month year',
+    },
+    titleKey: 'tool.pcl.title',
+    descriptionKey: 'tool.pcl.desc',
+    seo: { titleKey: 'seo.pcl.title', descriptionKey: 'seo.pcl.desc' },
+    loadComponent: () => import('./printable-calendar/printable-calendar.page').then((m) => m.PrintableCalendarPage),
+  },
 ];

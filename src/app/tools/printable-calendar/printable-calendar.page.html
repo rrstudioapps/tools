@@ -1,0 +1,187 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.pcl.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('pcl.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('pcl.settings')">
+      <div class="field">
+        <label for="pcl-scope">{{ i18n.t('pcl.scope') }}</label>
+        <select id="pcl-scope" data-testid="pcl-scope" (change)="set('scope', $any($event.target).value)">
+          @for (s of scopes; track s) {
+            <option [value]="s" [selected]="s === settings().scope">{{ i18n.t('pcl.scope.' + s) }}</option>
+          }
+        </select>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="pcl-year">{{ i18n.t('pcl.year') }}</label>
+          <input
+            id="pcl-year"
+            type="text"
+            inputmode="numeric"
+            maxlength="4"
+            autocomplete="off"
+            [value]="year()"
+            [attr.aria-invalid]="yearError()"
+            [attr.aria-describedby]="yearError() ? 'pcl-year-error' : null"
+            data-testid="pcl-year"
+            (input)="year.set($any($event.target).value)"
+          />
+        </div>
+        @if (settings().scope === 'month') {
+          <div class="field">
+            <label for="pcl-month">{{ i18n.t('pcl.month') }}</label>
+            <select id="pcl-month" data-testid="pcl-month" (change)="month.set(+$any($event.target).value)">
+              @for (m of monthNumbers; track m) {
+                <option [value]="m" [selected]="m === month()">{{ i18n.t('pcl.month.' + m) }}</option>
+              }
+            </select>
+          </div>
+        }
+        <div class="field">
+          <label for="pcl-week-start">{{ i18n.t('pcl.weekStart') }}</label>
+          <select id="pcl-week-start" data-testid="pcl-week-start" (change)="set('weekStart', $any($event.target).value)">
+            @for (w of weekStarts; track w) {
+              <option [value]="w" [selected]="w === settings().weekStart">{{ i18n.t('pcl.weekStart.' + w) }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="pcl-format">{{ i18n.t('pcl.format') }}</label>
+          <select id="pcl-format" data-testid="pcl-format" (change)="set('format', $any($event.target).value)">
+            @for (f of formats; track f) {
+              <option [value]="f" [selected]="f === settings().format">{{ f.toUpperCase() }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="pcl-orientation">{{ i18n.t('pcl.orientation') }}</label>
+          <select id="pcl-orientation" data-testid="pcl-orientation" (change)="set('orientation', $any($event.target).value)">
+            @for (o of orientations; track o) {
+              <option [value]="o" [selected]="o === settings().orientation">{{ i18n.t('pcl.orientation.' + o) }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      <label class="check">
+        <input type="checkbox" [checked]="settings().weekNumbers" data-testid="pcl-week-numbers" (change)="set('weekNumbers', $any($event.target).checked)" />
+        {{ i18n.t('pcl.weekNumbers') }}
+      </label>
+      <label class="check">
+        <input type="checkbox" [checked]="settings().holidays" data-testid="pcl-holidays" (change)="set('holidays', $any($event.target).checked)" />
+        {{ i18n.t('pcl.holidays') }}
+      </label>
+      <div class="field">
+        <label for="pcl-events">{{ i18n.t('pcl.events') }}</label>
+        <textarea
+          id="pcl-events"
+          rows="4"
+          spellcheck="false"
+          [value]="eventsText()"
+          [placeholder]="i18n.t('pcl.events.ph')"
+          [attr.aria-invalid]="eventErrors().length > 0"
+          [attr.aria-describedby]="eventErrors().length ? 'pcl-event-errors pcl-events-hint' : 'pcl-events-hint'"
+          data-testid="pcl-events"
+          (input)="eventsText.set($any($event.target).value)"
+        ></textarea>
+        <p id="pcl-events-hint" class="hint">{{ i18n.t('pcl.events.hint') }}</p>
+      </div>
+      <div aria-live="polite">
+        @if (yearError()) {
+          <p id="pcl-year-error" class="tool-error" data-testid="pcl-year-error">{{ i18n.t('pcl.err.year') }}</p>
+        }
+        @if (eventErrors().length) {
+          <div id="pcl-event-errors" class="tool-error" data-testid="pcl-event-errors">
+            @for (e of eventErrors(); track $index) {
+              <div>{{ e }}</div>
+            }
+            @if (moreErrors()) {
+              <div>{{ i18n.t('pcl.err.more', { n: moreErrors() }) }}</div>
+            }
+          </div>
+        }
+        @if (failed()) {
+          <p class="tool-error">{{ i18n.t('pcl.err.pdf') }}</p>
+        }
+        @if (busy()) {
+          <p class="hint">{{ i18n.t('pcl.busy') }}</p>
+        }
+      </div>
+      <div class="actions">
+        <button
+          type="button"
+          class="btn primary"
+          data-shortcut="download"
+          data-testid="pcl-download"
+          [disabled]="busy() || preview().length === 0 || eventErrors().length > 0"
+          (click)="download()"
+        >
+          {{ i18n.t('pcl.download') }}
+        </button>
+        <button type="button" class="btn" data-shortcut="clear" data-testid="pcl-reset" (click)="reset()">{{ i18n.t('pcl.reset') }}</button>
+      </div>
+    </section>
+
+    <section class="panel" [attr.aria-label]="i18n.t('pcl.preview')">
+      <h2 class="eyebrow">{{ i18n.t('pcl.preview') }}</h2>
+      <div class="months" [class.many]="settings().scope !== 'month'" data-testid="pcl-preview">
+        @for (m of preview(); track m.month) {
+          <table>
+            <caption>{{ m.title }}</caption>
+            <thead>
+              <tr>
+                @if (settings().weekNumbers) {
+                  <th scope="col" class="week">{{ i18n.t('pcl.week') }}</th>
+                }
+                @for (c of columns(); track $index) {
+                  <th scope="col" [attr.abbr]="c.full">{{ c.short }}</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (w of m.weeks; track $index) {
+                <tr>
+                  @if (settings().weekNumbers) {
+                    <th scope="row" class="week">{{ w.number }}</th>
+                  }
+                  @for (d of w.days; track $index) {
+                    <td>
+                      @if (d) {
+                        <span class="num" [class.sunday]="d.weekday === 0" [class.holiday]="d.holiday" [class.event]="d.events.length">{{ d.d }}</span>
+                        @if (settings().scope === 'month') {
+                          @if (d.holiday) {
+                            <span class="note holiday-name">{{ d.holiday }}</span>
+                          }
+                          @for (e of d.events; track $index) {
+                            <span class="note">{{ e }}</span>
+                          }
+                        }
+                      }
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      </div>
+      @if (list().length) {
+        <h3 class="eyebrow">{{ i18n.t('pcl.list') }}</h3>
+        <ul class="list" data-testid="pcl-list" tabindex="0" [attr.aria-label]="i18n.t('pcl.list')">
+          @for (e of list(); track $index) {
+            <li><span class="date">{{ entryDate(e) }}</span> {{ e.text }}</li>
+          }
+        </ul>
+      }
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="printable-calendar" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

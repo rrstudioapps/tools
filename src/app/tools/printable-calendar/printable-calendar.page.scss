@@ -1,0 +1,141 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-width: 0;
+  }
+  textarea {
+    padding: 9px 12px;
+    border: 1px solid var(--line-control);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    resize: vertical;
+  }
+  [aria-invalid='true'] {
+    border-style: dashed;
+    border-color: var(--danger);
+  }
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.months {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  &.many {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  }
+}
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  align-self: start;
+  font-size: var(--fs-sm);
+}
+caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: var(--space-1);
+}
+th,
+td {
+  border: 1px solid var(--line);
+  padding: 2px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+th {
+  font-weight: 500;
+  color: var(--muted);
+}
+.week {
+  width: 2.6em;
+  font-size: 0.8em;
+}
+.num {
+  display: inline-block;
+  min-width: 1.6em;
+  text-align: center;
+}
+// non solo colore: festività in grassetto col riquadro, eventi sottolineati
+.sunday {
+  color: var(--danger);
+}
+.holiday {
+  color: var(--danger);
+  font-weight: 700;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+}
+.event {
+  font-weight: 700;
+  text-decoration: underline;
+}
+.note {
+  display: block;
+  font-size: 0.75em;
+  line-height: 1.25;
+}
+.holiday-name {
+  color: var(--danger);
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 260px;
+  overflow: auto;
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+.date {
+  font-family: var(--mono);
+}
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

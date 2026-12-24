@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: calendario da stampare in PDF, mensile o annuale, con numeri di settimana, festività italiane ed eventi tuoi.',
+        en: 'New tool: printable PDF calendar, monthly or yearly, with week numbers, Italian holidays and your own events.',
+        toolIds: ['printable-calendar'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: fogli da stampare in PDF (righe, quadretti, puntinato, isometrico, pentagramma, millimetrata, Cornell) con misure esatte.',
         en: 'New tool: printable PDF paper (lined, squared, dot grid, isometric, music staff, graph, Cornell) with exact measurements.',
         toolIds: ['printable-paper'],
