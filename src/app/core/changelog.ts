@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: apri diff e patch git, guardali affiancati e applica le modifiche a un testo.',
+        en: 'New: open diffs and git patches, read them side by side and apply the changes to a text.',
+        toolIds: ['diff-viewer'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: analizza i file HAR del browser e scaricane una copia senza cookie, credenziali e contenuti.',
         en: 'New: analyze browser HAR files and download a copy without cookies, credentials and bodies.',
         toolIds: ['har-analyzer'],

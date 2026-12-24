@@ -3011,4 +3011,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.har.title', descriptionKey: 'seo.har.desc' },
     loadComponent: () => import('./har-analyzer/har-analyzer.page').then((m) => m.HarAnalyzerPage),
   },
+  {
+    id: 'diff-viewer',
+    path: 'diff-viewer',
+    icon: 'swap',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'diff patch git visualizza affiancato unificato applica modifiche format-patch revisione codice',
+      en: 'diff patch git viewer side by side unified apply changes format-patch code review',
+    },
+    titleKey: 'tool.dfv.title',
+    descriptionKey: 'tool.dfv.desc',
+    seo: { titleKey: 'seo.dfv.title', descriptionKey: 'seo.dfv.desc' },
+    loadComponent: () => import('./diff-viewer/diff-viewer.page').then((m) => m.DiffViewerPage),
+  },
 ];

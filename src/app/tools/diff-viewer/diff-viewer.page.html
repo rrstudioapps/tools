@@ -1,0 +1,191 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.dfv.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('dfv.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('dfv.drop')" accept=".diff,.patch,text/x-diff,text/plain" (fileSelected)="onFile($event)">
+    <div class="field">
+      <label for="dfv-in">{{ i18n.t('dfv.input') }}</label>
+      <textarea
+        id="dfv-in"
+        rows="8"
+        wrap="off"
+        spellcheck="false"
+        autocomplete="off"
+        [placeholder]="i18n.t('dfv.input.ph')"
+        [value]="text()"
+        [attr.aria-invalid]="error() !== ''"
+        [attr.aria-describedby]="error() ? 'dfv-err' : null"
+        data-testid="dfv-in"
+        (input)="onText($any($event.target).value)"
+      ></textarea>
+    </div>
+  </app-file-drop>
+  @if (error()) {
+    <p id="dfv-err" class="tool-error" role="alert" data-testid="dfv-error">{{ i18n.t('dfv.err.' + error()) }}</p>
+  }
+  <div class="actions">
+    <app-segmented [label]="i18n.t('dfv.view')" [options]="views()" [(value)]="view" />
+    <button type="button" class="btn" data-shortcut="clear" data-testid="dfv-clear" (click)="clear()">{{ i18n.t('dfv.clear') }}</button>
+  </div>
+
+  <div aria-live="polite">
+    @if (patch(); as p) {
+      @if (p.files.length > 0) {
+        <p class="stats" data-testid="dfv-stats">{{ i18n.t('dfv.stats', { files: p.files.length, added: p.added, removed: p.removed }) }}</p>
+      }
+      @if (p.warnings.length > 0) {
+        <ul class="notice" data-testid="dfv-warnings">
+          @for (w of p.warnings.slice(0, 10); track $index) {
+            <li>{{ i18n.t('dfv.warn.' + w.code, { line: w.line }) }}</li>
+          }
+          @if (p.warnings.length > 10) {
+            <li>{{ i18n.t('dfv.warn.more', { n: p.warnings.length - 10 }) }}</li>
+          }
+        </ul>
+      }
+    }
+  </div>
+
+  @for (f of files(); track f.index) {
+    <details class="file" data-testid="dfv-file" [open]="f.open" (toggle)="setOpen(f.index, $any($event.target).open)">
+      <summary>
+        <span class="status">{{ i18n.t('dfv.status.' + f.file.status) }}</span>
+        <span class="path">{{ title(f.file) }}</span>
+        <span class="count">+{{ f.file.added }} −{{ f.file.removed }}</span>
+      </summary>
+      @if (f.open) {
+        @if (f.file.binary) {
+          <p class="note">{{ i18n.t('dfv.binary') }}</p>
+        }
+        @if (f.file.oldMode && f.file.newMode && f.file.oldMode !== f.file.newMode) {
+          <p class="note">{{ i18n.t('dfv.mode', { from: f.file.oldMode, to: f.file.newMode }) }}</p>
+        }
+        @if (f.file.similarity !== null) {
+          <p class="note">{{ i18n.t('dfv.similarity', { n: f.file.similarity ?? 0 }) }}</p>
+        }
+        @if (!f.file.binary && f.file.hunks.length === 0) {
+          <p class="note">{{ i18n.t('dfv.noLines') }}</p>
+        }
+        @for (h of f.hunks; track $index) {
+          <div class="hunk-head">{{ h.header }}</div>
+          @for (r of h.split; track $index) {
+            <div class="row split">
+              @for (c of [r.left, r.right]; track $index) {
+                @if (c) {
+                  <span class="no">{{ c.no }}</span>
+                  <span class="code" [class.del]="c.kind === '-'" [class.ins]="c.kind === '+'">
+                    <span class="sign">{{ c.kind }}</span>
+                    @if (c.kind !== ' ') {
+                      <span class="visually-hidden">{{ i18n.t(c.kind === '+' ? 'dfv.line.added' : 'dfv.line.removed') }}</span>
+                    }
+                    @if (c.segs) {
+                      @for (s of c.segs; track $index) {<span [class.changed]="s.changed">{{ s.text }}</span>}
+                    } @else {<span>{{ c.text }}</span>}
+                    @if (c.noEol) {
+                      <span class="noeol">{{ i18n.t('dfv.noEol') }}</span>
+                    }
+                  </span>
+                } @else {
+                  <span class="no blank"></span>
+                  <span class="code blank"></span>
+                }
+              }
+            </div>
+          }
+          @for (r of h.unified; track $index) {
+            <div class="row unified">
+              <span class="no">{{ r.oldNo }}</span>
+              <span class="no">{{ r.newNo }}</span>
+              <span class="code" [class.del]="r.cell.kind === '-'" [class.ins]="r.cell.kind === '+'">
+                <span class="sign">{{ r.cell.kind }}</span>
+                @if (r.cell.kind !== ' ') {
+                  <span class="visually-hidden">{{ i18n.t(r.cell.kind === '+' ? 'dfv.line.added' : 'dfv.line.removed') }}</span>
+                }
+                @if (r.cell.segs) {
+                  @for (s of r.cell.segs; track $index) {<span [class.changed]="s.changed">{{ s.text }}</span>}
+                } @else {<span>{{ r.cell.text }}</span>}
+                @if (r.cell.noEol) {
+                  <span class="noeol">{{ i18n.t('dfv.noEol') }}</span>
+                }
+              </span>
+            </div>
+          }
+        }
+        @if (f.cut) {
+          <p class="note">{{ i18n.t('dfv.cut') }}</p>
+        }
+      }
+    </details>
+  }
+
+  @if (patch()?.files?.length) {
+    <section class="panel">
+      <h2 class="eyebrow">{{ i18n.t('dfv.apply.title') }}</h2>
+      <p class="note">{{ i18n.t('dfv.apply.hint') }}</p>
+      <div class="field">
+        <label for="dfv-file">{{ i18n.t('dfv.apply.file') }}</label>
+        <select id="dfv-file" data-testid="dfv-target" (change)="target.set(+$any($event.target).value)">
+          @for (f of files(); track f.index) {
+            <option [value]="f.index" [selected]="target() === f.index">{{ title(f.file) }}</option>
+          }
+        </select>
+      </div>
+      <app-file-drop [hint]="i18n.t('dfv.apply.drop')" (fileSelected)="onOriginalFile($event)">
+        <div class="field">
+          <label for="dfv-original">{{ i18n.t('dfv.apply.original') }}</label>
+          <textarea id="dfv-original" rows="8" wrap="off" spellcheck="false" autocomplete="off" [value]="original()" data-testid="dfv-original" (input)="onOriginal($any($event.target).value)"></textarea>
+        </div>
+      </app-file-drop>
+      <label class="check">
+        <input type="checkbox" [checked]="reverse()" data-testid="dfv-reverse" (change)="reverse.set($any($event.target).checked)" />
+        {{ i18n.t('dfv.apply.reverse') }}
+      </label>
+      <div class="actions">
+        <button type="button" class="btn primary" data-shortcut="run" data-testid="dfv-apply" (click)="apply()">{{ i18n.t('dfv.apply.run') }}</button>
+      </div>
+      <div aria-live="polite">
+        @if (failure(); as e) {
+          <div class="tool-error" data-testid="dfv-apply-error">
+            <p>{{ i18n.t('dfv.fail.' + e.code, { hunk: e.hunk, line: e.line }) }}</p>
+            @if (e.code === 'mismatch') {
+              <dl class="context">
+                <dt>{{ i18n.t('dfv.fail.expected') }}</dt>
+                <dd>{{ e.expected }}</dd>
+                <dt>{{ i18n.t('dfv.fail.found') }}</dt>
+                <dd>{{ e.found === null ? i18n.t('dfv.fail.eof') : e.found }}</dd>
+              </dl>
+              @if (e.whitespace) {
+                <p>{{ i18n.t('dfv.fail.whitespace') }}</p>
+              }
+            }
+          </div>
+        }
+        @if (output() !== null) {
+          <p class="stats" data-testid="dfv-applied">{{ i18n.t('dfv.apply.done') }}</p>
+          @for (o of offsets(); track o.hunk) {
+            <p class="note">{{ i18n.t('dfv.apply.offset', { hunk: o.hunk, n: o.offset }) }}</p>
+          }
+        }
+      </div>
+      @if (output() !== null) {
+        <div class="field">
+          <label for="dfv-out">{{ i18n.t('dfv.apply.result') }}</label>
+          <textarea id="dfv-out" rows="8" wrap="off" readonly spellcheck="false" [value]="output()" data-testid="dfv-out"></textarea>
+        </div>
+        <div class="actions">
+          <app-copy-button shortcut="copy" [text]="output() ?? ''" />
+          <button type="button" class="btn small" data-shortcut="download" data-testid="dfv-download" (click)="download()">{{ i18n.t('dfv.apply.download') }}</button>
+        </div>
+      }
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="diff-viewer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

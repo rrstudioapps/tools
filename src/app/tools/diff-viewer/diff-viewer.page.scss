@@ -1,0 +1,181 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+$del: color-mix(in srgb, var(--src-0) 14%, transparent);
+$del-strong: color-mix(in srgb, var(--src-0) 34%, transparent);
+$ins: color-mix(in srgb, var(--src-2) 14%, transparent);
+$ins-strong: color-mix(in srgb, var(--src-2) 34%, transparent);
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  select,
+  textarea {
+    width: 100%;
+    min-width: 0;
+  }
+  textarea {
+    padding: 9px 12px;
+    border: 1px solid var(--line-control);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    resize: vertical;
+  }
+  textarea[aria-invalid='true'] {
+    border-style: dashed;
+    border-color: var(--danger);
+  }
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.stats {
+  font-weight: 600;
+}
+.notice {
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-6);
+  border: 1px dashed var(--line-control);
+  border-radius: var(--radius);
+  font-size: var(--fs-sm);
+}
+.note {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.file {
+  margin-top: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  min-width: 0;
+  summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    min-height: 40px;
+    padding: var(--space-2) var(--space-3);
+    cursor: pointer;
+  }
+}
+.status {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.path {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+}
+.count {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+}
+.hunk-head {
+  padding: var(--space-1) var(--space-3);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+.row {
+  display: grid;
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+}
+.split {
+  grid-template-columns: 4.5ch minmax(0, 1fr) 4.5ch minmax(0, 1fr);
+}
+.unified {
+  grid-template-columns: 4.5ch 4.5ch minmax(0, 1fr);
+}
+.no {
+  padding-right: var(--space-1);
+  color: var(--muted);
+  text-align: right;
+  user-select: none;
+  overflow: hidden;
+}
+.code {
+  padding: 0 var(--space-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+.sign {
+  display: inline-block;
+  width: 2ch;
+  user-select: none;
+}
+.del {
+  background: $del;
+  .changed {
+    background: $del-strong;
+  }
+}
+.ins {
+  background: $ins;
+  .changed {
+    background: $ins-strong;
+  }
+}
+.noeol {
+  display: block;
+  color: var(--muted);
+  font-style: italic;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  min-width: 0;
+  h2 {
+    margin: 0;
+  }
+  .note {
+    padding: 0;
+  }
+}
+.context {
+  margin: 0;
+  dd {
+    margin: 0 0 var(--space-2);
+    font-family: var(--mono);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+// su schermi stretti il lato vecchio sta sopra il nuovo
+@media (max-width: 720px) {
+  .split {
+    grid-template-columns: 4.5ch minmax(0, 1fr);
+  }
+  .split .blank {
+    display: none;
+  }
+  // le righe di contesto sono uguali nei due lati: ne basta una
+  .split .code:not(.del, .ins, .blank):nth-child(2),
+  .split .no:has(+ .code:not(.del, .ins, .blank)):first-child {
+    display: none;
+  }
+}
