@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Dimensioni di stampa: scopri quanto può venire grande una foto e quanti pixel servono per un formato.',
+        en: 'Print size: find out how large a photo can be printed and how many pixels a format needs.',
+        toolIds: ['print-size-dpi'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: confronta il prezzo al kg, al litro o al pezzo di più confezioni, offerte comprese.',
         en: 'New tool: compare the price per kg, litre or piece of several packs, offers included.',
         toolIds: ['unit-price-comparison'],

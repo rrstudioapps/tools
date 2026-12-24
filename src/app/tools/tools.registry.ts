@@ -3566,4 +3566,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.upc.title', descriptionKey: 'seo.upc.desc' },
     loadComponent: () => import('./unit-price-comparison/unit-price-comparison.page').then((m) => m.UnitPriceComparisonPage),
   },
+  {
+    id: 'print-size-dpi',
+    path: 'print-size-dpi',
+    icon: 'printer',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'dpi ppi pixel centimetri pollici stampa foto dimensione risoluzione poster distanza',
+      en: 'dpi ppi pixels centimetres inches print photo size resolution poster viewing distance',
+    },
+    titleKey: 'tool.dpi.title',
+    descriptionKey: 'tool.dpi.desc',
+    seo: { titleKey: 'seo.dpi.title', descriptionKey: 'seo.dpi.desc' },
+    loadComponent: () => import('./print-size-dpi/print-size-dpi.page').then((m) => m.PrintSizeDpiPage),
+  },
 ];

@@ -1,0 +1,147 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.dpi.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('dpi.lead') }}</p>
+  </header>
+
+  <app-privacy-note [detail]="i18n.t('dpi.privacy')" />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('dpi.mode')" [options]="modes()" [value]="mode()" (valueChange)="mode.set($event)" />
+  </div>
+
+  <div class="layout">
+    <div class="controls">
+      @if (mode() === 'print') {
+        <div class="row">
+          <div class="field">
+            <label for="dpi-pxw">{{ i18n.t('dpi.pxW') }}</label>
+            <input id="dpi-pxw" type="text" inputmode="numeric" autocomplete="off" data-testid="dpi-pxw" [value]="pxW()"
+              [attr.aria-invalid]="pixelsError()" [attr.aria-describedby]="pixelsError() ? 'dpi-error' : null" (input)="setPixels('w', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="dpi-pxh">{{ i18n.t('dpi.pxH') }}</label>
+            <input id="dpi-pxh" type="text" inputmode="numeric" autocomplete="off" data-testid="dpi-pxh" [value]="pxH()"
+              [attr.aria-invalid]="pixelsError()" [attr.aria-describedby]="pixelsError() ? 'dpi-error' : null" (input)="setPixels('h', $any($event.target).value)" />
+          </div>
+        </div>
+      } @else {
+        <div class="row">
+          <div class="field">
+            <label for="dpi-w">{{ i18n.t('dpi.sizeW') }}</label>
+            <input id="dpi-w" type="text" inputmode="decimal" autocomplete="off" data-testid="dpi-w" [value]="sizeW()"
+              [attr.aria-invalid]="sizeError()" [attr.aria-describedby]="sizeError() ? 'dpi-error' : null" (input)="sizeW.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="dpi-h">{{ i18n.t('dpi.sizeH') }}</label>
+            <input id="dpi-h" type="text" inputmode="decimal" autocomplete="off" data-testid="dpi-h" [value]="sizeH()"
+              [attr.aria-invalid]="sizeError()" [attr.aria-describedby]="sizeError() ? 'dpi-error' : null" (input)="sizeH.set($any($event.target).value)" />
+          </div>
+        </div>
+      }
+      <div class="row">
+        <div class="field">
+          <label for="dpi-dpi">{{ i18n.t('dpi.dpi') }}</label>
+          <input id="dpi-dpi" type="text" inputmode="decimal" autocomplete="off" data-testid="dpi-dpi" [value]="dpi()"
+            [attr.aria-invalid]="dpiValue() === null" [attr.aria-describedby]="dpiValue() === null ? 'dpi-error' : null" (input)="dpi.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="dpi-unit">{{ i18n.t('dpi.unit') }}</label>
+          <select id="dpi-unit" (change)="unit.set($any($event.target).value)">
+            @for (u of units; track u) {
+              <option [value]="u" [selected]="u === unit()">{{ i18n.t('dpi.unit.' + u) }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      <div class="chips" role="group" [attr.aria-label]="i18n.t('dpi.presets')">
+        @for (p of presets; track p) {
+          <button type="button" class="btn small" [attr.aria-pressed]="dpiValue() === p" (click)="dpi.set('' + p)">{{ i18n.t('dpi.preset', { n: p }) }}</button>
+        }
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="dpi-clear" (click)="reset()">{{ i18n.t('dpi.clear') }}</button>
+      </div>
+      <app-file-drop [hint]="i18n.t('dpi.drop')" accept="image/*" (fileSelected)="load($event)" />
+      <div aria-live="polite">
+        @if (fileError(); as e) {
+          <p class="tool-error" data-testid="dpi-file-error">{{ i18n.t('dpi.err.' + e, { n: maxMb }) }}</p>
+        } @else if (fileInfo(); as f) {
+          <p class="hint" data-testid="dpi-file">{{ i18n.t('dpi.file', { name: f.name, w: f.w, h: f.h }) }}</p>
+        }
+      </div>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('dpi.result')" aria-live="polite">
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('dpi.result') }}</h2>
+        @if (result()) {
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        }
+      </div>
+      @if (error()) {
+        <p class="tool-error" id="dpi-error" data-testid="dpi-error">{{ error() }}</p>
+      }
+      @if (result(); as r) {
+        <p class="hint">{{ r.label }}</p>
+        <p class="big" data-testid="dpi-main">{{ r.main }}</p>
+        <p class="hint" data-testid="dpi-details">{{ r.details }}</p>
+        <ul class="distances">
+          <li data-testid="dpi-acuity">{{ r.acuity }}</li>
+          <li data-testid="dpi-comfort">{{ r.comfort }}</li>
+        </ul>
+      }
+    </section>
+  </div>
+
+  @if (tables(); as t) {
+    <div class="tables">
+      <section>
+        <h2 class="eyebrow">{{ i18n.t('dpi.formats') }}</h2>
+        <p class="hint">{{ i18n.t('dpi.formats.hint') }}</p>
+        <table data-testid="dpi-formats">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('dpi.col.format') }}</th>
+              <th scope="col">{{ i18n.t('dpi.col.dpi') }}</th>
+              <th scope="col">{{ i18n.t('dpi.col.quality') }}</th>
+              <th scope="col">{{ i18n.t('dpi.col.crop') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (f of t.formats; track f.id) {
+              <tr>
+                <th scope="row">{{ f.id }}</th>
+                <td>{{ f.dpi }}</td>
+                <td>{{ f.quality }}</td>
+                <td>{{ f.crop }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2 class="eyebrow">{{ i18n.t('dpi.max') }}</h2>
+        <table data-testid="dpi-sizes">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('dpi.col.dpi') }}</th>
+              <th scope="col">{{ i18n.t('dpi.col.size') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of t.sizes; track s.dpi) {
+              <tr>
+                <th scope="row">{{ s.dpi }}</th>
+                <td>{{ s.size }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+    </div>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="print-size-dpi" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
