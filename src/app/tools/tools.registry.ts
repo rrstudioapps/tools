@@ -3971,4 +3971,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.brl.title', descriptionKey: 'seo.brl.desc' },
     loadComponent: () => import('./braille-translator/braille-translator.page').then((m) => m.BrailleTranslatorPage),
   },
+  {
+    id: 'special-characters',
+    path: 'special-characters',
+    icon: 'ampersand',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'simboli caratteri speciali copia incolla frecce accentate maiuscole È euro lettere greche alt codice unicode entità html',
+      en: 'special characters symbols copy paste arrows accented letters greek alt code unicode html entity character map',
+    },
+    titleKey: 'tool.spc.title',
+    descriptionKey: 'tool.spc.desc',
+    seo: { titleKey: 'seo.spc.title', descriptionKey: 'seo.spc.desc' },
+    loadComponent: () => import('./special-characters/special-characters.page').then((m) => m.SpecialCharactersPage),
+  },
 ];

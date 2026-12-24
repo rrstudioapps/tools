@@ -1,0 +1,116 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.spc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('spc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <div class="field search">
+      <label for="spc-query">{{ i18n.t('spc.search') }}</label>
+      <input
+        id="spc-query"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        data-testid="spc-query"
+        [attr.maxlength]="maxQuery"
+        [placeholder]="i18n.t('spc.search.ph')"
+        [value]="query()"
+        (input)="setQuery($any($event.target).value)"
+      />
+    </div>
+    <div class="field">
+      <label for="spc-group">{{ i18n.t('spc.group') }}</label>
+      <select id="spc-group" data-testid="spc-group" (change)="setGroup($any($event.target).value)">
+        @for (id of filters; track id) {
+          <option [value]="id" [selected]="group() === id">{{ i18n.t('spc.group.' + id) }}</option>
+        }
+      </select>
+    </div>
+    <button type="button" class="btn" data-shortcut="clear" data-testid="spc-clear" (click)="clear()">{{ i18n.t('spc.clear') }}</button>
+  </div>
+
+  <p class="hint" aria-live="polite" data-testid="spc-count">
+    {{ results().length ? i18n.t('spc.count', { n: results().length }) : i18n.t('spc.none') }}
+  </p>
+
+  <div class="groups" data-testid="spc-grid">
+    @for (section of sections(); track section.id) {
+      <section>
+        <h2 class="eyebrow">{{ i18n.t('spc.group.' + section.id) }}</h2>
+        <ul>
+          @for (s of section.symbols; track s.char) {
+            <li>
+              <button
+                type="button"
+                class="symbol"
+                [class.on]="current()?.char === s.char"
+                [class.word]="glyph(s.char).length > 1"
+                [attr.aria-pressed]="current()?.char === s.char"
+                [attr.aria-label]="glyph(s.char) + ' ' + name(s)"
+                [title]="name(s)"
+                (click)="pick(s.char)"
+              >
+                {{ glyph(s.char) }}
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+
+  @if (details(); as d) {
+    <section class="detail" data-testid="spc-detail" [attr.aria-label]="i18n.t('spc.detail')">
+      <div class="head">
+        <span class="big" aria-hidden="true">{{ glyph(d.char) }}</span>
+        <p class="name">{{ d.name }}</p>
+        <app-copy-button shortcut="copy" [text]="d.char" [label]="i18n.t('spc.copy')" />
+      </div>
+      <dl>
+        <div>
+          <dt>{{ i18n.t('spc.code') }}</dt>
+          <dd data-testid="spc-code">{{ d.code }}</dd>
+        </div>
+        <div>
+          <dt>{{ i18n.t('spc.entity') }}</dt>
+          <dd>
+            <span data-testid="spc-entity">{{ d.entity }}</span>
+            <app-copy-button [compact]="true" [text]="d.entity" [ariaLabel]="i18n.t('spc.copy.entity')" />
+          </dd>
+        </div>
+        <div>
+          <dt>{{ i18n.t('spc.css') }}</dt>
+          <dd>
+            <span>{{ d.css }}</span>
+            <app-copy-button [compact]="true" [text]="d.css" [ariaLabel]="i18n.t('spc.copy.css')" />
+          </dd>
+        </div>
+        <div>
+          <dt>Windows</dt>
+          <dd data-testid="spc-windows">{{ d.windows ?? i18n.t('spc.noShortcut') }}</dd>
+        </div>
+        <div>
+          <dt>Mac</dt>
+          <dd data-testid="spc-mac">{{ d.mac ?? i18n.t('spc.noShortcut') }}</dd>
+        </div>
+      </dl>
+      <p class="hint" role="status" data-testid="spc-status">
+        @if (copied() === null) {
+          {{ i18n.t('spc.copyFailed') }}
+        } @else if (copied()) {
+          {{ i18n.t('spc.copied', { char: glyph(d.char) }) }}
+        }
+      </p>
+    </section>
+  }
+
+  <p class="hint">{{ i18n.t('spc.shortcuts') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="special-characters" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

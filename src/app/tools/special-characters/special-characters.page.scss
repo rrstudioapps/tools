@@ -1,0 +1,145 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3) var(--space-4);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  input,
+  select {
+    min-width: 0;
+    min-height: 40px;
+    padding: 9px 12px;
+    border: 1px solid var(--line-control);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--ink);
+    font: inherit;
+  }
+  &.search {
+    flex: 1 1 220px;
+    max-width: 420px;
+  }
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: var(--space-1);
+    list-style: none;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+  }
+}
+.symbol {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 1.35rem;
+  cursor: pointer;
+  // Il riquadro fisso in basso non deve coprire il simbolo raggiunto da tastiera
+  scroll-margin-bottom: 240px;
+  &.word {
+    font-size: var(--fs-xs);
+  }
+  &:hover {
+    border-color: var(--ink);
+  }
+  &.on {
+    border: 2px solid var(--ink);
+    font-weight: 700;
+  }
+}
+// Resta in vista mentre si scorre la griglia
+.detail {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--bg);
+  min-width: 0;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.big {
+  font-size: 2.2rem;
+  line-height: 1.2;
+}
+.name {
+  flex: 1 1 8em;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  font-size: var(--fs-sm);
+  > div {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  dt {
+    color: var(--muted);
+  }
+  dd {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin: 0;
+    font-family: var(--mono);
+    overflow-wrap: anywhere;
+  }
+}
+.detail .hint:empty {
+  display: none;
+}
+@media (max-width: 640px) {
+  .detail {
+    max-height: 45vh;
+    overflow: auto;
+    padding: var(--space-2) var(--space-3);
+    ::ng-deep .btn.compact {
+      width: 40px;
+      min-height: 40px;
+    }
+  }
+  .big {
+    font-size: 1.6rem;
+  }
+}

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: caratteri speciali da cercare e copiare con un clic, con codici e scorciatoie da tastiera.',
+        en: 'New: search special characters and copy them with one click, with codes and keyboard shortcuts.',
+        toolIds: ['special-characters'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: traduttore braille per scrivere in braille italiano o inglese, rileggere le celle e stampare i punti.',
         en: 'New: braille translator to write Italian or English braille, read cells back and print the dots.',
         toolIds: ['braille-translator'],
