@@ -333,6 +333,7 @@ export const en: Dict = {
   'common.chooseFile': 'Choose a file',
   'share.copy': 'Copy link',
   'share.note': 'The content is in the link: whoever gets it can see it. It is not sent to our server.',
+  'share.noteSettings': 'The link only holds the settings: your files and text stay out of it.',
   'share.copied': 'Link copied',
   'share.invalid': 'The link is not valid or was cut short: the tool was left as it is.',
   'share.toolarge': 'The content is too large to fit in a link.',

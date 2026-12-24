@@ -332,6 +332,7 @@ export const it = {
   'common.chooseFile': 'Scegli un file',
   'share.copy': 'Copia link',
   'share.note': 'Il contenuto sta nel link: chi lo riceve lo vede. Non viene inviato al nostro server.',
+  'share.noteSettings': 'Nel link ci sono solo le impostazioni: file e testi inseriti restano fuori.',
   'share.copied': 'Link copiato',
   'share.invalid': 'Il link non è valido o è stato tagliato: lo strumento resta com\'è.',
   'share.toolarge': 'Il contenuto è troppo grande per stare in un link.',

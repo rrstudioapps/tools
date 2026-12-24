@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
-import { ChangeDetectionStrategy, Component, DestroyRef, Signal, afterNextRender, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, Signal, afterNextRender, booleanAttribute, inject, input, output, signal } from '@angular/core';
 import { I18nService } from '../core/i18n/i18n.service';
 import { writeClipboard } from './copy-button';
 import { Icon } from './icon';
@@ -23,7 +23,7 @@ import { Schema, ShareData, ShareValue, buildShareUrl, parseHash } from './share
         <app-icon [name]="copied() ? 'check' : 'link'" />
         {{ copied() ? i18n.t('share.copied') : i18n.t('share.copy') }}
       </button>
-      <span class="note">{{ i18n.t('share.note') }}</span>
+      <span class="note">{{ i18n.t(settingsOnly() ? 'share.noteSettings' : 'share.note') }}</span>
     </div>
     <div class="msg" role="status" aria-live="polite" data-testid="share-status">
       @if (message(); as m) {
@@ -67,6 +67,8 @@ export class ShareLink {
   /** Fornisce lo stato attuale: viene chiamata solo quando si preme il pulsante (niente lavoro a ogni tasto). */
   readonly state = input.required<() => ShareData>();
   readonly disabled = input(false);
+  /** Il link porta solo le impostazioni: file e testi inseriti restano fuori (cambia la nota accanto al pulsante). */
+  readonly settingsOnly = input(false, { transform: booleanAttribute });
   /** Stato letto e validato dall'hash all'avvio. */
   readonly restored = output<ShareData>();
 
