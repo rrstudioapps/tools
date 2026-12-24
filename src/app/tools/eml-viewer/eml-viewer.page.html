@@ -1,0 +1,162 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.eml.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('eml.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop accept=".eml,message/rfc822" [hint]="i18n.t('eml.drop')" (fileSelected)="loadFile($event)" />
+
+  <div aria-live="polite">
+    @if (errorKey()) {
+      <p class="tool-error" data-testid="eml-error">{{ i18n.t(errorKey()) }}</p>
+    }
+  </div>
+
+  @if (message(); as m) {
+      <div class="result">
+        <div class="actions">
+          @if (nested()) {
+            <button type="button" class="btn small" data-testid="eml-back" (click)="back()">{{ i18n.t('eml.back') }}</button>
+          }
+          <button type="button" class="btn small" data-shortcut="clear" data-testid="eml-clear" (click)="clear()">{{ i18n.t('eml.clear') }}</button>
+        </div>
+
+        @if (m.email.encrypted) {
+          <p class="tool-error">{{ i18n.t('eml.encrypted') }}</p>
+        }
+        @if (m.email.truncated) {
+          <p class="tool-error">{{ i18n.t('eml.truncated') }}</p>
+        }
+
+        <section class="panel">
+          <h2 class="eyebrow">{{ i18n.t('eml.summary') }}</h2>
+          <dl class="summary">
+            @for (row of summary(); track row.key) {
+              <dt>{{ i18n.t(row.key) }}</dt>
+              <dd [attr.data-testid]="row.id">{{ row.value }}</dd>
+            }
+          </dl>
+        </section>
+
+        <section class="panel">
+          <h2 class="eyebrow">{{ i18n.t('eml.body') }}</h2>
+          @if (m.frame && m.email.text) {
+            <app-segmented [label]="i18n.t('eml.view')" [options]="views()" [(value)]="view" />
+          }
+          @if (shownView() === 'html' && m.safe) {
+            <p class="hint" data-testid="eml-blocked">{{ i18n.t('eml.blocked', { n: m.safe.blocked }) }}</p>
+            @if (htmlCut()) {
+              <p class="hint">{{ i18n.t('eml.htmlCut') }}</p>
+            }
+            @for (one of [m]; track one.id) {
+              <iframe class="frame" sandbox="" referrerpolicy="no-referrer" [title]="i18n.t('eml.frameTitle')" [srcdoc]="one.frame" data-testid="eml-frame"></iframe>
+            }
+          } @else if (text()) {
+            <pre class="code" tabindex="0" data-testid="eml-text">{{ text() }}</pre>
+            @if (textCut()) {
+              <p class="hint">{{ i18n.t('eml.textCut') }}</p>
+            }
+          } @else {
+            <p class="hint">{{ i18n.t('eml.noBody') }}</p>
+          }
+        </section>
+
+        @if (links().length > 0) {
+          <details class="panel">
+            <summary>{{ i18n.t('eml.links', { n: links().length }) }}</summary>
+            <p class="hint">{{ i18n.t('eml.linksHint') }}</p>
+            <ul class="list">
+              @for (l of links(); track $index) {
+                <li>
+                  @if (l.text) {
+                    <span>{{ l.text }}</span>
+                  }
+                  <code>{{ l.url }}</code>
+                </li>
+              }
+            </ul>
+          </details>
+        }
+
+        <section class="panel">
+          <h2 class="eyebrow">{{ i18n.t('eml.attachments', { n: attachments().length }) }}</h2>
+          @if (attachments().length === 0) {
+            <p class="hint">{{ i18n.t('eml.att.none') }}</p>
+          } @else {
+            <ul class="list">
+              @for (a of attachments(); track $index) {
+                <li class="att">
+                  <div class="att-info">
+                    <strong data-testid="eml-att-name">{{ a.name }}</strong>
+                    <span class="hint">{{ a.data.type }} · {{ a.size }}{{ a.data.inline ? ' · ' + i18n.t('eml.att.inline') : '' }}</span>
+                    @if (a.risky) {
+                      <span class="risk">{{ i18n.t('eml.att.risky') }}</span>
+                    }
+                  </div>
+                  <div class="actions">
+                    @if (a.isEmail) {
+                      <button type="button" class="btn small" [attr.aria-label]="i18n.t('eml.att.openNamed', { name: a.name })" (click)="openAttached(a.data)">{{ i18n.t('eml.att.open') }}</button>
+                    }
+                    <button type="button" class="btn small" [attr.aria-label]="i18n.t('eml.att.downloadNamed', { name: a.name })" (click)="download(a.data, a.name)">{{ i18n.t('eml.att.download') }}</button>
+                  </div>
+                </li>
+              }
+            </ul>
+          }
+        </section>
+
+        <section class="panel">
+          <h2 class="eyebrow">{{ i18n.t('eml.auth') }}</h2>
+          @if (m.email.auth.length === 0) {
+            <p class="hint" data-testid="eml-auth-none">{{ i18n.t('eml.auth.none') }}</p>
+          } @else {
+            <ul class="list" data-testid="eml-auth">
+              @for (r of m.email.auth; track $index) {
+                <li>
+                  <span class="hint">{{ i18n.t('eml.auth.by', { server: r.server || i18n.t('eml.auth.unknown') }) }}</span>
+                  @for (c of r.checks; track $index) {
+                    <div><strong>{{ c.method.toUpperCase() }}: {{ c.result }}</strong> <span class="hint">{{ c.detail }}</span></div>
+                  }
+                </li>
+              }
+            </ul>
+            <p class="hint">{{ i18n.t('eml.auth.hint') }}</p>
+          }
+        </section>
+
+        @if (hops().length > 0) {
+          <section class="panel">
+            <h2 class="eyebrow">{{ i18n.t('eml.path') }}</h2>
+            <ol class="list" data-testid="eml-hops">
+              @for (h of hops(); track $index) {
+                <li>
+                  <div>{{ i18n.t('eml.hop', { from: h.from || '?', by: h.by || '?' }) }}</div>
+                  <div class="hint">
+                    {{ h.when || i18n.t('eml.hop.noDate') }}{{ h.ip ? ' · IP ' + h.ip : '' }}{{ h.protocol ? ' · ' + h.protocol : '' }}
+                    @if (h.delay !== null) {
+                      · {{ i18n.t('eml.hop.delay', { s: h.delay }) }}
+                    }
+                  </div>
+                </li>
+              }
+            </ol>
+          </section>
+        }
+
+        <details class="panel">
+          <summary>{{ i18n.t('eml.headers', { n: m.email.headers.length }) }}</summary>
+          <div class="actions">
+            <app-copy-button shortcut="copy" [text]="headerText()" [label]="i18n.t('eml.copyHeaders')" />
+          </div>
+          <pre class="code" tabindex="0" data-testid="eml-headers">{{ headerText() }}</pre>
+        </details>
+      </div>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="eml-viewer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

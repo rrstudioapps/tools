@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: lettore di email .eml con allegati, intestazioni, percorso del messaggio e immagini remote bloccate.',
+        en: 'New tool: .eml email viewer with attachments, headers, delivery path and remote images blocked.',
+        toolIds: ['eml-viewer'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: convertitore JSONL (NDJSON), array JSON e CSV, con righe errate segnalate e statistiche dei campi.',
         en: 'New tool: JSONL (NDJSON), JSON array and CSV converter, with bad lines reported and field statistics.',
         toolIds: ['jsonl-converter'],

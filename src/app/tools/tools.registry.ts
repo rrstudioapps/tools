@@ -2726,4 +2726,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.jnl.title', descriptionKey: 'seo.jnl.desc' },
     loadComponent: () => import('./jsonl-converter/jsonl-converter.page').then((m) => m.JsonlConverterPage),
   },
+  {
+    id: 'eml-viewer',
+    path: 'eml-viewer',
+    icon: 'file',
+    category: 'data',
+    added: '2026-12-24',
+    keywords: {
+      it: 'eml email posta messaggio visualizzatore apri leggi allegati intestazioni header spf dkim dmarc phishing',
+      en: 'eml email mail message viewer open read attachments headers spf dkim dmarc phishing',
+    },
+    titleKey: 'tool.eml.title',
+    descriptionKey: 'tool.eml.desc',
+    seo: { titleKey: 'seo.eml.title', descriptionKey: 'seo.eml.desc' },
+    loadComponent: () => import('./eml-viewer/eml-viewer.page').then((m) => m.EmlViewerPage),
+  },
 ];
