@@ -2786,4 +2786,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.pov.title', descriptionKey: 'seo.pov.desc' },
     loadComponent: () => import('./pdf-overlay/pdf-overlay.page').then((m) => m.PdfOverlayPage),
   },
+  {
+    id: 'ics-viewer',
+    path: 'ics-viewer',
+    icon: 'calendar',
+    category: 'data',
+    added: '2026-12-24',
+    keywords: {
+      it: 'ics calendario icalendar apri leggere eventi rrule ricorrenza fuso orario csv outlook',
+      en: 'ics calendar icalendar open viewer events rrule recurrence time zone csv outlook',
+    },
+    titleKey: 'tool.icw.title',
+    descriptionKey: 'tool.icw.desc',
+    seo: { titleKey: 'seo.icw.title', descriptionKey: 'seo.icw.desc' },
+    loadComponent: () => import('./ics-viewer/ics-viewer.page').then((m) => m.IcsViewerPage),
+  },
 ];

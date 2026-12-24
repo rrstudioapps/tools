@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo lettore di file ICS: eventi in tabella, ripetizioni spiegate in parole e CSV.',
+        en: 'New ICS file viewer: events in a table, repetitions explained in words and CSV.',
+        toolIds: ['ics-viewer'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: aggiungi la carta intestata o un timbro da un PDF alle pagine di un altro.',
         en: 'New tool: add a letterhead or stamp from one PDF to the pages of another.',
         toolIds: ['pdf-overlay'],

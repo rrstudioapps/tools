@@ -1,0 +1,171 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.icw.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('icw.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('icw.drop')" accept=".ics,.ical,.ifb,text/calendar" (fileSelected)="openFile($event)">
+    <div class="field">
+      <label for="icw-text">{{ i18n.t('icw.paste') }}</label>
+      <textarea
+        id="icw-text"
+        rows="4"
+        spellcheck="false"
+        [value]="text()"
+        [attr.aria-invalid]="error() ? true : null"
+        [attr.aria-describedby]="error() ? 'icw-error' : null"
+        data-testid="icw-text"
+        (input)="text.set($any($event.target).value)"
+      ></textarea>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn primary" data-shortcut="run" data-testid="icw-read" (click)="readText()">{{ i18n.t('icw.read') }}</button>
+      <button type="button" class="btn" data-shortcut="clear" data-testid="icw-clear" (click)="clear()">{{ i18n.t('icw.clear') }}</button>
+    </div>
+  </app-file-drop>
+
+  <div aria-live="polite">
+    @if (error(); as e) {
+      <p id="icw-error" class="tool-error" data-testid="icw-error">{{ i18n.t('icw.err.' + e) }}</p>
+    }
+    @if (calendar(); as cal) {
+      <p class="summary" data-testid="icw-summary">{{ i18n.t('icw.summary', { shown: shown(), total: total() }) }}</p>
+      @if (cal.name) {
+        <p class="hint">{{ i18n.t('icw.calName', { name: cal.name }) }}</p>
+      }
+      @if (cal.truncated) {
+        <p class="hint">{{ i18n.t('icw.truncated', { n: maxEvents }) }}</p>
+      }
+      @if (cal.skipped) {
+        <p class="hint">{{ i18n.t('icw.skipped', { n: cal.skipped }) }}</p>
+      }
+      @if (cal.unknownZones.length) {
+        <p class="hint">{{ i18n.t('icw.unknownZones', { list: cal.unknownZones.join(', ') }) }}</p>
+      }
+    }
+  </div>
+
+  @if (calendar()) {
+    <div class="filters">
+      <div class="field">
+        <label for="icw-search">{{ i18n.t('icw.search') }}</label>
+        <input id="icw-search" type="search" autocomplete="off" [value]="query()" data-testid="icw-search" (input)="query.set($any($event.target).value)" />
+      </div>
+      <div class="field">
+        <label for="icw-zone">{{ i18n.t('icw.zone') }}</label>
+        <select id="icw-zone" data-testid="icw-zone" (change)="setZone($any($event.target).value)">
+          @for (z of zoneModes; track z) {
+            <option [value]="z" [selected]="z === zoneMode()">{{ i18n.t('icw.zone.' + z) }}</option>
+          }
+        </select>
+      </div>
+      <button type="button" class="btn" data-shortcut="download" data-testid="icw-csv" [disabled]="shown() === 0" (click)="download()">{{ i18n.t('icw.csv') }}</button>
+    </div>
+
+    @if (shown() === 0) {
+      <p class="hint">{{ i18n.t('icw.none') }}</p>
+    } @else {
+      <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('icw.table')">
+        <table data-testid="icw-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('icw.col.start') }}</th>
+              <th scope="col">{{ i18n.t('icw.col.end') }}</th>
+              <th scope="col">{{ i18n.t('icw.col.title') }}</th>
+              <th scope="col">{{ i18n.t('icw.col.location') }}</th>
+              <th scope="col">{{ i18n.t('icw.col.repeat') }}</th>
+              <th scope="col">{{ i18n.t('icw.details') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of rows(); track r.id) {
+              <tr [class.on]="selected() === r.id">
+                <td>{{ r.start }}</td>
+                <td>{{ r.end }}</td>
+                <td>
+                  {{ r.title }}
+                  @if (r.note) {
+                    <span class="note">{{ r.note }}</span>
+                  }
+                </td>
+                <td>{{ r.event.location }}</td>
+                <td>{{ r.repeat }}</td>
+                <td>
+                  <button
+                    type="button"
+                    class="btn small"
+                    [attr.aria-expanded]="selected() === r.id"
+                    [attr.aria-label]="i18n.t('icw.detailsOf', { title: r.title })"
+                    (click)="toggle(r.id)"
+                  >
+                    {{ i18n.t('icw.details') }}
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      @if (shown() > rowLimit) {
+        <p class="hint">{{ i18n.t('icw.limit', { n: rowLimit }) }}</p>
+      }
+    }
+
+    <div aria-live="polite">
+      @if (detail(); as d) {
+        <section class="detail" data-testid="icw-detail">
+          <h2>{{ d.row.title }}</h2>
+          <p>{{ d.row.start }} – {{ d.row.end }}</p>
+          @if (d.event.location) {
+            <p>{{ d.event.location }}</p>
+          }
+          @if (d.event.description) {
+            <p class="description">{{ d.event.description }}</p>
+          }
+          @if (d.row.repeat) {
+            <p data-testid="icw-repeat">{{ d.row.repeat }}</p>
+          }
+          @if (d.event.exdates.length) {
+            <p class="hint">{{ i18n.t('icw.excluded', { n: d.event.exdates.length }) }}</p>
+          }
+          @if (d.event.rawRule) {
+            <p class="hint">{{ i18n.t('icw.rawRule') }}: <code>{{ d.event.rawRule }}</code></p>
+          }
+          @if (d.repeats) {
+            <div class="filters">
+              <div class="field">
+                <label for="icw-from">{{ i18n.t('icw.from') }}</label>
+                <input id="icw-from" type="date" [value]="from()" data-testid="icw-from" (input)="from.set($any($event.target).value)" />
+              </div>
+              <div class="field">
+                <label for="icw-count">{{ i18n.t('icw.nextCount') }}</label>
+                <select id="icw-count" data-testid="icw-count" (change)="setCount($any($event.target).value)">
+                  @for (n of counts; track n) {
+                    <option [value]="n" [selected]="n === nextCount()">{{ n }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+            <h3 class="eyebrow">{{ i18n.t('icw.next') }}</h3>
+            @if (d.next.length) {
+              <ol data-testid="icw-next">
+                @for (n of d.next; track $index) {
+                  <li>{{ n }}</li>
+                }
+              </ol>
+            } @else {
+              <p class="hint">{{ i18n.t('icw.noNext') }}</p>
+            }
+          }
+        </section>
+      }
+    </div>
+  }
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="ics-viewer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
