@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: analizza i file HAR del browser e scaricane una copia senza cookie, credenziali e contenuti.',
+        en: 'New: analyze browser HAR files and download a copy without cookies, credentials and bodies.',
+        toolIds: ['har-analyzer'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: ripartisci le spese condominiali per millesimi.',
         en: 'New tool: split condominium expenses by millesimal shares.',
         toolIds: ['ripartizione-spese-condominio'],

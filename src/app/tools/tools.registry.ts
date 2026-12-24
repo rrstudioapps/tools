@@ -2996,4 +2996,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.rsc.title', descriptionKey: 'seo.rsc.desc' },
     loadComponent: () => import('./ripartizione-spese-condominio/ripartizione-spese-condominio.page').then((m) => m.RipartizioneSpeseCondominioPage),
   },
+  {
+    id: 'har-analyzer',
+    path: 'har-analyzer',
+    icon: 'chart',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'har analizzatore rete richieste waterfall cascata tempi peso errori cookie token ripulire devtools prestazioni',
+      en: 'har analyzer network requests waterfall timings size errors cookie token sanitize devtools performance',
+    },
+    titleKey: 'tool.har.title',
+    descriptionKey: 'tool.har.desc',
+    seo: { titleKey: 'seo.har.title', descriptionKey: 'seo.har.desc' },
+    loadComponent: () => import('./har-analyzer/har-analyzer.page').then((m) => m.HarAnalyzerPage),
+  },
 ];

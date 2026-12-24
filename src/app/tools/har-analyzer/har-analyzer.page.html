@@ -1,0 +1,201 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.har.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('har.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('har.drop')" accept=".har,.json,application/json" (fileSelected)="onFile($event)">
+    <div class="field">
+      <label for="har-in">{{ i18n.t('har.input') }}</label>
+      <textarea
+        id="har-in"
+        rows="5"
+        spellcheck="false"
+        autocomplete="off"
+        [placeholder]="i18n.t('har.input.ph')"
+        [value]="boxText()"
+        [attr.aria-invalid]="error() !== ''"
+        [attr.aria-describedby]="error() ? 'har-err' : null"
+        data-testid="har-in"
+        (input)="onText($any($event.target).value)"
+      ></textarea>
+    </div>
+  </app-file-drop>
+  @if (error()) {
+    <p id="har-err" class="tool-error" role="alert" data-testid="har-error">{{ i18n.t('har.err.' + error()) }}</p>
+  }
+  <div class="actions">
+    <button type="button" class="btn primary" data-shortcut="download" data-testid="har-download" [disabled]="!data()" (click)="download()">
+      {{ i18n.t('har.download') }}
+    </button>
+    <button type="button" class="btn" data-shortcut="clear" data-testid="har-clear" (click)="clear()">{{ i18n.t('har.clear') }}</button>
+  </div>
+  <p class="hint">{{ i18n.t('har.download.hint') }}</p>
+  <div aria-live="polite">
+    @if (removed() !== null) {
+      <p class="notice" data-testid="har-removed">{{ i18n.t('har.removed', { n: removed() ?? 0 }) }}</p>
+    }
+  </div>
+
+  <div class="results" aria-live="polite">
+    @if (data(); as d) {
+      @if (loadedName()) {
+        <p class="hint">{{ i18n.t('har.file', { name: loadedName() }) }}</p>
+      }
+      @if (d.skipped > 0) {
+        <p class="notice">{{ i18n.t('har.skipped', { n: d.skipped }) }}</p>
+      }
+      <dl class="cards">
+        <div class="card"><dt>{{ i18n.t('har.sum.count') }}</dt><dd data-testid="har-count">{{ d.summary.count }}</dd></div>
+        <div class="card"><dt>{{ i18n.t('har.sum.transferred') }}</dt><dd data-testid="har-transferred">{{ size(d.summary.transferred) }}</dd></div>
+        <div class="card"><dt>{{ i18n.t('har.sum.content') }}</dt><dd>{{ size(d.summary.contentSize) }}</dd></div>
+        <div class="card"><dt>{{ i18n.t('har.sum.duration') }}</dt><dd data-testid="har-duration">{{ ms(d.summary.duration) }}</dd></div>
+        <div class="card"><dt>{{ i18n.t('har.sum.errors') }}</dt><dd data-testid="har-errors">{{ d.summary.errors }}</dd></div>
+        <div class="card"><dt>{{ i18n.t('har.sum.redirects') }}</dt><dd>{{ d.summary.redirects }}</dd></div>
+        @if (d.onContentLoad !== null) {
+          <div class="card"><dt>DOMContentLoaded</dt><dd>{{ ms(d.onContentLoad) }}</dd></div>
+        }
+        @if (d.onLoad !== null) {
+          <div class="card"><dt>Load</dt><dd>{{ ms(d.onLoad) }}</dd></div>
+        }
+      </dl>
+
+      <div class="layout">
+        <section class="panel">
+          <h2 class="eyebrow">{{ i18n.t('har.byType') }}</h2>
+          <table class="groups">
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('har.col.type') }}</th>
+                <th scope="col" class="num">{{ i18n.t('har.col.count') }}</th>
+                <th scope="col" class="num">{{ i18n.t('har.col.size') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (g of d.summary.byType; track g.key) {
+                <tr data-testid="har-type-row">
+                  <th scope="row">{{ i18n.t('har.type.' + g.key) }}<span class="meter" aria-hidden="true"><span [style.width.%]="share(g)"></span></span></th>
+                  <td class="num">{{ g.count }}</td>
+                  <td class="num">{{ size(g.transferred) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+        <section class="panel">
+          <h2 class="eyebrow">{{ i18n.t('har.byDomain') }}</h2>
+          <table class="groups">
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('har.col.domain') }}</th>
+                <th scope="col" class="num">{{ i18n.t('har.col.count') }}</th>
+                <th scope="col" class="num">{{ i18n.t('har.col.size') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (g of domains(); track g.key) {
+                <tr data-testid="har-domain-row">
+                  <th scope="row">{{ g.key }}<span class="meter" aria-hidden="true"><span [style.width.%]="share(g)"></span></span></th>
+                  <td class="num">{{ g.count }}</td>
+                  <td class="num">{{ size(g.transferred) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+          @if (moreDomains() > 0) {
+            <p class="hint">{{ i18n.t('har.moreDomains', { n: moreDomains() }) }}</p>
+          }
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2 class="eyebrow">{{ i18n.t('har.slowest') }}</h2>
+        <ol class="slow">
+          @for (r of d.summary.slowest; track r.index) {
+            <li data-testid="har-slow"><strong>{{ ms(r.time) }}</strong> <span>{{ r.method }} {{ r.domain }}{{ r.path }}</span></li>
+          }
+        </ol>
+      </section>
+
+      <section class="panel">
+        <h2 class="eyebrow">{{ i18n.t('har.requests') }}</h2>
+        <div class="filters">
+          <div class="field">
+            <label for="har-q">{{ i18n.t('har.filter.text') }}</label>
+            <input id="har-q" type="search" autocomplete="off" spellcheck="false" [value]="query()" data-testid="har-q" (input)="query.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="har-type">{{ i18n.t('har.col.type') }}</label>
+            <select id="har-type" data-testid="har-type" (change)="type.set($any($event.target).value)">
+              <option value="all" [selected]="type() === 'all'">{{ i18n.t('har.type.all') }}</option>
+              @for (t of types; track t) {
+                <option [value]="t" [selected]="type() === t">{{ i18n.t('har.type.' + t) }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="har-sort">{{ i18n.t('har.sort') }}</label>
+            <select id="har-sort" data-testid="har-sort" (change)="sort.set($any($event.target).value)">
+              @for (s of sorts; track s) {
+                <option [value]="s" [selected]="sort() === s">{{ i18n.t('har.sort.' + s) }}</option>
+              }
+            </select>
+          </div>
+          <label class="check">
+            <input type="checkbox" [checked]="errorsOnly()" data-testid="har-errors-only" (change)="errorsOnly.set($any($event.target).checked)" />
+            {{ i18n.t('har.errorsOnly') }}
+          </label>
+        </div>
+        <p class="hint" data-testid="har-shown">{{ i18n.t('har.shown', { n: matching().length, total: d.summary.count }) }}</p>
+        <ul class="legend" [attr.aria-label]="i18n.t('har.legend')">
+          @for (p of phases; track p) {
+            <li><span class="swatch" [attr.data-phase]="p" aria-hidden="true"></span>{{ i18n.t('har.phase.' + p) }}</li>
+          }
+        </ul>
+        <ul class="reqs">
+          @for (row of rows(); track row.r.index) {
+            <li data-testid="har-row">
+              <button type="button" class="req" [attr.aria-expanded]="open() === row.r.index" (click)="toggle(row.r.index)">
+                <span class="status" [class.bad]="row.r.failed">{{ status(row.r) }}</span>
+                <span class="method">{{ row.r.method }}</span>
+                <span class="url">{{ row.r.domain }}{{ row.r.path }}</span>
+                <span class="meta">{{ size(row.r.transferred) }} · {{ ms(row.r.time) }}</span>
+                <span class="track" aria-hidden="true">
+                  <span class="bar" [style.margin-left.%]="row.bar.left" [style.width.%]="row.bar.width">
+                    @for (s of row.bar.segments; track s.phase) {
+                      <span [attr.data-phase]="s.phase" [style.width.%]="s.width"></span>
+                    }
+                  </span>
+                </span>
+              </button>
+              @if (open() === row.r.index) {
+                <dl class="detail" data-testid="har-detail">
+                  <div><dt>URL</dt><dd>{{ row.r.url }}</dd></div>
+                  @if (row.r.error) {
+                    <div><dt>{{ i18n.t('har.detail.error') }}</dt><dd>{{ row.r.error }}</dd></div>
+                  }
+                  <div><dt>{{ i18n.t('har.col.type') }}</dt><dd>{{ i18n.t('har.type.' + row.r.type) }} {{ row.r.mime }}</dd></div>
+                  <div><dt>{{ i18n.t('har.detail.start') }}</dt><dd>{{ ms(row.r.start) }}</dd></div>
+                  <div><dt>{{ i18n.t('har.sum.content') }}</dt><dd>{{ size(row.r.contentSize) }}</dd></div>
+                  @for (p of phases; track p) {
+                    <div><dt>{{ i18n.t('har.phase.' + p) }}</dt><dd>{{ ms(row.r.phases[p]) }}</dd></div>
+                  }
+                </dl>
+              }
+            </li>
+          }
+        </ul>
+        @if (hidden() > 0) {
+          <button type="button" class="btn" (click)="showMore()">{{ i18n.t('har.more', { n: hidden() }) }}</button>
+        }
+      </section>
+    }
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="har-analyzer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
