@@ -1,0 +1,94 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.panel,
+.visual {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 640px;
+  min-width: 0;
+}
+.visual {
+  margin-top: var(--space-5);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  input,
+  select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+.bpm {
+  font-family: var(--mono);
+  font-size: 2.5rem;
+  text-align: center;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  .btn {
+    min-height: 40px;
+    min-width: 40px;
+  }
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-3);
+}
+.beats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  gap: var(--space-2);
+}
+.beat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 64px;
+  padding: var(--space-2) var(--space-1);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  // il livello si legge dal testo; bordo e fondo lo ripetono
+  &[data-level='a'] {
+    border-width: 3px;
+    border-color: var(--ink);
+  }
+  &[data-level='m'] {
+    border-style: dashed;
+    color: var(--muted);
+  }
+  &.on {
+    background: var(--ink);
+    color: var(--bg);
+  }
+}
+.num {
+  font-family: var(--mono);
+  font-size: 1.25rem;
+}
+.name {
+  font-size: var(--fs-sm);
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.eyebrow {
+  margin: 0;
+}

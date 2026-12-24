@@ -3896,4 +3896,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.mmg.title', descriptionKey: 'seo.mmg.desc' },
     loadComponent: () => import('./mail-merge/mail-merge.page').then((m) => m.MailMergePage),
   },
+  {
+    id: 'metronome',
+    path: 'metronome',
+    icon: 'clock',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'metronomo bpm tempo ritmo musica battito accenti suddivisioni terzine tap tempo click battuta',
+      en: 'metronome bpm tempo rhythm music beat accents subdivisions triplets tap tempo click bar',
+    },
+    titleKey: 'tool.mtn.title',
+    descriptionKey: 'tool.mtn.desc',
+    seo: { titleKey: 'seo.mtn.title', descriptionKey: 'seo.mtn.desc' },
+    loadComponent: () => import('./metronome/metronome.page').then((m) => m.MetronomePage),
+  },
 ];

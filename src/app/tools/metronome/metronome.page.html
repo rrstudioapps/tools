@@ -1,0 +1,101 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.mtn.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('mtn.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <section class="panel" [attr.aria-label]="i18n.t('mtn.settings')">
+    <div class="field">
+      <label for="mtn-bpm">{{ i18n.t('mtn.bpm') }}</label>
+      <input
+        id="mtn-bpm"
+        #bpmField
+        class="bpm"
+        type="number"
+        inputmode="numeric"
+        [min]="minBpm"
+        [max]="maxBpm"
+        [value]="bpm()"
+        aria-describedby="mtn-bpm-hint"
+        data-testid="mtn-bpm"
+        (change)="onBpmField(bpmField)"
+      />
+      <input
+        type="range"
+        [min]="minBpm"
+        [max]="maxBpm"
+        [value]="bpm()"
+        [attr.aria-label]="i18n.t('mtn.bpm.slider')"
+        (input)="setBpm(+$any($event.target).value)"
+      />
+      <p id="mtn-bpm-hint" class="hint">{{ i18n.t('mtn.bpm.hint', { min: minBpm, max: maxBpm }) }}</p>
+    </div>
+    <div class="buttons">
+      @for (s of steps; track s) {
+        <button type="button" class="btn" [attr.aria-label]="i18n.t('mtn.step', { n: s > 0 ? '+' + s : '' + s })" (click)="setBpm(bpm() + s)">
+          {{ s > 0 ? '+' + s : s }}
+        </button>
+      }
+      <button type="button" class="btn" data-testid="mtn-tap" (click)="tap()">{{ i18n.t('mtn.tap') }}</button>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="mtn-beats">{{ i18n.t('mtn.beats') }}</label>
+        <select id="mtn-beats" data-testid="mtn-beats" (change)="setBeats(+$any($event.target).value)">
+          @for (n of beatOptions; track n) {
+            <option [value]="n" [selected]="beats() === n">{{ n }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="mtn-sub">{{ i18n.t('mtn.sub') }}</label>
+        <select id="mtn-sub" data-testid="mtn-sub" (change)="setSub(+$any($event.target).value)">
+          @for (n of subdivisions; track n) {
+            <option [value]="n" [selected]="sub() === n">{{ i18n.t('mtn.sub.' + n) }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="mtn-volume">{{ i18n.t('mtn.volume', { n: volume() }) }}</label>
+        <input id="mtn-volume" type="range" min="0" max="100" [value]="volume()" (input)="setVolume(+$any($event.target).value)" />
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button type="button" class="btn primary" data-shortcut="run" data-testid="mtn-toggle" (click)="toggle()">
+        {{ running() ? i18n.t('mtn.stop') : i18n.t('mtn.start') }}
+      </button>
+    </div>
+    @if (audioError()) {
+      <p class="tool-error" role="alert" data-testid="mtn-error">{{ i18n.t('mtn.err.audio') }}</p>
+    }
+  </section>
+
+  <section class="visual" [attr.aria-label]="i18n.t('mtn.accents')">
+    <h2 class="eyebrow">{{ i18n.t('mtn.accents') }}</h2>
+    <div class="beats">
+      @for (level of accents(); track $index) {
+        <button
+          type="button"
+          class="beat"
+          [class.on]="active() === $index"
+          [attr.data-level]="level"
+          [attr.data-testid]="'mtn-beat-' + $index"
+          (click)="cycleAccent($index)"
+        >
+          <span class="num">{{ $index + 1 }}</span>
+          <span class="name">{{ i18n.t('mtn.level.' + level) }}</span>
+        </button>
+      }
+    </div>
+    <p class="hint">{{ i18n.t('mtn.accents.hint') }}</p>
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="metronome" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: metronomo con accenti, suddivisioni e tap tempo.',
+        en: 'New tool: metronome with accents, subdivisions and tap tempo.',
+        toolIds: ['metronome'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: stampa unione, per creare tanti documenti personalizzati da un modello e un CSV.',
         en: 'New tool: mail merge, to create many personalised documents from a template and a CSV.',
         toolIds: ['mail-merge'],
