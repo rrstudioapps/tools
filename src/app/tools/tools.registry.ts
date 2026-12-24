@@ -2891,4 +2891,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.pps.title', descriptionKey: 'seo.pps.desc' },
     loadComponent: () => import('./photo-print-sheet/photo-print-sheet.page').then((m) => m.PhotoPrintSheetPage),
   },
+  {
+    id: 'html-to-markdown',
+    path: 'html-to-markdown',
+    icon: 'markdown',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'html markdown convertire gfm word google docs incolla testo formattato tabelle',
+      en: 'html markdown convert gfm word google docs paste rich text tables',
+    },
+    titleKey: 'tool.h2m.title',
+    descriptionKey: 'tool.h2m.desc',
+    seo: { titleKey: 'seo.h2m.title', descriptionKey: 'seo.h2m.desc' },
+    loadComponent: () => import('./html-to-markdown/html-to-markdown.page').then((m) => m.HtmlToMarkdownPage),
+  },
 ];

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo convertitore da HTML a Markdown: incolli da web, Word o Google Docs.',
+        en: 'New HTML to Markdown converter: paste from the web, Word or Google Docs.',
+        toolIds: ['html-to-markdown'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento per stampare fototessere: più copie su un foglio 10×15, 13×18 o A4, con guide di taglio.',
         en: 'New ID photo print tool: several copies on a 10×15, 13×18 or A4 sheet, with cutting guides.',
         toolIds: ['photo-print-sheet'],

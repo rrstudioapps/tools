@@ -1,0 +1,73 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.h2m.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('h2m.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('h2m.input')">
+      <app-file-drop [hint]="i18n.t('h2m.drop')" accept=".html,.htm,text/html" (fileSelected)="load($event)">
+        <div class="field">
+          <label for="h2m-input">{{ i18n.t('h2m.input') }}</label>
+          <textarea
+            id="h2m-input"
+            rows="14"
+            spellcheck="false"
+            [placeholder]="i18n.t('h2m.placeholder')"
+            [value]="input()"
+            [attr.aria-invalid]="tooLong() || fileError()"
+            [attr.aria-describedby]="tooLong() || fileError() ? 'h2m-error' : null"
+            data-testid="h2m-input"
+            (input)="input.set($any($event.target).value)"
+            (paste)="onPaste($event)"
+          ></textarea>
+        </div>
+      </app-file-drop>
+      @if (tooLong() || fileError()) {
+        <p class="tool-error" id="h2m-error" role="alert">{{ i18n.t('h2m.tooLong') }}</p>
+      }
+      <fieldset class="options">
+        <legend>{{ i18n.t('h2m.options') }}</legend>
+        @for (s of selects; track s.key) {
+          <div class="field">
+            <label [for]="'h2m-' + s.key">{{ i18n.t('h2m.opt.' + s.key) }}</label>
+            <select [id]="'h2m-' + s.key" (change)="setOption(s.key, $any($event.target).value)">
+              @for (v of s.values; track v) {
+                <option [value]="v" [selected]="options()[s.key] === v">{{ i18n.t('h2m.val.' + v) }}</option>
+              }
+            </select>
+          </div>
+        }
+      </fieldset>
+    </section>
+
+    <section class="panel" [attr.aria-label]="i18n.t('h2m.output')">
+      <div class="field">
+        <label for="h2m-output">{{ i18n.t('h2m.output') }}</label>
+        <textarea id="h2m-output" rows="18" readonly spellcheck="false" [value]="output()" data-testid="h2m-output"></textarea>
+      </div>
+      <div aria-live="polite">
+        @if (output()) {
+          <p class="hint" data-testid="h2m-stats">{{ stats() }}</p>
+        }
+        @if (skipped()) {
+          <p class="hint" data-testid="h2m-skipped">{{ i18n.t('h2m.skipped', { n: skipped() }) }}</p>
+        }
+      </div>
+      <div class="actions">
+        <app-copy-button shortcut="copy" [text]="output()" [label]="i18n.t('h2m.copy')" [disabled]="!output()" />
+        <button type="button" class="btn primary" data-shortcut="download" data-testid="h2m-download" [disabled]="!output()" (click)="download()">
+          {{ i18n.t('h2m.download') }}
+        </button>
+        <button type="button" class="btn" data-shortcut="clear" data-testid="h2m-clear" [disabled]="!input()" (click)="clear()">{{ i18n.t('h2m.clear') }}</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="html-to-markdown" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
