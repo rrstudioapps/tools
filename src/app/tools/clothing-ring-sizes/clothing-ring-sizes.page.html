@@ -1,0 +1,197 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.crs.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('crs.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('crs.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  <div class="layout">
+    <div class="controls">
+      @switch (mode()) {
+        @case ('ring') {
+          <div class="row">
+            <div class="field">
+              <label for="crs-ring-system">{{ i18n.t('crs.from') }}</label>
+              <select id="crs-ring-system" (change)="ringSystem.set($any($event.target).value)">
+                @for (s of ringSystems; track s) {
+                  <option [value]="s" [selected]="s === ringSystem()">{{ i18n.t('crs.ring.' + s) }}</option>
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label for="crs-ring-value">{{ i18n.t('crs.value') }}</label>
+              <input
+                id="crs-ring-value"
+                type="text"
+                [attr.inputmode]="ringSystem() === 'uk' ? 'text' : 'decimal'"
+                autocomplete="off"
+                [value]="ringValue()"
+                [attr.aria-invalid]="!!result().error"
+                aria-describedby="crs-error crs-ring-hint"
+                data-testid="crs-ring-value"
+                (input)="ringValue.set($any($event.target).value)"
+              />
+            </div>
+          </div>
+          <p id="crs-ring-hint" class="hint">{{ i18n.t('crs.ring.hint') }}</p>
+        }
+        @case ('shoes') {
+          <div class="row">
+            <div class="field">
+              <label for="crs-shoe-system">{{ i18n.t('crs.from') }}</label>
+              <select id="crs-shoe-system" (change)="shoeSystem.set($any($event.target).value)">
+                @for (s of shoeSystems; track s) {
+                  <option [value]="s" [selected]="s === shoeSystem()">{{ i18n.t('crs.shoe.' + s) }}</option>
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label for="crs-shoe-value">{{ i18n.t('crs.value') }}</label>
+              <input
+                id="crs-shoe-value"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                [value]="shoeValue()"
+                [attr.aria-invalid]="!!result().error"
+                aria-describedby="crs-error crs-shoe-hint"
+                data-testid="crs-shoe-value"
+                (input)="shoeValue.set($any($event.target).value)"
+              />
+            </div>
+          </div>
+          <p id="crs-shoe-hint" class="hint">{{ i18n.t('crs.shoe.hint') }}</p>
+        }
+        @case ('clothing') {
+          <app-segmented [label]="i18n.t('crs.gender')" [options]="genders()" [(value)]="gender" />
+          <div class="row three">
+            @for (key of measures; track key) {
+              <div class="field">
+                <label [attr.for]="'crs-' + key">{{ i18n.t('crs.measure.' + key) }}</label>
+                <input
+                  [id]="'crs-' + key"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  [value]="measure(key)()"
+                  [attr.aria-invalid]="!!result().error"
+                  aria-describedby="crs-error crs-measure-hint"
+                  (input)="measure(key).set($any($event.target).value)"
+                />
+              </div>
+            }
+          </div>
+          <p id="crs-measure-hint" class="hint">{{ i18n.t('crs.measure.hint') }}</p>
+        }
+      }
+      <div class="actions">
+        <button type="button" class="btn" data-shortcut="clear" (click)="clear()">{{ i18n.t('crs.clear') }}</button>
+      </div>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('crs.result')" aria-live="polite">
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('crs.result') }}</h2>
+        @if (result().items.length) {
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        }
+      </div>
+      <p id="crs-error" class="tool-error" data-testid="crs-error" [hidden]="!result().error">{{ result().error }}</p>
+      @if (result().items.length) {
+        <dl class="sizes">
+          @for (i of result().items; track i.id) {
+            <div>
+              <dt>{{ i.label }}</dt>
+              <dd [attr.data-testid]="'crs-out-' + i.id">{{ i.value }}</dd>
+            </div>
+          }
+        </dl>
+        @if (mixed()) {
+          <p class="hint">{{ i18n.t('crs.mixed') }}</p>
+        }
+      } @else if (!result().error) {
+        <p class="hint">{{ i18n.t('crs.empty') }}</p>
+      }
+    </section>
+  </div>
+
+  @if (mode() === 'ring') {
+    <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('crs.table.ring')">
+      <table>
+        <caption>{{ i18n.t('crs.table.ring') }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ i18n.t('crs.ring.it') }}</th>
+            <th scope="col">{{ i18n.t('crs.ring.iso') }}</th>
+            <th scope="col">{{ i18n.t('crs.ring.diameter') }} (mm)</th>
+            <th scope="col">{{ i18n.t('crs.ring.us') }}</th>
+            <th scope="col">{{ i18n.t('crs.ring.uk') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of ringTable(); track r.iso) {
+            <tr>
+              <th scope="row">{{ r.it }}</th>
+              <td>{{ r.iso }}</td>
+              <td>{{ r.diameter }}</td>
+              <td>{{ r.us }}</td>
+              <td>{{ r.uk }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (mode() === 'clothing') {
+    <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('crs.table.clothing')">
+      <table>
+        <caption>{{ i18n.t('crs.table.clothing') }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ i18n.t('crs.col.letter') }}</th>
+            <th scope="col">{{ i18n.t('crs.col.it') }}</th>
+            <th scope="col">{{ i18n.t('crs.col.fr') }}</th>
+            <th scope="col">{{ i18n.t('crs.col.de') }}</th>
+            <th scope="col">{{ i18n.t('crs.col.uk') }}</th>
+            <th scope="col">{{ i18n.t('crs.col.us') }}</th>
+            @for (key of measures; track key) {
+              <th scope="col">{{ i18n.t('crs.measure.' + key) }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of table(); track r.it) {
+            <tr [class.on]="$index === suggested()">
+              <th scope="row">
+                {{ r.letter }}
+                @if ($index === suggested()) {
+                  <span class="mark">{{ i18n.t('crs.suggested') }}</span>
+                }
+              </th>
+              <td>{{ r.it }}</td>
+              <td>{{ r.fr }}</td>
+              <td>{{ r.de }}</td>
+              <td>{{ r.uk }}</td>
+              <td>{{ r.us }}</td>
+              <td>{{ r.chest }}</td>
+              <td>{{ r.waist }}</td>
+              <td>{{ r.hips }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <p class="hint">{{ i18n.t('crs.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="clothing-ring-sizes" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

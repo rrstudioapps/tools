@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: taglie di anelli, scarpe e vestiti, con le tabelle di Italia, Europa, Regno Unito e Stati Uniti.',
+        en: 'New: ring, shoe and clothing sizes, with charts for Italy, Europe, the UK and the US.',
+        toolIds: ['clothing-ring-sizes'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento per le successioni: riconosce la regola e calcola termine n e somma.',
         en: 'New sequence tool: it finds the rule and computes the nth term and the sum.',
         toolIds: ['number-sequence'],

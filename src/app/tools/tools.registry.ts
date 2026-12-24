@@ -4136,4 +4136,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.nsq.title', descriptionKey: 'seo.nsq.desc' },
     loadComponent: () => import('./number-sequence/number-sequence.page').then((m) => m.NumberSequencePage),
   },
+  {
+    id: 'clothing-ring-sizes',
+    path: 'clothing-ring-sizes',
+    icon: 'ruler',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'taglie anelli misura dito ISO 8653 scarpe numero EU UK US cm vestiti abbigliamento conversione torace vita fianchi',
+      en: 'size converter ring shoe clothing ISO 8653 EU UK US cm chest waist hips chart',
+    },
+    titleKey: 'tool.crs.title',
+    descriptionKey: 'tool.crs.desc',
+    seo: { titleKey: 'seo.crs.title', descriptionKey: 'seo.crs.desc' },
+    loadComponent: () => import('./clothing-ring-sizes/clothing-ring-sizes.page').then((m) => m.ClothingRingSizesPage),
+  },
 ];
