@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: calcolo combinatorio e probabilità, con numeri esatti anche di migliaia di cifre.',
+        en: 'New tool: combinatorics and probability, with exact numbers even thousands of digits long.',
+        toolIds: ['combinatorics-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: disegna il grafico di una o più funzioni e trova zeri e intersezioni.',
         en: 'New tool: plot one or more functions and find zeros and intersections.',
         toolIds: ['function-plotter'],

@@ -1,0 +1,249 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cmb.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cmb.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('cmb.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  <div class="layout">
+    <div class="controls">
+      @switch (mode()) {
+        @case ('count') {
+          <div class="row">
+          <div class="field">
+            <label for="cmb-n">{{ i18n.t('cmb.n') }}</label>
+            <input
+              id="cmb-n"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              spellcheck="false"
+              [value]="n()"
+              [attr.aria-invalid]="outcome().field === 'n'"
+              [attr.aria-describedby]="outcome().field === 'n' ? 'cmb-error' : null"
+              data-testid="cmb-n"
+              (input)="n.set($any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label for="cmb-k">{{ i18n.t('cmb.k') }}</label>
+            <input
+              id="cmb-k"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              spellcheck="false"
+              [value]="k()"
+              [attr.aria-invalid]="outcome().field === 'k'"
+              [attr.aria-describedby]="outcome().field === 'k' ? 'cmb-error' : null"
+              data-testid="cmb-k"
+              (input)="k.set($any($event.target).value)"
+            />
+          </div>
+          </div>
+        }
+        @case ('groups') {
+          <div class="field">
+            <label for="cmb-word">{{ i18n.t('cmb.word') }}</label>
+            <input
+              id="cmb-word"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              spellcheck="false"
+              [value]="word()"
+              [attr.aria-invalid]="outcome().field === 'word'"
+              [attr.aria-describedby]="outcome().field === 'word' ? 'cmb-error' : 'cmb-word-hint'"
+              data-testid="cmb-word"
+              (input)="word.set($any($event.target).value)"
+            />
+            <p id="cmb-word-hint" class="hint">{{ i18n.t('cmb.word.hint') }}</p>
+          </div>
+        }
+        @case ('binomial') {
+          <div class="row">
+          <div class="field">
+            <label for="cmb-trials">{{ i18n.t('cmb.trials') }}</label>
+            <input
+              id="cmb-trials"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              spellcheck="false"
+              [value]="trials()"
+              [attr.aria-invalid]="outcome().field === 'trials'"
+              [attr.aria-describedby]="outcome().field === 'trials' ? 'cmb-error' : null"
+              data-testid="cmb-trials"
+              (input)="trials.set($any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label for="cmb-successes">{{ i18n.t('cmb.successes') }}</label>
+            <input
+              id="cmb-successes"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              spellcheck="false"
+              [value]="successes()"
+              [attr.aria-invalid]="outcome().field === 'successes'"
+              [attr.aria-describedby]="outcome().field === 'successes' ? 'cmb-error' : null"
+              data-testid="cmb-successes"
+              (input)="successes.set($any($event.target).value)"
+            />
+          </div>
+          </div>
+          <div class="field">
+            <label for="cmb-prob">{{ i18n.t('cmb.prob') }}</label>
+            <input
+              id="cmb-prob"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              spellcheck="false"
+              [value]="prob()"
+              [attr.aria-invalid]="outcome().field === 'prob'"
+              [attr.aria-describedby]="outcome().field === 'prob' ? 'cmb-error' : 'cmb-prob-hint'"
+              data-testid="cmb-prob"
+              (input)="prob.set($any($event.target).value)"
+            />
+            <p id="cmb-prob-hint" class="hint">{{ i18n.t('cmb.prob.hint') }}</p>
+          </div>
+        }
+        @case ('atleast') {
+          <div class="field">
+            <label for="cmb-prob">{{ i18n.t('cmb.prob') }}</label>
+            <input
+              id="cmb-prob"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              spellcheck="false"
+              [value]="prob()"
+              [attr.aria-invalid]="outcome().field === 'prob'"
+              [attr.aria-describedby]="outcome().field === 'prob' ? 'cmb-error' : 'cmb-prob-hint'"
+              data-testid="cmb-prob"
+              (input)="prob.set($any($event.target).value)"
+            />
+            <p id="cmb-prob-hint" class="hint">{{ i18n.t('cmb.prob.hint') }}</p>
+          </div>
+          <div class="row">
+          <div class="field">
+            <label for="cmb-attempts">{{ i18n.t('cmb.attempts') }}</label>
+            <input
+              id="cmb-attempts"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              spellcheck="false"
+              [value]="attempts()"
+              [attr.aria-invalid]="outcome().field === 'attempts'"
+              [attr.aria-describedby]="outcome().field === 'attempts' ? 'cmb-error' : null"
+              data-testid="cmb-attempts"
+              (input)="attempts.set($any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label for="cmb-target">{{ i18n.t('cmb.target') }}</label>
+            <input
+              id="cmb-target"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              spellcheck="false"
+              [value]="target()"
+              [attr.aria-invalid]="outcome().field === 'target'"
+              [attr.aria-describedby]="outcome().field === 'target' ? 'cmb-error' : null"
+              data-testid="cmb-target"
+              (input)="target.set($any($event.target).value)"
+            />
+          </div>
+          </div>
+        }
+        @case ('birthday') {
+          <div class="row">
+          <div class="field">
+            <label for="cmb-people">{{ i18n.t('cmb.people') }}</label>
+            <input
+              id="cmb-people"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              spellcheck="false"
+              [value]="people()"
+              [attr.aria-invalid]="outcome().field === 'people'"
+              [attr.aria-describedby]="outcome().field === 'people' ? 'cmb-error' : null"
+              data-testid="cmb-people"
+              (input)="people.set($any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label for="cmb-days">{{ i18n.t('cmb.days') }}</label>
+            <input
+              id="cmb-days"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              spellcheck="false"
+              [value]="days()"
+              [attr.aria-invalid]="outcome().field === 'days'"
+              [attr.aria-describedby]="outcome().field === 'days' ? 'cmb-error' : null"
+              data-testid="cmb-days"
+              (input)="days.set($any($event.target).value)"
+            />
+          </div>
+          </div>
+        }
+      }
+      <div class="actions">
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="cmb-clear" (click)="clear()">{{ i18n.t('cmb.clear') }}</button>
+      </div>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('cmb.result')" aria-live="polite">
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('cmb.result') }}</h2>
+        @if (outcome().rows.length) {
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        }
+      </div>
+      @if (outcome().error) {
+        <p id="cmb-error" class="tool-error" data-testid="cmb-error">{{ outcome().error }}</p>
+      } @else if (!outcome().rows.length) {
+        <p class="hint">{{ i18n.t('cmb.empty') }}</p>
+      }
+      <dl class="rows">
+        @for (r of outcome().rows; track r.id) {
+          <div class="item">
+            <dt>{{ r.label }}</dt>
+            <dd>
+              <span class="value" [attr.data-testid]="'cmb-' + r.id + '-value'">{{ r.value }}</span>
+              @if (r.note) {
+                <span class="hint">{{ r.note }}</span>
+              }
+              @if (r.formula) {
+                <span class="formula">{{ r.formula }}</span>
+              }
+              @if (r.full) {
+                <details>
+                  <summary>{{ i18n.t('cmb.res.full') }}</summary>
+                  <p class="full" tabindex="0">{{ r.full }}</p>
+                </details>
+              }
+            </dd>
+          </div>
+        }
+      </dl>
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="combinatorics-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

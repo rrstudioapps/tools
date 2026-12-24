@@ -3536,4 +3536,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.fpl.title', descriptionKey: 'seo.fpl.desc' },
     loadComponent: () => import('./function-plotter/function-plotter.page').then((m) => m.FunctionPlotterPage),
   },
+  {
+    id: 'combinatorics-calculator',
+    path: 'combinatorics-calculator',
+    icon: 'dice',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'combinazioni permutazioni disposizioni fattoriale binomiale probabilità anagrammi compleanni superenalotto',
+      en: 'combinations permutations arrangements factorial binomial probability anagrams birthday lottery nCr nPr',
+    },
+    titleKey: 'tool.cmb.title',
+    descriptionKey: 'tool.cmb.desc',
+    seo: { titleKey: 'seo.cmb.title', descriptionKey: 'seo.cmb.desc' },
+    loadComponent: () => import('./combinatorics-calculator/combinatorics-calculator.page').then((m) => m.CombinatoricsCalculatorPage),
+  },
 ];
