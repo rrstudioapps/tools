@@ -1,0 +1,184 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.anz.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('anz.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-segmented [label]="i18n.t('anz.mode')" [options]="modes()" [(value)]="mode" />
+
+  @if (mode() === 'anonymize') {
+    <app-file-drop [hint]="i18n.t('anz.drop')" accept=".txt,.log,.csv,.json,.md,.xml,.yaml,.yml,.eml,text/*" (fileSelected)="loadText($event)">
+      <div class="field">
+        <label for="anz-text">{{ i18n.t('anz.input') }}</label>
+        <textarea
+          id="anz-text"
+          rows="8"
+          spellcheck="false"
+          autocomplete="off"
+          [placeholder]="i18n.t('anz.ph')"
+          [value]="text()"
+          [attr.aria-invalid]="inputError() ? 'true' : null"
+          [attr.aria-describedby]="inputError() ? 'anz-error' : null"
+          data-testid="anz-text"
+          (input)="setText($any($event.target).value)"
+        ></textarea>
+      </div>
+    </app-file-drop>
+    @if (inputError()) {
+      <p id="anz-error" class="tool-error" data-testid="anz-error">{{ inputError() }}</p>
+    }
+
+    <div class="field">
+      <label for="anz-words">{{ i18n.t('anz.words') }}</label>
+      <textarea
+        id="anz-words"
+        rows="3"
+        spellcheck="false"
+        autocomplete="off"
+        aria-describedby="anz-words-hint"
+        data-testid="anz-words"
+        [value]="words()"
+        (input)="words.set($any($event.target).value)"
+      ></textarea>
+      <p id="anz-words-hint" class="hint">{{ i18n.t('anz.words.hint') }}</p>
+      @if (wordsNote()) {
+        <p class="tool-error">{{ wordsNote() }}</p>
+      }
+    </div>
+
+    <fieldset class="kinds">
+      <legend class="eyebrow">{{ i18n.t('anz.kinds') }}</legend>
+      @for (k of detectors; track k) {
+        <label class="check">
+          <input type="checkbox" [checked]="kinds().includes(k)" (change)="toggleKind(k, $any($event.target).checked)" />
+          {{ i18n.t('anz.kind.' + k) }}
+        </label>
+      }
+    </fieldset>
+
+    <p class="warn" role="note">{{ i18n.t('anz.disclaimer') }}</p>
+
+    <section class="panel" [attr.aria-label]="i18n.t('anz.result')">
+      <h2 class="eyebrow">{{ i18n.t('anz.result') }}</h2>
+      <div aria-live="polite">
+        @if (summary()) {
+          <p class="summary" data-testid="anz-summary">{{ summary() }}</p>
+        } @else {
+          <p class="hint">{{ i18n.t('anz.empty') }}</p>
+        }
+      </div>
+      @if (output()) {
+        <label class="visually-hidden" for="anz-out">{{ i18n.t('anz.out') }}</label>
+        <textarea id="anz-out" rows="10" readonly spellcheck="false" [value]="output()" data-testid="anz-out"></textarea>
+      }
+      <div class="actions">
+        <app-copy-button shortcut="copy" [text]="output()" [disabled]="output() === ''" />
+        <button type="button" class="btn small" data-testid="anz-download" [disabled]="output() === ''" (click)="downloadText()">
+          <app-icon name="download" /> {{ i18n.t('anz.download') }}
+        </button>
+        <button type="button" class="btn small" data-testid="anz-download-map" [disabled]="mapSize() === 0" (click)="downloadMap()">
+          <app-icon name="download" /> {{ i18n.t('anz.downloadMap') }}
+        </button>
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="anz-reset" (click)="reset()">
+          <app-icon name="trash" /> {{ i18n.t('anz.reset') }}
+        </button>
+      </div>
+      @if (mapSize() > 0) {
+        <p class="hint">{{ i18n.t('anz.map.warning') }}</p>
+      }
+
+      @if (rows().length > 0) {
+        <h3 class="eyebrow">{{ i18n.t('anz.list') }}</h3>
+        <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('anz.list')">
+          <table data-testid="anz-list">
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('anz.col.replace') }}</th>
+                <th scope="col">{{ i18n.t('anz.col.placeholder') }}</th>
+                <th scope="col">{{ i18n.t('anz.col.value') }}</th>
+                <th scope="col">{{ i18n.t('anz.col.count') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (e of rows(); track e.placeholder) {
+                <tr>
+                  <td>
+                    <label class="pick">
+                      <input type="checkbox" [checked]="!e.kept" (change)="toggleEntry(e.value, $any($event.target).checked)" />
+                      <span class="visually-hidden">{{ i18n.t('anz.replaceValue', { value: e.value }) }}</span>
+                    </label>
+                  </td>
+                  <td class="mono">{{ e.placeholder }}</td>
+                  <td class="value">{{ e.value }}</td>
+                  <td>{{ num(e.count) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (entries().length > maxRows) {
+          <p class="hint">{{ i18n.t('anz.list.cut', { n: maxRows }) }}</p>
+        }
+      }
+    </section>
+  } @else {
+    <div class="field">
+      <label for="anz-answer">{{ i18n.t('anz.answer') }}</label>
+      <textarea
+        id="anz-answer"
+        rows="8"
+        spellcheck="false"
+        autocomplete="off"
+        [value]="answer()"
+        [attr.aria-invalid]="answerError() ? 'true' : null"
+        [attr.aria-describedby]="answerError() ? 'anz-answer-error' : null"
+        data-testid="anz-answer"
+        (input)="answer.set($any($event.target).value)"
+      ></textarea>
+      @if (answerError()) {
+        <p id="anz-answer-error" class="tool-error">{{ answerError() }}</p>
+      }
+    </div>
+
+    <app-file-drop [hint]="i18n.t('anz.map.drop')" accept=".json,application/json" (fileSelected)="loadMap($event)">
+      <p class="hint" data-testid="anz-map-status">{{ mapStatus() }}</p>
+    </app-file-drop>
+    @if (mapError()) {
+      <p class="tool-error" role="alert" data-testid="anz-map-error">{{ mapError() }}</p>
+    }
+
+    <section class="panel" [attr.aria-label]="i18n.t('anz.result')">
+      <h2 class="eyebrow">{{ i18n.t('anz.result') }}</h2>
+      <div aria-live="polite">
+        @if (restoreSummary()) {
+          <p class="summary" data-testid="anz-restore-summary">{{ restoreSummary() }}</p>
+        } @else {
+          <p class="hint">{{ i18n.t('anz.restore.empty') }}</p>
+        }
+        @if (unknown()) {
+          <p class="hint">{{ unknown() }}</p>
+        }
+      </div>
+      @if (restoredText()) {
+        <label class="visually-hidden" for="anz-restored">{{ i18n.t('anz.restore.out') }}</label>
+        <textarea id="anz-restored" rows="10" readonly spellcheck="false" [value]="restoredText()" data-testid="anz-restored"></textarea>
+      }
+      <div class="actions">
+        <app-copy-button shortcut="copy" [text]="restoredText()" [disabled]="restoredText() === ''" />
+        <button type="button" class="btn small" [disabled]="restoredText() === ''" (click)="downloadRestored()">
+          <app-icon name="download" /> {{ i18n.t('anz.download') }}
+        </button>
+        <button type="button" class="btn small" data-shortcut="clear" (click)="reset()">
+          <app-icon name="trash" /> {{ i18n.t('anz.reset') }}
+        </button>
+      </div>
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="text-anonymizer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

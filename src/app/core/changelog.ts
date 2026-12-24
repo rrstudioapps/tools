@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento per nascondere i dati personali in un testo prima di condividerlo, con ripristino.',
+        en: 'New tool to hide personal data in a text before sharing it, with restore.',
+        toolIds: ['text-anonymizer'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo editor di sottotitoli: sincronizza, converti, unisci e controlla file SRT, VTT e SBV.',
         en: 'New subtitle editor: sync, convert, merge and check SRT, VTT and SBV files.',
         toolIds: ['subtitle-editor'],

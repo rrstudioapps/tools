@@ -2951,4 +2951,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.sub.title', descriptionKey: 'seo.sub.desc' },
     loadComponent: () => import('./subtitle-editor/subtitle-editor.page').then((m) => m.SubtitleEditorPage),
   },
+  {
+    id: 'text-anonymizer',
+    path: 'text-anonymizer',
+    icon: 'shield',
+    category: 'security',
+    added: '2026-12-24',
+    keywords: {
+      it: 'anonimizza pseudonimizza privacy gdpr nascondi dati personali email telefono iban codice fiscale',
+      en: 'anonymise anonymize pseudonymise privacy gdpr redact personal data pii email phone iban',
+    },
+    titleKey: 'tool.anz.title',
+    descriptionKey: 'tool.anz.desc',
+    seo: { titleKey: 'seo.anz.title', descriptionKey: 'seo.anz.desc' },
+    loadComponent: () => import('./text-anonymizer/text-anonymizer.page').then((m) => m.TextAnonymizerPage),
+  },
 ];
