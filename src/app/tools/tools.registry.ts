@@ -3866,4 +3866,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.vfe.title', descriptionKey: 'seo.vfe.desc' },
     loadComponent: () => import('./video-frame-extractor/video-frame-extractor.page').then((m) => m.VideoFrameExtractorPage),
   },
+  {
+    id: 'label-sheet',
+    path: 'label-sheet',
+    icon: 'barcode',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'etichette adesive foglio stampa indirizzi avery pdf csv elenco 24 21 14 8 a4 qr codice a barre',
+      en: 'label sheet printing address labels avery template pdf csv list 24 21 14 8 a4 qr barcode',
+    },
+    titleKey: 'tool.lbs.title',
+    descriptionKey: 'tool.lbs.desc',
+    seo: { titleKey: 'seo.lbs.title', descriptionKey: 'seo.lbs.desc' },
+    loadComponent: () => import('./label-sheet/label-sheet.page').then((m) => m.LabelSheetPage),
+  },
 ];

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: etichette su fogli, da elenco o CSV al PDF pronto da stampare, con QR e codici a barre.',
+        en: 'New tool: label sheets, from a list or CSV to a print-ready PDF, with QR codes and barcodes.',
+        toolIds: ['label-sheet'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: salva fotogrammi e fogli di anteprime da un video, senza caricarlo online.',
         en: 'New tool: save frames and contact sheets from a video, without uploading it.',
         toolIds: ['video-frame-extractor'],
