@@ -1,0 +1,169 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.block,
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.block {
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  h2 {
+    margin: 0;
+  }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  > input[type='text'],
+  > input[type='number'],
+  > select {
+    width: 100%;
+  }
+  > input[type='color'] {
+    width: 64px;
+    height: var(--control-h);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    cursor: pointer;
+  }
+  input[aria-invalid='true'] {
+    border-style: dashed;
+    border-color: var(--danger);
+  }
+}
+.pair {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  input[type='range'] {
+    flex: 1;
+    min-width: 0;
+    accent-color: var(--ink);
+  }
+  input[type='number'] {
+    width: 84px;
+  }
+}
+.corner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  legend {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+  }
+}
+.actions,
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.head {
+  justify-content: space-between;
+}
+.self {
+  align-self: flex-start;
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.stage {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  &.flat {
+    padding: 0;
+    overflow: hidden;
+  }
+}
+.frame {
+  position: relative;
+  width: min(100%, 260px);
+  aspect-ratio: 1;
+}
+.box {
+  width: min(100%, 260px);
+  aspect-ratio: 1;
+  background: var(--ink);
+}
+.clipped {
+  width: 100%;
+}
+.blob {
+  width: min(100%, 260px);
+  aspect-ratio: 1;
+}
+.wave {
+  display: block;
+  width: 100%;
+  height: 200px;
+}
+// area toccabile di 40 px con un pallino più piccolo disegnato al centro
+.handle {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    border: 3px solid var(--ink);
+    background: var(--bg);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--ink);
+  }
+}
+.out {
+  display: block;
+  max-height: 160px;
+  overflow: auto;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

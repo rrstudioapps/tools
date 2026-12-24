@@ -3341,4 +3341,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.cse.title', descriptionKey: 'seo.cse.desc' },
     loadComponent: () => import('./css-easing-generator/css-easing-generator.page').then((m) => m.CssEasingGeneratorPage),
   },
+  {
+    id: 'css-shape-generator',
+    path: 'css-shape-generator',
+    icon: 'pen',
+    category: 'web',
+    added: '2026-12-24',
+    keywords: {
+      it: 'css forme border-radius blob svg onde wave clip-path poligono angoli ritaglio',
+      en: 'css shapes border-radius blob svg waves clip-path polygon corners cut-out',
+    },
+    titleKey: 'tool.csh.title',
+    descriptionKey: 'tool.csh.desc',
+    seo: { titleKey: 'seo.csh.title', descriptionKey: 'seo.csh.desc' },
+    loadComponent: () => import('./css-shape-generator/css-shape-generator.page').then((m) => m.CssShapeGeneratorPage),
+  },
 ];

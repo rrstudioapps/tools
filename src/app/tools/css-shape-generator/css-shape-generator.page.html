@@ -1,0 +1,212 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.csh.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('csh.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="tool-toolbar">
+    <app-segmented [label]="i18n.t('csh.tab')" [options]="tabs()" [(value)]="tab" />
+  </div>
+
+  <div class="layout">
+    <section class="block" [attr.aria-label]="i18n.t('csh.settings')">
+      @switch (tab()) {
+        @case ('radius') {
+          <app-segmented [label]="i18n.t('csh.unit')" [options]="units" [value]="unit()" (valueChange)="setUnit($event)" />
+          <div class="actions" role="group" [attr.aria-label]="i18n.t('csh.presets')">
+            @for (p of radiusPresets; track p.id) {
+              <button type="button" class="btn small" [attr.data-testid]="'csh-preset-' + p.id" (click)="setRadiusPreset(p.radii)">{{ i18n.t('csh.preset.' + p.id) }}</button>
+            }
+          </div>
+          @for (c of corners; track c.id) {
+            <fieldset class="corner">
+              <legend>{{ i18n.t('csh.corner.' + c.id) }}</legend>
+              <div class="field">
+                <label [for]="'csh-h-' + c.id">{{ i18n.t('csh.horizontal') }}</label>
+                <div class="pair">
+                  <input type="range" min="0" [max]="radiusMax()" [value]="radii()[c.h]" [attr.aria-label]="i18n.t('csh.corner.' + c.id) + ', ' + i18n.t('csh.horizontal')" (input)="setRadius(c.h, $event.target)" />
+                  <input [id]="'csh-h-' + c.id" type="number" min="0" [max]="radiusMax()" [value]="radii()[c.h]" (change)="setRadius(c.h, $event.target)" />
+                </div>
+              </div>
+              <div class="field">
+                <label [for]="'csh-v-' + c.id">{{ i18n.t('csh.vertical') }}</label>
+                <div class="pair">
+                  <input type="range" min="0" [max]="radiusMax()" [value]="radii()[c.v]" [attr.aria-label]="i18n.t('csh.corner.' + c.id) + ', ' + i18n.t('csh.vertical')" (input)="setRadius(c.v, $event.target)" />
+                  <input [id]="'csh-v-' + c.id" type="number" min="0" [max]="radiusMax()" [value]="radii()[c.v]" (change)="setRadius(c.v, $event.target)" />
+                </div>
+              </div>
+            </fieldset>
+          }
+        }
+        @case ('blob') {
+          @for (f of blobFields; track f.key) {
+            <div class="field">
+              <label [for]="'csh-' + f.key">{{ i18n.t('csh.blob.' + f.key) }}</label>
+              <div class="pair">
+                <input type="range" [min]="f.min" [max]="f.max" [value]="blob()[f.key]" [attr.aria-label]="i18n.t('csh.blob.' + f.key)" (input)="setBlob(f.key, $event.target, f.min, f.max)" />
+                <input [id]="'csh-' + f.key" type="number" [min]="f.min" [max]="f.max" [value]="blob()[f.key]" (change)="setBlob(f.key, $event.target, f.min, f.max)" />
+              </div>
+            </div>
+          }
+          <div class="field">
+            <label for="csh-blob-seed">{{ i18n.t('csh.seed') }}</label>
+            <input id="csh-blob-seed" type="number" min="0" [max]="maxSeed" [value]="blob().seed" (change)="setBlob('seed', $event.target, 0, maxSeed)" />
+          </div>
+        }
+        @case ('wave') {
+          @for (f of waveFields; track f.key) {
+            <div class="field">
+              <label [for]="'csh-' + f.key">{{ i18n.t('csh.wave.' + f.key) }}</label>
+              <div class="pair">
+                <input type="range" [min]="f.min" [max]="f.max" [value]="wave()[f.key]" [attr.aria-label]="i18n.t('csh.wave.' + f.key)" (input)="setWave(f.key, $event.target, f.min, f.max)" />
+                <input [id]="'csh-' + f.key" type="number" [min]="f.min" [max]="f.max" [value]="wave()[f.key]" (change)="setWave(f.key, $event.target, f.min, f.max)" />
+              </div>
+            </div>
+          }
+          <div class="field">
+            <label for="csh-wave-seed">{{ i18n.t('csh.wave.seed') }}</label>
+            <input id="csh-wave-seed" type="number" min="0" [max]="maxSeed" [value]="wave().seed" (change)="setWave('seed', $event.target, 0, maxSeed)" />
+          </div>
+          <label class="check"><input type="checkbox" [checked]="wave().flip" (change)="setFlip($any($event.target).checked)" /> {{ i18n.t('csh.wave.flip') }}</label>
+        }
+        @case ('clip') {
+          <div class="field">
+            <label for="csh-shape">{{ i18n.t('csh.shape') }}</label>
+            <select id="csh-shape" data-testid="csh-shape" (change)="shape.set($any($event.target).value)">
+              @for (s of shapes; track s) {
+                <option [value]="s" [selected]="shape() === s">{{ i18n.t('csh.shape.' + s) }}</option>
+              }
+            </select>
+          </div>
+          @if (shape() === 'polygon') {
+            <div class="field">
+              <label for="csh-polygon">{{ i18n.t('csh.polygon') }}</label>
+              <select id="csh-polygon" data-testid="csh-polygon" (change)="setPolygon($any($event.target).value)">
+                <option value="" [selected]="polygonId() === ''">{{ i18n.t('csh.polygon.custom') }}</option>
+                @for (p of polygons; track p.id) {
+                  <option [value]="p.id" [selected]="polygonId() === p.id">{{ i18n.t('csh.polygon.' + p.id) }}</option>
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label for="csh-points">{{ i18n.t('csh.points') }}</label>
+              <input
+                id="csh-points"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                maxlength="300"
+                data-testid="csh-points"
+                [value]="pointsText()"
+                [attr.aria-invalid]="pointsError()"
+                [attr.aria-describedby]="pointsError() ? 'csh-points-err' : null"
+                (input)="setPointsText($any($event.target).value)"
+              />
+              @if (pointsError()) {
+                <p id="csh-points-err" class="tool-error" data-testid="csh-error">{{ i18n.t('csh.err.points') }}</p>
+              }
+            </div>
+            <div class="actions">
+              <button type="button" class="btn small" data-testid="csh-add" [disabled]="!canAdd()" (click)="add()">{{ i18n.t('csh.points.add') }}</button>
+              <button type="button" class="btn small" [disabled]="!canRemove()" (click)="removeLast()">{{ i18n.t('csh.points.remove') }}</button>
+            </div>
+          }
+          @for (key of clipFields(); track key) {
+            <div class="field">
+              <label [for]="'csh-clip-' + key">{{ i18n.t('csh.clip.' + key) }}</label>
+              <div class="pair">
+                <input type="range" min="0" max="100" [value]="clip()[key]" [attr.aria-label]="i18n.t('csh.clip.' + key)" (input)="setClip(key, $event.target)" />
+                <input [id]="'csh-clip-' + key" type="number" min="0" max="100" [value]="clip()[key]" (change)="setClip(key, $event.target)" />
+              </div>
+            </div>
+          }
+        }
+      }
+      @if (tab() === 'blob' || tab() === 'wave') {
+        <div class="field">
+          <label for="csh-color">{{ i18n.t('csh.color') }}</label>
+          <input id="csh-color" type="color" [value]="color()" (input)="color.set($any($event.target).value)" />
+        </div>
+        <button type="button" class="btn small self" data-testid="csh-random" (click)="newSeed()">{{ i18n.t('csh.random') }}</button>
+      }
+      <button type="button" class="btn small self" data-shortcut="clear" data-testid="csh-reset" (click)="reset()">{{ i18n.t('csh.reset') }}</button>
+    </section>
+
+    <div class="side">
+      <section class="block" [attr.aria-label]="i18n.t('csh.preview')">
+        <h2 class="eyebrow">{{ i18n.t('csh.preview') }}</h2>
+        @switch (tab()) {
+          @case ('radius') {
+            <div class="stage"><div class="box" data-testid="csh-box" [style.border-radius]="radiusValue()"></div></div>
+          }
+          @case ('blob') {
+            <div class="stage">
+              <svg class="blob" [attr.viewBox]="'0 0 ' + blobSize + ' ' + blobSize" role="img" [attr.aria-label]="i18n.t('csh.tab.blob')">
+                <path data-testid="csh-blob" [attr.fill]="color()" [attr.d]="blobD()" />
+              </svg>
+            </div>
+          }
+          @case ('wave') {
+            <div class="stage flat">
+              <svg class="wave" [attr.viewBox]="waveBox" preserveAspectRatio="none" role="img" [attr.aria-label]="i18n.t('csh.tab.wave')">
+                @for (l of layers(); track $index) {
+                  <path data-testid="csh-wave" [attr.fill]="color()" [attr.fill-opacity]="l.opacity" [attr.d]="l.d" />
+                }
+              </svg>
+            </div>
+          }
+          @case ('clip') {
+            <div class="stage">
+              <div #frame class="frame">
+                <div class="box clipped" data-testid="csh-box" [style.clip-path]="clipValue()"></div>
+                @if (shape() === 'polygon') {
+                  @for (p of points(); track $index) {
+                    <button
+                      type="button"
+                      class="handle"
+                      [style.left.%]="p[0]"
+                      [style.top.%]="p[1]"
+                      [attr.data-testid]="'csh-handle-' + $index"
+                      [attr.aria-label]="i18n.t('csh.handle', { n: $index + 1, x: p[0], y: p[1] })"
+                      (pointerdown)="startDrag($index, $event)"
+                      (pointermove)="drag($event, frame)"
+                      (pointerup)="endDrag()"
+                      (pointercancel)="endDrag()"
+                      (keydown)="handleKey($index, $event)"
+                    ></button>
+                  }
+                }
+              </div>
+            </div>
+            @if (shape() === 'polygon') {
+              <p class="hint">{{ i18n.t('csh.handle.hint') }}</p>
+            }
+          }
+        }
+      </section>
+
+      <section class="block" aria-live="polite" [attr.aria-label]="i18n.t('csh.result')">
+        <div class="head">
+          <h2 class="eyebrow">{{ i18n.t('csh.css') }}</h2>
+          <app-copy-button shortcut="copy" [text]="css()" [label]="i18n.t('csh.copy.css')" />
+        </div>
+        <code class="out" data-testid="csh-css">{{ css() }}</code>
+        @if (svg()) {
+          <div class="head">
+            <h2 class="eyebrow">{{ i18n.t('csh.svg') }}</h2>
+            <app-copy-button [text]="svg()" [label]="i18n.t('csh.copy.svg')" />
+          </div>
+          <code class="out" data-testid="csh-svg">{{ svg() }}</code>
+          <button type="button" class="btn small self" data-shortcut="download" data-testid="csh-download" (click)="download()">{{ i18n.t('csh.download') }}</button>
+        }
+      </section>
+    </div>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="css-shape-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

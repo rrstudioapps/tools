@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo generatore di forme CSS: angoli asimmetrici, blob, onde SVG e ritagli clip-path.',
+        en: 'New CSS shape generator: asymmetric corners, blobs, SVG waves and clip-path cut-outs.',
+        toolIds: ['css-shape-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo generatore di easing CSS: curve cubic-bezier, molle e rimbalzi con anteprima animata.',
         en: 'New CSS easing generator: cubic-bezier curves, springs and bounces with animated preview.',
         toolIds: ['css-easing-generator'],
