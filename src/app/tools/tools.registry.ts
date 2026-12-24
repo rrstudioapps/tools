@@ -2771,4 +2771,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.psb.title', descriptionKey: 'seo.psb.desc' },
     loadComponent: () => import('./pdf-split/pdf-split.page').then((m) => m.PdfSplitPage),
   },
+  {
+    id: 'pdf-overlay',
+    path: 'pdf-overlay',
+    icon: 'layers',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'sovrapporre pdf carta intestata timbro sfondo letterhead filigrana sotto sopra unire livelli intestazione',
+      en: 'overlay pdf letterhead stamp background watermark under over layers header',
+    },
+    titleKey: 'tool.pov.title',
+    descriptionKey: 'tool.pov.desc',
+    seo: { titleKey: 'seo.pov.title', descriptionKey: 'seo.pov.desc' },
+    loadComponent: () => import('./pdf-overlay/pdf-overlay.page').then((m) => m.PdfOverlayPage),
+  },
 ];

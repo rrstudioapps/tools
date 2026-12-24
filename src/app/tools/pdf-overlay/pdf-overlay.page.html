@@ -1,0 +1,82 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.pov.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('pov.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="sources">
+    <section class="src" [attr.aria-label]="i18n.t('pov.base')">
+      <h2 class="eyebrow">{{ i18n.t('pov.base') }}</h2>
+      <app-pdf-source toolId="pdf-overlay" (loaded)="base.set($event)" (cleared)="base.set(null)" />
+    </section>
+    <section class="src" [attr.aria-label]="i18n.t('pov.stamp')">
+      <h2 class="eyebrow">{{ i18n.t('pov.stamp') }}</h2>
+      <app-pdf-source toolId="pdf-overlay-stamp" (loaded)="stamp.set($event)" (cleared)="stamp.set(null)" />
+    </section>
+  </div>
+
+  <section class="panel" [attr.aria-label]="i18n.t('pov.options')">
+    <h2 class="eyebrow">{{ i18n.t('pov.options') }}</h2>
+    <div class="opts">
+      <div class="fld">
+        <span>{{ i18n.t('pov.layer') }}</span>
+        <app-segmented [label]="i18n.t('pov.layer')" [options]="layers()" [(value)]="layer" />
+      </div>
+      <div class="fld">
+        <span>{{ i18n.t('pov.pages') }}</span>
+        <app-segmented [label]="i18n.t('pov.pages')" [options]="choices()" [(value)]="pages" />
+      </div>
+      <div class="fld">
+        <span>{{ i18n.t('pov.fit') }}</span>
+        <app-segmented [label]="i18n.t('pov.fit')" [options]="fits()" [(value)]="fit" />
+      </div>
+      <label class="fld" for="pov-page">
+        <span>{{ i18n.t('pov.stampPage') }}</span>
+        <input
+          id="pov-page"
+          data-testid="pov-page"
+          type="number"
+          inputmode="numeric"
+          min="1"
+          step="1"
+          [value]="stampPage() || ''"
+          [attr.aria-invalid]="stampPageInvalid()"
+          [attr.aria-describedby]="stampPageInvalid() ? 'pov-preview-error' : null"
+          (input)="setStampPage($event)"
+        />
+      </label>
+    </div>
+    <div class="row">
+      <button type="button" class="btn primary" data-shortcut="download" data-testid="pov-go" [disabled]="!base() || !stamp() || busy()" (click)="go()">
+        <app-icon name="download" /> {{ i18n.t('pc.download') }}
+      </button>
+    </div>
+    <div class="tool-status" role="status" aria-live="polite">
+      @if (error()) {
+        <p class="tool-error" role="alert" data-testid="pov-error">{{ error() }}</p>
+      } @else if (done()) {
+        <p class="tool-ok" data-testid="pov-done">{{ done() }}</p>
+      }
+    </div>
+  </section>
+
+  <div aria-live="polite">
+    @if (previewError()) {
+      <p id="pov-preview-error" class="tool-error" role="alert" data-testid="pov-preview-error">{{ previewError() }}</p>
+    } @else if (preview()) {
+      <figure class="sheet" [class.stale]="previewBusy()">
+        <img [src]="preview()" [alt]="i18n.t('pov.preview.alt')" data-testid="pov-thumb" />
+        <figcaption>{{ i18n.t('pov.preview') }}</figcaption>
+      </figure>
+    } @else if (previewBusy()) {
+      <p class="hint">{{ i18n.t('pov.preview.busy') }}</p>
+    }
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="pdf-overlay" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

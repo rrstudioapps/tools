@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: aggiungi la carta intestata o un timbro da un PDF alle pagine di un altro.',
+        en: 'New tool: add a letterhead or stamp from one PDF to the pages of another.',
+        toolIds: ['pdf-overlay'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: dividi un PDF per segnalibri, per peso massimo o alle pagine vuote.',
         en: 'New tool: split a PDF by bookmarks, by maximum size or at blank pages.',
         toolIds: ['pdf-split'],
