@@ -4046,4 +4046,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.wcl.title', descriptionKey: 'seo.wcl.desc' },
     loadComponent: () => import('./word-cloud/word-cloud.page').then((m) => m.WordCloudPage),
   },
+  {
+    id: 'geo-converter',
+    path: 'geo-converter',
+    icon: 'globe',
+    category: 'data',
+    added: '2026-12-24',
+    keywords: {
+      it: 'gpx kml geojson csv convertitore tracce waypoint coordinate utm gradi decimali primi secondi gms gps',
+      en: 'gpx kml geojson csv converter tracks waypoints coordinates utm decimal degrees minutes seconds dms gps',
+    },
+    titleKey: 'tool.gcv.title',
+    descriptionKey: 'tool.gcv.desc',
+    seo: { titleKey: 'seo.gcv.title', descriptionKey: 'seo.gcv.desc' },
+    loadComponent: () => import('./geo-converter/geo-converter.page').then((m) => m.GeoConverterPage),
+  },
 ];

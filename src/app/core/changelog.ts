@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo convertitore di tracce GPX, KML, GeoJSON e CSV e di coordinate, anche UTM.',
+        en: 'New converter for GPX, KML, GeoJSON and CSV tracks and for coordinates, including UTM.',
+        toolIds: ['geo-converter'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: nuvola di parole da un testo, con colori, formati e download in SVG o PNG.',
         en: 'New tool: word cloud from any text, with colours, formats and SVG or PNG download.',
         toolIds: ['word-cloud'],

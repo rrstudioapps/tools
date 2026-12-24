@@ -1,0 +1,136 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.gcv.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('gcv.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('gcv.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  @if (mode() === 'file') {
+    <div class="layout">
+      <section class="panel" [attr.aria-label]="i18n.t('gcv.mode.file')">
+        <app-file-drop [hint]="i18n.t('gcv.drop')" accept=".gpx,.kml,.geojson,.json,.csv,.tsv,.txt" (fileSelected)="loadFile($event)">
+          <div class="field">
+            <label for="gcv-input">{{ i18n.t('gcv.input') }}</label>
+            <textarea
+              id="gcv-input"
+              rows="7"
+              spellcheck="false"
+              [placeholder]="i18n.t('gcv.input.ph')"
+              [value]="boxText()"
+              [attr.aria-invalid]="error() !== ''"
+              [attr.aria-describedby]="error() ? 'gcv-error' : null"
+              data-testid="gcv-input"
+              (input)="setText($any($event.target).value)"
+            ></textarea>
+          </div>
+        </app-file-drop>
+        @if (fileName()) {
+          <p class="hint" data-testid="gcv-file">{{ i18n.t('gcv.loaded', { name: fileName() }) }}</p>
+        }
+        <div class="field">
+          <label for="gcv-to">{{ i18n.t('gcv.to') }}</label>
+          <select id="gcv-to" data-testid="gcv-to" (change)="setTo($any($event.target).value)">
+            @for (f of formats; track f) {
+              <option [value]="f" [selected]="to() === f">{{ labels[f] }}</option>
+            }
+          </select>
+        </div>
+        <label class="check">
+          <input type="checkbox" [checked]="asTrack()" data-testid="gcv-track" (change)="setAsTrack($any($event.target).checked)" />
+          {{ i18n.t('gcv.track') }}
+        </label>
+        <div class="actions">
+          <button type="button" class="btn" data-shortcut="clear" data-testid="gcv-clear" (click)="clear()">{{ i18n.t('gcv.clear') }}</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite" [attr.aria-label]="i18n.t('gcv.result')">
+        <h2 class="eyebrow">{{ i18n.t('gcv.result') }}</h2>
+        @if (error()) {
+          <p id="gcv-error" class="tool-error" data-testid="gcv-error">{{ i18n.t(error()) }}</p>
+        }
+        @if (result(); as r) {
+          <p class="hint" data-testid="gcv-from">{{ i18n.t('gcv.from', { format: labels[r.from] }) }}</p>
+          <ul class="counts">
+            @for (c of counts(); track c.key) {
+              <li [attr.data-testid]="'gcv-count-' + c.key">{{ i18n.t('gcv.count.' + c.key, { n: c.n }) }}</li>
+            }
+          </ul>
+          @if (r.skipped > 0) {
+            <p class="note">{{ i18n.t('gcv.skipped', { n: r.skipped }) }}</p>
+          }
+          @for (n of r.notes; track n) {
+            <p class="note" data-testid="gcv-note">{{ i18n.t('gcv.note.' + n) }}</p>
+          }
+          <pre tabindex="0" data-testid="gcv-output">{{ preview() }}</pre>
+          @if (truncated()) {
+            <p class="hint">{{ i18n.t('gcv.truncated') }}</p>
+          }
+          <div class="actions">
+            <app-copy-button shortcut="copy" [text]="r.text" [label]="i18n.t('gcv.copy')" />
+            <button type="button" class="btn primary" data-shortcut="download" data-testid="gcv-download" (click)="download()">
+              {{ i18n.t('gcv.download') }} .{{ r.to }}
+            </button>
+          </div>
+        }
+      </section>
+    </div>
+  } @else {
+    <section class="panel narrow" [attr.aria-label]="i18n.t('gcv.mode.coords')">
+      <div class="field">
+        <label for="gcv-coord">{{ i18n.t('gcv.coord') }}</label>
+        <input
+          id="gcv-coord"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          [placeholder]="i18n.t('gcv.coord.ph')"
+          [value]="coordText()"
+          [attr.aria-invalid]="coordError()"
+          [attr.aria-describedby]="coordError() ? 'gcv-coord-error' : 'gcv-coord-hint'"
+          data-testid="gcv-coord"
+          (input)="coordText.set($any($event.target).value)"
+        />
+        @if (coordError()) {
+          <p id="gcv-coord-error" class="tool-error" data-testid="gcv-coord-error">{{ i18n.t('gcv.coord.err') }}</p>
+        }
+        <p id="gcv-coord-hint" class="hint">{{ i18n.t('gcv.coord.hint') }}</p>
+      </div>
+      <div aria-live="polite">
+        @if (coord(); as p) {
+          @if (p.assumedSouth) {
+            <p class="note">{{ i18n.t('gcv.coord.south') }}</p>
+          }
+          <dl>
+            @for (f of forms(); track f.id) {
+              <div class="row">
+                <dt>{{ i18n.t('gcv.fmt.' + f.id) }}</dt>
+                @if (f.value) {
+                  <dd [attr.data-testid]="'gcv-fmt-' + f.id">{{ f.value }}</dd>
+                  <app-copy-button
+                    [shortcut]="f.id === 'decimal' ? 'copy' : ''"
+                    [text]="f.value"
+                    [label]="i18n.t('gcv.fmt.copy')"
+                    [ariaLabel]="i18n.t('gcv.fmt.copy') + ' ' + i18n.t('gcv.fmt.' + f.id)"
+                  />
+                } @else {
+                  <dd class="hint">{{ i18n.t('gcv.fmt.noUtm') }}</dd>
+                }
+              </div>
+            }
+          </dl>
+        }
+      </div>
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="geo-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
