@@ -1,0 +1,103 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.hjx.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('hjx.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('hjx.input')">
+      <app-file-drop [hint]="i18n.t('hjx.drop')" accept=".html,.htm,.svg,text/html,image/svg+xml" (fileSelected)="load($event)">
+        <div class="field">
+          <label for="hjx-input">{{ i18n.t('hjx.input') }}</label>
+          <textarea
+            id="hjx-input"
+            rows="14"
+            spellcheck="false"
+            [placeholder]="i18n.t('hjx.placeholder')"
+            [value]="input()"
+            [attr.aria-invalid]="tooLong() || fileError()"
+            [attr.aria-describedby]="tooLong() || fileError() ? 'hjx-error' : null"
+            data-testid="hjx-input"
+            (input)="input.set($any($event.target).value)"
+          ></textarea>
+        </div>
+      </app-file-drop>
+      @if (tooLong() || fileError()) {
+        <p class="tool-error" id="hjx-error" role="alert" data-testid="hjx-error">
+          {{ tooLong() ? i18n.t('hjx.err.long', { n: maxChars }) : i18n.t('hjx.err.file') }}
+        </p>
+      }
+      <fieldset class="options">
+        <legend>{{ i18n.t('hjx.options') }}</legend>
+        <label class="check">
+          <input type="checkbox" [checked]="options().comments" data-testid="hjx-comments" (change)="setFlag('comments', $any($event.target).checked)" />
+          {{ i18n.t('hjx.opt.comments') }}
+        </label>
+        <label class="check">
+          <input type="checkbox" [checked]="options().component" data-testid="hjx-component" (change)="setFlag('component', $any($event.target).checked)" />
+          {{ i18n.t('hjx.opt.component') }}
+        </label>
+        @if (options().component) {
+          <label class="check">
+            <input type="checkbox" [checked]="options().typescript" data-testid="hjx-typescript" (change)="setFlag('typescript', $any($event.target).checked)" />
+            {{ i18n.t('hjx.opt.typescript') }}
+          </label>
+          <label class="check">
+            <input type="checkbox" [checked]="options().spreadProps" data-testid="hjx-props" (change)="setFlag('spreadProps', $any($event.target).checked)" />
+            {{ i18n.t('hjx.opt.spreadProps') }}
+          </label>
+          <div class="field">
+            <label for="hjx-name">{{ i18n.t('hjx.opt.name') }}</label>
+            <input id="hjx-name" type="text" autocomplete="off" spellcheck="false" maxlength="60" [value]="options().name" data-testid="hjx-name" (input)="setName($any($event.target).value)" />
+          </div>
+        }
+        <div class="field">
+          <label for="hjx-indent">{{ i18n.t('hjx.opt.indent') }}</label>
+          <select id="hjx-indent" data-testid="hjx-indent" (change)="setIndent($any($event.target).value)">
+            <option value="2" [selected]="options().indent === 2">{{ i18n.t('hjx.opt.spaces', { n: 2 }) }}</option>
+            <option value="4" [selected]="options().indent === 4">{{ i18n.t('hjx.opt.spaces', { n: 4 }) }}</option>
+          </select>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button type="button" class="btn" data-testid="hjx-example" (click)="loadExample()">{{ i18n.t('hjx.example') }}</button>
+        <button type="button" class="btn" data-shortcut="clear" data-testid="hjx-clear" [disabled]="!input()" (click)="clear()">{{ i18n.t('hjx.clear') }}</button>
+      </div>
+    </section>
+
+    <section class="panel" [attr.aria-label]="i18n.t('hjx.output')">
+      <div class="field">
+        <label for="hjx-output">{{ i18n.t('hjx.output') }}</label>
+        <textarea id="hjx-output" rows="18" readonly spellcheck="false" wrap="off" [value]="output()" data-testid="hjx-output"></textarea>
+      </div>
+      <div aria-live="polite">
+        @if (output()) {
+          <p class="hint" data-testid="hjx-stats">{{ stats() }}</p>
+        }
+        @if (warnings().length) {
+          <div class="warnings" data-testid="hjx-warnings">
+            <h2 class="eyebrow">{{ i18n.t('hjx.warnings') }}</h2>
+            <ul>
+              @for (w of warnings(); track w.code) {
+                <li>{{ i18n.t('hjx.warn.' + w.code, { names: w.names }) }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+      <div class="actions">
+        <app-copy-button shortcut="copy" [text]="output()" [label]="i18n.t('hjx.copy')" [disabled]="!output()" />
+        <button type="button" class="btn primary" data-shortcut="download" data-testid="hjx-download" [disabled]="!output()" (click)="download()">
+          {{ i18n.t('hjx.download') }}
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="html-to-jsx" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

@@ -3056,4 +3056,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.jfl.title', descriptionKey: 'seo.jfl.desc' },
     loadComponent: () => import('./json-flatten/json-flatten.page').then((m) => m.JsonFlattenPage),
   },
+  {
+    id: 'html-to-jsx',
+    path: 'html-to-jsx',
+    icon: 'code',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'html jsx tsx react svg convertitore convertire componente className style',
+      en: 'html jsx tsx react svg converter convert component className style',
+    },
+    titleKey: 'tool.hjx.title',
+    descriptionKey: 'tool.hjx.desc',
+    seo: { titleKey: 'seo.hjx.title', descriptionKey: 'seo.hjx.desc' },
+    loadComponent: () => import('./html-to-jsx/html-to-jsx.page').then((m) => m.HtmlToJsxPage),
+  },
 ];

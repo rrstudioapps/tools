@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: converti HTML e SVG in JSX per React, anche come componente pronto.',
+        en: 'New: convert HTML and SVG to JSX for React, even as a ready component.',
+        toolIds: ['html-to-jsx'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: appiattisci un JSON annidato in percorsi e ricostruiscilo.',
         en: 'New tool: flatten nested JSON into paths and rebuild it.',
         toolIds: ['json-flatten'],
