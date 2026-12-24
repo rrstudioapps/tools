@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: unione, divisione e join di file CSV, con scarico in CSV o ZIP.',
+        en: 'New tool: merge, split and join CSV files, downloading a CSV or a ZIP.',
+        toolIds: ['csv-merge-split'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: editor CSV a tabella, con filtri, ordinamento, doppioni, trova e sostituisci e annulla.',
         en: 'New tool: a table CSV editor with filters, sorting, duplicate removal, find and replace and undo.',
         toolIds: ['csv-editor'],

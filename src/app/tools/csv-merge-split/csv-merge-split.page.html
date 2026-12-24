@@ -1,0 +1,188 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cms.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cms.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div>
+    <app-segmented [label]="i18n.t('cms.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  <app-file-drop [hint]="i18n.t('cms.drop.' + mode())" accept=".csv,.tsv,.txt,text/csv" [multiple]="true" (filesSelected)="addFiles($event)">
+    @if (files().length) {
+      <ol class="files" data-testid="cms-files">
+        @for (f of files(); track f.id; let i = $index, first = $first) {
+          <li>
+            <span class="name">{{ f.name }}</span>
+            <button type="button" class="btn small" [disabled]="first" [attr.aria-label]="i18n.t('cms.moveUp', { name: f.name })" (click)="moveUp(i)">↑</button>
+            <button type="button" class="btn small" [attr.aria-label]="i18n.t('cms.removeFile', { name: f.name })" (click)="remove(f.id)">{{ i18n.t('cms.remove') }}</button>
+          </li>
+        }
+      </ol>
+    }
+  </app-file-drop>
+
+  <div class="actions">
+    <label class="check">
+      <input type="checkbox" [checked]="header()" data-testid="cms-header" (change)="header.set($any($event.target).checked)" />
+      {{ i18n.t('cms.header') }}
+    </label>
+    <button type="button" class="btn small" data-shortcut="clear" data-testid="cms-clear" (click)="clear()">{{ i18n.t('cms.clear') }}</button>
+  </div>
+
+  @if (mode() === 'merge') {
+    <label class="check">
+      <input type="checkbox" [checked]="source()" data-testid="cms-source" (change)="source.set($any($event.target).checked)" />
+      {{ i18n.t('cms.source') }}
+    </label>
+    @if (files().length > 1) {
+      <p class="hint">{{ i18n.t('cms.mergeHint') }}</p>
+    }
+  }
+
+  @if (mode() === 'split') {
+    <div class="grid">
+      <div class="field">
+        <label for="cms-split-by">{{ i18n.t('cms.splitBy') }}</label>
+        <select id="cms-split-by" data-testid="cms-split-by" (change)="splitBy.set($any($event.target).value)">
+          @for (s of splitModes; track s) {
+            <option [value]="s" [selected]="splitBy() === s">{{ i18n.t('cms.by.' + s) }}</option>
+          }
+        </select>
+      </div>
+      @if (splitBy() === 'count') {
+        <div class="field">
+          <label for="cms-per-file">{{ i18n.t('cms.perFile') }}</label>
+          <input
+            id="cms-per-file"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            [value]="perFile()"
+            [attr.aria-invalid]="perFileError() ? true : null"
+            [attr.aria-describedby]="perFileError() ? 'cms-error' : null"
+            data-testid="cms-per-file"
+            (input)="perFile.set($any($event.target).value)"
+          />
+        </div>
+      } @else {
+        <div class="field">
+          <label for="cms-split-column">{{ i18n.t('cms.splitColumn') }}</label>
+          <select id="cms-split-column" data-testid="cms-split-column" (change)="splitColumn.set(+$any($event.target).value)">
+            @for (c of splitColumns(); track $index) {
+              <option [value]="$index" [selected]="splitColumn() === $index">{{ c }}</option>
+            }
+          </select>
+        </div>
+      }
+    </div>
+    @if (files().length > 1) {
+      <p class="hint">{{ i18n.t('cms.onlyFirst') }}</p>
+    }
+  }
+
+  @if (mode() === 'join') {
+    <div class="grid">
+      <div class="field">
+        <label for="cms-left-key">{{ i18n.t('cms.leftKey') }}</label>
+        <select id="cms-left-key" data-testid="cms-left-key" (change)="leftKey.set(+$any($event.target).value)">
+          @for (c of leftColumns(); track $index) {
+            <option [value]="$index" [selected]="leftKey() === $index">{{ c }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="cms-right-key">{{ i18n.t('cms.rightKey') }}</label>
+        <select id="cms-right-key" data-testid="cms-right-key" (change)="rightKey.set(+$any($event.target).value)">
+          @for (c of rightColumns(); track $index) {
+            <option [value]="$index" [selected]="rightKey() === $index">{{ c }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="cms-join">{{ i18n.t('cms.joinType') }}</label>
+        <select id="cms-join" data-testid="cms-join" (change)="joinType.set($any($event.target).value)">
+          @for (j of joinTypes; track j) {
+            <option [value]="j" [selected]="joinType() === j">{{ i18n.t('cms.join.' + j) }}</option>
+          }
+        </select>
+      </div>
+    </div>
+    <label class="check">
+      <input type="checkbox" [checked]="loose()" data-testid="cms-loose" (change)="loose.set($any($event.target).checked)" />
+      {{ i18n.t('cms.loose') }}
+    </label>
+    @if (files().length > 2) {
+      <p class="hint">{{ i18n.t('cms.onlyTwo') }}</p>
+    }
+  }
+
+  @if (errorText()) {
+    <p class="tool-error" id="cms-error" role="alert" data-testid="cms-error">{{ errorText() }}</p>
+  }
+
+  <section class="result" aria-live="polite">
+    @if (!ready()) {
+      <p class="hint">{{ i18n.t('cms.need.' + mode()) }}</p>
+    } @else if (summary()) {
+      <p class="summary" data-testid="cms-summary">{{ summary() }}</p>
+    }
+  </section>
+
+  @if (preview(); as p) {
+    <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('cms.preview')">
+      <table data-testid="cms-preview">
+        <caption>{{ i18n.t('cms.preview') }}</caption>
+        <thead>
+          <tr>
+            @for (h of p.header; track $index) {
+              <th scope="col">{{ h }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of p.rows; track $index) {
+            <tr>
+              @for (cell of row; track $index) {
+                <td>{{ cell }}</td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <div class="grid">
+    <div class="field">
+      <label for="cms-delimiter">{{ i18n.t('cms.delimiter') }}</label>
+      <select id="cms-delimiter" data-testid="cms-delimiter" (change)="delimiter.set($any($event.target).value)">
+        @for (d of delimiters; track d) {
+          <option [value]="d" [selected]="delimiter() === d">{{ delimiterLabel(d) }}</option>
+        }
+      </select>
+    </div>
+  </div>
+  <div class="actions">
+    <label class="check">
+      <input type="checkbox" [checked]="bom()" (change)="bom.set($any($event.target).checked)" />
+      {{ i18n.t('cms.bom') }}
+    </label>
+    <label class="check">
+      <input type="checkbox" [checked]="neutralize()" (change)="neutralize.set($any($event.target).checked)" />
+      {{ i18n.t('cms.neutralize') }}
+    </label>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn primary" data-shortcut="download" data-testid="cms-download" [disabled]="!outcome() || busy()" (click)="download()">
+      {{ i18n.t(mode() === 'split' ? 'cms.downloadZip' : 'cms.download') }}
+    </button>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="csv-merge-split" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

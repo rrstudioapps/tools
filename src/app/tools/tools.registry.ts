@@ -2681,4 +2681,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.cve.title', descriptionKey: 'seo.cve.desc' },
     loadComponent: () => import('./csv-editor/csv-editor.page').then((m) => m.CsvEditorPage),
   },
+  {
+    id: 'csv-merge-split',
+    path: 'csv-merge-split',
+    icon: 'layers',
+    category: 'data',
+    added: '2026-12-24',
+    keywords: {
+      it: 'csv unisci unire dividi dividere join combina concatena file tabelle zip colonna chiave inner left excel',
+      en: 'csv merge split join combine concatenate files tables zip column key inner left excel',
+    },
+    titleKey: 'tool.cms.title',
+    descriptionKey: 'tool.cms.desc',
+    seo: { titleKey: 'seo.cms.title', descriptionKey: 'seo.cms.desc' },
+    loadComponent: () => import('./csv-merge-split/csv-merge-split.page').then((m) => m.CsvMergeSplitPage),
+  },
 ];
