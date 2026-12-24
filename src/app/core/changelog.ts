@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: calcolo della resistenza per uno o più LED, con potenza, colori delle bande e schema del circuito.',
+        en: 'New tool: resistor calculator for one or more LEDs, with power, colour bands and circuit schematic.',
+        toolIds: ['led-resistor'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: miscela per motori a 2 tempi, con la correzione di una miscela sbagliata e le diluizioni.',
         en: 'New: 2-stroke fuel mix, with a fix for a wrong mix and dilutions.',
         toolIds: ['fuel-mix-calculator'],

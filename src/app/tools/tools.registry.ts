@@ -4166,4 +4166,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.fmx.title', descriptionKey: 'seo.fmx.desc' },
     loadComponent: () => import('./fuel-mix-calculator/fuel-mix-calculator.page').then((m) => m.FuelMixCalculatorPage),
   },
+  {
+    id: 'led-resistor',
+    path: 'led-resistor',
+    icon: 'sliders',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'led resistenza resistore serie parallelo calcolo tensione diretta corrente e12 e24 colori bande schema elettronica arduino',
+      en: 'led resistor series parallel calculator forward voltage current e12 e24 colour code bands schematic electronics arduino',
+    },
+    titleKey: 'tool.ldr.title',
+    descriptionKey: 'tool.ldr.desc',
+    seo: { titleKey: 'seo.ldr.title', descriptionKey: 'seo.ldr.desc' },
+    loadComponent: () => import('./led-resistor/led-resistor.page').then((m) => m.LedResistorPage),
+  },
 ];

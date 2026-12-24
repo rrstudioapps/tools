@@ -1,0 +1,133 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.ldr.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('ldr.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('ldr.inputs')">
+      <div class="grid">
+        <div class="field">
+          <label for="ldr-supply">{{ i18n.t('ldr.supply') }}</label>
+          <input id="ldr-supply" type="text" inputmode="decimal" autocomplete="off" data-testid="ldr-supply" [value]="supply()"
+            [attr.aria-invalid]="errorKey() === 'supply' || errorKey() === 'voltage'"
+            [attr.aria-describedby]="errorKey() === 'supply' || errorKey() === 'voltage' ? 'ldr-err' : null"
+            (input)="supply.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="ldr-color">{{ i18n.t('ldr.color') }}</label>
+          <select id="ldr-color" data-testid="ldr-color" (change)="setColor($any($event.target).value)">
+            @for (c of colors; track c) {
+              <option [value]="c" [selected]="c === color()">{{ i18n.t('ldr.led.' + c) }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="ldr-forward">{{ i18n.t('ldr.forward') }}</label>
+          <input id="ldr-forward" type="text" inputmode="decimal" autocomplete="off" data-testid="ldr-forward" [value]="forwardText()"
+            [attr.aria-invalid]="errorKey() === 'forward'"
+            [attr.aria-describedby]="errorKey() === 'forward' ? 'ldr-err' : null"
+            (input)="setForward($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="ldr-current">{{ i18n.t('ldr.current') }}</label>
+          <input id="ldr-current" type="text" inputmode="decimal" autocomplete="off" data-testid="ldr-current" [value]="current()"
+            [attr.aria-invalid]="errorKey() === 'current' || errorKey() === 'range'"
+            [attr.aria-describedby]="errorKey() === 'current' || errorKey() === 'range' ? 'ldr-err' : null"
+            (input)="current.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="ldr-series">{{ i18n.t('ldr.series') }}</label>
+          <input id="ldr-series" type="text" inputmode="numeric" autocomplete="off" data-testid="ldr-series" [value]="series()"
+            [attr.aria-invalid]="errorKey() === 'series'"
+            [attr.aria-describedby]="errorKey() === 'series' ? 'ldr-err' : null"
+            (input)="series.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="ldr-parallel">{{ i18n.t('ldr.parallel') }}</label>
+          <input id="ldr-parallel" type="text" inputmode="numeric" autocomplete="off" data-testid="ldr-parallel" [value]="parallel()"
+            [attr.aria-invalid]="errorKey() === 'parallel'"
+            [attr.aria-describedby]="errorKey() === 'parallel' ? 'ldr-err' : null"
+            (input)="parallel.set($any($event.target).value)" />
+        </div>
+      </div>
+      <p class="hint">{{ i18n.t('ldr.hint') }}</p>
+      <div class="actions">
+        <app-segmented [label]="i18n.t('ldr.eseries')" [options]="eseriesOptions" [(value)]="eseries" />
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="ldr-reset" (click)="reset()">{{ i18n.t('ldr.reset') }}</button>
+      </div>
+    </section>
+
+    <section class="panel" [attr.aria-label]="i18n.t('ldr.result')" aria-live="polite">
+      @if (view(); as v) {
+        <p class="eyebrow">{{ i18n.t('ldr.resistor') }}</p>
+        <div class="main">
+          <p class="big" data-testid="ldr-value">{{ v.standard }}</p>
+          <app-copy-button shortcut="copy" [text]="v.standard" />
+        </div>
+        @if (v.bands.length) {
+          <svg class="resistor" viewBox="0 0 260 60" aria-hidden="true" focusable="false">
+            <line x1="0" y1="30" x2="260" y2="30" class="wire" />
+            <rect x="40" y="8" width="180" height="44" rx="12" class="body" />
+            @for (b of v.bands; track $index) {
+              <rect [attr.x]="b.x" y="8" width="12" height="44" class="band" [attr.fill]="b.fill" />
+            }
+          </svg>
+          <p class="hint" data-testid="ldr-bands">{{ i18n.t('ldr.bands', { list: v.bandNames }) }}</p>
+        }
+        <dl class="rows">
+          <div><dt>{{ i18n.t('ldr.exact') }}</dt><dd data-testid="ldr-exact">{{ v.exact }}</dd></div>
+          <div><dt>{{ i18n.t('ldr.e12') }}</dt><dd data-testid="ldr-e12">{{ v.e12 }}</dd></div>
+          <div><dt>{{ i18n.t('ldr.e24') }}</dt><dd data-testid="ldr-e24">{{ v.e24 }}</dd></div>
+          <div><dt>{{ i18n.t('ldr.drop') }}</dt><dd>{{ v.drop }}</dd></div>
+          <div><dt>{{ i18n.t('ldr.real') }}</dt><dd data-testid="ldr-real">{{ v.current }}</dd></div>
+          <div><dt>{{ i18n.t('ldr.power') }}</dt><dd data-testid="ldr-power">{{ v.power }}</dd></div>
+          <div><dt>{{ i18n.t('ldr.rating') }}</dt><dd data-testid="ldr-rating">{{ v.rating || i18n.t('ldr.rating.none') }}</dd></div>
+          <div><dt>{{ i18n.t('ldr.total') }}</dt><dd data-testid="ldr-total">{{ v.totalCurrent }} · {{ v.totalPower }}</dd></div>
+          <div><dt>{{ i18n.t('ldr.efficiency') }}</dt><dd>{{ v.efficiency }}</dd></div>
+        </dl>
+        @if (v.lowMargin) {
+          <p class="warn" data-testid="ldr-warn">{{ i18n.t('ldr.lowMargin') }}</p>
+        }
+      } @else {
+        <p id="ldr-err" class="tool-error" data-testid="ldr-error">{{ errorText() }}</p>
+      }
+    </section>
+  </div>
+
+  @if (schematic(); as s) {
+    <figure class="panel schema">
+      <figcaption class="eyebrow">{{ i18n.t('ldr.schema') }}</figcaption>
+      <svg [attr.viewBox]="'0 0 320 ' + s.height" role="img" [attr.aria-label]="s.label" data-testid="ldr-schema">
+        <text x="4" y="16" class="label">+</text>
+        <line x1="20" y1="30" x2="20" [attr.y2]="s.last" class="wire" />
+        <line x1="296" y1="30" x2="296" [attr.y2]="s.last" class="wire" />
+        <text x="304" y="16" class="label">−</text>
+        @for (y of s.ys; track y) {
+          <line x1="20" [attr.y1]="y" x2="296" [attr.y2]="y" class="wire" />
+          <rect x="60" [attr.y]="y - 9" width="54" height="18" class="part" />
+          <text x="87" [attr.y]="y + 24" class="label" text-anchor="middle">{{ s.resistor }}</text>
+          @for (x of s.leds; track x) {
+            <path [attr.d]="'M' + x + ' ' + (y - 10) + 'L' + (x + 18) + ' ' + y + 'L' + x + ' ' + (y + 10) + 'Z'" class="part" />
+            <line [attr.x1]="x + 18" [attr.y1]="y - 10" [attr.x2]="x + 18" [attr.y2]="y + 10" class="wire" />
+          }
+        }
+        @if (s.moreLeds) {
+          <text x="218" y="14" class="label" text-anchor="middle">{{ s.moreLeds }}</text>
+        }
+        @if (s.moreRows) {
+          <text x="160" [attr.y]="s.height - 4" class="label" text-anchor="middle">{{ s.moreRows }}</text>
+        }
+      </svg>
+    </figure>
+  }
+
+  <p class="hint">{{ i18n.t('ldr.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="led-resistor" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
