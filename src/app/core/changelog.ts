@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: bicromia e tricromia delle foto, con preset, contrasto e download a piena risoluzione.',
+        en: 'New tool: duotone and tritone photos, with presets, contrast and full resolution download.',
+        toolIds: ['duotone-image'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovi accordi e scale: note su pianoforte e chitarra, riconoscimento e ascolto.',
         en: 'New chord and scale finder: notes on piano and guitar, identification and playback.',
         toolIds: ['chord-scale-finder'],

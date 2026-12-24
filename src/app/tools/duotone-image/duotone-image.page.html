@@ -1,0 +1,88 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.dtn.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('dtn.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('dtn.drop')" [accept]="accept" (filesSelected)="onFiles($event)">
+    <div role="status" aria-live="polite">
+      @if (loading()) {
+        <p class="hint">{{ i18n.t('dtn.loading') }}</p>
+      }
+    </div>
+    @if (error()) {
+      <p class="tool-error" role="alert" data-testid="dtn-error">{{ error() }}</p>
+    }
+
+    <div class="workspace">
+      <section class="stage" [attr.aria-label]="i18n.t('dtn.preview')">
+        @if (size(); as s) {
+          <canvas #preview role="img" data-testid="dtn-preview" [attr.aria-label]="i18n.t('dtn.preview.alt')"></canvas>
+          <p class="hint" data-testid="dtn-source">{{ i18n.t('dtn.source', { name: file()?.name ?? '', w: s.width, h: s.height }) }}</p>
+          <label class="check"><input type="checkbox" [checked]="original()" (change)="original.set($any($event.target).checked)" /> {{ i18n.t('dtn.original') }}</label>
+        } @else {
+          <p class="hint">{{ i18n.t('dtn.empty') }}</p>
+        }
+      </section>
+
+      <section class="panel" [attr.aria-label]="i18n.t('dtn.colors')">
+        <h2 class="eyebrow">{{ i18n.t('dtn.presets') }}</h2>
+        <div class="presets">
+          @for (p of presets; track p.id) {
+            <button type="button" class="btn small preset" [attr.data-testid]="'dtn-preset-' + p.id" [attr.aria-pressed]="isPreset(p.id)" (click)="applyPreset(p.id)">
+              <span class="swatch" aria-hidden="true" [style.background]="'linear-gradient(90deg,' + p.shadow + (p.mode === 'tri' ? ',' + p.mid : '') + ',' + p.highlight + ')'"></span>
+              {{ i18n.t('dtn.preset.' + p.id) }}
+            </button>
+          }
+        </div>
+
+        <app-segmented [label]="i18n.t('dtn.mode')" [options]="modes()" [value]="settings().mode" (valueChange)="setMode($event)" />
+        <div class="row">
+          @for (k of colorKeys(); track k) {
+            <div class="color">
+              <label [for]="'dtn-' + k">{{ i18n.t('dtn.color.' + k) }}</label>
+              <input [id]="'dtn-' + k" type="color" [value]="settings()[k]" (input)="setColor(k, $any($event.target).value)" />
+            </div>
+          }
+        </div>
+        <button type="button" class="btn small start" data-testid="dtn-swap" (click)="swap()"><app-icon name="swap" /> {{ i18n.t('dtn.swap') }}</button>
+
+        @for (k of sliders(); track k) {
+          <div class="slider">
+            <label [for]="'dtn-' + k">{{ i18n.t('dtn.s.' + k) }}</label>
+            <output [attr.for]="'dtn-' + k">{{ settings()[k] }}</output>
+            <input [id]="'dtn-' + k" type="range" [min]="limits[k].min" [max]="limits[k].max" step="1" [value]="settings()[k]" (input)="setNumber(k, $any($event.target).value)" />
+          </div>
+        }
+        <label class="check"><input type="checkbox" data-testid="dtn-invert" [checked]="settings().invert" (change)="setInvert($any($event.target).checked)" /> {{ i18n.t('dtn.invert') }}</label>
+        <button type="button" class="btn small start" data-testid="dtn-reset" (click)="reset()">{{ i18n.t('dtn.reset') }}</button>
+
+        <h2 class="eyebrow">{{ i18n.t('dtn.out') }}</h2>
+        <app-segmented [label]="i18n.t('dtn.format')" [options]="formats" [(value)]="format" />
+        @if (format() !== 'png') {
+          <div class="slider">
+            <label for="dtn-quality">{{ i18n.t('dtn.quality') }}</label>
+            <output for="dtn-quality">{{ quality() }}</output>
+            <input id="dtn-quality" type="range" min="10" max="100" [value]="quality()" (input)="setQuality($any($event.target).value)" />
+          </div>
+        }
+        <div class="row">
+          <button type="button" class="btn primary" data-shortcut="download" data-testid="dtn-download" [disabled]="working() || loading() || !file()" (click)="download()">
+            <app-icon name="download" /> {{ i18n.t('dtn.download') }}
+          </button>
+          <button type="button" class="btn small" data-shortcut="clear" [disabled]="working() || !file()" (click)="clearAll()">
+            <app-icon name="trash" /> {{ i18n.t('dtn.clear') }}
+          </button>
+        </div>
+        <p class="hint" role="status" aria-live="polite" data-testid="dtn-status">{{ working() ? i18n.t('dtn.working') : status() }}</p>
+      </section>
+    </div>
+  </app-file-drop>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="duotone-image" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

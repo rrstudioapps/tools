@@ -5186,4 +5186,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.csf.title', descriptionKey: 'seo.csf.desc' },
     loadComponent: () => import('./chord-scale-finder/chord-scale-finder.page').then((m) => m.ChordScaleFinderPage),
   },
+  {
+    id: 'duotone-image',
+    path: 'duotone-image',
+    icon: 'contrast',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'bicromia tricromia duotone foto gradiente colori effetto mappa di gradiente spotify',
+      en: 'duotone tritone photo gradient map colors effect two tone recolor',
+    },
+    titleKey: 'tool.dtn.title',
+    descriptionKey: 'tool.dtn.desc',
+    seo: { titleKey: 'seo.dtn.title', descriptionKey: 'seo.dtn.desc' },
+    loadComponent: () => import('./duotone-image/duotone-image.page').then((m) => m.DuotoneImagePage),
+  },
 ];
