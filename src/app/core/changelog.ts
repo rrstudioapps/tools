@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: crea grafici da una tabella e scaricali in SVG o PNG.',
+        en: 'New tool: make charts from a table and download them as SVG or PNG.',
+        toolIds: ['chart-maker'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: crea tabelle pivot da un CSV, con totali, percentuali e filtro.',
         en: 'New tool: build pivot tables from a CSV, with totals, percentages and filter.',
         toolIds: ['pivot-table'],

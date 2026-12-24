@@ -4466,4 +4466,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.pvt.title', descriptionKey: 'seo.pvt.desc' },
     loadComponent: () => import('./pivot-table/pivot-table.page').then((m) => m.PivotTablePage),
   },
+  {
+    id: 'chart-maker',
+    path: 'chart-maker',
+    icon: 'chart',
+    category: 'data',
+    added: '2026-12-24',
+    keywords: {
+      it: 'grafico grafici barre torta ciambella linee area istogramma creare svg png',
+      en: 'chart graph maker bar pie donut line area histogram create svg png',
+    },
+    titleKey: 'tool.chm.title',
+    descriptionKey: 'tool.chm.desc',
+    seo: { titleKey: 'seo.chm.title', descriptionKey: 'seo.chm.desc' },
+    loadComponent: () => import('./chart-maker/chart-maker.page').then((m) => m.ChartMakerPage),
+  },
 ];

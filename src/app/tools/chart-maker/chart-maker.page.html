@@ -1,0 +1,128 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.chm.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('chm.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="field">
+    <label for="chm-text">{{ i18n.t('chm.data') }}</label>
+    <textarea
+      id="chm-text"
+      data-testid="chm-text"
+      rows="7"
+      spellcheck="false"
+      [attr.maxlength]="maxText"
+      [placeholder]="i18n.t('chm.data.ph')"
+      [value]="text()"
+      [attr.aria-invalid]="error() !== ''"
+      [attr.aria-describedby]="error() ? 'chm-error' : null"
+      (input)="text.set($any($event.target).value)"
+    ></textarea>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn small" data-testid="chm-example" (click)="example()">{{ i18n.t('chm.example.load') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" (click)="clear()">{{ i18n.t('chm.clear') }}</button>
+  </div>
+
+  @if (error()) {
+    <p class="tool-error" id="chm-error" role="alert" data-testid="chm-error">{{ error() }}</p>
+  }
+
+  <div class="settings">
+    <div class="field">
+      <label for="chm-type">{{ i18n.t('chm.type') }}</label>
+      <select id="chm-type" (change)="type.set($any($event.target).value)">
+        @for (t of types; track t) {
+          <option [value]="t" [selected]="t === type()">{{ i18n.t('chm.type.' + t) }}</option>
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label for="chm-title">{{ i18n.t('chm.title') }}</label>
+      <input id="chm-title" type="text" autocomplete="off" maxlength="100" [value]="title()" (input)="title.set($any($event.target).value)" />
+    </div>
+    @if (!pie()) {
+      <div class="field">
+        <label for="chm-ylabel">{{ i18n.t('chm.ylabel') }}</label>
+        <input id="chm-ylabel" type="text" autocomplete="off" maxlength="60" [value]="yLabel()" (input)="yLabel.set($any($event.target).value)" />
+      </div>
+    } @else if ((data()?.series?.length ?? 0) > 1) {
+      <div class="field">
+        <label for="chm-series">{{ i18n.t('chm.series') }}</label>
+        <select id="chm-series" (change)="pieSeries.set(+$any($event.target).value)">
+          @for (s of data()!.series; track $index) {
+            <option [value]="$index" [selected]="$index === usedSeries()">{{ s.name }}</option>
+          }
+        </select>
+      </div>
+    }
+  </div>
+
+  <div class="actions">
+    <label class="check"><input type="checkbox" [checked]="values()" (change)="values.set($any($event.target).checked)" /> {{ i18n.t('chm.values') }}</label>
+    <label class="check"><input type="checkbox" [checked]="legend()" (change)="legend.set($any($event.target).checked)" /> {{ i18n.t('chm.legend') }}</label>
+    @if (type() === 'line') {
+      <label class="check"><input type="checkbox" [checked]="fromZero()" (change)="fromZero.set($any($event.target).checked)" /> {{ i18n.t('chm.zero') }}</label>
+    }
+  </div>
+
+  @if (swatches().length) {
+    <fieldset class="colors">
+      <legend>{{ i18n.t('chm.colors') }}</legend>
+      @for (s of swatches(); track $index) {
+        <label><input type="color" [value]="s.color" (input)="setColor($index, $any($event.target).value)" /> <span>{{ s.name }}</span></label>
+      }
+    </fieldset>
+  }
+
+  <section class="result" aria-live="polite" [attr.aria-label]="i18n.t('chm.result')">
+    @if (preview()) {
+      <img data-testid="chm-preview" [src]="preview()" [width]="width" [height]="height" [alt]="i18n.t('chm.alt', { title: title() || i18n.t('chm.type.' + type()) })" />
+      <div class="actions">
+        <button type="button" class="btn" data-testid="chm-svg" (click)="downloadSvg()">{{ i18n.t('chm.download.svg') }}</button>
+        <button type="button" class="btn" (click)="downloadPng()">{{ i18n.t('chm.download.png') }}</button>
+      </div>
+      @if (pngFailed()) {
+        <p class="tool-error" role="alert">{{ i18n.t('chm.err.png') }}</p>
+      }
+    } @else if (!error()) {
+      <p class="hint">{{ i18n.t('chm.empty') }}</p>
+    }
+  </section>
+
+  @if (table(); as t) {
+    <section class="values" aria-labelledby="chm-table-title">
+      <h2 class="eyebrow" id="chm-table-title">{{ i18n.t('chm.table') }}</h2>
+      <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('chm.table')">
+        <table data-testid="chm-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('chm.category') }}</th>
+              @for (n of t.names; track $index) {
+                <th scope="col" class="num">{{ n }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of t.rows; track $index) {
+              <tr>
+                <th scope="row">{{ r.category }}</th>
+                @for (c of r.cells; track $index) {
+                  <td class="num">{{ c }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="chart-maker" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
