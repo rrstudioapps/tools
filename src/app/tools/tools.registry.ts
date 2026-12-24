@@ -3926,4 +3926,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.tng.title', descriptionKey: 'seo.tng.desc' },
     loadComponent: () => import('./tone-generator/tone-generator.page').then((m) => m.ToneGeneratorPage),
   },
+  {
+    id: 'instrument-tuner',
+    path: 'instrument-tuner',
+    icon: 'speaker',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'accordatore online chitarra basso ukulele violino cromatico microfono accordare diapason la 440 432 hz tono di riferimento intonazione note cent',
+      en: 'online tuner guitar bass ukulele violin chromatic microphone tune tuning fork a 440 432 hz reference tone pitch detector notes cents',
+    },
+    titleKey: 'tool.tun.title',
+    descriptionKey: 'tool.tun.desc',
+    seo: { titleKey: 'seo.tun.title', descriptionKey: 'seo.tun.desc' },
+    loadComponent: () => import('./instrument-tuner/instrument-tuner.page').then((m) => m.InstrumentTunerPage),
+  },
 ];

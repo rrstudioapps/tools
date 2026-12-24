@@ -1,0 +1,97 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.tun.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('tun.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="settings">
+    <div class="field">
+      <label for="tun-instrument">{{ i18n.t('tun.instrument') }}</label>
+      <select id="tun-instrument" data-testid="tun-instrument" (change)="setInstrument($any($event.target).value)">
+        @for (i of instruments; track i) {
+          <option [value]="i" [selected]="instrument() === i">{{ i18n.t('tun.instrument.' + i) }}</option>
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label for="tun-a4">{{ i18n.t('tun.a4') }}</label>
+      <input id="tun-a4" type="number" inputmode="numeric" step="1" [min]="a4Min" [max]="a4Max" [value]="a4()" aria-describedby="tun-a4-hint" data-testid="tun-a4" (change)="setA4($any($event.target).value); $any($event.target).value = a4()" />
+      <p id="tun-a4-hint" class="hint">{{ i18n.t('tun.a4.hint') }}</p>
+    </div>
+    @if (strings().length > 0) {
+      <div class="field">
+        <label for="tun-string">{{ i18n.t('tun.string') }}</label>
+        <select id="tun-string" data-testid="tun-string" (change)="setLocked($any($event.target).value)">
+          <option value="" [selected]="locked() === null">{{ i18n.t('tun.string.auto') }}</option>
+          @for (s of strings(); track s.midi) {
+            <option [value]="s.midi" [selected]="locked() === s.midi">{{ s.name }}</option>
+          }
+        </select>
+      </div>
+    }
+  </div>
+
+  <section class="panel" [attr.aria-label]="i18n.t('tun.reading')">
+    <button type="button" class="btn primary" data-shortcut="run" data-testid="tun-mic" [disabled]="asking()" [attr.aria-describedby]="error() ? 'tun-error' : null" (click)="toggleMic()">
+      {{ i18n.t(asking() ? 'tun.asking' : listening() ? 'tun.stop' : 'tun.start') }}
+    </button>
+    @if (error()) {
+      <p id="tun-error" class="tool-error" role="alert" data-testid="tun-error">{{ i18n.t('tun.err.' + error()) }}</p>
+    }
+    <p class="note" aria-hidden="true" data-testid="tun-note">{{ view()?.note ?? '—' }}</p>
+    <div class="meter" [class.ok]="view()?.state === 'ok'" role="img" [attr.aria-label]="i18n.t('tun.meter')">
+      <span class="centre"></span>
+      @if (view(); as v) {
+        <span class="needle" [style.left.%]="v.position"></span>
+      }
+    </div>
+    <p class="status" role="status" aria-live="polite" data-testid="tun-status">{{ status() }}</p>
+    <p class="numbers" data-testid="tun-numbers">
+      @if (view(); as v) {
+        {{ i18n.t('tun.cents', { n: v.cents }) }} · {{ i18n.t('tun.freq', { f: v.freq, t: v.target }) }}
+      }
+    </p>
+  </section>
+
+  <section class="panel" [attr.aria-label]="i18n.t('tun.tones')">
+    <h2 class="eyebrow">{{ i18n.t('tun.tones') }}</h2>
+    @if (strings().length > 0) {
+      <div class="strings">
+        @for (s of strings(); track s.midi) {
+          <button
+            type="button"
+            class="btn tone"
+            [class.primary]="playing() === s.midi"
+            [attr.aria-pressed]="playing() === s.midi"
+            [attr.data-testid]="'tun-tone-' + s.midi"
+            (click)="toggleTone(s.midi)"
+          >
+            {{ s.name }}, {{ s.freq }} Hz
+          </button>
+        }
+      </div>
+    } @else {
+      <div class="chroma">
+        <div class="field">
+          <label for="tun-tone">{{ i18n.t('tun.tone.note') }}</label>
+          <select id="tun-tone" data-testid="tun-tone" (change)="setToneNote($any($event.target).value)">
+            @for (n of toneNotes(); track n.midi) {
+              <option [value]="n.midi" [selected]="toneNote() === n.midi">{{ n.name }}, {{ n.freq }} Hz</option>
+            }
+          </select>
+        </div>
+        <button type="button" class="btn" data-testid="tun-tone-play" [class.primary]="playing() !== null" (click)="toggleTone(playing() ?? toneNote())">
+          {{ i18n.t(playing() === null ? 'tun.tone.start' : 'tun.tone.end') }}
+        </button>
+      </div>
+    }
+    <p class="hint">{{ i18n.t('tun.tone.hint') }}</p>
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="instrument-tuner" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

@@ -1,0 +1,107 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-3);
+  max-width: 720px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  input,
+  select {
+    width: 100%;
+  }
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  .btn {
+    min-height: 40px;
+  }
+}
+.note {
+  margin: 0;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: clamp(3rem, 16vw, 6rem);
+  line-height: 1.1;
+}
+.meter {
+  position: relative;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  // con la nota intonata il bordo cambia forma, oltre al testo sotto
+  &.ok {
+    border: 3px double var(--ink);
+  }
+}
+.centre,
+.needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+.centre {
+  left: 50%;
+  width: 1px;
+  background: var(--muted);
+}
+.needle {
+  width: 5px;
+  background: var(--ink);
+  transition: left var(--dur) var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .needle {
+    transition: none;
+  }
+}
+.status,
+.numbers {
+  margin: 0;
+  min-height: 1.5em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.status {
+  font-weight: var(--fw-medium);
+}
+.numbers {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+.strings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.chroma {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}

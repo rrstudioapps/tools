@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: accordatore per chitarra, basso, ukulele, violino e cromatico, con microfono e toni di riferimento.',
+        en: 'New tool: tuner for guitar, bass, ukulele, violin and chromatic use, with microphone and reference tones.',
+        toolIds: ['instrument-tuner'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: generatore di toni, spazzate di frequenza e rumore bianco, rosa o marrone, con file WAV.',
         en: 'New tool: generator for tones, frequency sweeps and white, pink or brown noise, with WAV export.',
         toolIds: ['tone-generator'],
