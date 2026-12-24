@@ -1,0 +1,189 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.mms.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('mms.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('mms.mode')" [options]="modes()" [(value)]="mode" />
+    <button type="button" class="btn small" data-shortcut="clear" (click)="clear()">{{ i18n.t('mms.clear') }}</button>
+  </div>
+
+  @if (mode() === 'formula') {
+    <div class="field">
+      <label for="mms-formula">{{ i18n.t('mms.formula') }}</label>
+      <input
+        id="mms-formula"
+        type="text"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        maxlength="200"
+        data-testid="mms-formula"
+        [placeholder]="i18n.t('mms.formula.ph')"
+        [value]="formula()"
+        [attr.aria-invalid]="result()?.ok === false"
+        [attr.aria-describedby]="result()?.ok === false ? 'mms-err' : 'mms-hint'"
+        (input)="formula.set($any($event.target).value)"
+      />
+      <p id="mms-hint" class="hint">{{ i18n.t('mms.formula.hint') }}</p>
+    </div>
+    <div class="chips">
+      @for (ex of examples; track ex) {
+        <button type="button" class="btn small" (click)="formula.set(ex)">{{ ex }}</button>
+      }
+    </div>
+
+    <section class="result" aria-live="polite">
+      @if (result(); as r) {
+        @if (r.ok === false) {
+          <p id="mms-err" class="tool-error" data-testid="mms-error">{{ r.error }}</p>
+        } @else {
+          <p class="mass"><span data-testid="mms-mass">{{ num(r.value.mass, 3) }}</span> g/mol</p>
+          <p class="hint">
+            {{ i18n.t('mms.hill') }} <strong data-testid="mms-hill">{{ r.value.hill }}</strong>
+            @if (r.value.charge !== 0) {
+              · {{ i18n.t('mms.charge') }} {{ r.value.charge > 0 ? '+' + r.value.charge : r.value.charge }}
+            }
+          </p>
+          @if (hasCobalt()) {
+            <p class="note" data-testid="mms-cobalt">{{ i18n.t('mms.cobalt') }}</p>
+          }
+          @if (r.value.radioactive.length > 0) {
+            <p class="note">{{ i18n.t('mms.radioactive', { list: r.value.radioactive.join(', ') }) }}</p>
+          }
+          <div class="scroll">
+            <table>
+              <caption class="eyebrow">{{ i18n.t('mms.composition') }}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{{ i18n.t('mms.col.element') }}</th>
+                  <th scope="col">{{ i18n.t('mms.col.atoms') }}</th>
+                  <th scope="col">g/mol</th>
+                  <th scope="col">%</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (p of r.value.parts; track p.element.symbol) {
+                  <tr data-testid="mms-part">
+                    <th scope="row">{{ p.element.symbol }} <span class="muted">{{ name(p) }}</span></th>
+                    <td>{{ num(p.count, 3, 0) }}</td>
+                    <td>{{ num(p.mass, 3) }}</td>
+                    <td>{{ num(p.percent, 2) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <app-copy-button shortcut="copy" [text]="summary()" [label]="i18n.t('mms.copy')" />
+        }
+      } @else {
+        <p class="hint">{{ i18n.t('mms.empty') }}</p>
+      }
+    </section>
+
+    <section class="convert">
+      <h2 class="eyebrow">{{ i18n.t('mms.convert') }}</h2>
+      <div class="row">
+        <div class="field">
+          <label for="mms-value">{{ i18n.t('mms.value') }}</label>
+          <input
+            id="mms-value"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            maxlength="30"
+            data-testid="mms-value"
+            [value]="value()"
+            [attr.aria-invalid]="badValue()"
+            [attr.aria-describedby]="badValue() ? 'mms-value-err' : null"
+            (input)="value.set($any($event.target).value)"
+          />
+        </div>
+        <div class="field">
+          <label for="mms-from">{{ i18n.t('mms.unit') }}</label>
+          <select id="mms-from" (change)="from.set($any($event.target).value)">
+            @for (q of quantities; track q) {
+              <option [value]="q" [selected]="from() === q">{{ i18n.t('mms.q.' + q) }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      @if (badValue()) {
+        <p id="mms-value-err" class="tool-error">{{ i18n.t('mms.err.value') }}</p>
+      }
+      <dl aria-live="polite">
+        @for (c of conversions(); track c.key) {
+          <div>
+            <dt>{{ i18n.t('mms.q.' + c.key) }}</dt>
+            <dd [attr.data-testid]="'mms-' + c.key">{{ c.text }}</dd>
+          </div>
+        }
+      </dl>
+    </section>
+  } @else {
+    <div class="field">
+      <label for="mms-percents">{{ i18n.t('mms.percents') }}</label>
+      <textarea
+        id="mms-percents"
+        rows="5"
+        spellcheck="false"
+        maxlength="500"
+        data-testid="mms-percents"
+        [placeholder]="i18n.t('mms.percents.ph')"
+        [value]="percents()"
+        [attr.aria-invalid]="empiricalResult()?.ok === false"
+        [attr.aria-describedby]="empiricalResult()?.ok === false ? 'mms-perr' : null"
+        (input)="percents.set($any($event.target).value)"
+      ></textarea>
+    </div>
+    <div class="field short">
+      <label for="mms-molar">{{ i18n.t('mms.molar') }}</label>
+      <input
+        id="mms-molar"
+        type="text"
+        inputmode="decimal"
+        autocomplete="off"
+        maxlength="30"
+        [value]="molar()"
+        [attr.aria-invalid]="badMolar()"
+        [attr.aria-describedby]="badMolar() ? 'mms-molar-err' : null"
+        (input)="molar.set($any($event.target).value)"
+      />
+      @if (badMolar()) {
+        <p id="mms-molar-err" class="tool-error">{{ i18n.t('mms.err.value') }}</p>
+      }
+    </div>
+
+    <section class="result" aria-live="polite">
+      @if (empiricalResult(); as r) {
+        @if (r.ok === false) {
+          <p id="mms-perr" class="tool-error" data-testid="mms-perr">{{ r.error }}</p>
+        } @else {
+          <p>{{ i18n.t('mms.empirical') }} <strong class="mass" data-testid="mms-empirical">{{ r.value.formula }}</strong></p>
+          <p class="hint">{{ i18n.t('mms.empirical.mass', { mass: num(r.value.mass, 3) }) }}</p>
+          @if (r.value.molecular; as m) {
+            <p>{{ i18n.t('mms.molecular') }} <strong class="mass" data-testid="mms-molecular">{{ m.formula }}</strong></p>
+          } @else if (molar().trim() && !badMolar()) {
+            <p class="note">{{ i18n.t('mms.molecular.none') }}</p>
+          }
+          @if (r.value.total < 99 || r.value.total > 101) {
+            <p class="note">{{ i18n.t('mms.total', { total: num(r.value.total, 2, 0) }) }}</p>
+          }
+          <app-copy-button shortcut="copy" [text]="r.value.formula" [label]="i18n.t('mms.copy.formula')" />
+        }
+      } @else {
+        <p class="hint">{{ i18n.t('mms.percents.empty') }}</p>
+      }
+    </section>
+  }
+
+  <p class="hint">{{ i18n.t('mms.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="molar-mass" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

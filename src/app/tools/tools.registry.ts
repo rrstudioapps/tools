@@ -5156,4 +5156,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.ptb.title', descriptionKey: 'seo.ptb.desc' },
     loadComponent: () => import('./periodic-table/periodic-table.page').then((m) => m.PeriodicTablePage),
   },
+  {
+    id: 'molar-mass',
+    path: 'molar-mass',
+    icon: 'calculator',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'massa molare peso molecolare formula chimica moli grammi avogadro composizione percentuale formula empirica chimica',
+      en: 'molar mass molecular weight chemical formula moles grams avogadro percent composition empirical formula chemistry',
+    },
+    titleKey: 'tool.mms.title',
+    descriptionKey: 'tool.mms.desc',
+    seo: { titleKey: 'seo.mms.title', descriptionKey: 'seo.mms.desc' },
+    loadComponent: () => import('./molar-mass/molar-mass.page').then((m) => m.MolarMassPage),
+  },
 ];

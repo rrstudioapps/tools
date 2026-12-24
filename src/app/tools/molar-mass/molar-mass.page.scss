@@ -1,0 +1,87 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.bar,
+.chips,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  max-width: 34rem;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  &.short {
+    max-width: 16rem;
+    margin-top: var(--space-3);
+  }
+}
+.result,
+.convert {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+.mass {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: var(--fw-medium);
+  overflow-wrap: anywhere;
+}
+.hint,
+.note {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+.hint,
+.muted {
+  color: var(--muted);
+}
+.scroll {
+  width: 100%;
+  max-width: 34rem;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  caption {
+    text-align: left;
+  }
+  th,
+  td {
+    padding: var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  thead th {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+}
+dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin: 0;
+  dt {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+    font-family: var(--mono);
+    overflow-wrap: anywhere;
+  }
+}

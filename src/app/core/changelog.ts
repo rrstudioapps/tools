@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo calcolo della massa molare: composizione, grammi e moli, formula empirica.',
+        en: 'New molar mass calculator: composition, grams and moles, empirical formula.',
+        toolIds: ['molar-mass'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuova tavola periodica: 118 elementi con ricerca, filtri e scheda di ogni elemento.',
         en: 'New periodic table: 118 elements with search, filters and a card for each element.',
         toolIds: ['periodic-table'],
