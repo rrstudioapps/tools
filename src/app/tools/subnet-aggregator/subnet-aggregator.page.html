@@ -1,0 +1,165 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.sag.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('sag.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('sag.input')">
+      <div class="field">
+        <label for="sag-include">{{ i18n.t('sag.include') }}</label>
+        <textarea
+          id="sag-include"
+          rows="8"
+          spellcheck="false"
+          autocomplete="off"
+          [placeholder]="i18n.t('sag.include.ph')"
+          [value]="include()"
+          [attr.aria-invalid]="incInvalid()"
+          [attr.aria-describedby]="incInvalid() ? 'sag-errors' : 'sag-hint'"
+          data-testid="sag-include"
+          (input)="include.set($any($event.target).value)"
+        ></textarea>
+        <p id="sag-hint" class="hint">{{ i18n.t('sag.include.hint') }}</p>
+      </div>
+      <div class="field">
+        <label for="sag-exclude">{{ i18n.t('sag.exclude') }}</label>
+        <textarea
+          id="sag-exclude"
+          rows="3"
+          spellcheck="false"
+          autocomplete="off"
+          [value]="exclude()"
+          [attr.aria-invalid]="excInvalid()"
+          [attr.aria-describedby]="excInvalid() ? 'sag-errors' : null"
+          data-testid="sag-exclude"
+          (input)="exclude.set($any($event.target).value)"
+        ></textarea>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" data-testid="sag-example" (click)="example()">{{ i18n.t('sag.example') }}</button>
+        <button type="button" class="btn" data-shortcut="clear" data-testid="sag-clear" (click)="clear()">{{ i18n.t('sag.clear') }}</button>
+      </div>
+      @if (tooBig() || badLines().length > 0) {
+        <div id="sag-errors" class="tool-error" data-testid="sag-error">
+          @if (tooBig()) {
+            <p>{{ i18n.t('sag.err.tooBig', { max: maxEntries }) }}</p>
+          }
+          @if (badLines().length > 0) {
+            <p>{{ i18n.t('sag.err.bad', { n: badLines().length }) }}</p>
+            <ul>
+              @for (b of badShown(); track $index) {
+                <li>{{ i18n.t(b.list) }}, {{ i18n.t('sag.line', { n: b.line }) }}: <code>{{ b.text }}</code></li>
+              }
+            </ul>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="panel" [attr.aria-label]="i18n.t('sag.result')">
+      <div class="head">
+        <h2 class="eyebrow">{{ i18n.t('sag.result') }}</h2>
+        <app-segmented [label]="i18n.t('sag.format')" [options]="formats()" [(value)]="format" />
+      </div>
+      <div aria-live="polite">
+        @if (tooMany()) {
+          <p class="tool-error">{{ i18n.t('sag.err.tooMany') }}</p>
+        } @else if (!done()) {
+          <p class="hint">{{ i18n.t('sag.empty') }}</p>
+        } @else {
+          <p class="hint" data-testid="sag-summary">{{ i18n.t('sag.summary', { entries: entryCount() }) }}</p>
+          @if (families().length === 0 || output() === '') {
+            <p data-testid="sag-nothing">{{ i18n.t('sag.nothing') }}</p>
+          }
+        }
+      </div>
+      @if (done()) {
+        @for (f of families(); track f.version) {
+          <div class="family">
+            <h3>IPv{{ f.version }}</h3>
+            <p class="hint" [attr.data-testid]="'sag-stats-' + f.version">
+              {{ i18n.t('sag.stats', { rows: f.count, addresses: f.addresses }) }}
+              @if (f.removed) {
+                &ngsp;{{ i18n.t('sag.removed', { n: f.removed }) }}
+              }
+            </p>
+            @if (f.rows.length > 0) {
+              <pre tabindex="0" [attr.aria-label]="'IPv' + f.version" [attr.data-testid]="'sag-out-' + f.version">{{ f.text }}</pre>
+            }
+            @if (f.hidden > 0) {
+              <p class="hint">{{ i18n.t('sag.more', { n: f.hidden }) }}</p>
+            }
+          </div>
+        }
+        @if (output() !== '') {
+          <div class="actions">
+            <app-copy-button shortcut="copy" [text]="output()" [label]="i18n.t('sag.copy')" />
+            <button type="button" class="btn small" data-shortcut="download" data-testid="sag-download" (click)="download()">{{ i18n.t('sag.download') }}</button>
+          </div>
+        }
+        @if (hostBits() > 0) {
+          <p class="hint" data-testid="sag-hostbits">{{ i18n.t('sag.hostBits', { n: hostBits() }) }}</p>
+        }
+      }
+    </section>
+  </div>
+
+  <section class="panel block">
+    <div class="field">
+      <label for="sag-query">{{ i18n.t('sag.query') }}</label>
+      <input
+        id="sag-query"
+        type="text"
+        spellcheck="false"
+        autocomplete="off"
+        [placeholder]="i18n.t('sag.query.ph')"
+        [value]="query()"
+        [attr.aria-invalid]="queryInvalid()"
+        [attr.aria-describedby]="queryInvalid() ? 'sag-query-err' : null"
+        data-testid="sag-query"
+        (input)="query.set($any($event.target).value)"
+      />
+      @if (queryInvalid()) {
+        <p id="sag-query-err" class="tool-error">{{ i18n.t('sag.err.query') }}</p>
+      }
+    </div>
+    <div aria-live="polite">
+      @if (answer(); as a) {
+        <p class="answer" data-testid="sag-answer">{{ i18n.t('sag.answer.' + a.state) }}</p>
+        @if (a.hits) {
+          <p class="hint">{{ i18n.t('sag.answer.in', { list: a.hits }) }}</p>
+        }
+        @if (a.excluded) {
+          <p class="hint">{{ i18n.t('sag.answer.out', { list: a.excluded }) }}</p>
+        }
+      }
+    </div>
+  </section>
+
+  @if (overlaps().count > 0) {
+    <section class="panel block" data-testid="sag-overlaps">
+      <h2 class="eyebrow">{{ i18n.t('sag.overlaps', { n: overlaps().count }) }}</h2>
+      <ul>
+        @for (o of overlaps().list; track $index) {
+          <li>
+            {{ i18n.t('sag.overlap.' + o.kind, { a: o.entry.text, al: o.entry.line, b: o.other.text, bl: o.other.line }) }}
+          </li>
+        }
+      </ul>
+      @if (overlaps().hidden > 0) {
+        <p class="hint">{{ i18n.t('sag.more', { n: overlaps().hidden }) }}</p>
+      }
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="subnet-aggregator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+    @if (tooLongToShare()) {
+      <p class="hint">{{ i18n.t('sag.share.tooLong') }}</p>
+    }
+  </div>
+</div>

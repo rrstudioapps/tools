@@ -4841,4 +4841,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.dzv.title', descriptionKey: 'seo.dzv.desc' },
     loadComponent: () => import('./dns-zone-viewer/dns-zone-viewer.page').then((m) => m.DnsZoneViewerPage),
   },
+  {
+    id: 'subnet-aggregator',
+    path: 'subnet-aggregator',
+    icon: 'layers',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'cidr aggregare unire reti subnet ipv4 ipv6 supernet intervallo ip escludere allowedips firewall',
+      en: 'cidr aggregate merge summarize networks subnet ipv4 ipv6 supernet ip range exclude allowedips firewall',
+    },
+    titleKey: 'tool.sag.title',
+    descriptionKey: 'tool.sag.desc',
+    seo: { titleKey: 'seo.sag.title', descriptionKey: 'seo.sag.desc' },
+    loadComponent: () => import('./subnet-aggregator/subnet-aggregator.page').then((m) => m.SubnetAggregatorPage),
+  },
 ];

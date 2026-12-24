@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: unisci e semplifica elenchi di reti IPv4 e IPv6, con esclusioni e controllo di un indirizzo.',
+        en: 'New tool: merge and simplify IPv4 and IPv6 network lists, with exclusions and address lookup.',
+        toolIds: ['subnet-aggregator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: lettore di file di zona DNS, con record in tabella, controlli sugli errori comuni ed esportazione CSV e JSON.',
         en: 'New tool: DNS zone file viewer, with records in tables, checks for common mistakes and CSV and JSON export.',
         toolIds: ['dns-zone-viewer'],
