@@ -77,7 +77,8 @@ try {
     // la funzione gira nel browser: deve bastare a sé stessa (niente variabili di questo file)
     const read = ([sel]) => {
       const el = document.querySelector(sel);
-      return (el && 'value' in el ? el.value : (el?.textContent ?? '')).trim();
+      // anche <li>, <button> e <progress> hanno `value`: conta solo quello dei campi
+      return (el?.matches('input, textarea, select') ? el.value : (el?.textContent ?? '')).trim();
     };
     await page.waitForFunction(`(${read})(${JSON.stringify([selector])}) === ${JSON.stringify(expected)}`, null, { timeout }).catch(() => {});
     const got = await page.evaluate(read, [selector]);

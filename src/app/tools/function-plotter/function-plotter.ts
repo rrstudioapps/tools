@@ -310,8 +310,9 @@ export function buildPlot(
   const inside = (p: Pt) => p.y >= view.ymin && p.y <= view.ymax;
   const screen = (p: Pt): Pt => ({ x: sx(p.x), y: sy(p.y) });
   return {
-    xTicks: ticks(view.xmin, view.xmax).map((v) => ({ pos: sx(v), label: label(v) })),
-    yTicks: ticks(view.ymin, view.ymax).map((v) => ({ pos: sy(v), label: label(v) })),
+    // sul bordo resta la riga della griglia ma non il numero, che uscirebbe tagliato
+    xTicks: ticks(view.xmin, view.xmax).map((v) => ({ pos: sx(v), label: sx(v) < 16 || sx(v) > PLOT_W - 16 ? '' : label(v) })),
+    yTicks: ticks(view.ymin, view.ymax).map((v) => ({ pos: sy(v), label: sy(v) < 16 || sy(v) > PLOT_H - 4 ? '' : label(v) })),
     axisX: view.ymin <= 0 && view.ymax >= 0 ? sy(0) : null,
     axisY: view.xmin <= 0 && view.xmax >= 0 ? sx(0) : null,
     curves: curves.map((c) => ({
