@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo calcolo del calcestruzzo: volume, sacchi e dosi per solette, plinti, pilastri, muri e gradinate.',
+        en: 'New concrete calculator: volume, bags and mix for slabs, footings, columns, walls and steps.',
+        toolIds: ['concrete-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: converti le misure per mappe e modellini e trova la scala da due misure.',
         en: 'New tool: convert measurements for maps and models and work out a scale from two measurements.',
         toolIds: ['scale-converter'],

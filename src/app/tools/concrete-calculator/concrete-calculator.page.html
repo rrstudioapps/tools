@@ -1,0 +1,87 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cnc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cnc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <section class="panel" [attr.aria-label]="i18n.t('cnc.data')">
+    <div class="field">
+      <label for="cnc-shape">{{ i18n.t('cnc.shape') }}</label>
+      <select id="cnc-shape" data-testid="cnc-shape" (change)="setShape($any($event.target).value)">
+        @for (s of shapes; track s) {
+          <option [value]="s" [selected]="s === shape()">{{ i18n.t('cnc.shape.' + s) }}</option>
+        }
+      </select>
+    </div>
+
+    <ng-template #input let-f>
+      <div class="field">
+        <label [for]="'cnc-' + f.key">{{ i18n.t('cnc.f.' + f.key) }}</label>
+        <input
+          [id]="'cnc-' + f.key"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          [value]="text()[asField(f.key)]"
+          [attr.aria-invalid]="invalid()[asField(f.key)]"
+          [attr.aria-describedby]="invalid()[asField(f.key)] ? 'cnc-err' : null"
+          (input)="setText(asField(f.key), $any($event.target).value)"
+        />
+      </div>
+    </ng-template>
+
+    <div class="grid">
+      @for (f of dims(); track f.key) {
+        <ng-container *ngTemplateOutlet="input; context: { $implicit: f }" />
+      }
+      @for (f of common; track f.key) {
+        <ng-container *ngTemplateOutlet="input; context: { $implicit: f }" />
+      }
+    </div>
+
+    <fieldset>
+      <legend class="eyebrow">{{ i18n.t('cnc.bag') }}</legend>
+      <div class="grid">
+        @for (f of bagFields; track f.key) {
+          <ng-container *ngTemplateOutlet="input; context: { $implicit: f }" />
+        }
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend class="eyebrow">{{ i18n.t('cnc.mix') }}</legend>
+      <div class="grid">
+        @for (f of mixFields; track f.key) {
+          <ng-container *ngTemplateOutlet="input; context: { $implicit: f }" />
+        }
+      </div>
+    </fieldset>
+
+    <div aria-live="polite">
+      @if (hasError()) {
+        <p id="cnc-err" class="tool-error" data-testid="cnc-error">{{ i18n.t('cnc.err') }}</p>
+      } @else {
+        <dl class="results">
+          @for (r of rows(); track r.key) {
+            <div>
+              <dt>{{ i18n.t(r.key) }}</dt>
+              <dd [attr.data-testid]="r.key.replaceAll('.', '-')">{{ r.value }}</dd>
+            </div>
+          }
+        </dl>
+      }
+    </div>
+    @if (!hasError()) {
+      <app-copy-button shortcut="copy" [text]="copyText()" [label]="i18n.t('cnc.copy')" />
+    }
+  </section>
+
+  <p class="hint">{{ i18n.t('cnc.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="concrete-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

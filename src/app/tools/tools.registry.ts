@@ -5006,4 +5006,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.scv.title', descriptionKey: 'seo.scv.desc' },
     loadComponent: () => import('./scale-converter/scale-converter.page').then((m) => m.ScaleConverterPage),
   },
+  {
+    id: 'concrete-calculator',
+    path: 'concrete-calculator',
+    icon: 'calculator',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'calcestruzzo cemento cls soletta massetto plinto pilastro muro gradini sacchi sabbia ghiaia metri cubi getto',
+      en: 'concrete cement slab screed footing column wall steps bags sand gravel cubic metres pour',
+    },
+    titleKey: 'tool.cnc.title',
+    descriptionKey: 'tool.cnc.desc',
+    seo: { titleKey: 'seo.cnc.title', descriptionKey: 'seo.cnc.desc' },
+    loadComponent: () => import('./concrete-calculator/concrete-calculator.page').then((m) => m.ConcreteCalculatorPage),
+  },
 ];
