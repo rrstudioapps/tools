@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: convertitore tra chiavi JWK e PEM, anche per interi JWKS, con calcolo dell\'impronta.',
+        en: 'New tool: converter between JWK and PEM keys, including whole JWKS sets, with thumbprint calculation.',
+        toolIds: ['jwk-pem-converter'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: decoder SAML per leggere richieste e risposte di accesso unico, con scadenze, attributi e avvisi sulla firma.',
         en: 'New tool: SAML decoder to read single sign-on requests and responses, with expiry times, attributes and signature warnings.',
         toolIds: ['saml-decoder'],

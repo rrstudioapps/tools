@@ -3131,4 +3131,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.sam.title', descriptionKey: 'seo.sam.desc' },
     loadComponent: () => import('./saml-decoder/saml-decoder.page').then((m) => m.SamlDecoderPage),
   },
+  {
+    id: 'jwk-pem-converter',
+    path: 'jwk-pem-converter',
+    icon: 'key',
+    category: 'security',
+    added: '2026-12-24',
+    keywords: {
+      it: 'jwk pem jwks convertitore chiave pubblica privata spki pkcs8 rsa ec ed25519 thumbprint impronta rfc 7638 kid jwt',
+      en: 'jwk pem jwks converter public private key spki pkcs8 rsa ec ed25519 thumbprint rfc 7638 kid jwt',
+    },
+    titleKey: 'tool.jwp.title',
+    descriptionKey: 'tool.jwp.desc',
+    seo: { titleKey: 'seo.jwp.title', descriptionKey: 'seo.jwp.desc' },
+    loadComponent: () => import('./jwk-pem-converter/jwk-pem-converter.page').then((m) => m.JwkPemConverterPage),
+  },
 ];
