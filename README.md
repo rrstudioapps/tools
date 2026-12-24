@@ -226,6 +226,18 @@ Percentages, units, dates, time zones and number bases.
 | [**Heart rate zones and 1RM**](https://tools.rrstudio.app/training-zones) | Your heart rate zones, also with Karvonen, and your estimated one-rep max with a load table. |
 | [**Savings goal calculator**](https://tools.rrstudio.app/savings-goal) | How much to set aside each month for a goal, or how long it takes, with interest too. |
 | [**Online metronome**](https://tools.rrstudio.app/metronome) | Accurate metronome with per-beat accents, subdivisions, tap tempo and a visual indicator. |
+| [**Percentile and z-score**](https://tools.rrstudio.app/percentile-zscore) | Z-score, percentile and probability for the normal and t distributions, with critical values, confidence intervals and a curve. |
+| [**Logarithm calculator**](https://tools.rrstudio.app/logarithm-calculator) | Logarithms in any base, antilogarithms, log rules step by step, decibels and pH. |
+| [**Vector calculator**](https://tools.rrstudio.app/vector-calculator) | Sum, magnitude, dot, cross and triple product, angle and projection of vectors, with a 2D drawing. |
+| [**Number sequences**](https://tools.rrstudio.app/number-sequence) | Recognise a sequence from its terms and generate others, with exact nth term and sum. |
+| [**Ring, shoe and clothing sizes**](https://tools.rrstudio.app/clothing-ring-sizes) | Convert ring, shoe and clothing sizes between Italy, Europe, the UK and the US, also from your own measurements. |
+| [**2-stroke mix and dilutions**](https://tools.rrstudio.app/fuel-mix-calculator) | Work out the oil for a 2-stroke mix, fix a wrong mix and prepare 1:n or percentage dilutions. |
+| [**LED resistor calculator**](https://tools.rrstudio.app/led-resistor) | Find the resistor for one or more LEDs in series and parallel, with power, E12/E24 values, colour bands and schematic. |
+| [**Battery runtime calculator**](https://tools.rrstudio.app/battery-runtime) | How long a mAh or Wh battery lasts, how many recharges a power bank gives and whether you can fly with it. |
+| [**Scientific notation**](https://tools.rrstudio.app/scientific-notation) | Convert to scientific notation, engineering notation and SI prefixes, round to significant figures and calculate without floating point errors. |
+| [**Body fat**](https://tools.rrstudio.app/body-fat-calculator) | Estimate body fat from tape measurements (US Navy formula), with lean mass, FFMI and waist-to-hip and waist-to-height ratios. |
+| [**Wire voltage drop**](https://tools.rrstudio.app/wire-voltage-drop) | Work out the voltage drop of a DC, single-phase or three-phase line and the cable size that keeps it within limits. |
+| [**3D print cost**](https://tools.rrstudio.app/3d-print-cost) | Cost of a 3D print from filament, energy and printer wear, with a suggested selling price. |
 
 ### Developers
 
