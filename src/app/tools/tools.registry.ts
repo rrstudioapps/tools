@@ -5126,4 +5126,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.wfq.title', descriptionKey: 'seo.wfq.desc' },
     loadComponent: () => import('./word-frequency/word-frequency.page').then((m) => m.WordFrequencyPage),
   },
+  {
+    id: 'italian-hyphenation',
+    path: 'italian-hyphenation',
+    icon: 'type',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'sillabazione sillabe dividere parole a capo trattino morbido grammatica italiana conteggio',
+      en: 'italian hyphenation syllables syllabification soft hyphen line wrap word splitter count',
+    },
+    titleKey: 'tool.ihy.title',
+    descriptionKey: 'tool.ihy.desc',
+    seo: { titleKey: 'seo.ihy.title', descriptionKey: 'seo.ihy.desc' },
+    loadComponent: () => import('./italian-hyphenation/italian-hyphenation.page').then((m) => m.ItalianHyphenationPage),
+  },
 ];

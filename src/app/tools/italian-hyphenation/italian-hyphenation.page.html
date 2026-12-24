@@ -1,0 +1,89 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.ihy.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('ihy.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="field">
+    <label for="ihy-text">{{ i18n.t('ihy.text') }}</label>
+    <textarea
+      id="ihy-text"
+      rows="5"
+      lang="it"
+      spellcheck="false"
+      data-testid="ihy-text"
+      [attr.maxlength]="maxText"
+      [placeholder]="i18n.t('ihy.text.ph')"
+      [value]="text()"
+      (input)="text.set($any($event.target).value)"
+    ></textarea>
+  </div>
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('ihy.view')" [options]="views()" [(value)]="view" />
+    @if (view() === 'split') {
+      <app-segmented [label]="i18n.t('ihy.sep')" [options]="seps()" [(value)]="sep" />
+    }
+    @if (view() === 'wrap') {
+      <div class="field inline">
+        <label for="ihy-width">{{ i18n.t('ihy.width') }}</label>
+        <input id="ihy-width" type="number" inputmode="numeric" [min]="minWidth" [max]="maxWidth" [value]="width()" (input)="setWidth($any($event.target).value)" />
+      </div>
+    }
+    <button type="button" class="btn small" data-shortcut="clear" (click)="text.set('')">{{ i18n.t('ihy.clear') }}</button>
+  </div>
+
+  <section class="result" aria-live="polite">
+    @if (output()) {
+      <p class="counts" data-testid="ihy-counts">{{ i18n.t('ihy.counts', { words: stats().words, syllables: stats().syllables }) }}</p>
+      <pre class="out" [class.mono]="view() === 'wrap'" lang="it" data-testid="ihy-output">{{ output() }}</pre>
+      @if (view() === 'soft') {
+        <p class="hint">{{ i18n.t('ihy.soft.hint', { n: softCount() }) }}</p>
+      }
+      @if (view() === 'wrap' && wrapped().overflow > 0) {
+        <p class="tool-error">{{ i18n.t('ihy.overflow', { n: wrapped().overflow }) }}</p>
+      }
+      <app-copy-button shortcut="copy" [text]="output()" [label]="i18n.t('ihy.copy')" />
+    } @else {
+      <p class="hint">{{ i18n.t('ihy.empty') }}</p>
+    }
+  </section>
+
+  @if (rows().length > 0) {
+    <section class="words">
+      <h2 class="eyebrow">{{ i18n.t('ihy.words') }}</h2>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('ihy.col.word') }}</th>
+              <th scope="col">{{ i18n.t('ihy.col.split') }}</th>
+              <th scope="col">{{ i18n.t('ihy.col.count') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of rows(); track r.word) {
+              <tr>
+                <td lang="it">{{ r.word }}</td>
+                <td lang="it">{{ r.split }}</td>
+                <td>{{ r.count }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      @if (stats().rows.length > maxRows) {
+        <p class="hint">{{ i18n.t('ihy.more', { n: maxRows }) }}</p>
+      }
+    </section>
+  }
+
+  <p class="hint">{{ i18n.t('ihy.limits') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="italian-hyphenation" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

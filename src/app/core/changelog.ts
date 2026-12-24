@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuova sillabazione italiana: sillabe, conteggio, trattini morbidi e a capo automatico.',
+        en: 'New Italian hyphenation tool: syllables, counting, soft hyphens and line wrapping.',
+        toolIds: ['italian-hyphenation'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: frequenza di parole, coppie e terne in un testo, con parole vuote escludibili e CSV.',
         en: 'New tool: frequency of words, pairs and triples in a text, with stop word filtering and CSV.',
         toolIds: ['word-frequency'],
