@@ -80,6 +80,8 @@ Write, compare, sort and clean up text.
 | [**Word frequency**](https://tools.rrstudio.app/word-frequency) | The most used words, pairs and triples in a text, with percentages, stop word filters and CSV. |
 | [**Italian hyphenation**](https://tools.rrstudio.app/italian-hyphenation) | Split Italian words and texts into syllables, count them, add soft hyphens or wrap lines at N characters. |
 | [**Chord and scale finder**](https://tools.rrstudio.app/chord-scale-finder) | Chord and scale notes on piano and guitar, chord identification from notes and playback. |
+| [**Mind map maker**](https://tools.rrstudio.app/mind-map-maker) | Turn an indented list or Markdown into a mind map with coloured branches; export SVG, PNG, Markdown and OPML. |
+| [**Kanban board**](https://tools.rrstudio.app/kanban-board) | Columns and cards with limits, labels and due dates: saved to your own file, no account needed. |
 
 ### Data
 
@@ -122,6 +124,7 @@ Tables and structured formats.
 | [**Chart maker**](https://tools.rrstudio.app/chart-maker) | Turn a table into a bar, line, area or pie chart to download as SVG or PNG. |
 | [**.proto viewer**](https://tools.rrstudio.app/proto-viewer) | Read a Protocol Buffers file: messages, enums and services, field number checks and a JSON skeleton. |
 | [**PO file viewer and editor**](https://tools.rrstudio.app/po-file-viewer) | Open gettext .po and .pot files, see what is missing, fix translations, check placeholders and save. |
+| [**Fixed-width files and CSV**](https://tools.rrstudio.app/fixed-width-converter) | Convert fixed-width files to CSV and back, with an editable layout and automatic column suggestions. |
 
 ### Images, PDF & codes
 
@@ -191,6 +194,8 @@ Images, PDFs, QR codes and barcodes.
 | [**App icon generator**](https://tools.rrstudio.app/app-icon-generator) | From one image, icons for iOS, Android, PWA and Windows, with mask previews and a ready ZIP. |
 | [**Meme generator**](https://tools.rrstudio.app/meme-generator) | Memes from your own photo: top, bottom or free text, outline, white bar and PNG or JPEG download. |
 | [**Photo date changer**](https://tools.rrstudio.app/photo-date-changer) | Change or shift the date taken of several JPEG photos, even reading it from the file name, without re-compressing the picture. |
+| [**Cross stitch pattern**](https://tools.rrstudio.app/cross-stitch-pattern) | Turn a photo into a cross stitch chart with symbols, colour key, finished size, multi-page printing and PNG. |
+| [**MP3 tag editor**](https://tools.rrstudio.app/mp3-tag-editor) | Edit title, artist, album and cover art of one or many MP3 files without touching the audio. |
 
 ### Calculators
 
@@ -282,6 +287,10 @@ Percentages, units, dates, time zones and number bases.
 | [**Molar mass**](https://tools.rrstudio.app/molar-mass) | Molar mass from formulas with brackets and hydrates, percent composition, grams and moles, empirical formula. |
 | [**Maze generator**](https://tools.rrstudio.app/maze-generator) | Printable rectangular and circular mazes with difficulty, seed, optional solution and SVG or PNG download. |
 | [**Scoreboard**](https://tools.rrstudio.app/scoreboard) | Scorekeeper for 2 to 12 players or teams, by taps or rounds, with history, undo, sets and full screen. |
+| [**Cut list optimizer**](https://tools.rrstudio.app/cut-list-optimizer) | Fit parts onto bars or panels with little waste, allowing for blade width and grain. With layout, print and CSV. |
+| [**Secret Santa generator**](https://tools.rrstudio.app/secret-santa) | Draw names for a gift exchange with exclusions: cards to open or print and one link per person, no sign-up. |
+| [**Decision matrix**](https://tools.rrstudio.app/decision-matrix) | Compare options with weighted criteria: ranking, contributions and sensitivity analysis, with CSV and JSON. |
+| [**Karnaugh map solver**](https://tools.rrstudio.app/karnaugh-map) | Fill a 2 to 5 variable map and get the minimal form, with don't cares and highlighted groups. |
 
 ### Developers
 
@@ -351,6 +360,9 @@ Encode, decode and compute.
 | [**package.json diff**](https://tools.rrstudio.app/package-json-diff) | See which dependencies changed between two package.json or lock files, with version jumps and Markdown for the PR. |
 | [**DNS zone file viewer**](https://tools.rrstudio.app/dns-zone-viewer) | Open a BIND zone file: records in tables by type, checks on CNAME, MX, trailing dots and SOA, CSV and JSON export. |
 | [**CIDR aggregator**](https://tools.rrstudio.app/subnet-aggregator) | Merge and exclude IPv4 and IPv6 networks, turn ranges into CIDR and check whether an IP is covered. |
+| [**ER diagram from SQL**](https://tools.rrstudio.app/er-diagram) | Paste CREATE TABLE statements and get a diagram of tables, keys and relationships to rearrange and download. |
+| [**Sequence diagram**](https://tools.rrstudio.app/sequence-diagram) | Write messages in plain text and get a sequence diagram with blocks, notes and activations. |
+| [**RRULE generator**](https://tools.rrstudio.app/rrule-generator) | Build or decode an iCalendar recurrence rule, with a plain-words description, dates and an .ics file. |
 
 ### Web & design
 
