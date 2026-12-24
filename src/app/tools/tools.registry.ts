@@ -5321,4 +5321,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.xst.title', descriptionKey: 'seo.xst.desc' },
     loadComponent: () => import('./cross-stitch-pattern/cross-stitch-pattern.page').then((m) => m.CrossStitchPatternPage),
   },
+  {
+    id: 'secret-santa',
+    path: 'secret-santa',
+    icon: 'dice',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'babbo natale segreto sorteggio regali amico nomi esclusioni estrazione biglietti',
+      en: 'secret santa generator gift exchange draw names exclusions cards christmas',
+    },
+    titleKey: 'tool.sst.title',
+    descriptionKey: 'tool.sst.desc',
+    seo: { titleKey: 'seo.sst.title', descriptionKey: 'seo.sst.desc' },
+    loadComponent: () => import('./secret-santa/secret-santa.page').then((m) => m.SecretSantaPage),
+  },
 ];

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo sorteggio per lo scambio dei regali, con esclusioni e un link a testa.',
+        en: 'New Secret Santa draw, with exclusions and one link per person.',
+        toolIds: ['secret-santa'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: crea uno schema a punto croce da una foto.',
         en: 'New: make a cross stitch chart from a photo.',
         toolIds: ['cross-stitch-pattern'],
