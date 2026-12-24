@@ -1,0 +1,63 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.gql.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('gql.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="tool-toolbar">
+    <app-segmented [label]="i18n.t('gql.action')" [options]="actions()" [(value)]="action" />
+    <app-segmented [label]="i18n.t('gql.indent')" [options]="indents()" [value]="indent()" (valueChange)="setIndent($event)" />
+    <span class="spacer"></span>
+    <button type="button" class="btn small" data-testid="gql-sample-query" (click)="loadSample('query')">{{ i18n.t('gql.sample.query') }}</button>
+    <button type="button" class="btn small" data-testid="gql-sample-schema" (click)="loadSample('schema')">{{ i18n.t('gql.sample.schema') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" (click)="setInput('')">{{ i18n.t('common.clear') }}</button>
+  </div>
+
+  <div class="tool-status" id="gql-status" aria-live="polite">
+    @if (status(); as s) {
+      <p [class]="s.ok ? 'tool-ok' : 'tool-error'" data-testid="gql-status">{{ s.text }}</p>
+      @if (excerpt()) {
+        <pre class="excerpt" data-testid="gql-excerpt">{{ excerpt() }}</pre>
+        <button type="button" class="btn small" (click)="goToError()">{{ i18n.t('gql.goto') }}</button>
+      }
+    }
+  </div>
+
+  <app-file-drop [hint]="i18n.t('gql.drop')" accept=".graphql,.gql,.graphqls,text/plain" (fileSelected)="onFile($event)">
+    <div class="tool-panels">
+      <app-io-panel [label]="i18n.t('gql.in')" inputId="gql-in" [meta]="meta()">
+        <textarea
+          #area
+          id="gql-in"
+          class="code"
+          wrap="off"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          placeholder="query { viewer { login } }"
+          aria-describedby="gql-status"
+          [attr.aria-invalid]="error() !== null"
+          [value]="input()"
+          (input)="setInput($any($event.target).value)"
+        ></textarea>
+      </app-io-panel>
+
+      <app-io-panel [label]="i18n.t('gql.out')" inputId="gql-out" [meta]="outputMeta()">
+        <span panel-actions>
+          <button type="button" class="btn small" data-shortcut="download" [disabled]="output() === ''" (click)="download()">
+            {{ i18n.t('gql.download') }}
+          </button>
+          <app-copy-button shortcut="copy" [text]="output()" [disabled]="output() === ''" />
+        </span>
+        <textarea id="gql-out" class="code" readonly spellcheck="false" data-testid="gql-out" [attr.wrap]="action() === 'minify' ? 'soft' : 'off'" [placeholder]="i18n.t('gql.out.empty')" [value]="output()"></textarea>
+      </app-io-panel>
+    </div>
+  </app-file-drop>
+
+  <div class="tool-foot">
+    <app-share-link toolId="graphql-formatter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

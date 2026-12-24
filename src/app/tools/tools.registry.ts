@@ -4391,4 +4391,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.mac.title', descriptionKey: 'seo.mac.desc' },
     loadComponent: () => import('./mac-address-tool/mac-address-tool.page').then((m) => m.MacAddressToolPage),
   },
+  {
+    id: 'graphql-formatter',
+    path: 'graphql-formatter',
+    icon: 'braces',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'graphql formattare minificare query mutazione schema sdl validare sintassi indentare gql',
+      en: 'graphql format minify query mutation schema sdl validate syntax prettify gql',
+    },
+    titleKey: 'tool.gql.title',
+    descriptionKey: 'tool.gql.desc',
+    seo: { titleKey: 'seo.gql.title', descriptionKey: 'seo.gql.desc' },
+    loadComponent: () => import('./graphql-formatter/graphql-formatter.page').then((m) => m.GraphqlFormatterPage),
+  },
 ];

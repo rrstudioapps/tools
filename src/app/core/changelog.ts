@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: formattatore GraphQL per query e schemi, con minificazione ed errori per riga.',
+        en: 'New tool: GraphQL formatter for queries and schemas, with minifying and errors by line.',
+        toolIds: ['graphql-formatter'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: indirizzo MAC, con formati, proprietà, IPv6 link-local e generatore di indirizzi locali.',
         en: 'New tool: MAC address, with formats, properties, IPv6 link-local and a local address generator.',
         toolIds: ['mac-address-tool'],
