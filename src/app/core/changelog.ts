@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: disegna l’albero delle cartelle di un progetto, pronto da incollare nel README.',
+        en: 'New: draw your project’s folder tree, ready to paste into a README.',
+        toolIds: ['directory-tree-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: converti HTML e SVG in JSX per React, anche come componente pronto.',
         en: 'New: convert HTML and SVG to JSX for React, even as a ready component.',
         toolIds: ['html-to-jsx'],

@@ -1,0 +1,107 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.dtr.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('dtr.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('dtr.input')">
+      <div class="field">
+        <label for="dtr-input">{{ i18n.t('dtr.input') }}</label>
+        <textarea
+          id="dtr-input"
+          rows="12"
+          spellcheck="false"
+          wrap="off"
+          [placeholder]="i18n.t('dtr.placeholder')"
+          [value]="input()"
+          [attr.aria-invalid]="tooLong()"
+          [attr.aria-describedby]="tooLong() ? 'dtr-error' : 'dtr-hint'"
+          data-testid="dtr-input"
+          (input)="setInput($any($event.target).value)"
+        ></textarea>
+      </div>
+      <p class="hint" id="dtr-hint">{{ i18n.t('dtr.comment.hint') }}</p>
+      @if (tooLong()) {
+        <p class="tool-error" id="dtr-error" role="alert" data-testid="dtr-error">{{ i18n.t('dtr.err.long', { n: maxChars }) }}</p>
+      }
+      <div class="actions">
+        <label class="btn pick">
+          {{ i18n.t('dtr.folder') }}
+          <input class="visually-hidden" type="file" webkitdirectory multiple data-testid="dtr-folder" (change)="onFolder($event)" />
+        </label>
+        <button type="button" class="btn" data-testid="dtr-example" (click)="loadExample()">{{ i18n.t('dtr.example') }}</button>
+        <button type="button" class="btn" data-shortcut="clear" data-testid="dtr-clear" [disabled]="!input()" (click)="setInput('')">{{ i18n.t('dtr.clear') }}</button>
+      </div>
+      <p class="hint">{{ i18n.t('dtr.folder.hint') }}</p>
+      <div aria-live="polite">
+        @if (folderDropped()) {
+          <p class="hint">{{ i18n.t('dtr.folder.dropped', { n: folderDropped() }) }}</p>
+        }
+      </div>
+      <fieldset class="options">
+        <legend>{{ i18n.t('dtr.options') }}</legend>
+        @for (s of selects; track s.key) {
+          <div class="field">
+            <label [for]="'dtr-' + s.key">{{ i18n.t('dtr.opt.' + s.key) }}</label>
+            <select [id]="'dtr-' + s.key" [attr.data-testid]="'dtr-' + s.key" (change)="setChoice(s.key, $any($event.target).value)">
+              @for (v of s.values; track v) {
+                <option [value]="v" [selected]="options()[s.key] === v">{{ s.key === 'marker' ? v : i18n.t('dtr.' + s.key + '.' + v) }}</option>
+              }
+            </select>
+          </div>
+        }
+        <div class="field">
+          <label for="dtr-depth">{{ i18n.t('dtr.opt.depth') }}</label>
+          <select id="dtr-depth" data-testid="dtr-depth" (change)="setDepth($any($event.target).value)">
+            @for (d of depths; track d) {
+              <option [value]="d" [selected]="options().depth === d">{{ d === 0 ? i18n.t('dtr.depth.all') : d }}</option>
+            }
+          </select>
+        </div>
+        <div class="field wide">
+          <label for="dtr-root">{{ i18n.t('dtr.opt.root') }}</label>
+          <input id="dtr-root" type="text" autocomplete="off" spellcheck="false" maxlength="200" [value]="options().root" data-testid="dtr-root" (input)="setText('root', $any($event.target).value)" />
+        </div>
+        <div class="field wide">
+          <label for="dtr-ignore">{{ i18n.t('dtr.opt.ignore') }}</label>
+          <input id="dtr-ignore" type="text" autocomplete="off" spellcheck="false" maxlength="500" [value]="options().ignore" data-testid="dtr-ignore" (input)="setText('ignore', $any($event.target).value)" />
+        </div>
+        @for (f of flags; track f) {
+          <label class="check wide">
+            <input type="checkbox" [checked]="options()[f]" [attr.data-testid]="'dtr-' + f" (change)="setFlag(f, $any($event.target).checked)" />
+            {{ i18n.t('dtr.opt.' + f) }}
+          </label>
+        }
+      </fieldset>
+    </section>
+
+    <section class="panel" [attr.aria-label]="i18n.t('dtr.output')">
+      <div class="field">
+        <label for="dtr-output">{{ i18n.t('dtr.output') }}</label>
+        <textarea id="dtr-output" rows="18" readonly spellcheck="false" wrap="off" [value]="output()" data-testid="dtr-output"></textarea>
+      </div>
+      <div aria-live="polite">
+        @if (output()) {
+          <p class="hint" data-testid="dtr-stats">{{ stats() }}</p>
+        }
+        @if (tree().dropped) {
+          <p class="hint">{{ i18n.t('dtr.dropped', { n: tree().dropped }) }}</p>
+        }
+      </div>
+      <div class="actions">
+        <app-copy-button shortcut="copy" [text]="output()" [label]="i18n.t('dtr.copy')" [disabled]="!output()" />
+        <button type="button" class="btn primary" data-shortcut="download" data-testid="dtr-download" [disabled]="!output()" (click)="download()">
+          {{ i18n.t('dtr.download') }}
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="directory-tree-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

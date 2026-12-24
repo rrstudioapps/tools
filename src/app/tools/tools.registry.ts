@@ -3071,4 +3071,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.hjx.title', descriptionKey: 'seo.hjx.desc' },
     loadComponent: () => import('./html-to-jsx/html-to-jsx.page').then((m) => m.HtmlToJsxPage),
   },
+  {
+    id: 'directory-tree-generator',
+    path: 'directory-tree-generator',
+    icon: 'terminal',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'albero cartelle directory tree ascii struttura progetto readme file',
+      en: 'directory tree folder ascii structure project readme files',
+    },
+    titleKey: 'tool.dtr.title',
+    descriptionKey: 'tool.dtr.desc',
+    seo: { titleKey: 'seo.dtr.title', descriptionKey: 'seo.dtr.desc' },
+    loadComponent: () => import('./directory-tree-generator/directory-tree-generator.page').then((m) => m.DirectoryTreeGeneratorPage),
+  },
 ];
