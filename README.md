@@ -115,6 +115,8 @@ Tables and structured formats.
 | [**GPX track analyzer**](https://tools.rrstudio.app/gpx-analyzer) | Distance, elevation gain, speed, profile and splits of a GPX track; thin it out and cut off start and finish. |
 | [**Pivot table**](https://tools.rrstudio.app/pivot-table) | Cross rows, columns and values of a CSV with sum, average, count, filter and totals. |
 | [**Chart maker**](https://tools.rrstudio.app/chart-maker) | Turn a table into a bar, line, area or pie chart to download as SVG or PNG. |
+| [**.proto viewer**](https://tools.rrstudio.app/proto-viewer) | Read a Protocol Buffers file: messages, enums and services, field number checks and a JSON skeleton. |
+| [**PO file viewer and editor**](https://tools.rrstudio.app/po-file-viewer) | Open gettext .po and .pot files, see what is missing, fix translations, check placeholders and save. |
 
 ### Images, PDF & codes
 
@@ -313,6 +315,14 @@ Encode, decode and compute.
 | [**GraphQL formatter**](https://tools.rrstudio.app/graphql-formatter) | Format or minify GraphQL queries and schemas, with line and column of syntax errors. |
 | [**OpenAPI viewer**](https://tools.rrstudio.app/openapi-viewer) | Browse an OpenAPI or Swagger file: endpoints, schemas, examples and curl commands. |
 | [**Dockerfile generator**](https://tools.rrstudio.app/dockerfile-generator) | Dockerfile and .dockerignore for Node, Python, Go, Java, PHP, .NET and static sites. |
+| [**rsync command builder**](https://tools.rrstudio.app/rsync-command-builder) | Copies and syncs, also over SSH: test run, real command and an explanation of every option. |
+| [**find command builder**](https://tools.rrstudio.app/find-command-builder) | Search files by name, type, size, date and permissions: correct exclusions, GNU/BSD differences and explanations. |
+| [**tar command builder**](https://tools.rrstudio.app/tar-command-builder) | Create, extract and list tar.gz, xz, zst archives: explained command plus the zip and unzip equivalent. |
+| [**ffmpeg command builder**](https://tools.rrstudio.app/ffmpeg-command-builder) | Ready ffmpeg commands to convert, compress, cut and join video and more, with every option explained. |
+| [**Conventional Commits**](https://tools.rrstudio.app/conventional-commit) | Write or check a commit message following Conventional Commits and see the SemVer bump. |
+| [**Stack trace reader**](https://tools.rrstudio.app/stack-trace-reader) | Paste a stack trace and find the original error and the lines of your code, apart from libraries. |
+| [**Regex string generator**](https://tools.rrstudio.app/regex-string-generator) | Test strings that match a regular expression, and others that do not, verified in your browser. |
+| [**package.json diff**](https://tools.rrstudio.app/package-json-diff) | See which dependencies changed between two package.json or lock files, with version jumps and Markdown for the PR. |
 
 ### Web & design
 
@@ -345,6 +355,7 @@ Colors, CSS, SVG and icons.
 | [**Color blindness simulator**](https://tools.rrstudio.app/color-blindness-simulator) | See images and palettes as colour-blind people do and find which colours get confused. |
 | [**Sprite sheet generator**](https://tools.rrstudio.app/sprite-sheet-generator) | Combine several images into one PNG with CSS and JSON: packed or grid layout, margins and @2x version. |
 | [**Font inspector**](https://tools.rrstudio.app/font-inspector) | Open a TTF, OTF, WOFF or WOFF2 font: names, metrics, OpenType features, covered characters, preview and @font-face code. |
+| [**nginx config generator**](https://tools.rrstudio.app/nginx-config-generator) | nginx server block for static sites, SPAs, proxies, PHP or redirects, with HTTPS, caching and headers explained. |
 
 ### Security
 
@@ -369,6 +380,7 @@ Strong passwords, two-factor codes, encrypted files and photo metadata.
 | [**SRI hash generator**](https://tools.rrstudio.app/sri-hash-generator) | Integrity attribute and ready-made script or link tags from a file or text, with verification. |
 | [**File type checker**](https://tools.rrstudio.app/file-type-checker) | The real type of a file from its bytes, with warnings about misleading extensions. |
 | [**Image steganography**](https://tools.rrstudio.app/steganography) | Hide a text inside the pixels of a PNG, with an optional password, and read it back. All in your browser. |
+| [**OpenSSL command builder**](https://tools.rrstudio.app/openssl-command-builder) | OpenSSL commands for keys, CSRs, certificates, conversions and server checks, explained and with no plain passwords. |
 
 ### Italy: tax & banking
 
