@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Diagramma ER: incolla lo schema SQL e vedi tabelle e relazioni in un disegno.',
+        en: 'ER diagram: paste your SQL schema and see tables and relationships as a drawing.',
+        toolIds: ['er-diagram'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuova matrice decisionale pesata con analisi di sensibilità.',
         en: 'New weighted decision matrix with sensitivity analysis.',
         toolIds: ['decision-matrix'],

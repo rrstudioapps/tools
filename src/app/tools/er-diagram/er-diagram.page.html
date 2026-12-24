@@ -1,0 +1,100 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.erd.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('erd.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="field">
+    <label for="erd-sql">{{ i18n.t('erd.sql') }}</label>
+    <textarea
+      id="erd-sql"
+      data-testid="erd-sql"
+      rows="10"
+      spellcheck="false"
+      [attr.maxlength]="maxText"
+      [placeholder]="i18n.t('erd.ph')"
+      [value]="sql()"
+      (input)="sql.set($any($event.target).value)"
+    ></textarea>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn small" data-testid="erd-example" (click)="example()">{{ i18n.t('erd.example.load') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" (click)="clear()">{{ i18n.t('erd.clear') }}</button>
+  </div>
+
+  <section class="result" aria-live="polite" [attr.aria-label]="i18n.t('erd.result')">
+    @if (notes().length) {
+      <details class="notes" open>
+        <summary>{{ i18n.t('erd.notes', { n: notes().length }) }}</summary>
+        <ul data-testid="erd-notes">
+          @for (n of notes(); track $index) {
+            <li>{{ n }}</li>
+          }
+        </ul>
+      </details>
+    }
+    @if (drawing()) {
+      <p class="hint" data-testid="erd-count">{{ i18n.t('erd.count', { tables: schema().tables.length, relations: schema().relations.length }) }}</p>
+    } @else {
+      <p class="hint" data-testid="erd-empty">{{ i18n.t(sql().trim() ? 'erd.none' : 'erd.empty') }}</p>
+    }
+  </section>
+
+  @if (drawing(); as d) {
+    <div class="actions">
+      <app-segmented [label]="i18n.t('erd.zoom')" [options]="zooms" [(value)]="zoom" />
+      <button type="button" class="btn small" data-testid="erd-reset" (click)="reset()">{{ i18n.t('erd.reset') }}</button>
+    </div>
+    <p class="hint" id="erd-help">{{ i18n.t('erd.help') }}</p>
+    <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('erd.result')">
+      <div class="canvas" [style.width.px]="d.width * +zoom()" [style.height.px]="d.height * +zoom()">
+        <img data-testid="erd-preview" [src]="d.src" [width]="d.width * +zoom()" [height]="d.height * +zoom()" [alt]="i18n.t('erd.alt')" draggable="false" />
+        @for (h of handles(); track h.key) {
+          <button
+            type="button"
+            class="handle"
+            data-testid="erd-handle"
+            aria-describedby="erd-help"
+            [attr.aria-label]="i18n.t('erd.move', { name: h.name })"
+            [style.left.px]="h.left"
+            [style.top.px]="h.top"
+            [style.width.px]="h.width"
+            [style.height.px]="h.height"
+            (keydown)="onKey($event, h.key)"
+            (pointerdown)="dragStart($event, h.key)"
+            (pointermove)="dragMove($event)"
+            (pointerup)="dragEnd()"
+            (pointercancel)="dragEnd()"
+          ></button>
+        }
+      </div>
+    </div>
+    <p class="hint">{{ i18n.t('erd.legend') }}</p>
+    <div class="actions">
+      <button type="button" class="btn" (click)="downloadSvg()">{{ i18n.t('erd.download.svg') }}</button>
+      <button type="button" class="btn" (click)="downloadPng()">{{ i18n.t('erd.download.png') }}</button>
+    </div>
+    @if (pngFailed()) {
+      <p class="tool-error" role="alert">{{ i18n.t('erd.err.png') }}</p>
+    }
+    <details>
+      <summary>{{ i18n.t('erd.list') }}</summary>
+      <ul data-testid="erd-list">
+        @for (t of textual().tables; track $index) {
+          <li><strong>{{ t.name }}</strong>: {{ t.columns }}</li>
+        }
+        @for (r of textual().relations; track $index) {
+          <li>{{ r }}</li>
+        }
+      </ul>
+    </details>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="er-diagram" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

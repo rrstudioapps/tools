@@ -5351,4 +5351,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.dcm.title', descriptionKey: 'seo.dcm.desc' },
     loadComponent: () => import('./decision-matrix/decision-matrix.page').then((m) => m.DecisionMatrixPage),
   },
+  {
+    id: 'er-diagram',
+    path: 'er-diagram',
+    icon: 'tree',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'diagramma er sql create table schema database chiavi esterne relazioni postgres mysql sqlite',
+      en: 'er diagram sql create table schema database foreign keys relationships postgres mysql sqlite erd',
+    },
+    titleKey: 'tool.erd.title',
+    descriptionKey: 'tool.erd.desc',
+    seo: { titleKey: 'seo.erd.title', descriptionKey: 'seo.erd.desc' },
+    loadComponent: () => import('./er-diagram/er-diagram.page').then((m) => m.ErDiagramPage),
+  },
 ];
