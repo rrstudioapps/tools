@@ -3776,4 +3776,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.ifr.title', descriptionKey: 'seo.ifr.desc' },
     loadComponent: () => import('./image-frame/image-frame.page').then((m) => m.ImageFramePage),
   },
+  {
+    id: 'image-add-text',
+    path: 'image-add-text',
+    icon: 'type',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'testo su foto scrivere sopra immagine aggiungere scritta meme generatore didascalia contorno riquadro impact',
+      en: 'add text to photo write on image caption meme generator outline text box impact overlay',
+    },
+    titleKey: 'tool.iat.title',
+    descriptionKey: 'tool.iat.desc',
+    seo: { titleKey: 'seo.iat.title', descriptionKey: 'seo.iat.desc' },
+    loadComponent: () => import('./image-add-text/image-add-text.page').then((m) => m.ImageAddTextPage),
+  },
 ];

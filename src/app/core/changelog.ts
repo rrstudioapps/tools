@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: scrivi sopra una foto, anche in stile meme, con contorno e riquadro.',
+        en: 'New tool: write on a photo, meme style included, with outline and background box.',
+        toolIds: ['image-add-text'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento per incorniciare screenshot e foto: sfondo, angoli tondi, ombra, cerchio trasparente.',
         en: 'New tool to frame screenshots and photos: background, round corners, shadow, transparent circle.',
         toolIds: ['image-frame'],
