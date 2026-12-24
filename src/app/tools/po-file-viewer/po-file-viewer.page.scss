@@ -1,0 +1,141 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  textarea,
+  input,
+  select {
+    width: 100%;
+    min-width: 0;
+    border-color: var(--line-control);
+  }
+  textarea {
+    font-family: var(--mono);
+    resize: vertical;
+  }
+  textarea[aria-invalid='true'] {
+    border-style: dashed;
+    border-color: var(--danger);
+  }
+}
+.actions,
+.save,
+.filters,
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+.filters {
+  align-items: flex-end;
+  .grow {
+    flex: 1;
+    min-width: 200px;
+  }
+}
+.summary {
+  margin-top: var(--space-5);
+  progress {
+    width: 100%;
+    accent-color: var(--ink);
+  }
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: var(--space-3);
+  div {
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+  dt {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 1.4rem;
+  }
+}
+.hint,
+.meta,
+.comment {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.meta,
+.problems,
+.comment,
+.source,
+.entry {
+  overflow-wrap: anywhere;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.badge {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  &.fuzzy {
+    border-style: dashed;
+    border-color: var(--ink);
+  }
+  &.untranslated {
+    border-color: var(--ink);
+    font-weight: var(--fw-medium);
+  }
+}
+.source {
+  margin: 0;
+  dt {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  dd {
+    margin: 0 0 var(--space-2);
+  }
+  .text {
+    font-family: var(--mono);
+    white-space: pre-wrap;
+  }
+}
+.comment {
+  margin: 0;
+}
+.warnings {
+  margin: 0;
+  padding-left: var(--space-5);
+}

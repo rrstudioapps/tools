@@ -1,0 +1,175 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.pof.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('pof.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop accept=".po,.pot,text/x-gettext-translation,text/plain" [hint]="i18n.t('pof.drop')" (fileSelected)="openFile($event)">
+    <div class="field">
+      <label for="pof-in">{{ i18n.t('pof.paste') }}</label>
+      <textarea
+        id="pof-in"
+        rows="6"
+        spellcheck="false"
+        [placeholder]="i18n.t('pof.paste.ph')"
+        [value]="pasted()"
+        [attr.aria-invalid]="error() ? 'true' : null"
+        [attr.aria-describedby]="error() ? 'pof-err' : null"
+        data-testid="pof-input"
+        (input)="pasted.set($any($event.target).value)"
+      ></textarea>
+    </div>
+  </app-file-drop>
+  <div class="actions">
+    <button type="button" class="btn primary" data-shortcut="run" data-testid="pof-open" [disabled]="!pasted().trim()" (click)="openPasted()">{{ i18n.t('pof.open') }}</button>
+    <button type="button" class="btn" data-testid="pof-example" (click)="loadExample()">{{ i18n.t('pof.example') }}</button>
+    <button type="button" class="btn" data-shortcut="clear" (click)="clear()">{{ i18n.t('pof.clear') }}</button>
+  </div>
+  @if (error()) {
+    <p id="pof-err" class="tool-error" role="alert" data-testid="pof-error">{{ error() }}</p>
+  }
+
+  @if (loaded(); as doc) {
+    <section class="summary" aria-live="polite" [attr.aria-label]="i18n.t('pof.summary')">
+      <h2 class="eyebrow">{{ i18n.t('pof.summary') }}</h2>
+      <p class="hint">{{ i18n.t('pof.file') }}: {{ doc.name || i18n.t('pof.pasted') }}</p>
+      <dl class="stats">
+        <div><dt>{{ i18n.t('pof.stat.total') }}</dt><dd data-testid="pof-total">{{ number(stats().total) }}</dd></div>
+        <div><dt>{{ i18n.t('pof.stat.translated') }}</dt><dd data-testid="pof-translated">{{ number(stats().translated) }}</dd></div>
+        <div><dt>{{ i18n.t('pof.stat.fuzzy') }}</dt><dd data-testid="pof-fuzzy">{{ number(stats().fuzzy) }}</dd></div>
+        <div><dt>{{ i18n.t('pof.stat.untranslated') }}</dt><dd data-testid="pof-untranslated">{{ number(stats().untranslated) }}</dd></div>
+        <div><dt>{{ i18n.t('pof.stat.obsolete') }}</dt><dd data-testid="pof-obsolete">{{ number(stats().obsolete) }}</dd></div>
+        <div><dt>{{ i18n.t('pof.stat.issues') }}</dt><dd data-testid="pof-issues">{{ number(issueCount()) }}</dd></div>
+      </dl>
+      <progress max="100" [value]="stats().percent" [attr.aria-label]="i18n.t('pof.percent', { p: stats().percent })"></progress>
+      <p data-testid="pof-percent">{{ i18n.t('pof.percent', { p: stats().percent }) }}</p>
+      <ul class="meta">
+        @if (doc.file.header.get('language'); as lang) {
+          <li>{{ i18n.t('pof.lang', { lang: lang }) }}</li>
+        }
+        @if (doc.file.plural; as p) {
+          <li>{{ i18n.t('pof.plural', { n: p.nplurals, expr: p.expression }) }}</li>
+        }
+        @if (doc.file.charset !== 'utf-8') {
+          <li>{{ i18n.t('pof.charset', { charset: doc.file.charset }) }}</li>
+        }
+      </ul>
+      @if (doc.file.problems.length) {
+        <details class="problems" open>
+          <summary>{{ i18n.t('pof.problems', { n: doc.file.problems.length }) }}</summary>
+          <ul data-testid="pof-problems">
+            @for (p of doc.file.problems; track $index) {
+              <li>{{ i18n.t('pof.problem.line', { line: p.line }) }}&ngsp;{{ i18n.t('pof.problem.' + p.code, { detail: p.detail }) }}</li>
+            }
+          </ul>
+        </details>
+      }
+    </section>
+
+    <div class="save">
+      <button type="button" class="btn primary" data-shortcut="download" data-testid="pof-save" (click)="savePo()">{{ i18n.t('pof.save.po') }}</button>
+      <button type="button" class="btn" data-testid="pof-csv" (click)="saveCsv()">{{ i18n.t('pof.save.csv') }}</button>
+      <label class="check">
+        <input type="checkbox" [checked]="protect()" (change)="protect.set($any($event.target).checked)" />
+        {{ i18n.t('pof.protect') }}
+      </label>
+    </div>
+    <p class="hint" role="status" data-testid="pof-unsaved">{{ unsaved() ? i18n.t('pof.changes', { n: unsaved() }) : '' }}</p>
+
+    <div class="filters">
+      <div class="field">
+        <label for="pof-filter">{{ i18n.t('pof.filter') }}</label>
+        <select id="pof-filter" data-testid="pof-filter" (change)="setFilter($any($event.target).value)">
+          @for (f of filters; track f) {
+            <option [value]="f" [selected]="f === filter()">{{ i18n.t('pof.filter.' + f) }}</option>
+          }
+        </select>
+      </div>
+      <div class="field grow">
+        <label for="pof-search">{{ i18n.t('pof.search') }}</label>
+        <input id="pof-search" type="search" autocomplete="off" [placeholder]="i18n.t('pof.search.ph')" [value]="query()" data-testid="pof-search" (input)="setQuery($any($event.target).value)" />
+      </div>
+    </div>
+    <p class="hint" aria-live="polite" data-testid="pof-found">{{ foundText() }}</p>
+
+    <ol class="list">
+      @for (row of rows(); track row.e.id) {
+        <li class="entry" data-testid="pof-entry">
+          <div class="head">
+            <span class="eyebrow">{{ i18n.t('pof.entry', { line: row.e.line }) }}</span>
+            <span class="badge" [class]="row.status">{{ i18n.t('pof.status.' + row.status) }}</span>
+          </div>
+          <dl class="source">
+            @if (row.e.context !== null) {
+              <div><dt>{{ i18n.t('pof.context') }}</dt><dd>{{ row.e.context }}</dd></div>
+            }
+            <div><dt>{{ i18n.t('pof.source') }}</dt><dd class="text">{{ row.e.msgid }}</dd></div>
+            @if (row.e.msgidPlural !== null) {
+              <div><dt>{{ i18n.t('pof.source.plural') }}</dt><dd class="text">{{ row.e.msgidPlural }}</dd></div>
+            }
+            @if (row.e.previous.length) {
+              <div><dt>{{ i18n.t('pof.previous') }}</dt><dd class="text">{{ row.e.previous.join('\n') }}</dd></div>
+            }
+            @if (row.e.references.length) {
+              <div><dt>{{ i18n.t('pof.refs') }}</dt><dd>{{ row.e.references.join(' ') }}</dd></div>
+            }
+            @if (row.e.flags.length) {
+              <div><dt>{{ i18n.t('pof.flags') }}</dt><dd>{{ row.e.flags.join(', ') }}</dd></div>
+            }
+          </dl>
+          @for (c of row.e.extractedComments.concat(row.e.translatorComments); track $index) {
+            <p class="comment">{{ c }}</p>
+          }
+          @for (form of row.forms; track form.i) {
+            <div class="field">
+              <label [for]="'pof-t-' + row.e.id + '-' + form.i">
+                {{ row.e.msgidPlural === null ? i18n.t('pof.translation', { line: row.e.line }) : i18n.t('pof.translation.form', { i: form.i, line: row.e.line }) }}
+              </label>
+              @if (form.examples) {
+                <span class="hint">{{ form.examples }}</span>
+              }
+              <textarea
+                [id]="'pof-t-' + row.e.id + '-' + form.i"
+                rows="2"
+                spellcheck="true"
+                [readOnly]="row.e.obsolete"
+                [value]="form.value"
+                [attr.aria-invalid]="row.issues.length ? 'true' : null"
+                [attr.aria-describedby]="row.issues.length ? 'pof-w-' + row.e.id : null"
+                data-testid="pof-translation"
+                (input)="setText(row.e.id, form.i, $any($event.target).value)"
+              ></textarea>
+            </div>
+          }
+          @if (row.issues.length) {
+            <ul class="tool-error warnings" [id]="'pof-w-' + row.e.id" data-testid="pof-warnings">
+              @for (issue of row.issues; track $index) {
+                <li>{{ issueText(issue) }}</li>
+              }
+            </ul>
+          }
+          @if (!row.e.obsolete) {
+            <label class="check">
+              <input type="checkbox" [checked]="row.fuzzy" data-testid="pof-fuzzy-toggle" (change)="setFuzzy(row.e.id, $any($event.target).checked)" />
+              {{ i18n.t('pof.fuzzy', { line: row.e.line }) }}
+            </label>
+          }
+        </li>
+      }
+    </ol>
+    @if (pages() > 1) {
+      <div class="pager">
+        <button type="button" class="btn small" [disabled]="current() === 0" (click)="goTo(current() - 1)">{{ i18n.t('pof.prev') }}</button>
+        <span>{{ i18n.t('pof.page', { page: current() + 1, pages: pages() }) }}</span>
+        <button type="button" class="btn small" [disabled]="current() >= pages() - 1" (click)="goTo(current() + 1)">{{ i18n.t('pof.next') }}</button>
+      </div>
+    }
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="po-file-viewer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" settingsOnly />
+  </div>
+</div>

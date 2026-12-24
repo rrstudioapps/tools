@@ -4751,4 +4751,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.str.title', descriptionKey: 'seo.str.desc' },
     loadComponent: () => import('./stack-trace-reader/stack-trace-reader.page').then((m) => m.StackTraceReaderPage),
   },
+  {
+    id: 'po-file-viewer',
+    path: 'po-file-viewer',
+    icon: 'file',
+    category: 'data',
+    added: '2026-12-24',
+    keywords: {
+      it: 'po pot gettext traduzioni msgid msgstr plurali fuzzy localizzazione poedit csv',
+      en: 'po pot gettext translations msgid msgstr plurals fuzzy localization poedit csv',
+    },
+    titleKey: 'tool.pof.title',
+    descriptionKey: 'tool.pof.desc',
+    seo: { titleKey: 'seo.pof.title', descriptionKey: 'seo.pof.desc' },
+    loadComponent: () => import('./po-file-viewer/po-file-viewer.page').then((m) => m.PoFileViewerPage),
+  },
 ];

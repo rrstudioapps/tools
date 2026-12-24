@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: apri e correggi i file di traduzione .po, con controllo dei segnaposto ed esportazione CSV.',
+        en: 'New: open and fix .po translation files, with placeholder checks and CSV export.',
+        toolIds: ['po-file-viewer'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: lettore di stack trace, per trovare subito l\'errore originario e le righe del proprio codice.',
         en: 'New tool: stack trace reader, to quickly find the original error and the lines of your own code.',
         toolIds: ['stack-trace-reader'],
