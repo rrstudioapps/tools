@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: confronta il prezzo al kg, al litro o al pezzo di più confezioni, offerte comprese.',
+        en: 'New tool: compare the price per kg, litre or piece of several packs, offers included.',
+        toolIds: ['unit-price-comparison'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: calcolo combinatorio e probabilità, con numeri esatti anche di migliaia di cifre.',
         en: 'New tool: combinatorics and probability, with exact numbers even thousands of digits long.',
         toolIds: ['combinatorics-calculator'],

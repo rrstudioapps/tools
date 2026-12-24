@@ -1,0 +1,159 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.upc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('upc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <ul class="offers">
+    @for (r of rows(); track r.id; let i = $index) {
+      @let err = errors()[i];
+      <li>
+        <fieldset>
+          <legend>{{ i18n.t('upc.offer.n', { n: i + 1 }) }}</legend>
+          <div class="grid">
+            <div class="field">
+              <label [for]="'upc-price-' + i">{{ i18n.t('upc.price') }}</label>
+              <input
+                [id]="'upc-price-' + i"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                [value]="r.price"
+                [attr.aria-invalid]="err?.field === 'price'"
+                [attr.aria-describedby]="err ? 'upc-error-' + i : null"
+                (input)="update(r.id, 'price', $any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label [for]="'upc-qty-' + i">{{ i18n.t('upc.quantity') }}</label>
+              <input
+                [id]="'upc-qty-' + i"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                [value]="r.quantity"
+                [attr.aria-invalid]="err?.field === 'quantity'"
+                [attr.aria-describedby]="err ? 'upc-error-' + i : null"
+                (input)="update(r.id, 'quantity', $any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label [for]="'upc-unit-' + i">{{ i18n.t('upc.unit') }}</label>
+              <select [id]="'upc-unit-' + i" (change)="setUnit(r.id, $any($event.target).value)">
+                @for (u of units; track u) {
+                  <option [value]="u" [selected]="u === r.unit">{{ u === 'pz' ? i18n.t('upc.pieces') : u }}</option>
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label [for]="'upc-packs-' + i">{{ i18n.t('upc.packs') }}</label>
+              <input
+                [id]="'upc-packs-' + i"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="1"
+                [value]="r.packs"
+                [attr.aria-invalid]="err?.field === 'packs'"
+                [attr.aria-describedby]="err ? 'upc-error-' + i : null"
+                (input)="update(r.id, 'packs', $any($event.target).value)"
+              />
+            </div>
+            <div class="field wide">
+              <label [for]="'upc-offer-' + i">{{ i18n.t('upc.promo') }}</label>
+              <select [id]="'upc-offer-' + i" (change)="setOffer(r.id, $any($event.target).value)">
+                @for (k of offerKinds; track k) {
+                  <option [value]="k" [selected]="k === r.offer">{{ i18n.t('upc.promo.' + k) }}</option>
+                }
+              </select>
+            </div>
+            @if (r.offer !== 'none') {
+              <div class="field">
+                <label [for]="'upc-a-' + i">{{ i18n.t(r.offer === 'nxm' ? 'upc.take' : 'upc.discount') }}</label>
+                <input
+                  [id]="'upc-a-' + i"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  [value]="r.a"
+                  [attr.aria-invalid]="err?.field === 'a'"
+                  [attr.aria-describedby]="err ? 'upc-error-' + i : null"
+                  (input)="update(r.id, 'a', $any($event.target).value)"
+                />
+              </div>
+            }
+            @if (r.offer === 'nxm') {
+              <div class="field">
+                <label [for]="'upc-b-' + i">{{ i18n.t('upc.pay') }}</label>
+                <input
+                  [id]="'upc-b-' + i"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  [value]="r.b"
+                  [attr.aria-invalid]="err?.field === 'b'"
+                  [attr.aria-describedby]="err ? 'upc-error-' + i : null"
+                  (input)="update(r.id, 'b', $any($event.target).value)"
+                />
+              </div>
+            }
+            <div class="field wide">
+              <label [for]="'upc-name-' + i">{{ i18n.t('upc.name') }}</label>
+              <input [id]="'upc-name-' + i" type="text" autocomplete="off" maxlength="60" [value]="r.name" (input)="update(r.id, 'name', $any($event.target).value)" />
+            </div>
+          </div>
+          @if (err) {
+            <p class="tool-error" [id]="'upc-error-' + i" [attr.data-testid]="'upc-error-' + i">{{ err.text }}</p>
+          }
+          @if (rows().length > 2) {
+            <button type="button" class="btn small" [attr.aria-label]="i18n.t('upc.remove') + ' – ' + nameOf(r, i)" (click)="remove(r.id)">{{ i18n.t('upc.remove') }}</button>
+          }
+        </fieldset>
+      </li>
+    }
+  </ul>
+
+  <div class="actions">
+    <button type="button" class="btn small" data-testid="upc-add" [disabled]="rows().length >= maxRows" (click)="add()">{{ i18n.t('upc.add') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" data-testid="upc-clear" (click)="clear()">{{ i18n.t('upc.clear') }}</button>
+  </div>
+
+  <section class="result" [attr.aria-label]="i18n.t('upc.result')" aria-live="polite">
+    <div class="result-head">
+      <h2 class="eyebrow">{{ i18n.t('upc.result') }}</h2>
+      @if (groups().length) {
+        <app-copy-button shortcut="copy" [text]="copyText()" />
+      }
+    </div>
+    @for (g of groups(); track g.family) {
+      <div class="group" [attr.data-testid]="'upc-' + g.family">
+        <h3>{{ g.title }}</h3>
+        <p class="summary">{{ g.summary }}</p>
+        <ol>
+          @for (l of g.lines; track l.id) {
+            <li [class.best]="l.best">
+              <span class="name">{{ l.name }}</span>
+              <span class="price">{{ l.unit }}</span>
+              @if (l.small) {
+                <span class="muted">{{ l.small }}</span>
+              }
+              <span class="muted">{{ l.detail }}</span>
+              @if (l.verdict) {
+                <span class="verdict">{{ l.verdict }}</span>
+              }
+            </li>
+          }
+        </ol>
+      </div>
+    } @empty {
+      <p class="muted">{{ i18n.t('upc.empty') }}</p>
+    }
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="unit-price-comparison" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

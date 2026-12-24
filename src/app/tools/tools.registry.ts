@@ -3551,4 +3551,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.cmb.title', descriptionKey: 'seo.cmb.desc' },
     loadComponent: () => import('./combinatorics-calculator/combinatorics-calculator.page').then((m) => m.CombinatoricsCalculatorPage),
   },
+  {
+    id: 'unit-price-comparison',
+    path: 'unit-price-comparison',
+    icon: 'swap',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'prezzo al kg al litro confronto offerte 3x2 spesa sconto conveniente unitario',
+      en: 'unit price per kg per litre compare deals 3 for 2 grocery discount best value',
+    },
+    titleKey: 'tool.upc.title',
+    descriptionKey: 'tool.upc.desc',
+    seo: { titleKey: 'seo.upc.title', descriptionKey: 'seo.upc.desc' },
+    loadComponent: () => import('./unit-price-comparison/unit-price-comparison.page').then((m) => m.UnitPriceComparisonPage),
+  },
 ];
