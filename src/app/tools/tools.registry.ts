@@ -4856,4 +4856,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.sag.title', descriptionKey: 'seo.sag.desc' },
     loadComponent: () => import('./subnet-aggregator/subnet-aggregator.page').then((m) => m.SubnetAggregatorPage),
   },
+  {
+    id: 'raid-calculator',
+    path: 'raid-calculator',
+    icon: 'database',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'raid raidz zfs calcolatore capacità dischi nas parità spare tb tib server',
+      en: 'raid raidz zfs calculator capacity disks nas parity spare tb tib server',
+    },
+    titleKey: 'tool.rdc.title',
+    descriptionKey: 'tool.rdc.desc',
+    seo: { titleKey: 'seo.rdc.title', descriptionKey: 'seo.rdc.desc' },
+    loadComponent: () => import('./raid-calculator/raid-calculator.page').then((m) => m.RaidCalculatorPage),
+  },
 ];

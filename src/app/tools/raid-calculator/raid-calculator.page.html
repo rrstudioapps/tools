@@ -1,0 +1,186 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.rdc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('rdc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('rdc.input')">
+      <div class="pair">
+        <div class="field">
+          <label for="rdc-level">{{ i18n.t('rdc.level') }}</label>
+          <select id="rdc-level" data-testid="rdc-level" (change)="setLevel($any($event.target).value)">
+            @for (l of levels; track l.id) {
+              <option [value]="l.id" [selected]="level() === l.id">{{ l.name }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="rdc-unit">{{ i18n.t('rdc.unit') }}</label>
+          <select id="rdc-unit" data-testid="rdc-unit" (change)="setUnit($any($event.target).value)">
+            @for (u of units; track u) {
+              <option [value]="u" [selected]="unit() === u">{{ u }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend class="eyebrow">{{ i18n.t('rdc.disks') }}</legend>
+        @for (r of rows(); track r.id; let i = $index) {
+          <div class="row">
+            <div class="field">
+              <label [for]="'rdc-count-' + i">{{ i18n.t('rdc.count') }}</label>
+              <input
+                [id]="'rdc-count-' + i"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                [value]="r.count"
+                [attr.aria-invalid]="badCount(r.count)"
+                [attr.aria-describedby]="error() ? 'rdc-err' : null"
+                (input)="setRow(r.id, 'count', $any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label [for]="'rdc-size-' + i">{{ i18n.t('rdc.size', { unit: unit() }) }}</label>
+              <input
+                [id]="'rdc-size-' + i"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                [value]="r.size"
+                [attr.aria-invalid]="badSize(r.size)"
+                [attr.aria-describedby]="error() ? 'rdc-err' : null"
+                (input)="setRow(r.id, 'size', $any($event.target).value)"
+              />
+            </div>
+            @if (rows().length > 1) {
+              <button type="button" class="btn small" (click)="removeRow(r.id)">
+                {{ i18n.t('rdc.remove') }}<span class="visually-hidden">&ngsp;{{ i18n.t('rdc.row', { n: i + 1 }) }}</span>
+              </button>
+            }
+          </div>
+        }
+        <div>
+          <button type="button" class="btn small" data-testid="rdc-add" [disabled]="rows().length >= maxRows" (click)="addRow()">{{ i18n.t('rdc.add') }}</button>
+        </div>
+      </fieldset>
+
+      @if (grouped()) {
+        <div class="field">
+          <label for="rdc-groups">{{ i18n.t('rdc.groups') }}</label>
+          <input
+            id="rdc-groups"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            [placeholder]="i18n.t('rdc.groups.auto', { n: autoGroups() })"
+            [value]="groupsText()"
+            [attr.aria-invalid]="groupsInvalid()"
+            [attr.aria-describedby]="groupsInvalid() ? 'rdc-groups-hint rdc-err' : 'rdc-groups-hint'"
+            (input)="groupsText.set($any($event.target).value)"
+          />
+          <p id="rdc-groups-hint" class="hint">{{ i18n.t('rdc.groups.hint') }}</p>
+        </div>
+      }
+
+      <div class="pair">
+        <div class="field">
+          <label for="rdc-spares">{{ i18n.t('rdc.spares') }}</label>
+          <input id="rdc-spares" type="text" inputmode="numeric" autocomplete="off" [value]="spareCountText()" [attr.aria-invalid]="spareCountInvalid()" [attr.aria-describedby]="spareCountInvalid() ? 'rdc-err' : null" (input)="spareCountText.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="rdc-spare-size">{{ i18n.t('rdc.spareSize', { unit: unit() }) }}</label>
+          <input
+            id="rdc-spare-size"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            [placeholder]="i18n.t('rdc.spareSize.ph')"
+            [value]="spareSizeText()"
+            [attr.aria-invalid]="spareSizeInvalid()"
+            [attr.aria-describedby]="spareSizeInvalid() ? 'rdc-err' : null"
+            (input)="spareSizeText.set($any($event.target).value)"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" [attr.aria-label]="i18n.t('rdc.result')">
+      <h2 class="eyebrow">{{ i18n.t('rdc.result') }}</h2>
+      <div aria-live="polite">
+        @if (error()) {
+          <p id="rdc-err" class="tool-error" data-testid="rdc-error">{{ error() }}</p>
+        }
+        @if (view(); as v) {
+          <p class="big"><span data-testid="rdc-usable">{{ v.usable }}</span></p>
+          <p class="hint">{{ i18n.t('rdc.usable') }} · {{ v.usableBin }}</p>
+          <dl>
+            <dt>{{ i18n.t('rdc.efficiency') }}</dt>
+            <dd data-testid="rdc-efficiency">{{ v.efficiency }}</dd>
+            <dt>{{ i18n.t('rdc.safe') }}</dt>
+            <dd data-testid="rdc-safe">{{ v.safe }}</dd>
+            <dt>{{ i18n.t('rdc.max') }}</dt>
+            <dd data-testid="rdc-max">{{ v.max }}</dd>
+            @for (row of v.rows; track row.key) {
+              <dt>{{ i18n.t('rdc.' + row.key) }}</dt>
+              <dd>{{ row.value }}</dd>
+            }
+          </dl>
+          @if (v.layout) {
+            <p class="hint">{{ v.layout }}</p>
+          }
+          @if (v.smallSpare) {
+            <p class="warn">{{ i18n.t('rdc.warn.spare') }}</p>
+          }
+        }
+      </div>
+      @if (view()) {
+        <div class="actions">
+          <app-copy-button shortcut="copy" [text]="summaryText()" [label]="i18n.t('rdc.copy')" />
+        </div>
+      }
+    </section>
+  </div>
+
+  <p class="warn">{{ i18n.t('rdc.backup') }}</p>
+  <p class="hint">{{ i18n.t('rdc.assumption') }}</p>
+
+  @if (compare().length > 0) {
+    <section class="panel block">
+      <h2 class="eyebrow" id="rdc-compare">{{ i18n.t('rdc.compare') }}</h2>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="rdc-compare">
+        <table data-testid="rdc-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('rdc.level') }}</th>
+              <th scope="col">{{ i18n.t('rdc.usable') }}</th>
+              <th scope="col">{{ i18n.t('rdc.efficiency') }}</th>
+              <th scope="col">{{ i18n.t('rdc.failures') }}</th>
+              <th scope="col">{{ i18n.t('rdc.groupsShort') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of compare(); track c.id) {
+              <tr [class.current]="c.id === level()">
+                <th scope="row">{{ c.name }}</th>
+                <td>{{ c.usable }}</td>
+                <td>{{ c.efficiency }}</td>
+                <td>{{ c.failures }}</td>
+                <td>{{ c.groups }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="raid-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
