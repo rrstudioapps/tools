@@ -1,0 +1,156 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.pfz.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('pfz.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('pfz.mode')" [options]="modes()" [value]="mode()" (valueChange)="setMode($event)" />
+  </div>
+
+  <div class="controls">
+    @switch (mode()) {
+      @case ('factor') {
+        <div class="field">
+          <label for="pfz-num">{{ i18n.t('pfz.num') }}</label>
+          <input
+            id="pfz-num"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            [value]="num()"
+            placeholder="360"
+            [attr.aria-invalid]="error() ? 'true' : null"
+            [attr.aria-describedby]="error() ? 'pfz-err' : null"
+            data-testid="pfz-num"
+            (input)="edit('num', $any($event.target).value)"
+            (keydown.enter)="calculate()"
+          />
+        </div>
+      }
+      @case ('gcd') {
+        <div class="field">
+          <label for="pfz-list">{{ i18n.t('pfz.list') }}</label>
+          <textarea
+            id="pfz-list"
+            rows="4"
+            spellcheck="false"
+            [value]="list()"
+            placeholder="48 180 600"
+            [attr.aria-invalid]="error() ? 'true' : null"
+            [attr.aria-describedby]="error() ? 'pfz-err' : null"
+            data-testid="pfz-list"
+            (input)="edit('list', $any($event.target).value)"
+          ></textarea>
+        </div>
+      }
+      @case ('range') {
+        <div class="row">
+          <div class="field">
+            <label for="pfz-from">{{ i18n.t('pfz.from') }}</label>
+            <input
+              id="pfz-from"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              [value]="from()"
+              [attr.aria-invalid]="error() ? 'true' : null"
+              [attr.aria-describedby]="error() ? 'pfz-err' : null"
+              data-testid="pfz-from"
+              (input)="edit('from', $any($event.target).value)"
+              (keydown.enter)="calculate()"
+            />
+          </div>
+          <div class="field">
+            <label for="pfz-to">{{ i18n.t('pfz.to') }}</label>
+            <input
+              id="pfz-to"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              [value]="to()"
+              [attr.aria-invalid]="error() ? 'true' : null"
+              [attr.aria-describedby]="error() ? 'pfz-err' : null"
+              data-testid="pfz-to"
+              (input)="edit('to', $any($event.target).value)"
+              (keydown.enter)="calculate()"
+            />
+          </div>
+        </div>
+      }
+    }
+    <div class="actions">
+      <button type="button" class="btn primary" data-shortcut="run" data-testid="pfz-go" (click)="calculate()">{{ i18n.t('pfz.go') }}</button>
+      <button type="button" class="btn" data-shortcut="clear" (click)="clear()">{{ i18n.t('pfz.clear') }}</button>
+    </div>
+    @if (error()) {
+      <p id="pfz-err" class="tool-error" role="alert" data-testid="pfz-error">{{ error() }}</p>
+    }
+  </div>
+
+  <section class="result" [attr.aria-label]="i18n.t('pfz.result')" aria-live="polite">
+    <div class="result-head">
+      <h2 class="eyebrow">{{ i18n.t('pfz.result') }}</h2>
+      @if (result()) {
+        <app-copy-button shortcut="copy" [text]="copyText()" />
+      }
+    </div>
+    @if (result(); as r) {
+      @switch (r.kind) {
+        @case ('factor') {
+          <p class="verdict" data-testid="pfz-verdict">{{ verdict(r) }}</p>
+          @if (r.factors.length) {
+            <p class="big" data-testid="pfz-factors">{{ expr(r.factors) }}</p>
+          }
+          @if (!r.divisors.length) {
+            <p class="hint">{{ i18n.t('pfz.zero') }}</p>
+          } @else {
+            <dl>
+              <dt>{{ i18n.t('pfz.count') }}</dt>
+              <dd data-testid="pfz-count">{{ r.divisors.length }}</dd>
+              <dt>{{ i18n.t('pfz.sum') }}</dt>
+              <dd data-testid="pfz-sum">{{ r.sum }}</dd>
+            </dl>
+            <h3>{{ i18n.t('pfz.divisors') }}</h3>
+            <p class="numbers" data-testid="pfz-divisors">{{ head(r.divisors) }}</p>
+            @if (r.divisors.length > shownMax) {
+              <p class="hint">{{ i18n.t('pfz.more', { shown: shownMax, total: r.divisors.length }) }}</p>
+              <app-copy-button [label]="i18n.t('pfz.copyDivisors')" [text]="joined(r.divisors)" />
+            }
+          }
+        }
+        @case ('gcd') {
+          <dl>
+            <dt>{{ i18n.t('pfz.gcd') }}</dt>
+            <dd class="big" data-testid="pfz-gcd">{{ r.gcd }}</dd>
+            <dt>{{ i18n.t('pfz.lcm') }}</dt>
+            <dd class="big" data-testid="pfz-lcm">{{ r.lcm }}</dd>
+          </dl>
+          <ul class="numbers">
+            @for (x of r.items; track $index) {
+              <li>{{ x.n }}{{ x.factors.length ? ' = ' + expr(x.factors) : '' }}</li>
+            }
+          </ul>
+        }
+        @case ('range') {
+          <p class="verdict" data-testid="pfz-found">{{ i18n.t('pfz.found', { n: r.primes.length }) }}</p>
+          @if (r.primes.length) {
+            <p class="numbers" data-testid="pfz-primes">{{ head(r.primes) }}</p>
+          }
+          @if (r.primes.length > shownMax) {
+            <p class="hint">{{ i18n.t('pfz.more', { shown: shownMax, total: r.primes.length }) }}</p>
+          }
+        }
+      }
+    } @else {
+      <p class="hint">{{ i18n.t('pfz.empty') }}</p>
+    }
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="prime-factorization" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

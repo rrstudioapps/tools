@@ -3431,4 +3431,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.mtx.title', descriptionKey: 'seo.mtx.desc' },
     loadComponent: () => import('./matrix-calculator/matrix-calculator.page').then((m) => m.MatrixCalculatorPage),
   },
+  {
+    id: 'prime-factorization',
+    path: 'prime-factorization',
+    icon: 'hash',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'fattori primi scomposizione numero primo divisori mcd mcm massimo comune divisore minimo comune multiplo',
+      en: 'prime factors factorization prime number divisors gcd lcm greatest common divisor least common multiple',
+    },
+    titleKey: 'tool.pfz.title',
+    descriptionKey: 'tool.pfz.desc',
+    seo: { titleKey: 'seo.pfz.title', descriptionKey: 'seo.pfz.desc' },
+    loadComponent: () => import('./prime-factorization/prime-factorization.page').then((m) => m.PrimeFactorizationPage),
+  },
 ];

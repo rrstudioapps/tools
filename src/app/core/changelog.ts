@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Fattori primi, MCD e mcm: scomposizione, divisori e numeri primi in un intervallo, fino a 10^18.',
+        en: 'Prime factors, GCD and LCM: factorization, divisors and primes in a range, up to 10^18.',
+        toolIds: ['prime-factorization'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Calcolatrice di matrici: determinante, inversa, rango e riduzione a gradini con frazioni esatte e passaggi.',
         en: 'Matrix calculator: determinant, inverse, rank and row reduction with exact fractions and row operations.',
         toolIds: ['matrix-calculator'],
