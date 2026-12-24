@@ -1,0 +1,125 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.pps.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('pps.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('pps.settings')">
+      <app-file-drop [hint]="i18n.t('pps.drop')" accept="image/*" (fileSelected)="load($event)">
+        @if (fileName()) {
+          <p class="file" data-testid="pps-file">{{ fileName() }}</p>
+        }
+      </app-file-drop>
+      @if (loadError(); as e) {
+        <p class="tool-error" role="alert" data-testid="pps-load-error">{{ i18n.t('pps.err.' + e) }}</p>
+      }
+
+      <div class="field">
+        <span class="label">{{ i18n.t('pps.photoSize') }}</span>
+        <app-segmented [label]="i18n.t('pps.photoSize')" [options]="presets()" [(value)]="preset" />
+      </div>
+      @if (preset() === 'custom') {
+        <div class="grid">
+          <div class="field">
+            <label for="pps-width">{{ i18n.t('pps.width') }}</label>
+            <input id="pps-width" type="text" inputmode="decimal" autocomplete="off" [value]="width()" [attr.aria-invalid]="layoutError() === 'size'" [attr.aria-describedby]="layoutError() ? 'pps-layout-error' : null" (input)="width.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="pps-height">{{ i18n.t('pps.height') }}</label>
+            <input id="pps-height" type="text" inputmode="decimal" autocomplete="off" [value]="height()" [attr.aria-invalid]="layoutError() === 'size'" [attr.aria-describedby]="layoutError() ? 'pps-layout-error' : null" (input)="height.set($any($event.target).value)" />
+          </div>
+        </div>
+      }
+
+      <div class="grid">
+        <div class="field">
+          <label for="pps-sheet">{{ i18n.t('pps.sheet') }}</label>
+          <select id="pps-sheet" [value]="sheet()" (change)="sheet.set($any($event.target).value)">
+            @for (s of sheets; track s) {
+              <option [value]="s" [selected]="s === sheet()">{{ i18n.t('pps.sheet.' + s) }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="pps-guides">{{ i18n.t('pps.guides') }}</label>
+          <select id="pps-guides" [value]="guides()" (change)="guides.set($any($event.target).value)">
+            @for (g of guideOptions; track g) {
+              <option [value]="g" [selected]="g === guides()">{{ i18n.t('pps.guides.' + g) }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="pps-margin">{{ i18n.t('pps.margin') }}</label>
+          <input id="pps-margin" type="text" inputmode="decimal" autocomplete="off" [value]="margin()" [attr.aria-invalid]="layoutError() === 'space'" [attr.aria-describedby]="layoutError() ? 'pps-layout-error' : null" (input)="margin.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="pps-gap">{{ i18n.t('pps.gap') }}</label>
+          <input id="pps-gap" type="text" inputmode="decimal" autocomplete="off" [value]="gap()" [attr.aria-invalid]="layoutError() === 'space'" [attr.aria-describedby]="layoutError() ? 'pps-layout-error' : null" (input)="gap.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="pps-count">{{ i18n.t('pps.count') }}</label>
+          <input id="pps-count" type="text" inputmode="numeric" autocomplete="off" [value]="count()" [placeholder]="i18n.t('pps.count.all')" [attr.aria-invalid]="layoutError() === 'count'" [attr.aria-describedby]="layoutError() ? 'pps-layout-error' : null" (input)="count.set($any($event.target).value)" />
+        </div>
+      </div>
+
+      @if (photo()) {
+        <fieldset class="crop">
+          <legend>{{ i18n.t('pps.crop') }}</legend>
+          <div class="field">
+            <label for="pps-zoom">{{ i18n.t('pps.zoom') }}</label>
+            <input id="pps-zoom" type="range" min="1" [max]="maxZoom" step="0.05" [value]="zoom()" (input)="zoom.set(+$any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="pps-x">{{ i18n.t('pps.posX') }}</label>
+            <input id="pps-x" type="range" min="0" max="100" step="1" [value]="posX()" (input)="posX.set(+$any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="pps-y">{{ i18n.t('pps.posY') }}</label>
+            <input id="pps-y" type="range" min="0" max="100" step="1" [value]="posY()" (input)="posY.set(+$any($event.target).value)" />
+          </div>
+        </fieldset>
+      }
+    </section>
+
+    <section class="panel out" [attr.aria-label]="i18n.t('pps.preview')">
+      <h2 class="eyebrow">{{ i18n.t('pps.preview') }}</h2>
+      <div aria-live="polite">
+        @if (layoutError(); as e) {
+          <p class="tool-error" id="pps-layout-error" data-testid="pps-error">{{ i18n.t('pps.err.' + e) }}</p>
+        } @else {
+          <p class="summary" data-testid="pps-summary">{{ summary() }}</p>
+          @if (!photo()) {
+            <p class="hint">{{ i18n.t('pps.empty') }}</p>
+          }
+          @if (lowDpi()) {
+            <p class="warn" data-testid="pps-lowdpi">{{ i18n.t('pps.lowDpi', { dpi: dpi() ?? 0 }) }}</p>
+          }
+        }
+        @if (exportFailed()) {
+          <p class="tool-error">{{ i18n.t('pps.err.export') }}</p>
+        }
+      </div>
+      @if (photo() && !layoutError()) {
+        <canvas #preview class="sheet" role="img" [attr.aria-label]="summary()" data-testid="pps-preview"></canvas>
+      }
+      <div class="actions">
+        <button type="button" class="btn primary" data-testid="pps-jpg" [disabled]="!photo() || !!layoutError() || busy()" (click)="download('jpg')">
+          {{ i18n.t('pps.downloadJpg') }}
+        </button>
+        <button type="button" class="btn" data-testid="pps-pdf" [disabled]="!photo() || !!layoutError() || busy()" (click)="download('pdf')">
+          {{ i18n.t('pps.downloadPdf') }}
+        </button>
+        <button type="button" class="btn" data-shortcut="clear" [disabled]="!photo()" (click)="clear()">{{ i18n.t('pps.clear') }}</button>
+      </div>
+      <p class="hint">{{ i18n.t('pps.printHint') }}</p>
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="photo-print-sheet" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

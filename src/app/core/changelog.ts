@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento per stampare fototessere: più copie su un foglio 10×15, 13×18 o A4, con guide di taglio.',
+        en: 'New ID photo print tool: several copies on a 10×15, 13×18 or A4 sheet, with cutting guides.',
+        toolIds: ['photo-print-sheet'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: confronta due immagini con cursore, sovrapposizione e differenze evidenziate.',
         en: 'New tool: compare two images with a slider, an overlay and highlighted differences.',
         toolIds: ['image-compare'],

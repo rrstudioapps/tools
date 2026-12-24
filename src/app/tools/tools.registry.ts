@@ -2876,4 +2876,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.imc.title', descriptionKey: 'seo.imc.desc' },
     loadComponent: () => import('./image-compare/image-compare.page').then((m) => m.ImageComparePage),
   },
+  {
+    id: 'photo-print-sheet',
+    path: 'photo-print-sheet',
+    icon: 'printer',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'fototessera foto tessera stampa foglio 10x15 13x18 a4 35x45 documento ripetere taglio 300 dpi pdf',
+      en: 'passport id photo print sheet 4x6 10x15 a4 35x45 repeat cut 300 dpi pdf',
+    },
+    titleKey: 'tool.pps.title',
+    descriptionKey: 'tool.pps.desc',
+    seo: { titleKey: 'seo.pps.title', descriptionKey: 'seo.pps.desc' },
+    loadComponent: () => import('./photo-print-sheet/photo-print-sheet.page').then((m) => m.PhotoPrintSheetPage),
+  },
 ];
