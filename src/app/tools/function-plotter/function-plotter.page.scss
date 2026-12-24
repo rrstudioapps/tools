@@ -1,0 +1,163 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.panel,
+.graph,
+.table-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.panel,
+.table-box {
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.graph,
+.points,
+.table-box {
+  margin-top: var(--space-4);
+}
+.fn {
+  display: grid;
+  grid-template-columns: 40px auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  .tool-error {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  label {
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+  }
+  input {
+    font-family: var(--mono);
+  }
+}
+input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  border-color: var(--line-control);
+  &[aria-invalid='true'] {
+    border-color: var(--danger);
+    border-style: dashed;
+  }
+}
+.swatch {
+  width: 40px;
+  height: 10px;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.btn {
+  min-height: 40px;
+  min-width: 40px;
+}
+.plot {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  .grid {
+    stroke: var(--line);
+  }
+  .axis {
+    stroke: var(--ink-2);
+  }
+  .curve {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+  .root {
+    fill: var(--ink);
+  }
+  .cross {
+    fill: var(--bg);
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+  text {
+    fill: var(--muted);
+    font-size: 13px;
+  }
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.bounds {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  &.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .bounds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+}
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  ul {
+    list-style: none;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+  }
+  li {
+    padding: var(--space-1) 0;
+    overflow-wrap: anywhere;
+  }
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.scroll {
+  max-height: 360px;
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+}
+th,
+td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}

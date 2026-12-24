@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: disegna il grafico di una o più funzioni e trova zeri e intersezioni.',
+        en: 'New tool: plot one or more functions and find zeros and intersections.',
+        toolIds: ['function-plotter'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: risolvi un triangolo da tre elementi, con disegno.',
         en: 'New tool: solve a triangle from three elements, with a drawing.',
         toolIds: ['triangle-solver'],

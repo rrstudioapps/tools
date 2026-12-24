@@ -3521,4 +3521,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.tri.title', descriptionKey: 'seo.tri.desc' },
     loadComponent: () => import('./triangle-solver/triangle-solver.page').then((m) => m.TriangleSolverPage),
   },
+  {
+    id: 'function-plotter',
+    path: 'function-plotter',
+    icon: 'chart',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'grafico funzioni disegnare plot matematica zeri radici intersezioni tabella parabola curva',
+      en: 'function graph plotter graphing calculator math zeros roots intersections table parabola curve',
+    },
+    titleKey: 'tool.fpl.title',
+    descriptionKey: 'tool.fpl.desc',
+    seo: { titleKey: 'seo.fpl.title', descriptionKey: 'seo.fpl.desc' },
+    loadComponent: () => import('./function-plotter/function-plotter.page').then((m) => m.FunctionPlotterPage),
+  },
 ];

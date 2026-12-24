@@ -1,0 +1,181 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.fpl.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('fpl.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="panel">
+    @for (fn of functions(); track fn.index) {
+      <div class="fn">
+        <svg class="swatch" viewBox="0 0 40 10" aria-hidden="true">
+          <line x1="0" y1="5" x2="40" y2="5" [attr.stroke-dasharray]="dashes[fn.index]" />
+        </svg>
+        <label [for]="'fpl-f' + (fn.index + 1)">f{{ fn.index + 1 }}(x)</label>
+        <input
+          [id]="'fpl-f' + (fn.index + 1)"
+          type="text"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          [attr.maxlength]="maxExpr"
+          [placeholder]="i18n.t('fpl.expr.ph')"
+          [value]="fn.text"
+          [attr.aria-invalid]="fn.error !== ''"
+          [attr.aria-describedby]="fn.error ? 'fpl-err' + (fn.index + 1) : null"
+          (input)="setExpr(fn.index, $any($event.target).value)"
+        />
+        @if (functions().length > 1) {
+          <button type="button" class="btn small" [attr.aria-label]="'× ' + i18n.t('fpl.remove', { n: fn.index + 1 })" (click)="remove(fn.index)">×</button>
+        }
+        @if (fn.error) {
+          <p class="tool-error" [id]="'fpl-err' + (fn.index + 1)" [attr.data-testid]="'fpl-err' + (fn.index + 1)">{{ fn.error }}</p>
+        }
+      </div>
+    }
+    <div class="row">
+      <button type="button" class="btn small" data-testid="fpl-add" [disabled]="functions().length >= maxFunctions" (click)="add()">{{ i18n.t('fpl.add') }}</button>
+      <button type="button" class="btn small" data-shortcut="clear" (click)="clear()">{{ i18n.t('fpl.clear') }}</button>
+      <app-segmented [label]="i18n.t('fpl.angle')" [options]="angles()" [(value)]="angle" />
+    </div>
+  </div>
+
+  <section class="graph" [attr.aria-label]="i18n.t('fpl.graph')">
+    <div class="row" role="group" [attr.aria-label]="i18n.t('fpl.controls')">
+      <button type="button" class="btn small" data-testid="fpl-zoom-in" (click)="zoom(0.5)">{{ i18n.t('fpl.zoom.in') }}</button>
+      <button type="button" class="btn small" data-testid="fpl-zoom-out" (click)="zoom(2)">{{ i18n.t('fpl.zoom.out') }}</button>
+      <button type="button" class="btn small" [attr.aria-label]="'← ' + i18n.t('fpl.left')" (click)="move(1, -0.25, 0)">←</button>
+      <button type="button" class="btn small" [attr.aria-label]="'→ ' + i18n.t('fpl.right')" (click)="move(1, 0.25, 0)">→</button>
+      <button type="button" class="btn small" [attr.aria-label]="'↑ ' + i18n.t('fpl.up')" (click)="move(1, 0, 0.25)">↑</button>
+      <button type="button" class="btn small" [attr.aria-label]="'↓ ' + i18n.t('fpl.down')" (click)="move(1, 0, -0.25)">↓</button>
+      <button type="button" class="btn small" data-testid="fpl-fit" (click)="fit()">{{ i18n.t('fpl.fit') }}</button>
+      <button type="button" class="btn small" data-testid="fpl-reset" (click)="reset()">{{ i18n.t('fpl.reset') }}</button>
+    </div>
+
+    @if (plot(); as p) {
+      <svg class="plot" data-testid="fpl-plot" [attr.viewBox]="viewBox" role="img" [attr.aria-label]="i18n.t('fpl.graph.alt')">
+        @for (t of p.xTicks; track t.pos) {
+          <line class="grid" [attr.x1]="t.pos" y1="0" [attr.x2]="t.pos" [attr.y2]="height" />
+          <text [attr.x]="t.pos" [attr.y]="labelPos().y" text-anchor="middle">{{ t.label }}</text>
+        }
+        @for (t of p.yTicks; track t.pos) {
+          <line class="grid" x1="0" [attr.y1]="t.pos" [attr.x2]="width" [attr.y2]="t.pos" />
+          <text [attr.x]="labelPos().x" [attr.y]="t.pos - 3">{{ t.label }}</text>
+        }
+        @if (p.axisX !== null) {
+          <line class="axis" x1="0" [attr.y1]="p.axisX" [attr.x2]="width" [attr.y2]="p.axisX" />
+        }
+        @if (p.axisY !== null) {
+          <line class="axis" [attr.x1]="p.axisY" y1="0" [attr.x2]="p.axisY" [attr.y2]="height" />
+        }
+        @for (c of p.curves; track c.index) {
+          <path class="curve" [attr.data-testid]="'fpl-curve' + (c.index + 1)" [attr.d]="c.d" [attr.stroke-dasharray]="dashes[c.index]" />
+        }
+        @for (m of p.roots; track $index) {
+          <circle class="root" [attr.cx]="m.x" [attr.cy]="m.y" r="4" />
+        }
+        @for (m of p.crossings; track $index) {
+          <circle class="cross" [attr.cx]="m.x" [attr.cy]="m.y" r="4" />
+        }
+      </svg>
+      <p class="hint">{{ i18n.t('fpl.legend') }}</p>
+    } @else {
+      <p class="tool-error" id="fpl-view-err" data-testid="fpl-view-err">{{ i18n.t('fpl.err.view') }}</p>
+    }
+
+    <div class="bounds">
+      @for (n of boundNames; track n) {
+        <div class="field">
+          <label [for]="'fpl-' + n">{{ i18n.t('fpl.' + n) }}</label>
+          <input
+            [id]="'fpl-' + n"
+            type="text"
+            autocomplete="off"
+            maxlength="30"
+            [value]="bounds[n]()"
+            [attr.aria-invalid]="plot() === null"
+            [attr.aria-describedby]="plot() === null ? 'fpl-view-err' : null"
+            (input)="bounds[n].set($any($event.target).value)"
+          />
+        </div>
+      }
+    </div>
+
+    <div class="row">
+      <button type="button" class="btn" [disabled]="!plot()" (click)="downloadSvg()">{{ i18n.t('fpl.download.svg') }}</button>
+      <button type="button" class="btn" [disabled]="!plot()" (click)="downloadPng()">{{ i18n.t('fpl.download.png') }}</button>
+    </div>
+    @if (pngFailed()) {
+      <p class="tool-error" role="alert">{{ i18n.t('fpl.err.png') }}</p>
+    }
+  </section>
+
+  <div class="points" aria-live="polite">
+    <section aria-labelledby="fpl-zeros">
+      <h2 class="eyebrow" id="fpl-zeros">{{ i18n.t('fpl.zeros') }}</h2>
+      <ul>
+        @for (z of zeroLines(); track z.name) {
+          <li [attr.data-testid]="'fpl-zero-' + z.name"><strong>{{ z.name }}:</strong> {{ z.text }}</li>
+        } @empty {
+          <li>{{ i18n.t('fpl.none') }}</li>
+        }
+      </ul>
+    </section>
+    <section aria-labelledby="fpl-cross">
+      <h2 class="eyebrow" id="fpl-cross">{{ i18n.t('fpl.crossings') }}</h2>
+      <ul>
+        @for (c of crossingLines(); track c.name; let i = $index) {
+          <li [attr.data-testid]="'fpl-cross-' + i"><strong>{{ c.name }}:</strong> {{ c.text }}</li>
+        } @empty {
+          <li>{{ i18n.t('fpl.crossings.need') }}</li>
+        }
+      </ul>
+    </section>
+  </div>
+
+  <section class="table-box" aria-labelledby="fpl-table">
+    <div class="head">
+      <h2 class="eyebrow" id="fpl-table">{{ i18n.t('fpl.table') }}</h2>
+      <app-copy-button shortcut="copy" [text]="csv()" [disabled]="!csv()" />
+    </div>
+    <div class="bounds three">
+      @for (n of rangeNames; track n) {
+        <div class="field">
+          <label [for]="'fpl-' + n">{{ i18n.t('fpl.' + n) }}</label>
+          <input [id]="'fpl-' + n" type="text" autocomplete="off" maxlength="30" [value]="range[n]()" (input)="range[n].set($any($event.target).value)" />
+        </div>
+      }
+    </div>
+    @if (tableData(); as t) {
+      <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('fpl.table')">
+        <table data-testid="fpl-rows">
+          <thead>
+            <tr>
+              <th scope="col">x</th>
+              @for (n of t.names; track n) {
+                <th scope="col">{{ n }}(x)</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of t.rows; track $index) {
+              <tr>
+                @for (c of r; track $index) {
+                  <td>{{ c }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="hint">{{ i18n.t('fpl.table.invalid') }}</p>
+    }
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="function-plotter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
