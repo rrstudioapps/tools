@@ -3236,4 +3236,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.shc.title', descriptionKey: 'seo.shc.desc' },
     loadComponent: () => import('./ssh-config-generator/ssh-config-generator.page').then((m) => m.SshConfigGeneratorPage),
   },
+  {
+    id: 'hreflang-generator',
+    path: 'hreflang-generator',
+    icon: 'globe',
+    category: 'web',
+    added: '2026-12-24',
+    keywords: {
+      it: 'hreflang x-default rel alternate lingue paesi seo internazionale multilingua sitemap header link reciprocità iso 639 3166',
+      en: 'hreflang x-default rel alternate languages countries international seo multilingual sitemap link header reciprocity iso 639 3166',
+    },
+    titleKey: 'tool.hrl.title',
+    descriptionKey: 'tool.hrl.desc',
+    seo: { titleKey: 'seo.hrl.title', descriptionKey: 'seo.hrl.desc' },
+    loadComponent: () => import('./hreflang-generator/hreflang-generator.page').then((m) => m.HreflangGeneratorPage),
+  },
 ];

@@ -1,0 +1,126 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.hrl.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('hrl.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('hrl.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  <div class="layout">
+    @if (mode() === 'generate') {
+      <div class="controls">
+        <div class="field">
+          <label for="hrl-text">{{ i18n.t('hrl.text') }}</label>
+          <textarea
+            id="hrl-text"
+            rows="10"
+            spellcheck="false"
+            [attr.maxlength]="maxInput"
+            placeholder="it https://example.com/it/&#10;en https://example.com/en/&#10;x-default https://example.com/"
+            [value]="text()"
+            [attr.aria-invalid]="hasErrors()"
+            [attr.aria-describedby]="hasErrors() ? 'hrl-text-hint hrl-issues' : 'hrl-text-hint'"
+            data-testid="hrl-text"
+            (input)="text.set($any($event.target).value)"
+          ></textarea>
+          <p id="hrl-text-hint" class="hint">{{ i18n.t('hrl.text.hint') }}</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" data-testid="hrl-example" (click)="example()">{{ i18n.t('hrl.example') }}</button>
+          <button type="button" class="btn" data-shortcut="clear" data-testid="hrl-clear" (click)="clear()">{{ i18n.t('hrl.clear') }}</button>
+        </div>
+      </div>
+
+      <div class="outputs" aria-live="polite">
+        <section class="result" [attr.aria-label]="i18n.t('hrl.result')">
+          <app-segmented [label]="i18n.t('hrl.format')" [options]="formats()" [(value)]="format" />
+          @if (output()) {
+            <div class="actions">
+              <app-copy-button shortcut="copy" [text]="output()" />
+              <button type="button" class="btn small" data-shortcut="download" data-testid="hrl-download" (click)="download()">{{ i18n.t('hrl.download') }}</button>
+            </div>
+            <p class="hint">{{ i18n.t('hrl.where.' + format()) }}</p>
+            <pre class="code" data-testid="hrl-out" tabindex="0">{{ output() }}</pre>
+          } @else {
+            <p class="hint" data-testid="hrl-empty">{{ i18n.t('hrl.empty') }}</p>
+          }
+        </section>
+        @if (issues().length > 0) {
+          <section class="result" [attr.aria-label]="i18n.t('hrl.checks')">
+            <h2 class="eyebrow">{{ i18n.t('hrl.checks') }}</h2>
+            <ul class="issues" id="hrl-issues" data-testid="hrl-issues">
+              @for (i of issues(); track $index) {
+                <li [class.err]="i.level === 'error'">
+                  <strong>{{ i18n.t('hrl.level.' + i.level) }}:</strong>
+                  @if (i.line) {
+                    {{ i18n.t('hrl.line', { n: i.line }) }}
+                  }
+                  {{ issueText(i) }}
+                </li>
+              }
+            </ul>
+            @if (hiddenIssues() > 0) {
+              <p class="hint">{{ i18n.t('hrl.more', { n: hiddenIssues() }) }}</p>
+            }
+          </section>
+        }
+      </div>
+    } @else {
+      <div class="controls">
+        <div class="field">
+          <label for="hrl-xml">{{ i18n.t('hrl.xml') }}</label>
+          <textarea
+            id="hrl-xml"
+            rows="12"
+            spellcheck="false"
+            placeholder="<urlset …>"
+            [value]="xml()"
+            [attr.aria-invalid]="reportError()"
+            [attr.aria-describedby]="reportError() ? 'hrl-report' : null"
+            data-testid="hrl-xml"
+            (input)="xml.set($any($event.target).value)"
+          ></textarea>
+        </div>
+        <div class="field">
+          <label for="hrl-file">{{ i18n.t('hrl.file') }}</label>
+          <input id="hrl-file" type="file" accept=".xml,text/xml,application/xml" data-testid="hrl-file" (change)="loadFile($any($event.target))" />
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" data-shortcut="clear" data-testid="hrl-clear" (click)="clear()">{{ i18n.t('hrl.clear') }}</button>
+        </div>
+      </div>
+
+      <div class="outputs" aria-live="polite">
+        <section class="result" [attr.aria-label]="i18n.t('hrl.checks')">
+          <h2 class="eyebrow">{{ i18n.t('hrl.checks') }}</h2>
+          @if (report(); as r) {
+            <p data-testid="hrl-stats">{{ i18n.t('hrl.stats', { p: r.pages, l: r.links }) }}</p>
+            @if (r.issues.length === 0) {
+              <p data-testid="hrl-ok">{{ i18n.t('hrl.ok') }}</p>
+            } @else {
+              <ul class="issues" id="hrl-report" data-testid="hrl-report">
+                @for (i of reportIssues(); track $index) {
+                  <li [class.err]="i.level === 'error'"><strong>{{ i18n.t('hrl.level.' + i.level) }}:</strong> {{ issueText(i) }}</li>
+                }
+              </ul>
+              @if (hiddenReport() > 0) {
+                <p class="hint">{{ i18n.t('hrl.more', { n: hiddenReport() }) }}</p>
+              }
+            }
+          } @else {
+            <p class="hint">{{ i18n.t('hrl.check.empty') }}</p>
+          }
+        </section>
+      </div>
+    }
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="hreflang-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: generatore di tag hreflang, con controllo dei codici lingua e paese e verifica dei link di ritorno in una sitemap.',
+        en: 'New tool: hreflang tag generator, with language and country code checks and return link verification for sitemaps.',
+        toolIds: ['hreflang-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: componi e controlla il file di configurazione di SSH con host, salti e inoltri di porte.',
         en: 'New: build and check your SSH configuration file with hosts, jumps and port forwards.',
         toolIds: ['ssh-config-generator'],
