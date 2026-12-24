@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: calcolatrice dei logaritmi in qualsiasi base, con proprietà passo per passo, decibel e pH.',
+        en: 'New: logarithm calculator for any base, with step-by-step log rules, decibels and pH.',
+        toolIds: ['logarithm-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: calcolo di percentile e punteggio z, con t di Student, valori critici, intervalli di confidenza e curva.',
         en: 'New: percentile and z-score calculator, with Student\'s t, critical values, confidence intervals and a curve.',
         toolIds: ['percentile-zscore'],

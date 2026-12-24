@@ -4091,4 +4091,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.pzs.title', descriptionKey: 'seo.pzs.desc' },
     loadComponent: () => import('./percentile-zscore/percentile-zscore.page').then((m) => m.PercentileZscorePage),
   },
+  {
+    id: 'logarithm-calculator',
+    path: 'logarithm-calculator',
+    icon: 'calculator',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'logaritmo log ln base antilogaritmo proprietà passaggi decibel db ph poh chimica',
+      en: 'logarithm log ln base antilog rules steps decibel db ph poh chemistry',
+    },
+    titleKey: 'tool.lgc.title',
+    descriptionKey: 'tool.lgc.desc',
+    seo: { titleKey: 'seo.lgc.title', descriptionKey: 'seo.lgc.desc' },
+    loadComponent: () => import('./logarithm-calculator/logarithm-calculator.page').then((m) => m.LogarithmCalculatorPage),
+  },
 ];
