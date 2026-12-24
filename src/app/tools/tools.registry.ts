@@ -5096,4 +5096,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.mws.title', descriptionKey: 'seo.mws.desc' },
     loadComponent: () => import('./math-worksheets/math-worksheets.page').then((m) => m.MathWorksheetsPage),
   },
+  {
+    id: 'text-similarity',
+    path: 'text-similarity',
+    icon: 'contrast',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'somiglianza testi confronto levenshtein damerau jaro winkler jaccard coseno distanza di modifica stringhe',
+      en: 'text similarity compare levenshtein damerau jaro winkler jaccard cosine edit distance string',
+    },
+    titleKey: 'tool.tsm.title',
+    descriptionKey: 'tool.tsm.desc',
+    seo: { titleKey: 'seo.tsm.title', descriptionKey: 'seo.tsm.desc' },
+    loadComponent: () => import('./text-similarity/text-similarity.page').then((m) => m.TextSimilarityPage),
+  },
 ];

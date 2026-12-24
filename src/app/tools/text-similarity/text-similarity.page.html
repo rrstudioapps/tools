@@ -1,0 +1,114 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.tsm.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('tsm.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="tool-panels">
+    @for (s of sides; track s) {
+      <div class="field">
+        <label [for]="'tsm-' + s">{{ i18n.t('tsm.' + s) }}</label>
+        <textarea
+          [id]="'tsm-' + s"
+          class="io-textarea"
+          rows="10"
+          spellcheck="false"
+          [attr.maxlength]="maxChars"
+          [value]="text(s)"
+          [attr.data-testid]="'tsm-' + s"
+          (input)="setText(s, $any($event.target).value)"
+        ></textarea>
+      </div>
+    }
+  </div>
+
+  <div class="options">
+    <label class="check">
+      <input type="checkbox" [checked]="ignoreCase()" data-testid="tsm-case" (change)="setFlag('ignoreCase', $any($event.target).checked)" />
+      {{ i18n.t('tsm.ignoreCase') }}
+    </label>
+    <label class="check">
+      <input type="checkbox" [checked]="collapseSpaces()" (change)="setFlag('collapseSpaces', $any($event.target).checked)" />
+      {{ i18n.t('tsm.collapseSpaces') }}
+    </label>
+    <label class="check">
+      <input type="checkbox" [checked]="ignorePunct()" (change)="setFlag('ignorePunct', $any($event.target).checked)" />
+      {{ i18n.t('tsm.ignorePunct') }}
+    </label>
+    <div class="field">
+      <label for="tsm-ngram">{{ i18n.t('tsm.ngram') }}</label>
+      <select id="tsm-ngram" (change)="setNgram($any($event.target).value)">
+        @for (n of ngramSizes; track n) {
+          <option [value]="n" [selected]="ngram() === n">{{ n }}</option>
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label for="tsm-passage">{{ i18n.t('tsm.passage') }}</label>
+      <select id="tsm-passage" (change)="setPassage($any($event.target).value)">
+        @for (n of passageSizes; track n) {
+          <option [value]="n" [selected]="passage() === n">{{ n }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn primary" data-shortcut="run" data-testid="tsm-run" [disabled]="!a() || !b()" (click)="run()">{{ i18n.t('tsm.run') }}</button>
+    <button type="button" class="btn" data-testid="tsm-example" (click)="example()">{{ i18n.t('tsm.example') }}</button>
+    <button type="button" class="btn" [disabled]="!a() && !b()" (click)="swap()">{{ i18n.t('tsm.swap') }}</button>
+    <button type="button" class="btn" data-shortcut="clear" data-testid="tsm-clear" (click)="clear()">{{ i18n.t('tsm.clear') }}</button>
+  </div>
+
+  <div aria-live="polite" class="results">
+    @if (result(); as r) {
+      @if (r.identical) {
+        <p class="tool-ok" data-testid="tsm-identical">{{ i18n.t('tsm.identical') }}</p>
+      }
+      <p class="hint">{{ i18n.t('tsm.lengths', { a: r.lengthA, b: r.lengthB }) }}</p>
+      @if (r.levenshtein === null) {
+        <p class="hint" data-testid="tsm-long">{{ i18n.t('tsm.long', { max: maxEdit }) }}</p>
+      }
+      <dl class="metrics">
+        @for (m of rows(); track m.id) {
+          <div>
+            <dt>{{ m.name }}</dt>
+            <dd class="value" [attr.data-testid]="'tsm-' + m.id">{{ m.value }}</dd>
+            @if (m.detail) {
+              <dd>{{ m.detail }}</dd>
+            }
+            <dd class="when">{{ m.when }}</dd>
+          </div>
+        }
+      </dl>
+      <div class="actions">
+        <app-copy-button [text]="report()" [label]="i18n.t('tsm.copy')" shortcut="copy" />
+      </div>
+    }
+  </div>
+
+  @if (result()) {
+    <section [attr.aria-label]="i18n.t('tsm.passages')">
+      <h2 class="eyebrow">{{ i18n.t('tsm.passages') }}</h2>
+      <p class="hint">{{ i18n.t('tsm.passages.hint', { n: passage() }) }}</p>
+      <div class="tool-panels">
+        @for (c of covers(); track c.side) {
+          <div class="passage">
+            <h3>{{ i18n.t('tsm.' + c.side) }}</h3>
+            <p class="hint" [attr.data-testid]="'tsm-cover-' + c.side">{{ i18n.t('tsm.cover', { p: c.cover }) }}</p>
+            <p class="body" tabindex="0" [attr.data-testid]="'tsm-marked-' + c.side">@for (part of c.parts; track $index) {@if (part.shared) {<mark>{{ part.text }}</mark>} @else {<span>{{ part.text }}</span>}}</p>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <p class="tool-warn">{{ i18n.t('tsm.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="text-similarity" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

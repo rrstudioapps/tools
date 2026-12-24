@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: somiglianza fra due testi con varie misure e passaggi in comune evidenziati.',
+        en: 'New tool: similarity between two texts with several measures and highlighted shared passages.',
+        toolIds: ['text-similarity'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: schede di matematica e tavole pitagoriche da stampare, con soluzioni e numero per rifare la stessa scheda.',
         en: 'New tool: printable math worksheets and times tables, with answers and a number to recreate the same sheet.',
         toolIds: ['math-worksheets'],

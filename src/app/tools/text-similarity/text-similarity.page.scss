@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  textarea,
+  select {
+    width: 100%;
+    min-width: 0;
+    border-color: var(--line-control);
+  }
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3) var(--space-4);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  > div {
+    min-width: 0;
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  dt {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  dd {
+    margin: 0;
+    font-size: var(--fs-sm);
+    overflow-wrap: anywhere;
+  }
+  .value {
+    font-family: var(--mono);
+    font-size: 1.4rem;
+  }
+  .when {
+    margin-top: var(--space-2);
+    color: var(--muted);
+  }
+}
+.passage {
+  min-width: 0;
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+}
+.body {
+  max-height: 360px;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-3);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+// sottolineatura oltre al fondo: non si distingue solo dal colore
+mark {
+  background: var(--surface-2);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .actions .btn {
+    min-height: 40px;
+  }
+}
