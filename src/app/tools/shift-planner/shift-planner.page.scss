@@ -1,0 +1,125 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  input,
+  textarea {
+    width: 100%;
+    min-width: 0;
+  }
+  textarea {
+    padding: 9px 12px;
+    border: 1px solid var(--line-control);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    resize: vertical;
+  }
+  [aria-invalid='true'] {
+    border-style: dashed;
+    border-color: var(--danger);
+  }
+}
+.actions,
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.head {
+  justify-content: space-between;
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.list {
+  margin: 0;
+  padding-left: var(--space-4);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-3);
+  align-items: end;
+}
+.shifts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shift {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: var(--space-2);
+  align-items: end;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+  &.bad {
+    border-bottom: 2px dashed var(--danger);
+  }
+  > button {
+    justify-self: start;
+  }
+}
+.table-wrap {
+  overflow: auto;
+  max-height: 520px;
+}
+table {
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+th,
+td {
+  padding: 2px 4px;
+  border: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+.name {
+  position: sticky;
+  left: 0;
+  background: var(--bg);
+  max-width: 140px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.weekend {
+  background: var(--surface-2);
+}
+td input {
+  width: 4.5rem;
+  min-height: 40px;
+  padding: 2px 6px;
+}
+.total {
+  font-family: var(--mono);
+}
+@media (max-width: 560px) {
+  .shift {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

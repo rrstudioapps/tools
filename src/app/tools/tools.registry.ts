@@ -4481,4 +4481,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.chm.title', descriptionKey: 'seo.chm.desc' },
     loadComponent: () => import('./chart-maker/chart-maker.page').then((m) => m.ChartMakerPage),
   },
+  {
+    id: 'shift-planner',
+    path: 'shift-planner',
+    icon: 'users',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'turni di lavoro calendario turni rotazione mattina pomeriggio notte ore totali riposo settimana mese stampa',
+      en: 'shift planner work schedule rota rotation morning afternoon night hours rest week month print',
+    },
+    titleKey: 'tool.shp.title',
+    descriptionKey: 'tool.shp.desc',
+    seo: { titleKey: 'seo.shp.title', descriptionKey: 'seo.shp.desc' },
+    loadComponent: () => import('./shift-planner/shift-planner.page').then((m) => m.ShiftPlannerPage),
+  },
 ];

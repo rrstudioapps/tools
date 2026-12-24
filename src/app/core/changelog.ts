@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: organizza i turni di lavoro con rotazione e conteggio delle ore.',
+        en: 'New: plan work shifts with rotation and hour totals.',
+        toolIds: ['shift-planner'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: crea grafici da una tabella e scaricali in SVG o PNG.',
         en: 'New tool: make charts from a table and download them as SVG or PNG.',
         toolIds: ['chart-maker'],

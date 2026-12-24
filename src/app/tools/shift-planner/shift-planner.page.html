@@ -1,0 +1,161 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.shp.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('shp.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <section class="panel" [attr.aria-label]="i18n.t('shp.settings')">
+    <app-segmented [label]="i18n.t('shp.mode')" [options]="modeOptions()" [(value)]="mode" />
+    <div class="field">
+      <label for="shp-people">{{ i18n.t('shp.people') }}</label>
+      <textarea id="shp-people" rows="4" spellcheck="false" [value]="peopleText()" [placeholder]="i18n.t('shp.people.ph')" [attr.aria-describedby]="peopleNotes().length ? 'shp-people-notes' : null" (input)="peopleText.set($any($event.target).value)"></textarea>
+    </div>
+    @if (peopleNotes().length) {
+      <p id="shp-people-notes" class="tool-error">{{ peopleNotes().join(' ') }}</p>
+    }
+    <div class="grid">
+      <div class="field">
+        <label for="shp-date">{{ i18n.t('shp.date') }}</label>
+        <input id="shp-date" type="date" [value]="date()" (input)="date.set($any($event.target).value)" />
+      </div>
+      <div class="field">
+        <label for="shp-rest">{{ i18n.t('shp.rest') }}</label>
+        <input id="shp-rest" type="text" inputmode="decimal" autocomplete="off" maxlength="5" [value]="restText()" [attr.aria-invalid]="restError()" [attr.aria-describedby]="restError() ? 'shp-rest-error' : null" (input)="restText.set($any($event.target).value)" />
+      </div>
+    </div>
+    @if (restError()) {
+      <p id="shp-rest-error" class="tool-error">{{ i18n.t('shp.err.rest') }}</p>
+    }
+
+    <h2 class="eyebrow">{{ i18n.t('shp.shifts') }}</h2>
+    <ul class="shifts">
+      @for (s of shiftRows(); track s.id; let i = $index) {
+        <li class="shift" [class.bad]="invalidShifts().has(i + 1)">
+          <div class="field">
+            <label [for]="'shp-code-' + i">{{ i18n.t('shp.code') }}</label>
+            <input [id]="'shp-code-' + i" type="text" autocomplete="off" [maxLength]="maxCode" [value]="s.code" [attr.aria-invalid]="invalidShifts().has(i + 1)" [attr.aria-describedby]="invalidShifts().has(i + 1) ? 'shp-shift-errors' : null" (input)="editShift(s.id, 'code', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label [for]="'shp-name-' + i">{{ i18n.t('shp.name') }}</label>
+            <input [id]="'shp-name-' + i" type="text" autocomplete="off" [maxLength]="maxName" [value]="s.name" (input)="editShift(s.id, 'name', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label [for]="'shp-start-' + i">{{ i18n.t('shp.start') }}</label>
+            <input [id]="'shp-start-' + i" type="time" [value]="s.start" (input)="editShift(s.id, 'start', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label [for]="'shp-end-' + i">{{ i18n.t('shp.end') }}</label>
+            <input [id]="'shp-end-' + i" type="time" [value]="s.end" (input)="editShift(s.id, 'end', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label [for]="'shp-pause-' + i">{{ i18n.t('shp.pause') }}</label>
+            <input [id]="'shp-pause-' + i" type="text" inputmode="numeric" autocomplete="off" maxlength="4" [value]="s.pause" (input)="editShift(s.id, 'pause', $any($event.target).value)" />
+          </div>
+          <button type="button" class="btn small" (click)="removeShift(s.id)">{{ i18n.t('shp.remove') }}<span class="visually-hidden"> {{ i + 1 }}</span></button>
+        </li>
+      }
+    </ul>
+    @if (shiftErrors().length) {
+      <ul id="shp-shift-errors" class="tool-error list" data-testid="shp-shift-errors">
+        @for (e of shiftErrors(); track $index) {
+          <li>{{ e }}</li>
+        }
+      </ul>
+    }
+    <div class="actions">
+      <button type="button" class="btn" [disabled]="full()" (click)="addShift()">{{ i18n.t('shp.add') }}</button>
+    </div>
+
+    <h2 class="eyebrow">{{ i18n.t('shp.rotation') }}</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="shp-pattern">{{ i18n.t('shp.pattern') }}</label>
+        <input id="shp-pattern" type="text" autocomplete="off" spellcheck="false" maxlength="500" [value]="patternText()" [placeholder]="i18n.t('shp.pattern.ph')" (input)="patternText.set($any($event.target).value)" />
+      </div>
+      <div class="field">
+        <label for="shp-step">{{ i18n.t('shp.step') }}</label>
+        <input id="shp-step" type="text" inputmode="numeric" autocomplete="off" maxlength="3" [value]="step()" [attr.aria-invalid]="stepError()" [attr.aria-describedby]="stepError() ? 'shp-step-error' : null" (input)="step.set($any($event.target).value)" />
+      </div>
+      <div class="field">
+        <label for="shp-anchor">{{ i18n.t('shp.anchor') }}</label>
+        <input id="shp-anchor" type="date" [value]="anchor()" (input)="anchor.set($any($event.target).value)" />
+      </div>
+    </div>
+    @if (stepError()) {
+      <p id="shp-step-error" class="tool-error">{{ i18n.t('shp.err.step') }}</p>
+    }
+    <div class="actions">
+      <button type="button" class="btn primary" data-shortcut="run" data-testid="shp-rotate" [disabled]="!canRotate()" (click)="applyRotation()">{{ i18n.t('shp.rotate') }}</button>
+    </div>
+  </section>
+
+  <section class="panel" [attr.aria-label]="i18n.t('shp.plan')">
+    <h2 class="eyebrow">{{ i18n.t('shp.plan') }}</h2>
+    @if (ready()) {
+      <p class="hint">{{ i18n.t('shp.cell.hint') }}</p>
+      <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('shp.plan')">
+        <table data-testid="shp-table">
+          <thead>
+            <tr>
+              <th scope="col" class="name">{{ i18n.t('shp.person') }}</th>
+              @for (c of columns(); track c.day) {
+                <th scope="col" [class.weekend]="c.weekend">{{ c.label }}</th>
+              }
+              <th scope="col">{{ i18n.t('shp.total') }}</th>
+              <th scope="col">{{ i18n.t('shp.count') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of table(); track r.person; let i = $index) {
+              <tr>
+                <th scope="row" class="name">{{ r.person }}</th>
+                @for (c of r.cells; track c.day; let j = $index) {
+                  <td>
+                    <input type="text" autocomplete="off" spellcheck="false" maxlength="30" [value]="c.value" [attr.aria-label]="r.person + ', ' + columns()[j].label" [attr.data-testid]="'shp-cell-' + i + '-' + j" (input)="setCell(r.person, c.day, $any($event.target).value)" />
+                  </td>
+                }
+                <td class="total" [attr.data-testid]="'shp-total-' + i">{{ r.total }}</td>
+                <td>{{ r.count }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="hint">{{ i18n.t('shp.empty') }}</p>
+    }
+    <div aria-live="polite">
+      @if (warnings().length) {
+        <ul class="tool-error list" data-testid="shp-warnings">
+          @for (w of warnings(); track $index) {
+            <li>{{ w }}</li>
+          }
+          @if (moreWarnings()) {
+            <li>{{ i18n.t('shp.warn.more', { n: moreWarnings() }) }}</li>
+          }
+        </ul>
+      }
+      @if (failed()) {
+        <p class="tool-error">{{ i18n.t('shp.err.pdf') }}</p>
+      }
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" data-testid="shp-pdf" [disabled]="!ready() || busy()" (click)="downloadPdf()">{{ i18n.t('shp.pdf') }}</button>
+      <button type="button" class="btn" data-testid="shp-csv" [disabled]="!ready()" (click)="downloadCsv()">{{ i18n.t('shp.csv') }}</button>
+      <button type="button" class="btn" [disabled]="!ready()" (click)="clearPeriod()">{{ i18n.t('shp.clearPeriod') }}</button>
+      <button type="button" class="btn" data-shortcut="clear" data-testid="shp-reset" (click)="reset()">{{ i18n.t('shp.reset') }}</button>
+    </div>
+    <div aria-live="polite">
+      @if (replaced()) {
+        <p class="hint" data-testid="shp-pdf-warning">{{ i18n.t('shp.pdf.replaced', { list: replaced() }) }}</p>
+      }
+    </div>
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="shift-planner" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
