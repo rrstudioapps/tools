@@ -2966,4 +2966,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.anz.title', descriptionKey: 'seo.anz.desc' },
     loadComponent: () => import('./text-anonymizer/text-anonymizer.page').then((m) => m.TextAnonymizerPage),
   },
+  {
+    id: 'qr-bonifico',
+    path: 'qr-bonifico',
+    icon: 'qr',
+    category: 'italy',
+    added: '2026-12-24',
+    keywords: {
+      it: 'qr bonifico sepa epc iban pagamento causale banca girocode',
+      en: 'qr sepa credit transfer epc iban payment bank girocode',
+    },
+    titleKey: 'tool.qbo.title',
+    descriptionKey: 'tool.qbo.desc',
+    seo: { titleKey: 'seo.qbo.title', descriptionKey: 'seo.qbo.desc' },
+    loadComponent: () => import('./qr-bonifico/qr-bonifico.page').then((m) => m.QrBonificoPage),
+  },
 ];

@@ -1,0 +1,184 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.qbo.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('qbo.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('qbo.form')">
+      <div class="field">
+        <label for="qbo-name">{{ i18n.t('qbo.name') }}</label>
+        <input
+          id="qbo-name"
+          type="text"
+          autocomplete="off"
+          [attr.maxlength]="maxName"
+          [value]="fields().name"
+          [attr.aria-invalid]="has('name', 'nameLong', 'tooBig')"
+          [attr.aria-describedby]="has('name', 'nameLong', 'tooBig') ? 'qbo-errors' : null"
+          data-testid="qbo-name"
+          (input)="set('name', $any($event.target).value)"
+        />
+      </div>
+      <div class="field">
+        <label for="qbo-iban">{{ i18n.t('qbo.iban') }}</label>
+        <input
+          id="qbo-iban"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="50"
+          [value]="fields().iban"
+          [attr.aria-invalid]="has('iban', 'ibanSepa')"
+          [attr.aria-describedby]="has('iban', 'ibanSepa') ? 'qbo-errors' : null"
+          data-testid="qbo-iban"
+          (input)="set('iban', $any($event.target).value)"
+        />
+      </div>
+      <div class="field">
+        <label for="qbo-amount"
+          >{{ i18n.t('qbo.amount') }} <span class="opt">({{ i18n.t('qbo.optional') }})</span></label
+        >
+        <input
+          id="qbo-amount"
+          type="text"
+          autocomplete="off"
+          inputmode="decimal"
+          maxlength="20"
+          [value]="fields().amount"
+          [attr.aria-invalid]="has('amount')"
+          [attr.aria-describedby]="has('amount') ? 'qbo-errors' : 'qbo-amount-hint'"
+          data-testid="qbo-amount"
+          (input)="set('amount', $any($event.target).value)"
+        />
+        <p id="qbo-amount-hint" class="hint">{{ i18n.t('qbo.amount.hint') }}</p>
+      </div>
+      <div class="field">
+        <label for="qbo-text"
+          >{{ i18n.t('qbo.text') }} <span class="opt">({{ i18n.t('qbo.optional') }})</span></label
+        >
+        <input
+          id="qbo-text"
+          type="text"
+          autocomplete="off"
+          [attr.maxlength]="maxText"
+          [value]="fields().text"
+          [attr.aria-invalid]="has('textLong', 'tooBig')"
+          [attr.aria-describedby]="has('textLong', 'tooBig') ? 'qbo-errors' : null"
+          data-testid="qbo-text"
+          (input)="set('text', $any($event.target).value)"
+        />
+      </div>
+      <div class="field">
+        <label for="qbo-bic"
+          >{{ i18n.t('qbo.bic') }} <span class="opt">({{ i18n.t('qbo.optional') }})</span></label
+        >
+        <input
+          id="qbo-bic"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="15"
+          [value]="fields().bic"
+          [attr.aria-invalid]="has('bic', 'bicV1', 'bicExtra')"
+          [attr.aria-describedby]="has('bic', 'bicV1', 'bicExtra') ? 'qbo-errors' : 'qbo-bic-hint'"
+          data-testid="qbo-bic"
+          (input)="set('bic', $any($event.target).value)"
+        />
+        <p id="qbo-bic-hint" class="hint">{{ i18n.t('qbo.bic.hint') }}</p>
+      </div>
+      <div class="field">
+        <label for="qbo-purpose"
+          >{{ i18n.t('qbo.purpose') }}
+          <span class="opt">({{ i18n.t('qbo.optional') }})</span></label
+        >
+        <input
+          id="qbo-purpose"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="4"
+          [value]="fields().purpose"
+          [attr.aria-invalid]="has('purpose')"
+          [attr.aria-describedby]="has('purpose') ? 'qbo-errors' : 'qbo-purpose-hint'"
+          data-testid="qbo-purpose"
+          (input)="set('purpose', $any($event.target).value)"
+        />
+        <p id="qbo-purpose-hint" class="hint">{{ i18n.t('qbo.purpose.hint') }}</p>
+      </div>
+      <app-segmented [label]="i18n.t('qbo.version')" [options]="versions" [(value)]="version" />
+      <div>
+        <button
+          type="button"
+          class="btn small"
+          data-shortcut="clear"
+          data-testid="qbo-clear"
+          [disabled]="!started()"
+          (click)="clear()"
+        >
+          {{ i18n.t('qbo.clear') }}
+        </button>
+      </div>
+    </section>
+
+    <section class="panel out" [attr.aria-label]="i18n.t('qbo.out')">
+      <h2 class="eyebrow">{{ i18n.t('qbo.out') }}</h2>
+      <div class="result" aria-live="polite">
+        @if (errors().length > 0) {
+          <div id="qbo-errors" class="tool-error" data-testid="qbo-error">
+            <ul>
+              @for (e of errors(); track e) {
+                <li>{{ i18n.t('qbo.err.' + e) }}</li>
+              }
+            </ul>
+          </div>
+        } @else if (ready(); as r) {
+          <img
+            class="qr"
+            [src]="preview()"
+            [alt]="i18n.t('qbo.alt')"
+            width="280"
+            height="280"
+            data-testid="qbo-qr"
+          />
+          <p class="hint" data-testid="qbo-bytes">
+            {{ i18n.t('qbo.bytes', { n: r.bytes, max: maxBytes }) }}
+          </p>
+          <pre
+            class="code"
+            tabindex="0"
+            [attr.aria-label]="i18n.t('qbo.payload')"
+            data-testid="qbo-payload"
+            >{{ r.payload }}</pre>
+        } @else {
+          <p class="hint">{{ i18n.t('qbo.empty') }}</p>
+        }
+      </div>
+      @if (ready(); as r) {
+        <div class="actions">
+          <button type="button" class="btn primary" data-testid="qbo-png" (click)="downloadPng()">
+            {{ i18n.t('qbo.png') }}
+          </button>
+          <button type="button" class="btn" data-testid="qbo-svg" (click)="downloadSvg()">
+            {{ i18n.t('qbo.svg') }}
+          </button>
+          <app-copy-button shortcut="copy" [text]="r.payload" [label]="i18n.t('qbo.copy')" />
+        </div>
+      }
+    </section>
+  </div>
+
+  <p class="tool-warn">{{ i18n.t('qbo.warn') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link
+      toolId="qr-bonifico"
+      [schema]="shareSchema"
+      [state]="shareState"
+      (restored)="restoreShared($event)"
+    />
+  </div>
+</div>

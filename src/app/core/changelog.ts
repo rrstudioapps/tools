@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: crea il codice QR che compila un bonifico SEPA.',
+        en: 'New tool: create a QR code that fills in a SEPA credit transfer.',
+        toolIds: ['qr-bonifico'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento per nascondere i dati personali in un testo prima di condividerlo, con ripristino.',
         en: 'New tool to hide personal data in a text before sharing it, with restore.',
         toolIds: ['text-anonymizer'],
