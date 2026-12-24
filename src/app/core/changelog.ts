@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: valuta un investimento con VAN, TIR e tempo di recupero.',
+        en: 'New: assess an investment with NPV, IRR and payback period.',
+        toolIds: ['npv-irr-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: prepara le regole del firewall di un server Linux senza chiuderti fuori.',
         en: 'New: prepare the firewall rules of a Linux server without locking yourself out.',
         toolIds: ['firewall-rules-generator'],

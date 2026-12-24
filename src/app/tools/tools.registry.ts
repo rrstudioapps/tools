@@ -4931,4 +4931,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.fwr.title', descriptionKey: 'seo.fwr.desc' },
     loadComponent: () => import('./firewall-rules-generator/firewall-rules-generator.page').then((m) => m.FirewallRulesGeneratorPage),
   },
+  {
+    id: 'npv-irr-calculator',
+    path: 'npv-irr-calculator',
+    icon: 'chart',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'van tir valore attuale netto tasso interno rendimento xnpv xirr flussi di cassa tempo di recupero payback investimento',
+      en: 'npv irr net present value internal rate of return xnpv xirr cash flow payback period investment calculator',
+    },
+    titleKey: 'tool.npi.title',
+    descriptionKey: 'tool.npi.desc',
+    seo: { titleKey: 'seo.npi.title', descriptionKey: 'seo.npi.desc' },
+    loadComponent: () => import('./npv-irr-calculator/npv-irr-calculator.page').then((m) => m.NpvIrrCalculatorPage),
+  },
 ];
