@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo generatore di meta tag: titolo, descrizione, anteprime e codice pronto da incollare.',
+        en: 'New meta tag generator: title, description, previews and code ready to paste.',
+        toolIds: ['meta-tag-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: generatore di redirect per Apache, nginx, Cloudflare e Netlify, con controllo di catene, cicli e doppioni.',
         en: 'New tool: redirect generator for Apache, nginx, Cloudflare and Netlify, with checks for chains, loops and duplicates.',
         toolIds: ['redirect-generator'],

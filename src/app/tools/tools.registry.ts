@@ -3266,4 +3266,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.rdg.title', descriptionKey: 'seo.rdg.desc' },
     loadComponent: () => import('./redirect-generator/redirect-generator.page').then((m) => m.RedirectGeneratorPage),
   },
+  {
+    id: 'meta-tag-generator',
+    path: 'meta-tag-generator',
+    icon: 'code',
+    category: 'web',
+    added: '2026-12-24',
+    keywords: {
+      it: 'meta tag generatore title description canonical open graph twitter robots theme color seo anteprima social',
+      en: 'meta tags generator title description canonical open graph twitter robots theme color seo social preview',
+    },
+    titleKey: 'tool.mtg.title',
+    descriptionKey: 'tool.mtg.desc',
+    seo: { titleKey: 'seo.mtg.title', descriptionKey: 'seo.mtg.desc' },
+    loadComponent: () => import('./meta-tag-generator/meta-tag-generator.page').then((m) => m.MetaTagGeneratorPage),
+  },
 ];
