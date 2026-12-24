@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: durata di una batteria, ricariche reali di una powerbank e limiti per portarla in aereo.',
+        en: 'New tool: battery runtime, real power bank recharges and the limits for taking it on a plane.',
+        toolIds: ['battery-runtime'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: calcolo della resistenza per uno o più LED, con potenza, colori delle bande e schema del circuito.',
         en: 'New tool: resistor calculator for one or more LEDs, with power, colour bands and circuit schematic.',
         toolIds: ['led-resistor'],

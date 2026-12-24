@@ -4181,4 +4181,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.ldr.title', descriptionKey: 'seo.ldr.desc' },
     loadComponent: () => import('./led-resistor/led-resistor.page').then((m) => m.LedResistorPage),
   },
+  {
+    id: 'battery-runtime',
+    path: 'battery-runtime',
+    icon: 'clock',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'batteria durata autonomia mah wh powerbank ricariche aereo 100 wh litio ups consumo watt',
+      en: 'battery runtime life mah wh power bank recharges flight 100 wh lithium ups consumption watt',
+    },
+    titleKey: 'tool.bat.title',
+    descriptionKey: 'tool.bat.desc',
+    seo: { titleKey: 'seo.bat.title', descriptionKey: 'seo.bat.desc' },
+    loadComponent: () => import('./battery-runtime/battery-runtime.page').then((m) => m.BatteryRuntimePage),
+  },
 ];

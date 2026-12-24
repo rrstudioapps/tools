@@ -1,0 +1,151 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.bat.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('bat.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('bat.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('bat.inputs')">
+      <div class="load">
+        <div class="field">
+          <label for="bat-amount">{{ i18n.t('bat.amount') }}</label>
+          <input id="bat-amount" type="text" inputmode="decimal" autocomplete="off" data-testid="bat-amount" [value]="amount()"
+            [attr.aria-invalid]="errorKey() === 'battery'"
+            [attr.aria-describedby]="errorKey() === 'battery' ? 'bat-err' : null"
+            (input)="amount.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="bat-unit">{{ i18n.t('bat.unit') }}</label>
+          <select id="bat-unit" data-testid="bat-unit" (change)="unit.set($any($event.target).value)">
+            <option value="mah" [selected]="unit() === 'mah'">mAh</option>
+            <option value="wh" [selected]="unit() === 'wh'">Wh</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="bat-voltage">{{ i18n.t('bat.voltage') }}</label>
+        <input id="bat-voltage" type="text" inputmode="decimal" autocomplete="off" data-testid="bat-voltage" [value]="voltage()"
+          [attr.aria-invalid]="errorKey() === 'battery'"
+          [attr.aria-describedby]="errorKey() === 'battery' ? 'bat-err' : 'bat-voltage-hint'"
+          (input)="voltage.set($any($event.target).value)" />
+        <p class="hint" id="bat-voltage-hint">{{ i18n.t('bat.voltage.hint') }}</p>
+      </div>
+
+      @if (mode() === 'runtime') {
+        <div class="load">
+          <div class="field">
+            <label for="bat-load">{{ i18n.t('bat.load') }}</label>
+            <input id="bat-load" type="text" inputmode="decimal" autocomplete="off" data-testid="bat-load" [value]="load()"
+              [attr.aria-invalid]="errorKey() === 'load'"
+              [attr.aria-describedby]="errorKey() === 'load' ? 'bat-err' : null"
+              (input)="load.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="bat-load-unit">{{ i18n.t('bat.load.unit') }}</label>
+            <select id="bat-load-unit" data-testid="bat-load-unit" (change)="loadUnit.set($any($event.target).value)">
+              <option value="w" [selected]="loadUnit() === 'w'">W</option>
+              <option value="ma" [selected]="loadUnit() === 'ma'">mA</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="field">
+            <label for="bat-efficiency">{{ i18n.t('bat.efficiency') }}</label>
+            <input id="bat-efficiency" type="text" inputmode="decimal" autocomplete="off" data-testid="bat-efficiency" [value]="efficiency()"
+              [attr.aria-invalid]="errorKey() === 'load'"
+              [attr.aria-describedby]="errorKey() === 'load' ? 'bat-err' : null"
+              (input)="efficiency.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="bat-usable">{{ i18n.t('bat.usable') }}</label>
+            <input id="bat-usable" type="text" inputmode="decimal" autocomplete="off" data-testid="bat-usable" [value]="usable()"
+              [attr.aria-invalid]="errorKey() === 'load'"
+              [attr.aria-describedby]="errorKey() === 'load' ? 'bat-err' : null"
+              (input)="usable.set($any($event.target).value)" />
+          </div>
+        </div>
+        <p class="hint">{{ i18n.t('bat.usable.hint') }}</p>
+      } @else {
+        <div class="grid">
+          <div class="field">
+            <label for="bat-device">{{ i18n.t('bat.device') }}</label>
+            <input id="bat-device" type="text" inputmode="decimal" autocomplete="off" data-testid="bat-device" [value]="deviceMah()"
+              [attr.aria-invalid]="errorKey() === 'device'"
+              [attr.aria-describedby]="errorKey() === 'device' ? 'bat-err' : null"
+              (input)="deviceMah.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="bat-device-voltage">{{ i18n.t('bat.deviceVoltage') }}</label>
+            <input id="bat-device-voltage" type="text" inputmode="decimal" autocomplete="off" data-testid="bat-device-voltage" [value]="deviceVoltage()"
+              [attr.aria-invalid]="errorKey() === 'device'"
+              [attr.aria-describedby]="errorKey() === 'device' ? 'bat-err' : null"
+              (input)="deviceVoltage.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="bat-charge-efficiency">{{ i18n.t('bat.chargeEfficiency') }}</label>
+            <input id="bat-charge-efficiency" type="text" inputmode="decimal" autocomplete="off" data-testid="bat-charge-efficiency" [value]="chargeEfficiency()"
+              [attr.aria-invalid]="errorKey() === 'device'"
+              [attr.aria-describedby]="errorKey() === 'device' ? 'bat-err' : null"
+              (input)="chargeEfficiency.set($any($event.target).value)" />
+          </div>
+        </div>
+      }
+      <div class="actions">
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="bat-reset" (click)="reset()">{{ i18n.t('bat.reset') }}</button>
+      </div>
+    </section>
+
+    <section class="panel" [attr.aria-label]="i18n.t('bat.result')" aria-live="polite">
+      @if (errorKey()) {
+        <p id="bat-err" class="tool-error" data-testid="bat-error">{{ i18n.t('bat.err.' + errorKey()) }}</p>
+      }
+      @if (runView(); as r) {
+        <p class="eyebrow">{{ i18n.t('bat.runtime') }}</p>
+        <div class="main">
+          <p class="big" data-testid="bat-runtime">{{ r.main }}</p>
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        </div>
+        <dl class="rows">
+          <div><dt>{{ i18n.t('bat.inHours') }}</dt><dd data-testid="bat-hours">{{ r.hours }}</dd></div>
+          <div><dt>{{ i18n.t('bat.watts') }}</dt><dd>{{ r.watts }}</dd></div>
+          <div><dt>{{ i18n.t('bat.used') }}</dt><dd data-testid="bat-used">{{ r.used }}</dd></div>
+        </dl>
+      }
+      @if (chargeView(); as c) {
+        <p class="eyebrow">{{ i18n.t('bat.charges') }}</p>
+        <div class="main">
+          <p class="big" data-testid="bat-charges">{{ c.main }}</p>
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        </div>
+        <dl class="rows">
+          <div><dt>{{ i18n.t('bat.delivered') }}</dt><dd data-testid="bat-used">{{ c.used }}</dd></div>
+          <div><dt>{{ i18n.t('bat.deliveredMah') }}</dt><dd data-testid="bat-delivered-mah">{{ c.mah }}</dd></div>
+        </dl>
+      }
+      @if (view(); as v) {
+        <dl class="rows">
+          <div><dt>{{ i18n.t('bat.energy') }}</dt><dd data-testid="bat-wh">{{ v.wh }}</dd></div>
+          <div><dt>{{ i18n.t('bat.charge') }}</dt><dd data-testid="bat-mah">{{ v.mah }}</dd></div>
+        </dl>
+        <div class="flight">
+          <p class="eyebrow">{{ i18n.t('bat.flight') }}</p>
+          <p data-testid="bat-flight"><strong>{{ i18n.t('bat.flight.' + v.flight) }}</strong></p>
+          <p class="hint">{{ v.limit }}</p>
+        </div>
+      }
+    </section>
+  </div>
+
+  <p class="hint">{{ i18n.t('bat.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="battery-runtime" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
