@@ -2906,4 +2906,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.h2m.title', descriptionKey: 'seo.h2m.desc' },
     loadComponent: () => import('./html-to-markdown/html-to-markdown.page').then((m) => m.HtmlToMarkdownPage),
   },
+  {
+    id: 'printable-paper',
+    path: 'printable-paper',
+    icon: 'ruler',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'fogli da stampare carta quadretti righe puntinato isometrico pentagramma millimetrata cornell quaderno rigatura pdf',
+      en: 'printable paper graph grid lined dot isometric music staff millimetre cornell notebook ruled pdf template',
+    },
+    titleKey: 'tool.ppp.title',
+    descriptionKey: 'tool.ppp.desc',
+    seo: { titleKey: 'seo.ppp.title', descriptionKey: 'seo.ppp.desc' },
+    loadComponent: () => import('./printable-paper/printable-paper.page').then((m) => m.PrintablePaperPage),
+  },
 ];

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: fogli da stampare in PDF (righe, quadretti, puntinato, isometrico, pentagramma, millimetrata, Cornell) con misure esatte.',
+        en: 'New tool: printable PDF paper (lined, squared, dot grid, isometric, music staff, graph, Cornell) with exact measurements.',
+        toolIds: ['printable-paper'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo convertitore da HTML a Markdown: incolli da web, Word o Google Docs.',
         en: 'New HTML to Markdown converter: paste from the web, Word or Google Docs.',
         toolIds: ['html-to-markdown'],

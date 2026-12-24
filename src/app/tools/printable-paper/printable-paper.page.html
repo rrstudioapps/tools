@@ -1,0 +1,143 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.ppp.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('ppp.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('ppp.settings')">
+      <div class="field">
+        <label for="ppp-type">{{ i18n.t('ppp.type') }}</label>
+        <select id="ppp-type" data-testid="ppp-type" (change)="setChoice('type', $any($event.target).value)">
+          @for (t of types; track t) {
+            <option [value]="t" [selected]="t === choices().type">{{ i18n.t('ppp.type.' + t) }}</option>
+          }
+        </select>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="ppp-format">{{ i18n.t('ppp.format') }}</label>
+          <select id="ppp-format" data-testid="ppp-format" (change)="setChoice('format', $any($event.target).value)">
+            @for (f of formats; track f) {
+              <option [value]="f" [selected]="f === choices().format">{{ i18n.t('ppp.format.' + f) }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="ppp-orientation">{{ i18n.t('ppp.orientation') }}</label>
+          <select id="ppp-orientation" data-testid="ppp-orientation" (change)="setChoice('orientation', $any($event.target).value)">
+            @for (o of orientations; track o) {
+              <option [value]="o" [selected]="o === choices().orientation">{{ i18n.t('ppp.orientation.' + o) }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="ppp-color">{{ i18n.t('ppp.color') }}</label>
+          <select id="ppp-color" data-testid="ppp-color" (change)="setChoice('color', $any($event.target).value)">
+            @for (c of colors; track c) {
+              <option [value]="c" [selected]="c === choices().color">{{ i18n.t('ppp.color.' + c) }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="ppp-weight">{{ i18n.t('ppp.weight') }}</label>
+          <input
+            id="ppp-weight"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            [value]="value('weight')"
+            [attr.aria-invalid]="hasError('weight')"
+            [attr.aria-describedby]="hasError('weight') ? 'ppp-errors' : null"
+            data-testid="ppp-weight"
+            (input)="setText('weight', $any($event.target).value)"
+          />
+        </div>
+        <div class="field">
+          <label for="ppp-margin">{{ i18n.t('ppp.margin') }}</label>
+          <input
+            id="ppp-margin"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            [value]="value('margin')"
+            [attr.aria-invalid]="hasError('margin')"
+            [attr.aria-describedby]="hasError('margin') ? 'ppp-errors' : null"
+            data-testid="ppp-margin"
+            (input)="setText('margin', $any($event.target).value)"
+          />
+        </div>
+        @if (usesSpacing()) {
+          <div class="field">
+            <label for="ppp-spacing">{{ i18n.t('ppp.spacing') }}</label>
+            <input
+              id="ppp-spacing"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              [value]="value('spacing')"
+              [attr.aria-invalid]="hasError('spacing')"
+              [attr.aria-describedby]="hasError('spacing') ? 'ppp-errors' : null"
+              data-testid="ppp-spacing"
+              (input)="setText('spacing', $any($event.target).value)"
+            />
+          </div>
+        }
+        <div class="field">
+          <label for="ppp-pages">{{ i18n.t('ppp.pages') }}</label>
+          <input
+            id="ppp-pages"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            [value]="value('pages')"
+            [attr.aria-invalid]="hasError('pages')"
+            [attr.aria-describedby]="hasError('pages') ? 'ppp-errors' : null"
+            data-testid="ppp-pages"
+            (input)="setText('pages', $any($event.target).value)"
+          />
+        </div>
+      </div>
+      <div aria-live="polite">
+        @if (errors().length) {
+          <div id="ppp-errors" class="tool-error" data-testid="ppp-error">
+            @for (e of errors(); track e) {
+              <div>{{ i18n.t('ppp.err.' + e) }}</div>
+            }
+          </div>
+        }
+        @if (failed()) {
+          <p class="tool-error">{{ i18n.t('ppp.err.pdf') }}</p>
+        }
+        @if (busy()) {
+          <p class="hint">{{ i18n.t('ppp.busy') }}</p>
+        }
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" data-shortcut="download" data-testid="ppp-download" [disabled]="busy() || errors().length > 0" (click)="download()">
+          {{ i18n.t('ppp.download') }}
+        </button>
+        <button type="button" class="btn" data-shortcut="clear" data-testid="ppp-reset" (click)="reset()">{{ i18n.t('ppp.reset') }}</button>
+      </div>
+    </section>
+
+    <section class="panel" [attr.aria-label]="i18n.t('ppp.preview')">
+      <h2 class="eyebrow">{{ i18n.t('ppp.preview') }}</h2>
+      @if (preview(); as p) {
+        <svg class="sheet" role="img" data-testid="ppp-preview" [attr.viewBox]="p.viewBox" [attr.aria-label]="i18n.t('ppp.preview.label', { type: i18n.t('ppp.type.' + choices().type) })">
+          @for (l of p.layers; track $index) {
+            <path fill="none" stroke-linecap="round" [attr.stroke]="p.color" [attr.stroke-width]="l.width" [attr.d]="l.d" />
+          }
+        </svg>
+      }
+      <p class="hint" data-testid="ppp-size">{{ sizeText() }}</p>
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="printable-paper" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
