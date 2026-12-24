@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: icone per app iOS, Android, PWA e Windows da una sola immagine, con anteprima delle maschere e ZIP.',
+        en: 'New tool: app icons for iOS, Android, PWA and Windows from a single image, with mask previews and a ZIP.',
+        toolIds: ['app-icon-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: generatore di motivi ripetuti senza giunture, con esportazione in SVG, CSS e PNG.',
         en: 'New tool: seamless repeating pattern generator, exporting to SVG, CSS and PNG.',
         toolIds: ['svg-pattern-generator'],

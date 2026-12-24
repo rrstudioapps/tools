@@ -5216,4 +5216,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.spg.title', descriptionKey: 'seo.spg.desc' },
     loadComponent: () => import('./svg-pattern-generator/svg-pattern-generator.page').then((m) => m.SvgPatternGeneratorPage),
   },
+  {
+    id: 'app-icon-generator',
+    path: 'app-icon-generator',
+    icon: 'image',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'icone app ios android pwa windows icona adattiva maskable appiconset manifest mipmap zip',
+      en: 'app icon generator ios android adaptive pwa maskable windows appiconset manifest mipmap zip',
+    },
+    titleKey: 'tool.aig.title',
+    descriptionKey: 'tool.aig.desc',
+    seo: { titleKey: 'seo.aig.title', descriptionKey: 'seo.aig.desc' },
+    loadComponent: () => import('./app-icon-generator/app-icon-generator.page').then((m) => m.AppIconGeneratorPage),
+  },
 ];

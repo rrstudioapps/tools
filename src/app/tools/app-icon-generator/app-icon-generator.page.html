@@ -1,0 +1,92 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.aig.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('aig.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('aig.drop')" [accept]="accept" (filesSelected)="onFiles($event)">
+    <div role="status" aria-live="polite">
+      @if (loading()) {
+        <p class="hint">{{ i18n.t('aig.loading') }}</p>
+      }
+    </div>
+    @if (error()) {
+      <p class="tool-error" role="alert" data-testid="aig-error">{{ error() }}</p>
+    }
+
+    <div class="workspace">
+      <section class="panel" [attr.aria-label]="i18n.t('aig.settings')">
+        <div class="field">
+          <label for="aig-name">{{ i18n.t('aig.name') }}</label>
+          <input id="aig-name" type="text" [attr.maxlength]="maxName" [value]="settings().name" (input)="setName($any($event.target).value)" />
+        </div>
+        <app-segmented [label]="i18n.t('aig.fit')" [options]="fits()" [value]="settings().fit" (valueChange)="setFit($event)" />
+        <div class="slider">
+          <label for="aig-margin">{{ i18n.t('aig.margin') }}</label>
+          <output for="aig-margin">{{ settings().margin }}</output>
+          <input id="aig-margin" type="range" min="0" [max]="maxMargin" [value]="settings().margin" (input)="setMargin($any($event.target).value)" />
+        </div>
+        <div class="row">
+          <label for="aig-background">{{ i18n.t('aig.background') }}</label>
+          <input id="aig-background" type="color" data-testid="aig-background" [value]="settings().background" (input)="setBackground($any($event.target).value)" />
+        </div>
+        <label class="check"><input type="checkbox" data-testid="aig-transparent" [checked]="settings().transparent" (change)="setTransparent($any($event.target).checked)" /> {{ i18n.t('aig.transparent') }}</label>
+
+        <fieldset>
+          <legend class="eyebrow">{{ i18n.t('aig.platforms') }}</legend>
+          @for (p of platforms; track p) {
+            <label class="check"><input type="checkbox" [attr.data-testid]="'aig-' + p" [checked]="chosen()[p]" (change)="setPlatform(p, $any($event.target).checked)" /> {{ i18n.t('aig.platform.' + p) }}</label>
+          }
+        </fieldset>
+
+        <div class="row">
+          <button type="button" class="btn primary" data-shortcut="download" data-testid="aig-download" [disabled]="working() || loading() || !source() || selected().length === 0" (click)="download()">
+            <app-icon name="download" /> {{ i18n.t('aig.download') }}
+          </button>
+          <button type="button" class="btn small" data-shortcut="clear" [disabled]="working() || !source()" (click)="clearAll()">
+            <app-icon name="trash" /> {{ i18n.t('aig.clear') }}
+          </button>
+        </div>
+        <p class="hint" role="status" aria-live="polite" data-testid="aig-status">{{ working() ? i18n.t('aig.working') : status() }}</p>
+      </section>
+
+      <section class="result" [attr.aria-label]="i18n.t('aig.preview')">
+        <h2 class="eyebrow">{{ i18n.t('aig.preview') }}</h2>
+        @if (source(); as src) {
+          <p class="hint" data-testid="aig-source">{{ i18n.t('aig.source', { name: fileName(), w: src.width, h: src.height }) }}</p>
+          @if (small()) {
+            <p class="hint" data-testid="aig-small">{{ i18n.t('aig.small', { min: recommended }) }}</p>
+          }
+          <div class="masks">
+            <figure>
+              <canvas #ios class="squircle" role="img" [attr.aria-label]="i18n.t('aig.mask.ios')"></canvas>
+              <figcaption>{{ i18n.t('aig.mask.ios') }}</figcaption>
+            </figure>
+            <figure>
+              <canvas #android class="circle" role="img" data-testid="aig-android-preview" [attr.aria-label]="i18n.t('aig.mask.android')"></canvas>
+              <figcaption>{{ i18n.t('aig.mask.android') }}</figcaption>
+            </figure>
+            <figure>
+              <span class="safe"><canvas #maskable role="img" [attr.aria-label]="i18n.t('aig.mask.maskable')"></canvas></span>
+              <figcaption>{{ i18n.t('aig.mask.maskable') }}</figcaption>
+            </figure>
+            <figure>
+              <canvas #windows role="img" [attr.aria-label]="i18n.t('aig.mask.windows')"></canvas>
+              <figcaption>{{ i18n.t('aig.mask.windows') }}</figcaption>
+            </figure>
+          </div>
+        } @else {
+          <p class="hint">{{ i18n.t('aig.empty') }}</p>
+        }
+        <p class="hint">{{ i18n.t('aig.favicon') }}&ngsp;<a [routerLink]="i18n.link('favicon-generator')">{{ i18n.t('aig.favicon.link') }}</a></p>
+      </section>
+    </div>
+  </app-file-drop>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="app-icon-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
