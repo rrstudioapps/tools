@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: crea uno schema a punto croce da una foto.',
+        en: 'New: make a cross stitch chart from a photo.',
+        toolIds: ['cross-stitch-pattern'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo ottimizzatore di taglio per pannelli e barre.',
         en: 'New cut list optimizer for panels and bars.',
         toolIds: ['cut-list-optimizer'],

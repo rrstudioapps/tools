@@ -1,0 +1,115 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro no-print">
+    <h1>{{ i18n.t('tool.xst.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('xst.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="settings no-print">
+    <app-file-drop [hint]="fileName() || i18n.t('xst.file.hint')" accept="image/*" (fileSelected)="load($event)">
+      <div class="fields">
+        <div class="field">
+          <label for="xst-width">{{ i18n.t('xst.width') }}</label>
+          <input
+            id="xst-width" type="text" inputmode="numeric" autocomplete="off" maxlength="4" [value]="width()" data-testid="xst-width"
+            [attr.aria-invalid]="error() === 'width' ? true : null" [attr.aria-describedby]="errorText() ? 'xst-err' : null"
+            (input)="edit(width, $any($event.target).value)"
+          />
+        </div>
+        <div class="field">
+          <label for="xst-colors">{{ i18n.t('xst.colors') }}</label>
+          <input
+            id="xst-colors" type="text" inputmode="numeric" autocomplete="off" maxlength="3" [value]="colors()" data-testid="xst-colors"
+            [attr.aria-invalid]="error() === 'colors' ? true : null" [attr.aria-describedby]="errorText() ? 'xst-err' : null"
+            (input)="edit(colors, $any($event.target).value)"
+          />
+        </div>
+        <div class="field">
+          <label for="xst-count">{{ i18n.t('xst.count') }}</label>
+          <input
+            id="xst-count" type="text" inputmode="numeric" autocomplete="off" maxlength="3" [value]="count()" data-testid="xst-count"
+            [attr.aria-invalid]="error() === 'count' ? true : null" [attr.aria-describedby]="errorText() ? 'xst-err' : null"
+            (input)="edit(count, $any($event.target).value)"
+          />
+        </div>
+      </div>
+    </app-file-drop>
+    <div class="actions">
+      <button type="button" class="btn primary" data-shortcut="run" data-testid="xst-go" [disabled]="busy()" (click)="generate()">{{ i18n.t('xst.go') }}</button>
+    </div>
+    @if (errorText()) {
+      <p id="xst-err" class="tool-error" role="alert" data-testid="xst-error">{{ errorText() }}</p>
+    }
+  </div>
+
+  <div aria-live="polite" class="no-print">
+    @if (busy()) {
+      <p class="hint">{{ i18n.t('xst.busy') }}</p>
+    }
+    @if (info(); as v) {
+      <p class="summary" data-testid="xst-grid">{{ v.grid }}</p>
+      <p class="summary" data-testid="xst-size">{{ v.size }}</p>
+      @if (reduced()) {
+        <p class="hint">{{ i18n.t('xst.reduced', { max: limits.side[1] }) }}</p>
+      }
+    }
+  </div>
+
+  @if (info(); as v) {
+    <section class="chart" [class.no-print]="pages().length > 0">
+      <div class="controls no-print">
+        <app-segmented [label]="i18n.t('xst.style')" [options]="styles()" [(value)]="style" />
+        <label class="check">
+          <input type="checkbox" [checked]="fit()" data-testid="xst-fit" (change)="fit.set($any($event.target).checked)" />
+          {{ i18n.t('xst.fit') }}
+        </label>
+      </div>
+      <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('xst.chart')">
+        <canvas #preview [class.fit]="fit()" role="img" [attr.aria-label]="v.alt" data-testid="xst-canvas"></canvas>
+      </div>
+    </section>
+
+    <div class="print-pages">
+      @for (p of pages(); track $index) {
+        <canvas #sheet role="img" [attr.aria-label]="i18n.t('xst.page.aria', { n: $index + 1 })"></canvas>
+      }
+    </div>
+
+    <section class="legend">
+      <h2>{{ i18n.t('xst.legend') }}</h2>
+      <p class="print-only">{{ v.grid }} {{ v.size }}</p>
+      <table data-testid="xst-legend">
+        <thead>
+          <tr>
+            <th scope="col">{{ i18n.t('xst.legend.symbol') }}</th>
+            <th scope="col">{{ i18n.t('xst.legend.color') }}</th>
+            <th scope="col">{{ i18n.t('xst.legend.count') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of v.rows; track r.symbol) {
+            <tr>
+              <td class="symbol">{{ r.symbol }}</td>
+              <td><span class="swatch" [style.background]="r.hex" aria-hidden="true"></span>&ngsp;<code>{{ r.hex }}</code></td>
+              <td>{{ r.stitches }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <div class="actions no-print">
+      <button type="button" class="btn" data-shortcut="print" aria-keyshortcuts="Alt+Shift+P" data-testid="xst-print" (click)="print()">{{ i18n.t('xst.print') }}</button>
+      <button type="button" class="btn" data-shortcut="download" data-testid="xst-png" (click)="downloadPng()">{{ i18n.t('xst.png') }}</button>
+      <p class="hint">{{ i18n.t('xst.print.pages', { n: v.pageCount }) }}</p>
+    </div>
+  }
+
+  <p class="hint no-print">{{ i18n.t('xst.note') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="cross-stitch-pattern" [schema]="shareSchema" [state]="shareState" settingsOnly (restored)="restoreShared($event)" />
+  </div>
+</div>

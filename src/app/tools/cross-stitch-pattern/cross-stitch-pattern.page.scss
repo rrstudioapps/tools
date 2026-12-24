@@ -1,0 +1,118 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.settings,
+.chart,
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+@media (max-width: 640px) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  min-width: 0;
+  label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  input {
+    width: 100%;
+  }
+}
+.actions,
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.summary {
+  margin: 0 0 var(--space-1);
+  font-weight: 600;
+}
+.scroll {
+  position: relative;
+  overflow: auto;
+  max-height: 70vh;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fff; // lo schema è sempre su carta bianca
+}
+canvas {
+  display: block;
+  &.fit {
+    max-width: 100%;
+    height: auto;
+  }
+}
+h2 {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+table {
+  width: 100%;
+  max-width: 480px;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+th,
+td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.symbol {
+  font-size: 1.125rem;
+}
+.swatch {
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  margin-right: var(--space-2);
+  vertical-align: middle;
+  border: 1px solid var(--line-control);
+}
+.print-pages {
+  display: none;
+}
+@media print {
+  .scroll {
+    overflow: visible;
+    max-height: none;
+    border: 0;
+  }
+  .chart canvas {
+    max-width: 100%;
+    max-height: 250mm;
+    width: auto;
+    height: auto;
+  }
+  .print-pages {
+    display: block;
+    canvas {
+      max-width: 100%;
+      max-height: 265mm;
+      break-inside: avoid;
+      break-after: page;
+    }
+  }
+}

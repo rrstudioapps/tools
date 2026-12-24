@@ -5306,4 +5306,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.cto.title', descriptionKey: 'seo.cto.desc' },
     loadComponent: () => import('./cut-list-optimizer/cut-list-optimizer.page').then((m) => m.CutListOptimizerPage),
   },
+  {
+    id: 'cross-stitch-pattern',
+    path: 'cross-stitch-pattern',
+    icon: 'palette',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'punto croce schema ricamo da foto immagine legenda simboli tela aida crocette',
+      en: 'cross stitch pattern chart maker from photo image embroidery symbols aida fabric count',
+    },
+    titleKey: 'tool.xst.title',
+    descriptionKey: 'tool.xst.desc',
+    seo: { titleKey: 'seo.xst.title', descriptionKey: 'seo.xst.desc' },
+    loadComponent: () => import('./cross-stitch-pattern/cross-stitch-pattern.page').then((m) => m.CrossStitchPatternPage),
+  },
 ];
