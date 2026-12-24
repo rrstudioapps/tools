@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio Tools
 import { unzlibSync, zlibSync } from 'fflate';
-import { DEFAULT_SETTINGS, PLATFORMS, contentsJson, crc32, encodeRgbPng, iconSpecs, manifestJson, packageFiles, place, textFiles, type IconSettings } from './app-icon-generator';
+import { DEFAULT_SETTINGS, PLATFORMS, contentsJson, crc32, encodePng, iconSpecs, manifestJson, packageFiles, place, textFiles, type IconSettings } from './app-icon-generator';
 
 const settings: IconSettings = { ...DEFAULT_SETTINGS, margin: 0, background: '#102030' };
 
@@ -74,7 +74,7 @@ describe('PNG senza alfa', () => {
   });
   it('firma, IHDR in RGB e pixel ricostruibili', () => {
     const rgba = new Uint8Array([10, 20, 30, 255, 5, 250, 30, 255]);
-    const png = encodeRgbPng(rgba, 2, 1, zlibSync);
+    const png = encodePng(rgba, 2, 1, zlibSync);
     expect([...png.subarray(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10]);
     const view = new DataView(png.buffer);
     expect([view.getUint32(16), view.getUint32(20), png[24], png[25]]).toEqual([2, 1, 8, 2]);
@@ -82,5 +82,12 @@ describe('PNG senza alfa', () => {
     // filtro Sub: il secondo pixel è la differenza dal primo, modulo 256
     expect([...unzlibSync(idat)]).toEqual([1, 10, 20, 30, 251, 230, 0]);
     expect([...png.subarray(-12)]).toEqual([0, 0, 0, 0, 73, 69, 78, 68, 0xae, 0x42, 0x60, 0x82]);
+  });
+
+  it('con alfa: tipo di colore 6 e quattro canali per pixel', () => {
+    const png = encodePng(new Uint8Array([10, 20, 30, 0, 5, 250, 30, 255]), 2, 1, zlibSync, true);
+    const view = new DataView(png.buffer);
+    expect([png[24], png[25]]).toEqual([8, 6]);
+    expect([...unzlibSync(png.subarray(41, 41 + view.getUint32(33)))]).toEqual([1, 10, 20, 30, 0, 251, 230, 0, 255]);
   });
 });

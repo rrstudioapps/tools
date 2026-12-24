@@ -15,7 +15,7 @@ import { validHexColor } from '../favicon-generator/favicon';
 import { loadImageFile } from '../favicon-generator/favicon-render';
 import { MAX_PIXELS } from '../image-filters/image-filters';
 import {
-  DEFAULT_SETTINGS, FITS, MAX_MARGIN, MAX_NAME, PLATFORMS, RECOMMENDED_SIDE, encodeRgbPng, iconSpecs, packageFiles,
+  DEFAULT_SETTINGS, FITS, MAX_MARGIN, MAX_NAME, PLATFORMS, RECOMMENDED_SIDE, encodePng, iconSpecs, packageFiles,
   type Fit, type IconSettings, type Platform,
 } from './app-icon-generator';
 import { AIG_DICTIONARIES } from './app-icon-generator.i18n';
@@ -25,11 +25,6 @@ import { drawIcon, type SourceImage } from './app-icon-render';
 const ACCEPT = 'image/png,image/jpeg,image/webp,image/gif,image/svg+xml,.png,.jpg,.jpeg,.webp,.gif,.svg';
 const MAX_BYTES = 20 * 1024 * 1024;
 const PREVIEW = 192;
-
-const canvasPng = (canvas: HTMLCanvasElement) =>
-  new Promise<Uint8Array>((resolve, reject) =>
-    canvas.toBlob((b) => (b ? void b.arrayBuffer().then((a) => resolve(new Uint8Array(a))) : reject(new Error('png'))), 'image/png'),
-  );
 
 /** Libera la memoria della bitmap caricata (gli SVG non ne hanno). */
 function close(image: SourceImage): void {
@@ -216,10 +211,9 @@ export class AppIconGeneratorPage {
       const pngs = new Map<string, Uint8Array>();
       for (const spec of platforms.flatMap((p) => iconSpecs(p))) {
         const ctx = drawIcon(canvas, spec, src, settings);
-        pngs.set(
-          spec.path,
-          spec.opaque ? encodeRgbPng(ctx.getImageData(0, 0, spec.width, spec.height).data, spec.width, spec.height, zlibSync) : await canvasPng(canvas),
-        );
+        pngs.set(spec.path, encodePng(ctx.getImageData(0, 0, spec.width, spec.height).data, spec.width, spec.height, zlibSync, !spec.opaque));
+        // lascia respirare la pagina fra un'icona e l'altra
+        await new Promise((r) => setTimeout(r));
         if (this.destroyed) return;
       }
       const files = packageFiles(platforms, pngs, settings);

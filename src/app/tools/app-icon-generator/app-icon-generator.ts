@@ -213,17 +213,19 @@ export function crc32(data: Uint8Array): number {
 }
 
 /**
- * PNG RGB senza canale alfa (Apple rifiuta le icone che lo hanno, e il canvas lo scrive sempre).
+ * PNG RGB, o RGBA con `alpha`: Apple rifiuta le icone con il canale alfa, e il canvas lo scrive sempre.
+ * Evita anche `canvas.toBlob`, che lavora solo nei momenti liberi della pagina e con decine di icone può metterci molti secondi.
  * Ogni riga usa il filtro «Sub»; `zlib` comprime in formato zlib (RFC 1950).
  */
-export function encodeRgbPng(rgba: Uint8ClampedArray | Uint8Array, width: number, height: number, zlib: (data: Uint8Array) => Uint8Array): Uint8Array {
-  const stride = width * 3 + 1;
+export function encodePng(rgba: Uint8ClampedArray | Uint8Array, width: number, height: number, zlib: (data: Uint8Array) => Uint8Array, alpha = false): Uint8Array {
+  const channels = alpha ? 4 : 3;
+  const stride = width * channels + 1;
   const raw = new Uint8Array(stride * height);
   for (let y = 0; y < height; y++) {
     raw[y * stride] = 1;
     for (let x = 0; x < width; x++) {
       const i = (y * width + x) * 4;
-      for (let c = 0; c < 3; c++) raw[y * stride + 1 + x * 3 + c] = rgba[i + c] - (x ? rgba[i - 4 + c] : 0);
+      for (let c = 0; c < channels; c++) raw[y * stride + 1 + x * channels + c] = rgba[i + c] - (x ? rgba[i - 4 + c] : 0);
     }
   }
   const chunk = (type: string, data: Uint8Array) => {
@@ -240,7 +242,7 @@ export function encodeRgbPng(rgba: Uint8ClampedArray | Uint8Array, width: number
   view.setUint32(0, width);
   view.setUint32(4, height);
   header[8] = 8; // bit per canale
-  header[9] = 2; // colore vero, senza alfa
+  header[9] = alpha ? 6 : 2; // colore vero, con o senza alfa
   const parts = [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', header), chunk('IDAT', zlib(raw)), chunk('IEND', new Uint8Array(0))];
   const png = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
   let offset = 0;
