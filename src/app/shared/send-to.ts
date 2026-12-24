@@ -49,7 +49,7 @@ const TOOL_ORDER = TOOLS.map((t) => t.id);
         <div [id]="panelId" class="panel" role="group" [attr.aria-label]="i18n.t('send.menu')">
           @if (chainNext(); as n) {
             <button type="button" class="item chain" (click)="send(n.id, n.path)">
-              <app-icon name="link" /> {{ i18n.t('chain.send', { tool: i18n.t(n.titleKey) }) }}
+              <app-icon name="chain" /> {{ i18n.t('chain.send', { tool: i18n.t(n.titleKey) }) }}
             </button>
           }
           @if (targets().length > FILTER_MIN) {

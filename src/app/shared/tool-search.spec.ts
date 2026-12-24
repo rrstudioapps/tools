@@ -30,6 +30,15 @@ describe('parole', () => {
     expect(searchTerms('   ')).toEqual([]);
     expect(searchTerms('come')).toEqual(['come']);
   });
+  it('a parità vince lo strumento che ha la parola come argomento principale', () => {
+    const s = new ToolSearch([
+      { id: 'pdf', title: 'Proteggi PDF con password', description: '', keywords: 'pdf password' },
+      { id: 'pw', title: 'Generatore di password', description: '', keywords: 'password casuale' },
+    ]);
+    expect(s.search('password')[0]).toBe('pw');
+    expect(s.search('pasword')[0]).toBe('pw');
+  });
+
   it('radici', () => {
     expect(stem('comprimere')).toBe(stem('comprimi'));
     expect(stem('immagini')).toBe(stem('immagine'));

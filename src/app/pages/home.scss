@@ -383,3 +383,22 @@
     padding-block: var(--space-4);
   }
 }
+
+// Con quasi 300 strumenti ogni categoria mostra i primi 9 (6 su schermi stretti); gli altri restano nella pagina, nascosti
+.short .item:nth-child(n + 10) {
+  display: none;
+}
+.cat-more {
+  margin-top: var(--space-4);
+}
+.narrow-only {
+  display: none;
+}
+@media (max-width: 900px) {
+  .tools-grid.short .item:nth-child(n + 7) {
+    display: none;
+  }
+  .narrow-only {
+    display: inline-flex;
+  }
+}

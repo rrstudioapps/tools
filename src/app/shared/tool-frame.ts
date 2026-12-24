@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
 import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, inject } from '@angular/core';
-import { ActivatedRoute, RouterOutlet } from '@angular/router';
+import { ActivatedRoute, RouterLink, RouterOutlet } from '@angular/router';
+import { I18nService } from '../core/i18n/i18n.service';
+import { CATEGORIES, TOOLS } from '../tools/tools.registry';
 import { FavoriteButton } from './favorite-button';
 import { RelatedTools } from './related-tools';
 import { ShortcutsHelp } from './shortcuts-help';
@@ -10,7 +12,7 @@ import { ToolFeedback } from './tool-feedback';
 import { ToolGuide } from './tool-guide';
 
 /**
- * Cornice comune delle pagine strumento (route padre di ogni tool): mostra la stella dei preferiti
+ * Cornice comune delle pagine strumento (route padre di ogni tool): mostra il percorso «Home › categoria», la stella dei preferiti
  * nell'angolo dell'intestazione e, sotto lo strumento, la guida "come si usa" + FAQ se lo strumento ne ha una
  * (vedi tool-guide.ts), i collegamenti agli strumenti affini (related-tools.ts) e il riquadro "Feedback" (tool-feedback.ts), senza toccare i template dei singoli strumenti. L'id arriva da `data.toolId`.
  * Ospita anche le scorciatoie da tastiera (shortcuts.ts): il servizio ascolta i tasti, il pulsante "Scorciatoie"
@@ -18,16 +20,25 @@ import { ToolGuide } from './tool-guide';
  */
 @Component({
   selector: 'app-tool-frame',
-  imports: [RouterOutlet, FavoriteButton, ToolGuide, ToolFeedback, ShortcutsHelp, RelatedTools],
+  imports: [RouterLink, RouterOutlet, FavoriteButton, ToolGuide, ToolFeedback, ShortcutsHelp, RelatedTools],
   providers: [ShortcutsService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="slot">
-      <div class="container">
-        <app-favorite-button class="fav" [toolId]="toolId" />
+    @if (category; as c) {
+      <nav class="container crumbs" [attr.aria-label]="i18n.t('nav.crumbs')">
+        <a [routerLink]="i18n.link('')">{{ i18n.t('nav.home') }}</a>
+        <span aria-hidden="true">›</span>
+        <a [routerLink]="i18n.link('')" [queryParams]="i18n.lang() === 'en' ? { category: c.slugEn } : { categoria: c.slug }">{{ i18n.t(c.titleKey) }}</a>
+      </nav>
+    }
+    <div class="page">
+      <div class="slot">
+        <div class="container">
+          <app-favorite-button class="fav" [toolId]="toolId" />
+        </div>
       </div>
+      <router-outlet />
     </div>
-    <router-outlet />
     <div class="container kbd-row">
       <app-shortcuts-help />
     </div>
@@ -43,18 +54,37 @@ import { ToolGuide } from './tool-guide';
   styles: `
     :host {
       display: block;
+    }
+    .crumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--space-2);
+      padding-top: var(--space-4);
+      font-size: var(--fs-sm);
+      line-height: 24px;
+      color: var(--muted);
+      a {
+        color: var(--muted);
+        text-decoration: none;
+        &:hover {
+          color: var(--ink);
+          text-decoration: underline;
+        }
+      }
+    }
+    .page {
       position: relative;
     }
     /* sopra l'intestazione dello strumento (h1), allineata a destra; lo spazio per il testo lo lascia lo stile globale */
     .slot {
       position: absolute;
-      inset: var(--space-6) 0 auto 0;
+      inset: var(--space-4) 0 auto 0;
       z-index: 2;
       pointer-events: none;
     }
     @media (max-width: 640px) {
       .slot {
-        inset-block-start: var(--space-5);
+        inset-block-start: var(--space-3);
       }
     }
     .fav {
@@ -88,6 +118,7 @@ import { ToolGuide } from './tool-guide';
       box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
     }
     @media print {
+      .crumbs,
       .slot,
       .kbd-row,
       .toast-region {
@@ -98,6 +129,8 @@ import { ToolGuide } from './tool-guide';
 })
 export class ToolFrame {
   protected readonly toolId = (inject(ActivatedRoute).snapshot.data['toolId'] as string | undefined) ?? '';
+  protected readonly category = CATEGORIES.find((c) => c.id === TOOLS.find((t) => t.id === this.toolId)?.category);
+  protected readonly i18n = inject(I18nService);
   protected readonly sc = inject(ShortcutsService);
 
   constructor() {

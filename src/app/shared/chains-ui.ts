@@ -22,7 +22,7 @@ const BY_ID = new Map(TOOLS.map((t) => [t.id, t] as const));
   template: `
     @if (chains.active(); as a) {
       <nav class="bar" [attr.aria-label]="i18n.t('chain.bar.aria', { name: a.name })">
-        <app-icon name="link" />
+        <app-icon name="chain" />
         <strong class="name">{{ a.name }}</strong>
         <ol>
           @for (id of a.steps; track $index; let i = $index) {

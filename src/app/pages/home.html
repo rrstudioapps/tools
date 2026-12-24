@@ -116,11 +116,16 @@
       </h2>
       <p class="cat-desc">{{ i18n.t(g.category.descriptionKey) }}</p>
     </div>
-    <div class="grid tools-grid">
+    <div class="grid tools-grid" [class.short]="isShort(g.category.id)">
       @for (tool of g.tools; track tool.id) {
         <ng-container [ngTemplateOutlet]="card" [ngTemplateOutletContext]="{ $implicit: tool }" />
       }
     </div>
+    @if (isShort(g.category.id) && g.tools.length > 6) {
+      <button type="button" class="btn small cat-more" [class.narrow-only]="g.tools.length <= 9" data-testid="cat-more" (click)="expand(g.category.id, $event)">
+        {{ i18n.t('home.more', { n: g.tools.length }) }}<span class="visually-hidden">: {{ title(g.category) }}</span>
+      </button>
+    }
   </section>
 }
 

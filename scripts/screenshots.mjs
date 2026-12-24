@@ -3297,6 +3297,7 @@ try {
       // con l'idratazione incrementale i pulsanti delle categorie fuori schermo restano disabilitati finché non compaiono: basta che i primi siano attivi
       await page.waitForFunction(() => document.querySelector('app-favorite-button button:not(:disabled)'));
       must((await page.locator('.pills button.pill', { hasText: 'Preferiti' }).count()) === 0, 'filtro Preferiti senza preferiti');
+      while (await page.locator('[data-testid=cat-more]').count()) await page.locator('[data-testid=cat-more]').first().click();
       await star('Base64 Encode/Decode').click();
       await star('Hash e checksum').click();
       const favCount = (n, msg) =>

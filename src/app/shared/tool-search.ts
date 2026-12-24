@@ -105,6 +105,8 @@ interface Word {
 interface Entry {
   id: string;
   title: string;
+  /** Prima parola chiave: l'argomento principale, decide a parità di punteggio. */
+  topic: string;
   /** Titolo, parole chiave, descrizione: in ordine di importanza. */
   fields: readonly { weight: number; words: readonly Word[]; compact: string }[];
 }
@@ -135,6 +137,7 @@ export class ToolSearch {
     this.entries = items.map((i) => ({
       id: i.id,
       title: words(i.title).join(' '),
+      topic: words(i.keywords)[0] ?? '',
       fields: [field(i.title, 10), field(i.keywords, 6), field(i.description, 3)],
     }));
   }
@@ -190,6 +193,7 @@ export class ToolSearch {
       if (score === 0) return;
       if (e.title.startsWith(phrase)) score += 3;
       else if (e.title.includes(phrase)) score += 2;
+      if (e.topic && terms.some((t) => t.w === e.topic || (t.w.length >= MIN_TYPO && oneTypo(t.w, e.topic)))) score += 0.5;
       out.set(e.id, score);
     });
     return out;

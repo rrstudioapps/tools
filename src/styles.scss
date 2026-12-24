@@ -273,6 +273,20 @@ select option {
   font-size: var(--fs-sm);
   resize: vertical;
 }
+// Etichette dei campi: stessa grandezza in tutti gli strumenti
+:where(label.lbl, .field > label) {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+// Campi affiancati: se un'etichetta va a capo, le altre si allungano e i campi restano sulla stessa linea.
+// Non vale quando sotto un campo c'è una nota: lì allungare l'etichetta sposterebbe il campo.
+:where(.grid, .row, .pair):where(:not(:has(> .field > .hint, > .field > .tool-error))) > :where(.field) > :where(label:first-child) {
+  flex: 1 0 auto;
+  align-content: end;
+}
+:where(input[type='range']) {
+  min-height: 24px;
+}
 :where(.hint, .empty) {
   margin: 0;
   font-size: var(--fs-sm);
@@ -383,7 +397,7 @@ html .rv.in {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  padding-block: var(--space-6);
+  padding-block: var(--space-4) var(--space-6);
   .tool-intro h1 {
     font-size: var(--fs-xl);
     margin-bottom: var(--space-2);
@@ -399,7 +413,7 @@ html .rv.in {
 @media (max-width: 640px) {
   .tool-page {
     gap: var(--space-4);
-    padding-top: var(--space-5);
+    padding-top: var(--space-3);
   }
 }
 // Stampa e «Copia link»: in fondo, dopo il risultato (in stampa l'intestazione torna in cima)

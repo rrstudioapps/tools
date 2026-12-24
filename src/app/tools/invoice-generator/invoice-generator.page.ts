@@ -71,6 +71,8 @@ export class InvoiceGeneratorPage {
     lines: this.rows().map(({ desc, qty, price, vat }) => ({ desc, qty, price, vat })),
   }));
   protected readonly result = computed(() => computeDocument(this.input(), this.i18n.lang()));
+  /** Finché non si tocca il modulo, ciò che manca è un elenco neutro e non un errore. */
+  protected readonly touched = signal(false);
   protected readonly errors = computed<DocError[]>(() => {
     const r = this.result();
     return r.ok ? [] : r.errors;
@@ -178,11 +180,11 @@ export class InvoiceGeneratorPage {
 
   /** True se la riga ha l'errore indicato (per `aria-invalid`). */
   protected hasError(index: number, code: DocError['code']): boolean {
-    return this.errors().some((e) => e.line === index && e.code === code);
+    return this.touched() && this.errors().some((e) => e.line === index && e.code === code);
   }
 
   protected hasFormError(code: DocError['code']): boolean {
-    return this.errors().some((e) => e.line === undefined && e.code === code);
+    return this.touched() && this.errors().some((e) => e.line === undefined && e.code === code);
   }
 
   protected async download(): Promise<void> {

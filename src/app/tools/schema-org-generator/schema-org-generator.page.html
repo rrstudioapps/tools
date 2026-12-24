@@ -110,7 +110,7 @@
     <section class="panel out" [attr.aria-label]="i18n.t('sog.result')">
       <div aria-live="polite">
         @if (missing()) {
-          <p class="tool-error" data-testid="sog-missing">{{ i18n.t('sog.missing') }} {{ missing() }}</p>
+          <p class="hint" data-testid="sog-missing">{{ i18n.t('sog.missing') }} {{ missing() }}</p>
         }
         @if (errors().length > 0) {
           <ul id="sog-errors" class="tool-error" data-testid="sog-errors">

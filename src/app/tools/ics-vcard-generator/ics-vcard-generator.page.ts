@@ -140,8 +140,11 @@ export class IcsVcardGeneratorPage {
     this.contact.update((c) => ({ ...c, emails: c.emails.filter((_, i) => i !== index) }));
   }
 
+  /** Finché non si tocca il modulo, ciò che manca è un elenco neutro e non un errore. */
+  protected readonly touched = signal(false);
+
   protected hasError(code: string): boolean {
-    return this.errorCodes().includes(code);
+    return this.touched() && this.errorCodes().includes(code);
   }
 
   protected download(): void {

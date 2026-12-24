@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
-<div class="container tool-page">
+<div class="container tool-page" (input)="touched.set(true)" (change)="touched.set(true)">
   <header class="tool-intro">
     <h1>{{ i18n.t('tool.inv.title') }}</h1>
     <p class="tool-lead">{{ i18n.t('inv.lead') }}</p>
@@ -229,8 +229,8 @@
         <h2 class="eyebrow">{{ i18n.t('inv.preview') }}</h2>
         <div aria-live="polite" data-testid="inv-totals">
           @if (errors().length > 0) {
-            <div id="inv-errors" class="tool-error" data-testid="inv-error">
-              <strong>{{ i18n.t('inv.errors') }}</strong>
+            <div id="inv-errors" [class]="touched() ? 'tool-error' : 'hint'" data-testid="inv-error">
+              <strong>{{ i18n.t(touched() ? 'inv.errors' : 'inv.todo') }}</strong>
               <ul>
                 @for (e of errorTexts(); track $index) {
                   <li>{{ e }}</li>

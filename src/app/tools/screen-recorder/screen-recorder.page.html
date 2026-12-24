@@ -8,6 +8,9 @@
   <app-privacy-note />
 
   <section class="panel" [attr.aria-label]="i18n.t('srec.panel')">
+    @if (support() !== 'ok') {
+      <p class="tool-error" data-testid="srec-error">{{ i18n.t('srec.err.' + support()) }}</p>
+    }
     <div class="settings">
       <div class="field">
         <label for="srec-limit">{{ i18n.t('srec.limit') }}</label>
@@ -43,8 +46,8 @@
     </div>
 
     <div aria-live="polite">
-      @if (error(); as e) {
-        <p class="tool-error" data-testid="srec-error">{{ i18n.t('srec.err.' + e) }}</p>
+      @if (support() === 'ok' && error()) {
+        <p class="tool-error" data-testid="srec-error">{{ i18n.t('srec.err.' + error()) }}</p>
       }
       @for (n of notes(); track n) {
         <p class="hint" data-testid="srec-note">{{ n }}</p>

@@ -186,6 +186,21 @@ export class Home {
     return !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
   }
 
+  /** Categorie aperte per intero: le altre mostrano i primi strumenti (quanti lo decide il CSS). */
+  private readonly expanded = signal<ReadonlySet<string>>(new Set());
+
+  protected isShort(id: string): boolean {
+    return !this.filtering() && !this.expanded().has(id);
+  }
+
+  /** Mostra tutta la categoria e porta il focus sul primo strumento comparso (il pulsante sparisce). */
+  protected expand(id: string, e: Event): void {
+    const section = (e.currentTarget as HTMLElement).closest('section');
+    const first = [...(section?.querySelectorAll<HTMLElement>('.card') ?? [])].find((c) => c.offsetParent === null);
+    this.expanded.update((s) => new Set(s).add(id));
+    setTimeout(() => first?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true }));
+  }
+
   protected reset(): void {
     this.query.set('');
     this.select(null);

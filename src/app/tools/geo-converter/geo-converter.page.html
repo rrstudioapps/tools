@@ -55,6 +55,9 @@
         @if (error()) {
           <p id="gcv-error" class="tool-error" data-testid="gcv-error">{{ i18n.t(error()) }}</p>
         }
+        @if (!error() && !result()) {
+          <p class="hint">{{ i18n.t('gcv.empty') }}</p>
+        }
         @if (result(); as r) {
           <p class="hint" data-testid="gcv-from">{{ i18n.t('gcv.from', { format: labels[r.from] }) }}</p>
           <ul class="counts">

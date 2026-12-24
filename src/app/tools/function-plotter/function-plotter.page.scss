@@ -94,6 +94,10 @@ input {
   text {
     fill: var(--muted);
     font-size: 13px;
+    // il grafico si rimpicciolisce con lo schermo: su telefono i numeri restano leggibili
+    @media (max-width: 640px) {
+      font-size: 21px;
+    }
   }
 }
 .hint {

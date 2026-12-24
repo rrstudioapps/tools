@@ -4,6 +4,7 @@
 /** Dizionario italiano: definisce l'insieme delle chiavi (en.ts deve averle tutte). */
 export const it = {
   'nav.home': 'Home',
+  'nav.crumbs': 'Percorso',
   'nav.main': 'Navigazione principale',
   'nav.skip': 'Vai al contenuto',
   'nav.lang': 'Lingua',
@@ -107,6 +108,7 @@ export const it = {
   'notfound.home': 'Vedi tutti gli strumenti',
   'seo.notfound.title': 'Pagina non trovata | rrstudio tools',
   'seo.notfound.desc': 'Questa pagina non esiste: cerca lo strumento che ti serve.',
+  'home.more': 'Mostra tutti e {n}',
   'home.reset': 'Azzera filtri',
   'cat.text.title': 'Testo',
   'cat.text.short': 'Testo',

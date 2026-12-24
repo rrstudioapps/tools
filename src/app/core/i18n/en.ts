@@ -5,6 +5,7 @@ import type { Dict } from './it';
 /** Dizionario inglese: il tipo Dict garantisce le stesse chiavi dell'italiano. */
 export const en: Dict = {
   'nav.home': 'Home',
+  'nav.crumbs': 'Breadcrumb',
   'nav.main': 'Main navigation',
   'nav.skip': 'Skip to content',
   'nav.lang': 'Language',
@@ -108,6 +109,7 @@ export const en: Dict = {
   'notfound.home': 'See all tools',
   'seo.notfound.title': 'Page not found | rrstudio tools',
   'seo.notfound.desc': 'This page does not exist: search for the tool you need.',
+  'home.more': 'Show all {n}',
   'home.reset': 'Clear filters',
   'cat.text.title': 'Text',
   'cat.text.short': 'Text',
