@@ -8,7 +8,7 @@ export default async function ({ shot, expectValue }) {
     path: '/directory-tree-generator/',
     setup: async (page) => {
       await page.fill('#dtr-input', 'app/src/main.ts\napp/README.md');
-      await expectValue(page, '#dtr-output', 'app/\n├── src/\n│   └── main.ts\n└── README.md\n', 'albero da percorsi');
+      await expectValue(page, '#dtr-output', 'app/\n├── src/\n│   └── main.ts\n└── README.md', 'albero da percorsi');
       await page.getByTestId('dtr-example').click();
       await page.waitForFunction(`document.querySelector('#dtr-output').value.includes('package.json')`, null, { timeout: 5000 }).catch(() => {});
       const out = await page.inputValue('#dtr-output');

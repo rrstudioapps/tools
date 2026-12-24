@@ -8,7 +8,7 @@ export default async function ({ shot, expectValue }) {
     path: '/html-to-jsx/',
     setup: async (page) => {
       await page.fill('#hjx-input', '<label class="a" for="b">Nome</label>');
-      await expectValue(page, '#hjx-output', '<label className="a" htmlFor="b">Nome</label>\n', 'conversione semplice');
+      await expectValue(page, '#hjx-output', '<label className="a" htmlFor="b">Nome</label>', 'conversione semplice');
       await page.getByTestId('hjx-example').click();
       await page.getByTestId('hjx-component').check();
       await page.fill('#hjx-name', 'email card');
