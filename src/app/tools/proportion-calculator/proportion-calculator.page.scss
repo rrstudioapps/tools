@@ -1,0 +1,131 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.bar,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.bar {
+  margin-bottom: var(--space-4);
+}
+.row {
+  justify-content: space-between;
+}
+.panel,
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 720px;
+  min-width: 0;
+}
+.result {
+  margin-top: var(--space-5);
+  align-items: flex-start;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  input,
+  textarea {
+    width: 100%;
+    min-width: 0;
+    border-color: var(--line-control);
+  }
+  input[aria-invalid='true'],
+  textarea[aria-invalid='true'] {
+    border-color: var(--danger);
+    border-style: dashed;
+  }
+}
+.base {
+  max-width: 320px;
+}
+.proportion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+.term {
+  flex: 1 1 96px;
+  max-width: 150px;
+}
+.sign {
+  padding-bottom: var(--space-2);
+  font-family: var(--mono);
+  font-size: var(--fs-lg);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: end;
+}
+.kind,
+.factor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  legend {
+    padding: 0 var(--space-2);
+  }
+}
+.hint,
+.steps,
+.total {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.steps {
+  font-family: var(--mono);
+}
+.big {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(1.75rem, 8vw, 2.75rem);
+  overflow-wrap: anywhere;
+}
+.eyebrow {
+  margin: 0;
+}
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  th,
+  td {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-size: var(--fs-sm);
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .btn {
+    min-height: 40px;
+  }
+}

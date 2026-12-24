@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: calcolo delle proporzioni, regola del tre diretta, inversa e composta e riparto proporzionale al centesimo.',
+        en: 'New tool: proportion calculator with direct, inverse and compound rule of three and proportional splits to the cent.',
+        toolIds: ['proportion-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo risolutore di equazioni fino al terzo grado e di sistemi 2×2 e 3×3, con soluzioni esatte e passaggi.',
         en: 'New solver for equations up to degree three and 2×2 and 3×3 systems, with exact solutions and steps.',
         toolIds: ['equation-solver'],

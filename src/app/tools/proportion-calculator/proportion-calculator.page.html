@@ -1,0 +1,176 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.prp.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('prp.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('prp.mode')" [options]="modes()" [(value)]="mode" />
+    <button type="button" class="btn" data-shortcut="clear" data-testid="prp-clear" (click)="clear()">{{ i18n.t('prp.clear') }}</button>
+  </div>
+
+  @switch (mode()) {
+    @case ('proportion') {
+      <section class="panel" [attr.aria-label]="i18n.t('prp.mode.proportion')">
+        <p class="hint" id="prp-hint">{{ i18n.t('prp.proportion.hint') }}</p>
+        <div class="proportion">
+          @for (t of letters; track t; let i = $index) {
+            <div class="field term">
+              <label [for]="'prp-' + t">{{ i18n.t('prp.term', { t: t }) }}</label>
+              <input
+                [id]="'prp-' + t"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                [placeholder]="unknownTerm() === t ? 'x' : ''"
+                [value]="terms()[t]"
+                [attr.data-testid]="'prp-term-' + t"
+                [attr.aria-invalid]="!!proportion().error"
+                [attr.aria-describedby]="proportion().error ? 'prp-err' : 'prp-hint'"
+                (input)="setTerm(t, $any($event.target).value)"
+              />
+            </div>
+            @if (i < 3) {
+              <span class="sign" aria-hidden="true">{{ i === 1 ? '=' : ':' }}</span>
+            }
+          }
+        </div>
+      </section>
+    }
+    @case ('three') {
+      <section class="panel" [attr.aria-label]="i18n.t('prp.mode.three')">
+        <fieldset class="kind">
+          <legend class="eyebrow">{{ i18n.t('prp.kind') }}</legend>
+          <label class="check">
+            <input type="radio" name="prp-kind" [checked]="!inverse()" (change)="inverse.set(false)" />
+            {{ i18n.t('prp.kind.direct') }}
+          </label>
+          <label class="check">
+            <input type="radio" name="prp-kind" data-testid="prp-inverse" [checked]="inverse()" (change)="inverse.set(true)" />
+            {{ i18n.t('prp.kind.inverse') }}
+          </label>
+        </fieldset>
+        <div class="grid">
+          <div class="field">
+            <label for="prp-a1">{{ i18n.t('prp.three.a1') }}</label>
+            <input id="prp-a1" type="text" inputmode="decimal" autocomplete="off" [value]="three().a1" [attr.aria-invalid]="!!ruleResult().error" [attr.aria-describedby]="ruleResult().error ? 'prp-err' : null" (input)="setThree('a1', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="prp-b1">{{ i18n.t('prp.three.b1') }}</label>
+            <input id="prp-b1" type="text" inputmode="decimal" autocomplete="off" [value]="three().b1" [attr.aria-invalid]="!!ruleResult().error" [attr.aria-describedby]="ruleResult().error ? 'prp-err' : null" (input)="setThree('b1', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="prp-a2">{{ i18n.t('prp.three.a2') }}</label>
+            <input id="prp-a2" type="text" inputmode="decimal" autocomplete="off" [value]="three().a2" [attr.aria-invalid]="!!ruleResult().error" [attr.aria-describedby]="ruleResult().error ? 'prp-err' : null" (input)="setThree('a2', $any($event.target).value)" />
+          </div>
+        </div>
+      </section>
+    }
+    @case ('compound') {
+      <section class="panel" [attr.aria-label]="i18n.t('prp.mode.compound')">
+        <div class="field base">
+          <label for="prp-base">{{ i18n.t('prp.compound.base') }}</label>
+          <input id="prp-base" type="text" inputmode="decimal" autocomplete="off" [value]="base()" [attr.aria-invalid]="!!compoundResult().error" [attr.aria-describedby]="compoundResult().error ? 'prp-err' : null" (input)="base.set($any($event.target).value)" />
+        </div>
+        @for (f of factors(); track $index; let i = $index) {
+          <fieldset class="factor">
+            <legend class="eyebrow">{{ i18n.t('prp.compound.factor', { n: i + 1 }) }}</legend>
+            <div class="grid">
+              <div class="field">
+                <label [for]="'prp-name-' + i">{{ i18n.t('prp.compound.name') }}</label>
+                <input [id]="'prp-name-' + i" type="text" autocomplete="off" maxlength="40" [value]="f.name" (input)="setFactor(i, 'name', $any($event.target).value)" />
+              </div>
+              <div class="field">
+                <label [for]="'prp-from-' + i">{{ i18n.t('prp.compound.from') }}</label>
+                <input [id]="'prp-from-' + i" type="text" inputmode="decimal" autocomplete="off" [value]="f.from" [attr.aria-invalid]="!!compoundResult().error" [attr.aria-describedby]="compoundResult().error ? 'prp-err' : null" (input)="setFactor(i, 'from', $any($event.target).value)" />
+              </div>
+              <div class="field">
+                <label [for]="'prp-to-' + i">{{ i18n.t('prp.compound.to') }}</label>
+                <input [id]="'prp-to-' + i" type="text" inputmode="decimal" autocomplete="off" [value]="f.to" [attr.aria-invalid]="!!compoundResult().error" [attr.aria-describedby]="compoundResult().error ? 'prp-err' : null" (input)="setFactor(i, 'to', $any($event.target).value)" />
+              </div>
+            </div>
+            <div class="row">
+              <label class="check">
+                <input type="checkbox" [id]="'prp-inv-' + i" [checked]="f.inverse" (change)="setFactor(i, 'inverse', $any($event.target).checked)" />
+                {{ i18n.t('prp.compound.inverse') }}
+              </label>
+              <button type="button" class="btn small" [disabled]="factors().length < 2" [attr.aria-label]="i18n.t('prp.compound.remove.n', { n: i + 1 })" (click)="removeFactor(i)">
+                {{ i18n.t('prp.compound.remove') }}
+              </button>
+            </div>
+          </fieldset>
+        }
+        <div class="row">
+          <button type="button" class="btn small" data-testid="prp-add" [disabled]="factors().length >= maxFactors" (click)="addFactor()">{{ i18n.t('prp.compound.add') }}</button>
+        </div>
+      </section>
+    }
+    @case ('split') {
+      <section class="panel" [attr.aria-label]="i18n.t('prp.mode.split')">
+        <div class="field base">
+          <label for="prp-total">{{ i18n.t('prp.split.total') }}</label>
+          <input id="prp-total" type="text" inputmode="decimal" autocomplete="off" [value]="total()" [attr.aria-invalid]="!!splitError()" [attr.aria-describedby]="splitError() ? 'prp-err' : null" (input)="total.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="prp-list">{{ i18n.t('prp.split.list') }}</label>
+          <textarea id="prp-list" rows="6" spellcheck="false" [value]="list()" [attr.aria-invalid]="!!splitError()" [attr.aria-describedby]="splitError() ? 'prp-err' : 'prp-list-hint'" (input)="list.set($any($event.target).value)"></textarea>
+          <p class="hint" id="prp-list-hint">{{ i18n.t('prp.split.hint') }}</p>
+        </div>
+        <label class="check">
+          <input type="checkbox" data-testid="prp-split-inverse" [checked]="splitInverse()" (change)="splitInverse.set($any($event.target).checked)" />
+          {{ i18n.t('prp.split.inverse') }}
+        </label>
+      </section>
+    }
+  }
+
+  <section class="result" aria-live="polite" [attr.aria-label]="i18n.t('prp.result')">
+    @if (mode() === 'split') {
+      @if (splitError()) {
+        <p class="tool-error" id="prp-err" data-testid="prp-error">{{ splitError() }}</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('prp.split.who') }}</th>
+                <th scope="col">{{ i18n.t('prp.split.weight') }}</th>
+                <th scope="col">{{ i18n.t('prp.split.percent') }}</th>
+                <th scope="col">{{ i18n.t('prp.split.amount') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of splitRows(); track $index) {
+                <tr data-testid="prp-row">
+                  <th scope="row">{{ r.name }}</th>
+                  <td>{{ r.weight }}</td>
+                  <td>{{ r.percent }}</td>
+                  <td>{{ r.amount }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="total">{{ i18n.t('prp.split.sum') }} <strong data-testid="prp-sum">{{ splitTotal() }}</strong></p>
+        <app-copy-button shortcut="copy" [text]="splitText()" [label]="i18n.t('prp.split.copy')" />
+      }
+    } @else {
+      @let out = mode() === 'proportion' ? proportion() : mode() === 'three' ? ruleResult() : compoundResult();
+      @if (out.error) {
+        <p class="tool-error" id="prp-err" data-testid="prp-error">{{ out.error }}</p>
+      } @else {
+        <p class="eyebrow">{{ i18n.t('prp.result') }}</p>
+        <p class="big" data-testid="prp-result">{{ out.value }}</p>
+        <p class="steps" data-testid="prp-steps">{{ out.steps }}</p>
+        <app-copy-button shortcut="copy" [text]="out.value ?? ''" />
+      }
+    }
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="proportion-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

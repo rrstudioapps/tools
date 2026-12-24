@@ -3476,4 +3476,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.eqs.title', descriptionKey: 'seo.eqs.desc' },
     loadComponent: () => import('./equation-solver/equation-solver.page').then((m) => m.EquationSolverPage),
   },
+  {
+    id: 'proportion-calculator',
+    path: 'proportion-calculator',
+    icon: 'percent',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'proporzione regola del tre semplice diretta inversa composta riparto proporzionale calcola x incognita millesimi quote divisione',
+      en: 'proportion rule of three direct inverse compound proportional split ratio solve for x shares divide amount',
+    },
+    titleKey: 'tool.prp.title',
+    descriptionKey: 'tool.prp.desc',
+    seo: { titleKey: 'seo.prp.title', descriptionKey: 'seo.prp.desc' },
+    loadComponent: () => import('./proportion-calculator/proportion-calculator.page').then((m) => m.ProportionCalculatorPage),
+  },
 ];
