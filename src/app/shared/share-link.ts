@@ -5,7 +5,7 @@ import { I18nService } from '../core/i18n/i18n.service';
 import { writeClipboard } from './copy-button';
 import { Icon } from './icon';
 import { ShortcutsService } from './shortcuts.service';
-import { Schema, ShareData, ShareValue, buildShareUrl, parseHash } from './share-state';
+import { Schema, ShareData, ShareValue, buildShareUrl, parseHash, validateState } from './share-state';
 
 /**
  * Pulsante "Copia link": mette lo stato dello strumento nell'hash dell'URL (`#s=…`, mai inviato al server),
@@ -79,7 +79,18 @@ export class ShareLink {
   private timer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+    // lo stesso stato serve ad annullare «Cancella», ma solo se comprende i contenuti e non le sole impostazioni
+    this.toast?.setStateSource({
+      read: () => {
+        const s = this.settingsOnly() || this.disabled() ? null : validateState(this.schema(), this.state()());
+        return s && JSON.stringify(s);
+      },
+      restore: (s) => this.restored.emit(JSON.parse(s) as ShareData),
+    });
+    inject(DestroyRef).onDestroy(() => {
+      clearTimeout(this.timer);
+      this.toast?.setStateSource(null);
+    });
     // afterNextRender gira solo nel browser, dopo l'idratazione: nel prerender l'hash non esiste
     afterNextRender(() => void this.readHash());
   }

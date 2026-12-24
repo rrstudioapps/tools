@@ -47,7 +47,12 @@ import { ToolGuide } from './tool-guide';
     <app-tool-feedback [toolId]="toolId" />
     <div class="toast-region" role="status" aria-live="polite" data-testid="shortcut-status">
       @if (sc.message(); as m) {
-        <p class="toast">{{ m }}</p>
+        <p class="toast">
+          {{ m }}
+          @if (sc.undo(); as undo) {
+            <button type="button" data-testid="undo-clear" (click)="undo()">{{ i18n.t('shortcuts.undo') }}</button>
+          }
+        </p>
       }
     </div>
   `,
@@ -116,6 +121,19 @@ import { ToolGuide } from './tool-guide';
       color: var(--bg);
       font-size: var(--fs-sm);
       box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+      button {
+        min-height: 32px;
+        margin-left: var(--space-3);
+        padding: 0 var(--space-3);
+        border: 1px solid currentColor;
+        border-radius: var(--radius-pill);
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        font-weight: var(--fw-medium);
+        cursor: pointer;
+        pointer-events: auto;
+      }
     }
     @media print {
       .crumbs,
