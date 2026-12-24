@@ -108,3 +108,7 @@ canvas {
     min-height: 40px;
   }
 }
+// etichette su una o due righe: i campi affiancati restano allineati in basso
+.pair {
+  align-items: end;
+}

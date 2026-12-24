@@ -148,3 +148,8 @@
 .top .w {
   font-weight: 600;
 }
+@media (max-width: 480px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
