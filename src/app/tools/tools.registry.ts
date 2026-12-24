@@ -4556,4 +4556,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.mmt.title', descriptionKey: 'seo.mmt.desc' },
     loadComponent: () => import('./meeting-minutes/meeting-minutes.page').then((m) => m.MeetingMinutesPage),
   },
+  {
+    id: 'priority-matrix',
+    path: 'priority-matrix',
+    icon: 'columns',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'matrice eisenhower priorita urgente importante impatto sforzo rice punteggio attivita backlog',
+      en: 'eisenhower matrix priority urgent important impact effort rice score tasks backlog',
+    },
+    titleKey: 'tool.prm.title',
+    descriptionKey: 'tool.prm.desc',
+    seo: { titleKey: 'seo.prm.title', descriptionKey: 'seo.prm.desc' },
+    loadComponent: () => import('./priority-matrix/priority-matrix.page').then((m) => m.PriorityMatrixPage),
+  },
 ];

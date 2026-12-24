@@ -1,0 +1,156 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.prm.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('prm.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="mode">
+    <app-segmented [label]="i18n.t('prm.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  <form class="add" (submit)="add($event)">
+    <div class="field grow">
+      <label for="prm-new">{{ i18n.t('prm.new') }}</label>
+      <input
+        id="prm-new"
+        type="text"
+        autocomplete="off"
+        [maxLength]="maxTitle"
+        [placeholder]="i18n.t('prm.new.ph')"
+        [value]="draft()"
+        data-testid="prm-new"
+        (input)="draft.set($any($event.target).value)"
+      />
+    </div>
+    @if (mode() !== 'rice') {
+      <div class="field">
+        <label for="prm-target">{{ i18n.t('prm.quadrant') }}</label>
+        <select id="prm-target" data-testid="prm-target" (change)="setTarget($any($event.target).value)">
+          @for (q of quadrants; track q) {
+            <option [value]="q" [selected]="target() === q">{{ names()[q] }}</option>
+          }
+        </select>
+      </div>
+    }
+    <button type="submit" class="btn primary" data-shortcut="run" data-testid="prm-add" [disabled]="full()">{{ i18n.t('prm.add') }}</button>
+  </form>
+  @if (full()) {
+    <p class="hint">{{ i18n.t('prm.full', { n: maxItems }) }}</p>
+  }
+
+  <div class="actions">
+    <button type="button" class="btn small" data-testid="prm-example" (click)="example()">{{ i18n.t('prm.example.btn') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" data-testid="prm-clear" [disabled]="!count()" (click)="clear()">{{ i18n.t('prm.clear') }}</button>
+  </div>
+  <p class="visually-hidden" role="status" aria-live="polite">{{ message() }}</p>
+
+  @if (mode() !== 'rice') {
+    <p class="hint">{{ i18n.t('prm.drag') }}</p>
+    <div class="matrix" data-testid="prm-matrix">
+      @for (col of columns(); track col.q) {
+        <section
+          class="quad"
+          [class.wide]="col.q === unsorted"
+          [attr.aria-labelledby]="'prm-q' + col.q"
+          [attr.data-testid]="'prm-q' + col.q"
+          (dragover)="dragOver($event)"
+          (drop)="drop($event, col.q)"
+        >
+          <h2 class="eyebrow" [id]="'prm-q' + col.q">{{ names()[col.q] }}</h2>
+          <ul>
+            @for (c of col.cards; track c.id; let first = $first; let last = $last) {
+              <li
+                draggable="true"
+                [class.dragging]="dragging() === c.id"
+                (dragstart)="dragStart($event, c.id)"
+                (dragend)="dragging.set(null)"
+                (dragover)="dragOver($event)"
+                (drop)="drop($event, col.q, c.id)"
+              >
+                <span class="title">{{ c.title }}</span>
+                <span class="tools">
+                  <label class="visually-hidden" [for]="'prm-move-' + c.id">{{ i18n.t('prm.moveOf', { name: c.title }) }}</label>
+                  <select [id]="'prm-move-' + c.id" [attr.data-testid]="'prm-move-' + c.id" (change)="move(c.id, $any($event.target).value)">
+                    @for (q of quadrants; track q) {
+                      <option [value]="q" [selected]="c.q === q">{{ names()[q] }}</option>
+                    }
+                  </select>
+                  <button type="button" class="btn small" [id]="'prm-up-' + c.id" [disabled]="first" [attr.aria-label]="i18n.t('prm.up', { name: c.title })" (click)="shift(c.id, -1)">↑</button>
+                  <button type="button" class="btn small" [id]="'prm-down-' + c.id" [disabled]="last" [attr.aria-label]="i18n.t('prm.down', { name: c.title })" (click)="shift(c.id, 1)">↓</button>
+                  <button type="button" class="btn small" [attr.aria-label]="i18n.t('prm.remove', { name: c.title })" (click)="remove(c.id)">×</button>
+                </span>
+              </li>
+            } @empty {
+              <li class="empty">{{ i18n.t('prm.empty') }}</li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+  } @else {
+    <p class="hint">{{ i18n.t('prm.rice.hint') }}</p>
+    <ul class="rice">
+      @for (r of rice(); track r.id) {
+        <li>
+          <div class="field name">
+            <label [for]="'prm-t-' + r.id">{{ i18n.t('prm.name') }}</label>
+            <input [id]="'prm-t-' + r.id" type="text" [maxLength]="maxTitle" [value]="r.title" (change)="rename(r.id, $any($event.target))" />
+          </div>
+          <div class="field">
+            <label [for]="'prm-r-' + r.id">{{ i18n.t('prm.reach') }}</label>
+            <input [id]="'prm-r-' + r.id" type="text" inputmode="decimal" [value]="r.reach" [attr.aria-invalid]="r.reach !== '' && row(r.id).bad.includes('reach')" (input)="setRice(r.id, 'reach', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label [for]="'prm-i-' + r.id">{{ i18n.t('prm.impact') }}</label>
+            <select [id]="'prm-i-' + r.id" (change)="setRice(r.id, 'impact', $any($event.target).value)">
+              @for (v of impacts; track v) {
+                <option [value]="v" [selected]="r.impact === v">{{ fmt(v) }} · {{ i18n.t('prm.impact.' + v) }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label [for]="'prm-c-' + r.id">{{ i18n.t('prm.confidence') }}</label>
+            <input [id]="'prm-c-' + r.id" type="text" inputmode="decimal" [value]="r.confidence" [attr.aria-invalid]="r.confidence !== '' && row(r.id).bad.includes('confidence')" (input)="setRice(r.id, 'confidence', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label [for]="'prm-e-' + r.id">{{ i18n.t('prm.effort') }}</label>
+            <input [id]="'prm-e-' + r.id" type="text" inputmode="decimal" [value]="r.effort" [attr.aria-invalid]="r.effort !== '' && row(r.id).bad.includes('effort')" (input)="setRice(r.id, 'effort', $any($event.target).value)" />
+          </div>
+          <button type="button" class="btn small" [attr.aria-label]="i18n.t('prm.remove', { name: r.title })" (click)="remove(r.id)">×</button>
+        </li>
+      }
+    </ul>
+    @if (count()) {
+      <section class="ranking" aria-live="polite">
+        <h2 class="eyebrow">{{ i18n.t('prm.ranking') }}</h2>
+        <ol data-testid="prm-ranking">
+          @for (r of ranked(); track r.id) {
+            <li>
+              <span class="pos">{{ r.rank === null ? '–' : r.rank + '.' }}</span>
+              <span class="title">{{ r.title }}</span>
+              <span class="score">{{ r.score === null ? i18n.t('prm.incomplete') : r.scoreText }}</span>
+            </li>
+          }
+        </ol>
+      </section>
+    }
+  }
+
+  @if (count()) {
+    <div class="actions">
+      <app-copy-button shortcut="copy" [text]="markdown()" [label]="i18n.t('prm.copy.md')" />
+      <button type="button" class="btn small" data-testid="prm-csv" (click)="downloadCsv()">{{ i18n.t('prm.csv') }}</button>
+      <button type="button" class="btn small" data-testid="prm-png" (click)="downloadPng()">{{ i18n.t('prm.png') }}</button>
+    </div>
+  }
+  @if (pngFailed()) {
+    <p class="tool-error" role="alert">{{ i18n.t('prm.err.png') }}</p>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="priority-matrix" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

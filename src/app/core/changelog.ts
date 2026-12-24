@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: matrice delle priorità con Eisenhower, impatto/sforzo e punteggio RICE.',
+        en: 'New tool: priority matrix with Eisenhower, impact/effort and RICE score.',
+        toolIds: ['priority-matrix'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: scrivi il verbale di una riunione e condividilo come testo, Markdown o PDF.',
         en: 'New: write up meeting minutes and share them as text, Markdown or PDF.',
         toolIds: ['meeting-minutes'],
