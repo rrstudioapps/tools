@@ -4511,4 +4511,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.wtt.title', descriptionKey: 'seo.wtt.desc' },
     loadComponent: () => import('./weekly-timetable/weekly-timetable.page').then((m) => m.WeeklyTimetablePage),
   },
+  {
+    id: 'cv-builder',
+    path: 'cv-builder',
+    icon: 'idcard',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'curriculum vitae cv pdf modello lavoro esperienze formazione competenze lingue foto creare',
+      en: 'cv resume builder pdf template job experience education skills languages photo maker',
+    },
+    titleKey: 'tool.cvb.title',
+    descriptionKey: 'tool.cvb.desc',
+    seo: { titleKey: 'seo.cvb.title', descriptionKey: 'seo.cvb.desc' },
+    loadComponent: () => import('./cv-builder/cv-builder.page').then((m) => m.CvBuilderPage),
+  },
 ];

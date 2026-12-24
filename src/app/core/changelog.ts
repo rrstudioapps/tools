@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: scrivi il curriculum e scaricalo in PDF, con tre modelli tra cui scegliere.',
+        en: 'New: write your CV and download it as a PDF, with three layouts to choose from.',
+        toolIds: ['cv-builder'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: componi l\'orario della settimana e stampalo.',
         en: 'New: build your weekly timetable and print it.',
         toolIds: ['weekly-timetable'],

@@ -1,0 +1,233 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cvb.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cvb.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <div class="form">
+      <fieldset class="group">
+        <legend class="eyebrow">{{ i18n.t('cvb.personal') }}</legend>
+        <div class="grid">
+          @for (f of contactFields; track f.key) {
+            <div class="field">
+              <label [for]="'cvb-' + f.key">{{ i18n.t('cvb.' + f.key) }}</label>
+              <input
+                [id]="'cvb-' + f.key"
+                [type]="f.type"
+                [attr.autocomplete]="f.complete"
+                [attr.maxlength]="maxShort"
+                [value]="data().personal[f.key]"
+                [attr.data-testid]="'cvb-' + f.key"
+                (input)="setPersonal(f.key, $any($event.target).value)"
+              />
+            </div>
+          }
+        </div>
+        <div class="field">
+          <label for="cvb-photo">{{ i18n.t('cvb.photo') }}</label>
+          <input
+            id="cvb-photo"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            [attr.aria-invalid]="photoError()"
+            [attr.aria-describedby]="photoError() ? 'cvb-photo-error' : null"
+            (change)="pickPhoto($event)"
+          />
+        </div>
+        @if (photoError()) {
+          <p class="tool-error" id="cvb-photo-error" role="alert">{{ i18n.t('cvb.photo.error') }}</p>
+        }
+        @if (data().photo) {
+          <div class="photo">
+            <img [src]="data().photo" [alt]="i18n.t('cvb.photo.alt')" data-testid="cvb-photo-preview" />
+            <button type="button" class="btn small" (click)="removePhoto()">{{ i18n.t('cvb.photo.remove') }}</button>
+          </div>
+        }
+      </fieldset>
+
+      <div class="field">
+        <label for="cvb-profile">{{ i18n.t('cvb.section.profile') }}</label>
+        <textarea id="cvb-profile" rows="4" [attr.maxlength]="maxLong" [value]="data().profile" data-testid="cvb-profile" (input)="setText('profile', $any($event.target).value)"></textarea>
+      </div>
+
+      @for (kind of kinds; track kind) {
+        <fieldset class="group">
+          <legend class="eyebrow">{{ i18n.t('cvb.section.' + kind) }}</legend>
+          @for (e of data()[kind]; track $index; let i = $index; let first = $first; let last = $last) {
+            <div class="entry" role="group" [attr.aria-label]="i18n.t('cvb.' + kind + '.n', { n: i + 1 })">
+              <p class="entry-title">{{ i18n.t('cvb.' + kind + '.n', { n: i + 1 }) }}</p>
+              <div class="grid">
+                @for (f of entryFields; track f.key) {
+                  <div class="field">
+                    <label [for]="'cvb-' + kind + '-' + i + '-' + f.key">{{ i18n.t(f.label ? 'cvb.' + kind + '.' + f.key : 'cvb.' + f.key) }}</label>
+                    <input
+                      [id]="'cvb-' + kind + '-' + i + '-' + f.key"
+                      type="text"
+                      autocomplete="off"
+                      [attr.maxlength]="maxShort"
+                      [placeholder]="f.key === 'from' || f.key === 'to' ? i18n.t('cvb.date.ph') : ''"
+                      [disabled]="f.key === 'to' && e.current"
+                      [value]="e[f.key]"
+                      [attr.data-testid]="'cvb-' + kind + '-' + i + '-' + f.key"
+                      (input)="setEntry(kind, i, f.key, $any($event.target).value)"
+                    />
+                  </div>
+                }
+              </div>
+              <label class="check">
+                <input type="checkbox" [checked]="e.current" [attr.data-testid]="'cvb-' + kind + '-' + i + '-current'" (change)="setEntry(kind, i, 'current', $any($event.target).checked)" />
+                {{ i18n.t('cvb.current') }}
+              </label>
+              <div class="field">
+                <label [for]="'cvb-' + kind + '-' + i + '-text'">{{ i18n.t('cvb.text') }}</label>
+                <textarea
+                  [id]="'cvb-' + kind + '-' + i + '-text'"
+                  rows="3"
+                  [attr.maxlength]="maxLong"
+                  [value]="e.text"
+                  [attr.data-testid]="'cvb-' + kind + '-' + i + '-text'"
+                  (input)="setEntry(kind, i, 'text', $any($event.target).value)"
+                ></textarea>
+              </div>
+              <div class="actions">
+                <button type="button" class="btn small" [disabled]="first" (click)="moveEntry(kind, i, -1)">
+                  {{ i18n.t('cvb.up') }}<span class="visually-hidden">&ngsp;{{ i18n.t('cvb.' + kind + '.n', { n: i + 1 }) }}</span>
+                </button>
+                <button type="button" class="btn small" [disabled]="last" (click)="moveEntry(kind, i, 1)">
+                  {{ i18n.t('cvb.down') }}<span class="visually-hidden">&ngsp;{{ i18n.t('cvb.' + kind + '.n', { n: i + 1 }) }}</span>
+                </button>
+                <button type="button" class="btn small" (click)="removeEntry(kind, i)">
+                  {{ i18n.t('cvb.remove') }}<span class="visually-hidden">&ngsp;{{ i18n.t('cvb.' + kind + '.n', { n: i + 1 }) }}</span>
+                </button>
+              </div>
+            </div>
+          }
+          <div>
+            <button type="button" class="btn small" [attr.data-testid]="'cvb-add-' + kind" [disabled]="data()[kind].length >= maxEntries" (click)="addEntry(kind)">
+              {{ i18n.t('cvb.' + kind + '.add') }}
+            </button>
+          </div>
+        </fieldset>
+      }
+
+      <fieldset class="group">
+        <legend class="eyebrow">{{ i18n.t('cvb.section.languages') }}</legend>
+        @for (l of data().languages; track $index; let i = $index) {
+          <div class="lang">
+            <div class="field">
+              <label [for]="'cvb-lang-' + i">{{ i18n.t('cvb.lang.n', { n: i + 1 }) }}</label>
+              <input [id]="'cvb-lang-' + i" type="text" autocomplete="off" [attr.maxlength]="maxShort" [value]="l.name" [attr.data-testid]="'cvb-lang-' + i" (input)="setLanguage(i, 'name', $any($event.target).value)" />
+            </div>
+            <div class="field">
+              <label [for]="'cvb-level-' + i">{{ i18n.t('cvb.lang.level') }}</label>
+              <input
+                [id]="'cvb-level-' + i"
+                type="text"
+                autocomplete="off"
+                [attr.maxlength]="maxShort"
+                [placeholder]="i18n.t('cvb.lang.level.ph')"
+                [value]="l.level"
+                [attr.data-testid]="'cvb-level-' + i"
+                (input)="setLanguage(i, 'level', $any($event.target).value)"
+              />
+            </div>
+            <button type="button" class="btn small" (click)="removeLanguage(i)">
+              {{ i18n.t('cvb.remove') }}<span class="visually-hidden">&ngsp;{{ i18n.t('cvb.lang.n', { n: i + 1 }) }}</span>
+            </button>
+          </div>
+        }
+        <div>
+          <button type="button" class="btn small" [disabled]="data().languages.length >= maxLanguages" (click)="addLanguage()">{{ i18n.t('cvb.lang.add') }}</button>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="cvb-skills">{{ i18n.t('cvb.section.skills') }}</label>
+        <textarea id="cvb-skills" rows="4" aria-describedby="cvb-skills-hint" [attr.maxlength]="maxLong" [value]="data().skills" data-testid="cvb-skills" (input)="setText('skills', $any($event.target).value)"></textarea>
+        <p class="hint" id="cvb-skills-hint">{{ i18n.t('cvb.skills.hint') }}</p>
+      </div>
+      <div class="field">
+        <label for="cvb-footnote">{{ i18n.t('cvb.footnote') }}</label>
+        <textarea id="cvb-footnote" rows="2" [attr.maxlength]="maxLong" [placeholder]="i18n.t('cvb.footnote.ph')" [value]="data().footnote" data-testid="cvb-footnote" (input)="setText('footnote', $any($event.target).value)"></textarea>
+      </div>
+    </div>
+
+    <section class="panel out" [attr.aria-label]="i18n.t('cvb.options')">
+      <app-segmented [label]="i18n.t('cvb.template')" [options]="templates()" [value]="data().template" (valueChange)="setTemplate($event)" />
+      <p class="eyebrow">{{ i18n.t('cvb.order') }}</p>
+      <ol class="order" data-testid="cvb-order">
+        @for (key of data().order; track key; let i = $index; let first = $first; let last = $last) {
+          <li>
+            <span>{{ i18n.t('cvb.section.' + key) }}</span>
+            <button type="button" class="btn small" [disabled]="first" [attr.data-testid]="'cvb-up-' + key" (click)="moveSection(i, -1)">
+              {{ i18n.t('cvb.up') }}<span class="visually-hidden">&ngsp;{{ i18n.t('cvb.section.' + key) }}</span>
+            </button>
+            <button type="button" class="btn small" [disabled]="last" (click)="moveSection(i, 1)">
+              {{ i18n.t('cvb.down') }}<span class="visually-hidden">&ngsp;{{ i18n.t('cvb.section.' + key) }}</span>
+            </button>
+          </li>
+        }
+      </ol>
+
+      @if (lost()) {
+        <p class="tool-error" role="status" data-testid="cvb-lost">{{ i18n.t('cvb.lost', { chars: lost() }) }}</p>
+      }
+      <div class="actions">
+        <button type="button" class="btn primary" data-shortcut="download" data-testid="cvb-download" [disabled]="empty() || busy()" (click)="download()">{{ i18n.t('cvb.download') }}</button>
+        <button type="button" class="btn small" data-testid="cvb-save" (click)="saveJson()">{{ i18n.t('cvb.json.save') }}</button>
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="cvb-clear" (click)="clear()">{{ i18n.t('cvb.clear') }}</button>
+      </div>
+      <div class="field">
+        <label for="cvb-json">{{ i18n.t('cvb.json.open') }}</label>
+        <input
+          id="cvb-json"
+          type="file"
+          accept=".json,application/json"
+          [attr.aria-invalid]="jsonError() !== ''"
+          [attr.aria-describedby]="jsonError() ? 'cvb-json-error' : null"
+          (change)="openJson($event)"
+        />
+      </div>
+      @if (jsonError()) {
+        <p class="tool-error" id="cvb-json-error" role="alert" data-testid="cvb-json-error">{{ i18n.t('cvb.json.err.' + jsonError()) }}</p>
+      }
+      @if (pdfError()) {
+        <p class="tool-error" role="alert">{{ i18n.t('cvb.pdfError') }}</p>
+      }
+      <p class="hint" role="status" data-testid="cvb-status">
+        {{ busy() ? i18n.t('cvb.busy') : pages() ? i18n.t('cvb.done', { n: pages() }) : jsonLoaded() ? i18n.t('cvb.json.loaded') : '' }}
+      </p>
+
+      <p class="eyebrow">{{ i18n.t('cvb.preview') }}</p>
+      <div class="preview" data-testid="cvb-preview">
+        @if (empty()) {
+          <p class="hint">{{ i18n.t('cvb.preview.empty') }}</p>
+        } @else {
+          <p class="who">{{ data().personal.name }}</p>
+          @for (s of preview(); track s.key) {
+            <h2>{{ s.title }}</h2>
+            @for (item of s.items; track $index) {
+              @if (item.head) {
+                <p class="head">{{ item.head }}</p>
+              }
+              @if (item.sub || item.meta) {
+                <p class="hint">{{ item.sub }}{{ item.sub && item.meta ? ' · ' : '' }}{{ item.meta }}</p>
+              }
+              @if (item.text) {
+                <p class="body">{{ item.text }}</p>
+              }
+            }
+          }
+        }
+      </div>
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="cv-builder" settingsOnly [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
