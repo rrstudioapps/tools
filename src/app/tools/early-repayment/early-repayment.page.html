@@ -1,0 +1,202 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.erp.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('erp.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <div class="panel">
+      <div class="row2">
+        <div class="field">
+          <label for="erp-capital">{{ i18n.t('erp.capital') }}</label>
+          <input id="erp-capital" data-testid="erp-capital" type="text" inputmode="decimal" autocomplete="off" [value]="capitalText()" [attr.aria-invalid]="capitalError()" [attr.aria-describedby]="capitalError() ? 'erp-capital-err' : null" (input)="capitalText.set($any($event.target).value)" />
+          @if (capitalError()) {
+            <p class="tool-error" id="erp-capital-err">{{ i18n.t('erp.err.capital') }}</p>
+          }
+        </div>
+        <div class="field">
+          <label for="erp-tan">{{ i18n.t('erp.tan') }}</label>
+          <input id="erp-tan" data-testid="erp-tan" type="text" inputmode="decimal" autocomplete="off" [value]="tanText()" [attr.aria-invalid]="tanError()" [attr.aria-describedby]="tanError() ? 'erp-tan-err' : null" (input)="tanText.set($any($event.target).value)" />
+          @if (tanError()) {
+            <p class="tool-error" id="erp-tan-err">{{ i18n.t('erp.err.tan') }}</p>
+          }
+        </div>
+        <div class="field">
+          <label for="erp-months">{{ i18n.t('erp.months') }}</label>
+          <input id="erp-months" data-testid="erp-months" type="text" inputmode="numeric" autocomplete="off" [value]="monthsText()" [attr.aria-invalid]="monthsError()" [attr.aria-describedby]="monthsError() ? 'erp-months-err' : null" (input)="monthsText.set($any($event.target).value)" />
+          @if (monthsError()) {
+            <p class="tool-error" id="erp-months-err">{{ i18n.t('erp.err.duration') }}</p>
+          }
+        </div>
+        <div class="field">
+          <label for="erp-paid">{{ i18n.t('erp.paid') }}</label>
+          <input id="erp-paid" data-testid="erp-paid" type="text" inputmode="numeric" autocomplete="off" [value]="paidText()" [attr.aria-invalid]="problem() === 'paid'" [attr.aria-describedby]="problem() === 'paid' ? 'erp-paid-err' : null" (input)="paidText.set($any($event.target).value)" />
+          @if (problem() === 'paid') {
+            <p class="tool-error" id="erp-paid-err">{{ i18n.t('erp.err.paid') }}</p>
+          }
+        </div>
+      </div>
+      <div class="field">
+        <span class="label">{{ i18n.t('erp.period') }}</span>
+        <app-segmented [label]="i18n.t('erp.period')" [options]="periodicities()" [(value)]="periodicity" />
+      </div>
+      <div class="field">
+        <span class="label">{{ i18n.t('erp.mode') }}</span>
+        <app-segmented [label]="i18n.t('erp.mode')" [options]="modes()" [(value)]="mode" />
+      </div>
+      @if (mode() !== 'total') {
+        <div class="field">
+          <label for="erp-amount">{{ i18n.t('erp.amount') }}</label>
+          <input id="erp-amount" data-testid="erp-amount" type="text" inputmode="decimal" autocomplete="off" [value]="amountText()" [attr.aria-invalid]="problem() === 'amount'" [attr.aria-describedby]="problem() === 'amount' ? 'erp-amount-err' : null" (input)="amountText.set($any($event.target).value)" />
+          @if (problem() === 'amount') {
+            <p class="tool-error" id="erp-amount-err">{{ i18n.t('erp.err.amount') }}</p>
+          }
+        </div>
+      }
+      <div class="row2">
+        <div class="field">
+          <label for="erp-penalty">{{ i18n.t('erp.penalty') }}</label>
+          <input id="erp-penalty" data-testid="erp-penalty" type="text" inputmode="decimal" autocomplete="off" [value]="penaltyText()" [attr.aria-invalid]="penaltyError()" [attr.aria-describedby]="penaltyError() ? 'erp-penalty-err' : null" (input)="penaltyText.set($any($event.target).value)" />
+          @if (penaltyError()) {
+            <p class="tool-error" id="erp-penalty-err">{{ i18n.t('erp.err.penalty') }}</p>
+          }
+        </div>
+        <div class="field">
+          <label for="erp-fee">{{ i18n.t('erp.fee') }}</label>
+          <input id="erp-fee" data-testid="erp-fee" type="text" inputmode="decimal" autocomplete="off" [value]="feeText()" [attr.aria-invalid]="feeError()" [attr.aria-describedby]="feeError() ? 'erp-fee-err' : null" (input)="feeText.set($any($event.target).value)" />
+          @if (feeError()) {
+            <p class="tool-error" id="erp-fee-err">{{ i18n.t('erp.err.fee') }}</p>
+          }
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="erp-clear" (click)="clear()">{{ i18n.t('erp.clear') }}</button>
+      </div>
+    </div>
+
+    <section class="panel" [attr.aria-label]="i18n.t('erp.result')" aria-live="polite">
+      <h2 class="eyebrow">{{ i18n.t('erp.result') }}</h2>
+      @if (result(); as r) {
+        <dl class="stats">
+          <div class="big">
+            <dt>{{ i18n.t('erp.saved') }}</dt>
+            <dd data-testid="erp-saved">{{ money(r.interestSaved) }} €</dd>
+          </div>
+          <div class="big">
+            <dt>{{ i18n.t('erp.net') }}</dt>
+            <dd data-testid="erp-net">{{ money(r.netSaving) }} €</dd>
+          </div>
+          <div>
+            <dt>{{ i18n.t('erp.balance') }}</dt>
+            <dd data-testid="erp-balance">{{ money(r.balance) }} €</dd>
+          </div>
+          <div>
+            <dt>{{ i18n.t('erp.dueNow') }}</dt>
+            <dd data-testid="erp-due">{{ money(r.dueNow) }} €</dd>
+          </div>
+        </dl>
+        @if (r.netSaving < 0) {
+          <p class="tool-warn">{{ i18n.t('erp.loss') }}</p>
+        }
+        <div class="table-wrap">
+          <table data-testid="erp-summary">
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('erp.item') }}</th>
+                <th scope="col">{{ i18n.t('erp.before') }}</th>
+                <th scope="col">{{ i18n.t('erp.after') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">{{ i18n.t('erp.row.payment') }}</th>
+                <td>{{ money(r.summaryBefore.payment) }} €</td>
+                <td data-testid="erp-after-payment">{{ money(r.summaryAfter.payment) }} €</td>
+              </tr>
+              <tr>
+                <th scope="row">{{ i18n.t('erp.row.count') }}</th>
+                <td>{{ r.summaryBefore.count }}</td>
+                <td data-testid="erp-after-count">{{ r.summaryAfter.count }}</td>
+              </tr>
+              <tr>
+                <th scope="row">{{ i18n.t('erp.row.interest') }}</th>
+                <td>{{ money(r.summaryBefore.interest) }} €</td>
+                <td>{{ money(r.summaryAfter.interest) }} €</td>
+              </tr>
+              <tr>
+                <th scope="row">{{ i18n.t('erp.row.total') }}</th>
+                <td>{{ money(r.summaryBefore.total) }} €</td>
+                <td>{{ money(r.summaryAfter.total) }} €</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <app-copy-button shortcut="copy" [text]="summary()" />
+        </div>
+      } @else if (problem(); as p) {
+        <p class="tool-error" data-testid="erp-error">{{ i18n.t('erp.err.' + p) }}</p>
+      } @else {
+        <p class="hint">{{ i18n.t('erp.empty') }}</p>
+      }
+    </section>
+  </div>
+
+  @if (result()) {
+    <section class="block" [attr.aria-label]="i18n.t('erp.plan')">
+      <div class="actions">
+        <h2 class="eyebrow">{{ i18n.t('erp.plan') }}</h2>
+        <button type="button" class="btn small" data-shortcut="download" (click)="download()">{{ i18n.t('erp.csv') }}</button>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('erp.plan')">
+        <table data-testid="erp-plan">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('erp.col.n') }}</th>
+              <th scope="col">{{ i18n.t('erp.col.payment') }} {{ i18n.t('erp.before') }}</th>
+              <th scope="col">{{ i18n.t('erp.col.balance') }} {{ i18n.t('erp.before') }}</th>
+              <th scope="col">{{ i18n.t('erp.col.payment') }} {{ i18n.t('erp.after') }}</th>
+              <th scope="col">{{ i18n.t('erp.col.interest') }} {{ i18n.t('erp.after') }}</th>
+              <th scope="col">{{ i18n.t('erp.col.principal') }} {{ i18n.t('erp.after') }}</th>
+              <th scope="col">{{ i18n.t('erp.col.balance') }} {{ i18n.t('erp.after') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of rows(); track row.n) {
+              <tr>
+                <th scope="row">{{ row.n }}</th>
+                <td>{{ money(row.before.payment) }}</td>
+                <td>{{ money(row.before.balance) }}</td>
+                @if (row.after; as a) {
+                  <td>{{ money(a.payment) }}</td>
+                  <td>{{ money(a.interest) }}</td>
+                  <td>{{ money(a.principal) }}</td>
+                  <td>{{ money(a.balance) }}</td>
+                } @else {
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td>-</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn small" [disabled]="currentPage() === 0" (click)="go(-1)">{{ i18n.t('erp.prev') }}</button>
+        <span class="hint" aria-live="polite">{{ pageInfo() }}</span>
+        <button type="button" class="btn small" [disabled]="currentPage() >= pageCount() - 1" (click)="go(1)">{{ i18n.t('erp.next') }}</button>
+      </div>
+    </section>
+  }
+
+  <p class="hint" role="note">{{ i18n.t('erp.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="early-repayment" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

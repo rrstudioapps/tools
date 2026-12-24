@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: scopri quanto risparmi estinguendo in anticipo un mutuo o un prestito.',
+        en: 'New tool: see how much you save by repaying a mortgage or loan early.',
+        toolIds: ['early-repayment'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: confronta due o tre prestiti e scopri quale costa meno.',
         en: 'New tool: compare two or three loans and see which one costs less.',
         toolIds: ['loan-comparison'],
