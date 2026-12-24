@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: prepara ricevute e note spese e scaricale in PDF o CSV.',
+        en: 'New: make receipts and expense reports and download them as PDF or CSV.',
+        toolIds: ['receipt-expense-report'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: scrivi il curriculum e scaricalo in PDF, con tre modelli tra cui scegliere.',
         en: 'New: write your CV and download it as a PDF, with three layouts to choose from.',
         toolIds: ['cv-builder'],

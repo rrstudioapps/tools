@@ -4526,4 +4526,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.cvb.title', descriptionKey: 'seo.cvb.desc' },
     loadComponent: () => import('./cv-builder/cv-builder.page').then((m) => m.CvBuilderPage),
   },
+  {
+    id: 'receipt-expense-report',
+    path: 'receipt-expense-report',
+    icon: 'calculator',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'ricevuta di pagamento quietanza nota spese rimborso chilometrico trasferta anticipo importo in lettere pdf csv',
+      en: 'receipt payment expense report reimbursement mileage travel claim advance amount in words pdf csv',
+    },
+    titleKey: 'tool.rcx.title',
+    descriptionKey: 'tool.rcx.desc',
+    seo: { titleKey: 'seo.rcx.title', descriptionKey: 'seo.rcx.desc' },
+    loadComponent: () => import('./receipt-expense-report/receipt-expense-report.page').then((m) => m.ReceiptExpenseReportPage),
+  },
 ];

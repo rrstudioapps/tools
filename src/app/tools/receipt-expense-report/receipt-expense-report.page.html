@@ -1,0 +1,206 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.rcx.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('rcx.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('rcx.mode')" [options]="modes()" [value]="mode()" (valueChange)="setMode($event)" />
+    <div class="field currency">
+      <label for="rcx-currency">{{ i18n.t('rcx.currency') }}</label>
+      <select id="rcx-currency" data-testid="rcx-currency" (change)="setCurrency($any($event.target).value)">
+        @for (c of currencies; track c) {
+          <option [value]="c" [selected]="c === currency()">{{ c }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="form" (input)="edited()" (change)="edited()">
+      @if (mode() === 'receipt') {
+        <div class="grid">
+          <div class="field">
+            <label for="rcx-payer">{{ i18n.t('rcx.payer') }}</label>
+            <input id="rcx-payer" type="text" autocomplete="off" [attr.maxlength]="maxShort" [value]="receipt().payer" data-testid="rcx-payer" (input)="setReceipt('payer', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="rcx-payee">{{ i18n.t('rcx.payee') }}</label>
+            <input id="rcx-payee" type="text" autocomplete="off" [attr.maxlength]="maxShort" [value]="receipt().payee" data-testid="rcx-payee" (input)="setReceipt('payee', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="rcx-amount">{{ i18n.t('rcx.amount') }}</label>
+            <input id="rcx-amount" type="text" inputmode="decimal" autocomplete="off" [value]="receipt().amount" data-testid="rcx-amount" (input)="setReceipt('amount', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="rcx-date">{{ i18n.t('rcx.date') }}</label>
+            <input id="rcx-date" type="date" [value]="receipt().date" data-testid="rcx-date" (input)="setReceipt('date', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="rcx-number">{{ i18n.t('rcx.number') }}</label>
+            <input id="rcx-number" type="text" autocomplete="off" [attr.maxlength]="maxShort" [value]="receipt().number" data-testid="rcx-number" (input)="setReceipt('number', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="rcx-place">{{ i18n.t('rcx.place') }}</label>
+            <input id="rcx-place" type="text" autocomplete="off" [attr.maxlength]="maxShort" [value]="receipt().place" data-testid="rcx-place" (input)="setReceipt('place', $any($event.target).value)" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="rcx-reason">{{ i18n.t('rcx.reason') }}</label>
+          <textarea id="rcx-reason" rows="3" [attr.maxlength]="maxLong" [value]="receipt().reason" data-testid="rcx-reason" (input)="setReceipt('reason', $any($event.target).value)"></textarea>
+        </div>
+        <div class="field">
+          <label for="rcx-payment">{{ i18n.t('rcx.payment') }}</label>
+          <select id="rcx-payment" data-testid="rcx-payment" (change)="setReceipt('payment', $any($event.target).value)">
+            @for (p of payments; track p) {
+              <option [value]="p" [selected]="p === receipt().payment">{{ i18n.t('rcx.payment.' + p) }}</option>
+            }
+          </select>
+        </div>
+      } @else {
+        <div class="grid">
+          <div class="field">
+            <label for="rcx-title">{{ i18n.t('rcx.title') }}</label>
+            <input id="rcx-title" type="text" autocomplete="off" [attr.maxlength]="maxShort" [placeholder]="i18n.t('rcx.title.ph')" [value]="expenses().title" data-testid="rcx-title" (input)="setExpense('title', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="rcx-person">{{ i18n.t('rcx.person') }}</label>
+            <input id="rcx-person" type="text" autocomplete="off" [attr.maxlength]="maxShort" [value]="expenses().person" data-testid="rcx-person" (input)="setExpense('person', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="rcx-report-number">{{ i18n.t('rcx.number') }}</label>
+            <input id="rcx-report-number" type="text" autocomplete="off" [attr.maxlength]="maxShort" [value]="expenses().number" (input)="setExpense('number', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="rcx-report-date">{{ i18n.t('rcx.date') }}</label>
+            <input id="rcx-report-date" type="date" [value]="expenses().date" data-testid="rcx-report-date" (input)="setExpense('date', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="rcx-rate">{{ i18n.t('rcx.rate') }}</label>
+            <input id="rcx-rate" type="text" inputmode="decimal" autocomplete="off" aria-describedby="rcx-rate-hint" [value]="expenses().rate" data-testid="rcx-rate" (input)="setExpense('rate', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="rcx-advance">{{ i18n.t('rcx.advance') }}</label>
+            <input id="rcx-advance" type="text" inputmode="decimal" autocomplete="off" [value]="expenses().advance" data-testid="rcx-advance" (input)="setExpense('advance', $any($event.target).value)" />
+          </div>
+        </div>
+        <p class="hint" id="rcx-rate-hint">{{ i18n.t('rcx.rate.hint') }}</p>
+
+        <fieldset class="group">
+          <legend class="eyebrow">{{ i18n.t('rcx.rows') }}</legend>
+          @for (r of expenses().rows; track $index; let i = $index) {
+            <div class="row-item" role="group" [attr.aria-label]="i18n.t('rcx.row', { n: i + 1 })">
+              <div class="grid">
+                <div class="field">
+                  <label [for]="'rcx-date-' + i">{{ i18n.t('rcx.row.date') }}</label>
+                  <input [id]="'rcx-date-' + i" type="date" [value]="r.date" [attr.data-testid]="'rcx-date-' + i" (input)="setRow(i, 'date', $any($event.target).value)" />
+                </div>
+                <div class="field">
+                  <label [for]="'rcx-category-' + i">{{ i18n.t('rcx.row.category') }}</label>
+                  <select [id]="'rcx-category-' + i" [attr.data-testid]="'rcx-category-' + i" (change)="setRow(i, 'category', $any($event.target).value)">
+                    @for (c of categories; track c) {
+                      <option [value]="c" [selected]="c === r.category">{{ i18n.t('rcx.category.' + c) }}</option>
+                    }
+                  </select>
+                </div>
+                @if (r.category === 'km') {
+                  <div class="field">
+                    <label [for]="'rcx-km-' + i">{{ i18n.t('rcx.row.km') }}</label>
+                    <input [id]="'rcx-km-' + i" type="text" inputmode="decimal" autocomplete="off" [value]="r.km" [attr.data-testid]="'rcx-km-' + i" (input)="setRow(i, 'km', $any($event.target).value)" />
+                  </div>
+                } @else {
+                  <div class="field">
+                    <label [for]="'rcx-amount-' + i">{{ i18n.t('rcx.row.amount') }}</label>
+                    <input [id]="'rcx-amount-' + i" type="text" inputmode="decimal" autocomplete="off" [value]="r.amount" [attr.data-testid]="'rcx-amount-' + i" (input)="setRow(i, 'amount', $any($event.target).value)" />
+                  </div>
+                }
+              </div>
+              <div class="desc">
+                <div class="field">
+                  <label [for]="'rcx-desc-' + i">{{ i18n.t('rcx.row.desc') }}</label>
+                  <input [id]="'rcx-desc-' + i" type="text" autocomplete="off" [attr.maxlength]="maxShort" [value]="r.desc" [attr.data-testid]="'rcx-desc-' + i" (input)="setRow(i, 'desc', $any($event.target).value)" />
+                </div>
+                <button type="button" class="btn small" (click)="removeRow(i)">
+                  {{ i18n.t('rcx.remove') }}<span class="visually-hidden">&ngsp;{{ i18n.t('rcx.row', { n: i + 1 }) }}</span>
+                </button>
+              </div>
+            </div>
+          }
+          <div>
+            <button type="button" class="btn small" data-testid="rcx-add-row" [disabled]="expenses().rows.length >= maxRows" (click)="addRow()">{{ i18n.t('rcx.row.add') }}</button>
+          </div>
+        </fieldset>
+      }
+    </div>
+
+    <section class="panel" [attr.aria-label]="i18n.t('rcx.result')">
+      <p class="eyebrow">{{ i18n.t('rcx.result') }}</p>
+      <div aria-live="polite" data-testid="rcx-result">
+        @if (mode() === 'receipt') {
+          <p class="big" data-testid="rcx-total">{{ receiptAmount() || '—' }}</p>
+          @if (words()) {
+            <p class="words" data-testid="rcx-words">{{ words() }}</p>
+          }
+        } @else {
+          <dl>
+            @for (c of report().byCategory; track c.category) {
+              <div>
+                <dt>{{ i18n.t('rcx.category.' + c.category) }}</dt>
+                <dd>{{ money(c.cents) }}</dd>
+              </div>
+            }
+            <div class="strong">
+              <dt>{{ i18n.t('rcx.total') }}</dt>
+              <dd data-testid="rcx-total">{{ money(report().totalCents) }}</dd>
+            </div>
+            @if (report().advanceCents) {
+              <div>
+                <dt>{{ i18n.t('rcx.total.advance') }}</dt>
+                <dd>{{ money(report().advanceCents) }}</dd>
+              </div>
+              <div class="strong">
+                <dt>{{ i18n.t(report().balanceCents < 0 ? 'rcx.giveBack' : 'rcx.refund') }}</dt>
+                <dd data-testid="rcx-balance">{{ money(report().balanceCents < 0 ? -report().balanceCents : report().balanceCents) }}</dd>
+              </div>
+            }
+          </dl>
+          @if (mileage()) {
+            <p class="hint">{{ mileage() }}</p>
+          }
+        }
+      </div>
+
+      @if (errorTexts().length) {
+        <div [class]="touched() ? 'tool-error' : 'hint'" role="status" data-testid="rcx-errors">
+          {{ i18n.t('rcx.missing') }}
+          <ul>
+            @for (e of errorTexts(); track $index) {
+              <li>{{ e }}</li>
+            }
+          </ul>
+        </div>
+      }
+      @if (lost()) {
+        <p class="tool-error" role="status" data-testid="rcx-lost">{{ i18n.t('rcx.lost', { chars: lost() }) }}</p>
+      }
+      <div class="actions">
+        <button type="button" class="btn primary" data-shortcut="download" data-testid="rcx-pdf" [disabled]="!ready() || busy()" (click)="downloadPdf()">{{ i18n.t('rcx.pdf') }}</button>
+        <button type="button" class="btn small" data-testid="rcx-csv" [disabled]="!ready()" (click)="downloadCsv()">{{ i18n.t('rcx.csv') }}</button>
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="rcx-clear" (click)="clear()">{{ i18n.t('rcx.clear') }}</button>
+      </div>
+      @if (pdfError()) {
+        <p class="tool-error" role="alert">{{ i18n.t('rcx.pdfError') }}</p>
+      }
+      <p class="hint" role="status" data-testid="rcx-status">{{ done() ? i18n.t('rcx.done') : '' }}</p>
+    </section>
+  </div>
+
+  <p class="hint">{{ i18n.t('rcx.notFiscal') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="receipt-expense-report" settingsOnly [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
