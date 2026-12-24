@@ -75,6 +75,10 @@ Write, compare, sort and clean up text.
 | [**Word search and crossword maker**](https://tools.rrstudio.app/crossword-wordsearch-generator) | Make word searches and crosswords from your own words and download a printable PDF with answers. |
 | [**CV builder**](https://tools.rrstudio.app/cv-builder) | Write your CV, pick a clean layout and download the PDF. Your data stays on your device. |
 | [**Meeting minutes**](https://tools.rrstudio.app/meeting-minutes) | Attendees, agenda, decisions and action items in minutes you can copy, print or save as PDF. |
+| [**Flashcards**](https://tools.rrstudio.app/flashcards) | Make study cards from a list, review them with Leitner boxes or print them double-sided. |
+| [**Text similarity**](https://tools.rrstudio.app/text-similarity) | How similar two texts are: Levenshtein, Jaro-Winkler, Jaccard, cosine and highlighted shared passages. |
+| [**Word frequency**](https://tools.rrstudio.app/word-frequency) | The most used words, pairs and triples in a text, with percentages, stop word filters and CSV. |
+| [**Italian hyphenation**](https://tools.rrstudio.app/italian-hyphenation) | Split Italian words and texts into syllables, count them, add soft hyphens or wrap lines at N characters. |
 
 ### Data
 
@@ -262,6 +266,14 @@ Percentages, units, dates, time zones and number bases.
 | [**NPV and IRR calculator**](https://tools.rrstudio.app/npv-irr-calculator) | NPV, IRR and payback period of an investment, with regular periods or dates. |
 | [**Break-even calculator**](https://tools.rrstudio.app/break-even-calculator) | Break-even units and revenue, target profit and margin of safety, with a chart. |
 | [**Loan comparison**](https://tools.rrstudio.app/loan-comparison) | Two or three loans side by side: instalment, interest, costs and estimated effective annual cost. |
+| [**Early repayment**](https://tools.rrstudio.app/early-repayment) | Interest saved by repaying a loan early, fully or in part, with the schedule before and after. |
+| [**Scale converter**](https://tools.rrstudio.app/scale-converter) | Real and scaled measurements for maps and models: lengths, areas, volumes and scale from two measurements. |
+| [**Concrete calculator**](https://tools.rrstudio.app/concrete-calculator) | Concrete volume for slabs, footings, columns, walls and steps, with bags and cement, sand and gravel quantities. |
+| [**Stair calculator**](https://tools.rrstudio.app/stair-calculator) | Riser, tread, number of steps and pitch from the total height, with alternatives and a scale drawing. |
+| [**Tank and pool volume**](https://tools.rrstudio.app/tank-volume) | Litres in tanks, cisterns and pools, also at a given level, with gallons and filling time. |
+| [**Speed, distance and time**](https://tools.rrstudio.app/speed-distance-time) | Two values give the third, with km/h, mph and knots; trips in stages with stops, arrival time and average speed. |
+| [**Math worksheets**](https://tools.rrstudio.app/math-worksheets) | Addition, subtraction, multiplication, division and fraction worksheets, or times tables, with answers. |
+| [**Periodic table**](https://tools.rrstudio.app/periodic-table) | All 118 elements with atomic weight, electron configuration, electronegativity, search and filters. |
 
 ### Developers
 
