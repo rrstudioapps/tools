@@ -1,0 +1,85 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.tdp.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('tdp.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <section class="panel" [attr.aria-label]="i18n.t('tdp.data')">
+    <app-segmented [label]="i18n.t('tdp.basis')" [options]="bases()" [(value)]="basis" />
+
+    <div class="grid">
+      @for (f of fields; track f) {
+        <div class="field">
+          <label [for]="'tdp-' + f">{{ i18n.t(labelKey(f)) }}</label>
+          <input
+            [id]="'tdp-' + f"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            [value]="text()[f]"
+            [attr.aria-invalid]="values()[f] === null"
+            [attr.aria-describedby]="values()[f] === null ? 'tdp-err' : null"
+            (input)="setText(f, $any($event.target).value)"
+          />
+        </div>
+      }
+      <div class="field">
+        <label for="tdp-material">{{ i18n.t('tdp.f.material') }}</label>
+        <select id="tdp-material" (change)="setMaterial($any($event.target).value)">
+          @for (m of materialIds; track m) {
+            <option [value]="m" [selected]="m === material()">{{ i18n.t('tdp.material.' + m) }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="tdp-density">{{ i18n.t('tdp.f.density') }}</label>
+        <input
+          id="tdp-density"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          [readOnly]="material() !== 'custom'"
+          [value]="text().density"
+          [attr.aria-invalid]="values().density === null"
+          [attr.aria-describedby]="values().density === null ? 'tdp-err' : null"
+          (input)="setText('density', $any($event.target).value)"
+        />
+      </div>
+      <div class="field">
+        <label for="tdp-diameter">{{ i18n.t('tdp.f.diameter') }}</label>
+        <select id="tdp-diameter" (change)="diameter.set($any($event.target).value)">
+          @for (d of diameters; track d) {
+            <option [value]="d" [selected]="d === diameter()">{{ localized(d) }} mm</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div aria-live="polite">
+      @if (error()) {
+        <p id="tdp-err" class="tool-error" data-testid="tdp-error">{{ i18n.t(error()) }}</p>
+      } @else {
+        <dl class="results">
+          @for (r of rows(); track r.key) {
+            <div>
+              <dt>{{ i18n.t('tdp.out.' + r.key) }}</dt>
+              <dd [attr.data-testid]="'tdp-' + r.key">{{ r.value }}</dd>
+            </div>
+          }
+        </dl>
+      }
+    </div>
+    @if (!error()) {
+      <app-copy-button shortcut="copy" [text]="copyText()" [label]="i18n.t('tdp.copy')" />
+    }
+  </section>
+
+  <p class="hint">{{ i18n.t('tdp.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="3d-print-cost" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

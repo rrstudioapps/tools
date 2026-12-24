@@ -4241,4 +4241,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.wvd.title', descriptionKey: 'seo.wvd.desc' },
     loadComponent: () => import('./wire-voltage-drop/wire-voltage-drop.page').then((m) => m.WireVoltageDropPage),
   },
+  {
+    id: '3d-print-cost',
+    path: '3d-print-cost',
+    icon: 'layers',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'costo stampa 3d filamento pla petg prezzo vendita energia ammortamento stampante metri grammi preventivo',
+      en: '3d printing cost calculator filament pla petg selling price energy printer depreciation metres grams quote',
+    },
+    titleKey: 'tool.tdp.title',
+    descriptionKey: 'tool.tdp.desc',
+    seo: { titleKey: 'seo.tdp.title', descriptionKey: 'seo.tdp.desc' },
+    loadComponent: () => import('./3d-print-cost/3d-print-cost.page').then((m) => m.ThreeDPrintCostPage),
+  },
 ];

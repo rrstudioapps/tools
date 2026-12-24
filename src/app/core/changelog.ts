@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: calcola quanto costa una stampa 3D e a quanto venderla.',
+        en: 'New: work out what a 3D print costs and what to charge for it.',
+        toolIds: ['3d-print-cost'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: calcola la caduta di tensione in un cavo e la sezione che serve.',
         en: 'New: calculate the voltage drop along a cable and the size you need.',
         toolIds: ['wire-voltage-drop'],
