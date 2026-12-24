@@ -4421,4 +4421,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.fin.title', descriptionKey: 'seo.fin.desc' },
     loadComponent: () => import('./font-inspector/font-inspector.page').then((m) => m.FontInspectorPage),
   },
+  {
+    id: 'steganography',
+    path: 'steganography',
+    icon: 'eyeOff',
+    category: 'security',
+    added: '2026-12-24',
+    keywords: {
+      it: 'steganografia nascondere testo immagine png messaggio segreto lsb cifratura password',
+      en: 'steganography hide text image png secret message lsb encryption password',
+    },
+    titleKey: 'tool.stg.title',
+    descriptionKey: 'tool.stg.desc',
+    seo: { titleKey: 'seo.stg.title', descriptionKey: 'seo.stg.desc' },
+    loadComponent: () => import('./steganography/steganography.page').then((m) => m.SteganographyPage),
+  },
 ];

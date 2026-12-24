@@ -1,0 +1,113 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.stg.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('stg.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('stg.mode')" [options]="modes()" [value]="mode()" (valueChange)="setMode($event)" />
+  </div>
+
+  <app-file-drop
+    [hint]="i18n.t(mode() === 'hide' ? 'stg.drop.hide' : 'stg.drop.reveal')"
+    [accept]="mode() === 'hide' ? 'image/*' : '.png,image/png'"
+    (fileSelected)="load($event)"
+  >
+    @if (image(); as img) {
+      <p class="hint wrap" data-testid="stg-image">{{ i18n.t('stg.image', { name: img.name, width: img.pixels.width, height: img.pixels.height }) }}</p>
+    }
+  </app-file-drop>
+
+  <form class="panel" (submit)="execute($event)">
+    @if (mode() === 'hide') {
+      <div class="field">
+        <label for="stg-text">{{ i18n.t('stg.text') }}</label>
+        <textarea
+          id="stg-text"
+          rows="5"
+          [value]="text()"
+          [attr.aria-invalid]="tooLong()"
+          [attr.aria-describedby]="image() ? 'stg-capacity' : null"
+          data-testid="stg-text"
+          (input)="setText($any($event.target).value)"
+        ></textarea>
+        @if (image()) {
+          <p id="stg-capacity" class="hint" data-testid="stg-capacity">
+            {{ i18n.t('stg.capacity', { used: used(), total: capacity() }) }}
+          </p>
+        }
+        @if (tooLong()) {
+          <p class="tool-error">{{ i18n.t('stg.err.tooLong') }}</p>
+        }
+      </div>
+    }
+    <div class="field">
+      <label for="stg-password">{{ i18n.t(mode() === 'hide' ? 'stg.password' : 'stg.password.reveal') }}</label>
+      <input
+        id="stg-password"
+        [type]="showPassword() ? 'text' : 'password'"
+        [attr.autocomplete]="mode() === 'hide' ? 'new-password' : 'off'"
+        spellcheck="false"
+        [value]="password()"
+        data-testid="stg-password"
+        (input)="setPassword($any($event.target).value)"
+      />
+      <label class="check">
+        <input type="checkbox" [checked]="showPassword()" (change)="showPassword.set($any($event.target).checked)" />
+        {{ i18n.t('stg.password.show') }}
+      </label>
+      @if (mode() === 'hide') {
+        <p class="hint">{{ i18n.t('stg.password.hint') }}</p>
+      }
+    </div>
+    <div class="actions">
+      <button
+        type="submit"
+        class="btn primary"
+        data-shortcut="run"
+        data-testid="stg-run"
+        [disabled]="!image() || busy() !== '' || (mode() === 'hide' && (text() === '' || tooLong()))"
+      >
+        {{ i18n.t(mode() === 'hide' ? 'stg.run.hide' : 'stg.run.reveal') }}
+      </button>
+      <button type="button" class="btn" data-shortcut="clear" data-testid="stg-clear" (click)="clear()">{{ i18n.t('stg.clear') }}</button>
+    </div>
+  </form>
+
+  <div aria-live="polite">
+    @if (busy()) {
+      <p class="hint">{{ i18n.t(busy() === 'loading' ? 'stg.loading' : 'stg.working') }}</p>
+    }
+    @if (errorText()) {
+      <p class="tool-error" data-testid="stg-error">{{ errorText() }}</p>
+    }
+    @if (output(); as out) {
+      <section class="panel" [attr.aria-label]="i18n.t('stg.result')">
+        <h2 class="eyebrow">{{ i18n.t('stg.result') }}</h2>
+        <p data-testid="stg-done">{{ i18n.t('stg.done', { size: outputSize() }) }}</p>
+        <img [src]="out.url" [alt]="i18n.t('stg.preview')" />
+        <div class="actions">
+          <button type="button" class="btn primary" data-shortcut="download" data-testid="stg-download" (click)="download()">{{ i18n.t('stg.download') }}</button>
+        </div>
+      </section>
+    }
+    @if (found(); as message) {
+      <section class="panel" [attr.aria-label]="i18n.t('stg.result')">
+        <h2 class="eyebrow">{{ i18n.t(message.encrypted ? 'stg.found.encrypted' : 'stg.found') }}</h2>
+        <pre class="code" tabindex="0" [attr.aria-label]="i18n.t('stg.found')" data-testid="stg-found">{{ message.text }}</pre>
+        <div class="actions">
+          <app-copy-button shortcut="copy" [text]="message.text" [label]="i18n.t('stg.copy')" />
+        </div>
+      </section>
+    }
+  </div>
+
+  <p class="hint">{{ i18n.t('stg.warning') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="steganography" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

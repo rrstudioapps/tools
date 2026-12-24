@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento di steganografia: nascondi un testo in un\'immagine PNG, anche con password, e rileggilo.',
+        en: 'New steganography tool: hide a text in a PNG image, optionally with a password, and read it back.',
+        toolIds: ['steganography'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo ispettore di font: apri un file e vedi metriche, caratteri coperti, anteprima e codice CSS.',
         en: 'New font inspector: open a file to see its metrics, covered characters, a preview and the CSS code.',
         toolIds: ['font-inspector'],
