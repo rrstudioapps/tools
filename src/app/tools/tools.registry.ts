@@ -4001,4 +4001,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.cit.title', descriptionKey: 'seo.cit.desc' },
     loadComponent: () => import('./citation-generator/citation-generator.page').then((m) => m.CitationGeneratorPage),
   },
+  {
+    id: 'nato-alphabet',
+    path: 'nato-alphabet',
+    icon: 'speaker',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'alfabeto nato fonetico icao compitazione spelling telefonico italiano tedesco ancona alfa bravo lettera per lettera',
+      en: 'nato phonetic alphabet icao spelling radio italian german alfa bravo charlie spell out',
+    },
+    titleKey: 'tool.nat.title',
+    descriptionKey: 'tool.nat.desc',
+    seo: { titleKey: 'seo.nat.title', descriptionKey: 'seo.nat.desc' },
+    loadComponent: () => import('./nato-alphabet/nato-alphabet.page').then((m) => m.NatoAlphabetPage),
+  },
 ];
