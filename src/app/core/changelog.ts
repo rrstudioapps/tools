@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: dithering delle immagini con Floyd-Steinberg, Atkinson e Bayer, tavolozze Game Boy, bianco e nero o web e effetto pixel art.',
+        en: 'New tool: image dithering with Floyd-Steinberg, Atkinson and Bayer, Game Boy, black and white or web palettes and a pixel art effect.',
+        toolIds: ['image-dither'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: trasforma una foto in un disegno fatto di caratteri, anche a colori.',
         en: 'New tool: turn a photo into a picture made of characters, in colour too.',
         toolIds: ['image-to-ascii'],

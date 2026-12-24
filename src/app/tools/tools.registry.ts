@@ -3806,4 +3806,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.i2a.title', descriptionKey: 'seo.i2a.desc' },
     loadComponent: () => import('./image-to-ascii/image-to-ascii.page').then((m) => m.ImageToAsciiPage),
   },
+  {
+    id: 'image-dither',
+    path: 'image-dither',
+    icon: 'image',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'dithering immagine floyd steinberg atkinson bayer pixel art bianco e nero game boy tavolozza web safe retino riduzione colori png',
+      en: 'dithering image floyd steinberg atkinson bayer pixel art black and white game boy palette web safe halftone colour reduction png',
+    },
+    titleKey: 'tool.idt.title',
+    descriptionKey: 'tool.idt.desc',
+    seo: { titleKey: 'seo.idt.title', descriptionKey: 'seo.idt.desc' },
+    loadComponent: () => import('./image-dither/image-dither.page').then((m) => m.ImageDitherPage),
+  },
 ];
