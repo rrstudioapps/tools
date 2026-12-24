@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: traduttore braille per scrivere in braille italiano o inglese, rileggere le celle e stampare i punti.',
+        en: 'New: braille translator to write Italian or English braille, read cells back and print the dots.',
+        toolIds: ['braille-translator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: a capo a larghezza fissa, giustificazione, unione delle righe, rientri, prefissi e suffissi.',
         en: 'New tool: fixed-width word wrap, justification, line joining, indents, prefixes and suffixes.',
         toolIds: ['text-wrapper'],

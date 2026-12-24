@@ -3956,4 +3956,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.twr.title', descriptionKey: 'seo.twr.desc' },
     loadComponent: () => import('./text-wrapper/text-wrapper.page').then((m) => m.TextWrapperPage),
   },
+  {
+    id: 'braille-translator',
+    path: 'braille-translator',
+    icon: 'type',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'braille traduttore alfabeto punti ciechi non vedenti unicode convertitore grado 1 stampare svg',
+      en: 'braille translator alphabet dots blind unicode converter grade 1 ueb uncontracted print svg',
+    },
+    titleKey: 'tool.brl.title',
+    descriptionKey: 'tool.brl.desc',
+    seo: { titleKey: 'seo.brl.title', descriptionKey: 'seo.brl.desc' },
+    loadComponent: () => import('./braille-translator/braille-translator.page').then((m) => m.BrailleTranslatorPage),
+  },
 ];

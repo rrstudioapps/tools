@@ -1,0 +1,101 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.brl.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('brl.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar no-print">
+    <app-segmented [label]="i18n.t('brl.direction')" [options]="directions()" [value]="direction()" (valueChange)="direction.set($event)" />
+    <app-segmented [label]="i18n.t('brl.lang')" [options]="langs()" [value]="lang()" (valueChange)="lang.set($event)" />
+  </div>
+
+  <div class="field no-print">
+    <label for="brl-text">{{ i18n.t('brl.input.' + direction()) }}</label>
+    <textarea
+      id="brl-text"
+      rows="4"
+      spellcheck="false"
+      autocomplete="off"
+      [attr.maxlength]="max"
+      [placeholder]="i18n.t('brl.ph.' + direction())"
+      [value]="text()"
+      aria-describedby="brl-hint"
+      data-testid="brl-text"
+      (input)="text.set($any($event.target).value)"
+    ></textarea>
+    <p id="brl-hint" class="hint">{{ i18n.t('brl.hint.' + direction(), { max: max }) }}</p>
+  </div>
+
+  <section class="out" [class.no-print]="direction() === 'to'" [attr.aria-label]="i18n.t('brl.result')">
+    <h2 class="eyebrow">{{ i18n.t('brl.result') }}</h2>
+    <div aria-live="polite">
+      @if (hasOutput()) {
+        <p class="result" data-testid="brl-result" [class.braille]="direction() === 'to'" [class.no-print]="direction() === 'to'">{{ result().text }}</p>
+      } @else {
+        <p class="hint">{{ i18n.t('brl.empty') }}</p>
+      }
+      @if (result().unknown.length > 0) {
+        <p class="tool-error" data-testid="brl-unknown">{{ i18n.t('brl.unknown', { list: result().unknown.join(' ') }) }}</p>
+      }
+    </div>
+    <div class="actions">
+      <app-copy-button shortcut="copy" [text]="result().text" [label]="i18n.t('brl.copy')" [disabled]="!hasOutput()" />
+      <button type="button" class="btn" data-shortcut="clear" data-testid="brl-clear" (click)="text.set('')">{{ i18n.t('brl.clear') }}</button>
+    </div>
+  </section>
+
+  @if (direction() === 'to') {
+    <section class="sheet" [attr.aria-label]="i18n.t('brl.sheet')">
+      <h2 class="eyebrow no-print">{{ i18n.t('brl.sheet') }}</h2>
+      <div class="bar no-print">
+        <div class="field small">
+          <label for="brl-cells">{{ i18n.t('brl.cells') }}</label>
+          <input id="brl-cells" type="number" inputmode="numeric" [min]="minCells" [max]="maxCells" [value]="cellsPerLine()" (change)="setCells($any($event.target))" />
+        </div>
+        <label class="check">
+          <input type="checkbox" data-testid="brl-empty-dots" [checked]="showEmpty()" (change)="showEmpty.set($any($event.target).checked)" />
+          {{ i18n.t('brl.emptyDots') }}
+        </label>
+        <label class="check">
+          <input type="checkbox" [checked]="large()" (change)="large.set($any($event.target).checked)" />
+          {{ i18n.t('brl.large') }}
+        </label>
+      </div>
+      @if (drawing(); as d) {
+        <div class="paper">
+          <svg
+            role="img"
+            data-testid="brl-svg"
+            [attr.aria-label]="i18n.t('brl.sheet.alt')"
+            [attr.viewBox]="'0 0 ' + d.width + ' ' + d.height"
+            [style.width.mm]="d.width * scale()"
+          >
+            <path class="dot" [attr.d]="d.dots" />
+            @if (showEmpty()) {
+              <path class="void" [attr.d]="d.empty" />
+            }
+          </svg>
+        </div>
+        @if (d.truncated) {
+          <p class="tool-error">{{ i18n.t('brl.truncated') }}</p>
+        }
+      } @else {
+        <p class="hint no-print">{{ i18n.t('brl.sheet.empty') }}</p>
+      }
+      <div class="actions">
+        <button type="button" class="btn primary" data-shortcut="download" data-testid="brl-download" [disabled]="!drawing()" (click)="download()">
+          {{ i18n.t('brl.download') }}
+        </button>
+      </div>
+      <p class="hint no-print">{{ i18n.t('brl.tactile') }}</p>
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-print-button [title]="i18n.t('tool.brl.title')" />
+    <app-share-link toolId="braille-translator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
