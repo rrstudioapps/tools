@@ -5231,4 +5231,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.aig.title', descriptionKey: 'seo.aig.desc' },
     loadComponent: () => import('./app-icon-generator/app-icon-generator.page').then((m) => m.AppIconGeneratorPage),
   },
+  {
+    id: 'meme-generator',
+    path: 'meme-generator',
+    icon: 'image',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'meme generator creare meme testo su foto impact didascalia in alto in basso',
+      en: 'meme generator maker caption impact top bottom text photo',
+    },
+    titleKey: 'tool.mem.title',
+    descriptionKey: 'tool.mem.desc',
+    seo: { titleKey: 'seo.mem.title', descriptionKey: 'seo.mem.desc' },
+    loadComponent: () => import('./meme-generator/meme-generator.page').then((m) => m.MemeGeneratorPage),
+  },
 ];

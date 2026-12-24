@@ -1,0 +1,139 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.mem.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('mem.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('mem.drop')" accept="image/jpeg,image/png,image/webp,image/gif" (filesSelected)="onFiles($event)">
+    <div role="status" aria-live="polite">
+      @if (loading()) {
+        <p class="hint">{{ i18n.t('mem.loading') }}</p>
+      }
+    </div>
+    @if (error()) {
+      <p class="tool-error" role="alert" data-testid="mem-error">{{ error() }}</p>
+    }
+
+    <div class="workspace">
+      <section class="stage-wrap" [attr.aria-label]="i18n.t('mem.preview')">
+        @if (source(); as src) {
+          <p class="hint" data-testid="mem-source">{{ i18n.t('mem.source', { name: src.name, w: src.width, h: src.height }) }}</p>
+          <div class="stage" data-testid="mem-stage" [style]="stageStyle()">
+            <canvas #preview class="img" role="img" data-testid="mem-preview" [attr.aria-label]="i18n.t('mem.preview.alt')"></canvas>
+            @for (b of boxes(); track b.id) {
+              @if (!b.empty) {
+                <button
+                  type="button"
+                  class="box"
+                  data-testid="mem-box"
+                  [class.sel]="b.id === selectedId()"
+                  [style]="b.style"
+                  [attr.aria-label]="i18n.t('mem.box', { n: b.n })"
+                  [attr.aria-pressed]="b.id === selectedId()"
+                  (focus)="selectedId.set(b.id)"
+                  (keydown)="onKey($event, b.id)"
+                  (pointerdown)="onPointerDown($event, b.id)"
+                  (pointermove)="onPointerMove($event)"
+                  (pointerup)="onPointerUp()"
+                  (pointercancel)="onPointerUp()"
+                ></button>
+              }
+            }
+          </div>
+          <p class="hint">{{ i18n.t('mem.keys') }}</p>
+        } @else {
+          <p class="hint">{{ i18n.t('mem.empty') }}</p>
+        }
+      </section>
+
+      <div class="side">
+        <section class="panel" [attr.aria-label]="i18n.t('mem.texts')">
+          <h2 class="eyebrow">{{ i18n.t('mem.texts') }}</h2>
+          @for (c of captions(); track c.id; let i = $index) {
+            <div class="caption" [class.sel]="c.id === selectedId()">
+              <label [for]="'mem-text-' + i">{{ i18n.t(c.anchor === 'top' ? 'mem.top' : c.anchor === 'bottom' ? 'mem.bottom' : 'mem.free', { n: i + 1 }) }}</label>
+              <button type="button" class="btn small" [attr.aria-label]="i18n.t('mem.remove.aria', { n: i + 1 })" (click)="remove(c.id)">{{ i18n.t('mem.remove') }}</button>
+              <textarea [id]="'mem-text-' + i" rows="2" [attr.data-testid]="'mem-text-' + i" [attr.maxlength]="maxText" [value]="c.text" (focus)="selectedId.set(c.id)" (input)="setText(c.id, $any($event.target).value)"></textarea>
+            </div>
+          }
+          <button type="button" class="btn small start" data-testid="mem-add" [disabled]="captions().length >= maxCaptions" (click)="add('free')">
+            <app-icon name="plus" /> {{ i18n.t('mem.add') }}
+          </button>
+          @if (selected(); as c) {
+            <fieldset>
+              <legend>{{ i18n.t('mem.selected') }}</legend>
+              <label for="mem-x">{{ i18n.t('mem.x') }}
+                <input id="mem-x" type="number" data-testid="mem-x" min="0" max="100" [value]="percent(c.x)" (change)="setValue('x', $any($event.target).value)" />
+              </label>
+              <label for="mem-y">{{ i18n.t('mem.y') }}
+                <input id="mem-y" type="number" data-testid="mem-y" min="0" max="100" [value]="percent(c.y)" (change)="setValue('y', $any($event.target).value)" />
+              </label>
+              <label for="mem-size">{{ i18n.t('mem.size') }}
+                <input id="mem-size" type="number" data-testid="mem-size" [min]="limits.size.min" [max]="limits.size.max" [value]="c.size" (change)="setValue('size', $any($event.target).value)" />
+              </label>
+              <label for="mem-width">{{ i18n.t('mem.width') }}
+                <input id="mem-width" type="number" [min]="limits.width.min" [max]="limits.width.max" [value]="c.width" (change)="setValue('width', $any($event.target).value)" />
+              </label>
+            </fieldset>
+          }
+        </section>
+
+        <section class="panel" [attr.aria-label]="i18n.t('mem.style')">
+          <h2 class="eyebrow">{{ i18n.t('mem.style') }}</h2>
+          <label class="field" for="mem-font">
+            <span>{{ i18n.t('mem.font') }}</span>
+            <select id="mem-font" (change)="setFont($any($event.target).value)">
+              @for (f of fonts; track f) {
+                <option [value]="f" [selected]="style().font === f">{{ i18n.t('mem.font.' + f) }}</option>
+              }
+            </select>
+          </label>
+          <div class="row">
+            <label class="lbl" for="mem-color">{{ i18n.t('mem.color') }}</label>
+            <input id="mem-color" type="color" [value]="style().color" (input)="setColor('color', $any($event.target).value)" />
+            <label class="lbl" for="mem-outline-color">{{ i18n.t('mem.outlineColor') }}</label>
+            <input id="mem-outline-color" type="color" [value]="style().outlineColor" (input)="setColor('outlineColor', $any($event.target).value)" />
+          </div>
+          <label class="field" for="mem-outline">
+            <span>{{ i18n.t('mem.outline', { n: style().outline }) }}</span>
+            <input id="mem-outline" type="range" [min]="limits.outline.min" [max]="limits.outline.max" [value]="style().outline" (input)="setOutline($any($event.target).value)" />
+          </label>
+          <label class="check"><input type="checkbox" data-testid="mem-uppercase" [checked]="style().uppercase" (change)="setUppercase($any($event.target).checked)" /> {{ i18n.t('mem.uppercase') }}</label>
+          <label class="field" for="mem-bar">
+            <span>{{ i18n.t('mem.bar') }}</span>
+            <textarea id="mem-bar" rows="2" data-testid="mem-bar" [attr.maxlength]="maxBarText" [value]="barText()" (input)="setBarText($any($event.target).value)"></textarea>
+          </label>
+          <label class="field" for="mem-bar-size">
+            <span>{{ i18n.t('mem.barSize', { n: barSize() }) }}</span>
+            <input id="mem-bar-size" type="range" [min]="limits.barSize.min" [max]="limits.barSize.max" [value]="barSize()" (input)="setBarSize($any($event.target).value)" />
+          </label>
+        </section>
+
+        <section class="panel" [attr.aria-label]="i18n.t('mem.output')">
+          <h2 class="eyebrow">{{ i18n.t('mem.output') }}</h2>
+          <app-segmented [label]="i18n.t('mem.format')" [options]="formats" [(value)]="format" />
+          @if (format() === 'jpeg') {
+            <label class="field" for="mem-quality">
+              <span>{{ i18n.t('mem.quality', { n: quality() }) }}</span>
+              <input id="mem-quality" type="range" min="10" max="100" [value]="quality()" (input)="quality.set(+$any($event.target).value)" />
+            </label>
+          }
+          <div class="row">
+            <button type="button" class="btn primary" data-shortcut="download" data-testid="mem-download" [disabled]="working() || loading() || !source()" (click)="download()">
+              <app-icon name="download" /> {{ i18n.t('mem.download') }}
+            </button>
+            <button type="button" class="btn small" data-shortcut="clear" data-testid="mem-clear" (click)="clearAll()">{{ i18n.t('mem.clear') }}</button>
+          </div>
+          <p class="hint" role="status" aria-live="polite" data-testid="mem-status">{{ working() ? i18n.t('mem.working') : status() }}</p>
+        </section>
+      </div>
+    </div>
+  </app-file-drop>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="meme-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
