@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Calcolatrice di matrici: determinante, inversa, rango e riduzione a gradini con frazioni esatte e passaggi.',
+        en: 'Matrix calculator: determinant, inverse, rank and row reduction with exact fractions and row operations.',
+        toolIds: ['matrix-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: scopri cos\'è davvero un file e se il nome inganna.',
         en: 'New tool: find out what a file really is and whether its name is misleading.',
         toolIds: ['file-type-checker'],

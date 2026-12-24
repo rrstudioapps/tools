@@ -3416,4 +3416,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.ftc.title', descriptionKey: 'seo.ftc.desc' },
     loadComponent: () => import('./file-type-checker/file-type-checker.page').then((m) => m.FileTypeCheckerPage),
   },
+  {
+    id: 'matrix-calculator',
+    path: 'matrix-calculator',
+    icon: 'table',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'matrici matrice determinante inversa rango trasposta prodotto gauss jordan gradini algebra lineare',
+      en: 'matrix matrices determinant inverse rank transpose product gauss jordan row echelon linear algebra',
+    },
+    titleKey: 'tool.mtx.title',
+    descriptionKey: 'tool.mtx.desc',
+    seo: { titleKey: 'seo.mtx.title', descriptionKey: 'seo.mtx.desc' },
+    loadComponent: () => import('./matrix-calculator/matrix-calculator.page').then((m) => m.MatrixCalculatorPage),
+  },
 ];

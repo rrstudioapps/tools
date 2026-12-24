@@ -1,0 +1,125 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.mtx.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('mtx.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="matrices">
+    <div class="field">
+      <label for="mtx-a">{{ i18n.t('mtx.a') }}</label>
+      <textarea
+        id="mtx-a"
+        rows="6"
+        spellcheck="false"
+        autocomplete="off"
+        [value]="a()"
+        [placeholder]="i18n.t('mtx.ph')"
+        [attr.aria-invalid]="badField() === 'A' ? 'true' : null"
+        [attr.aria-describedby]="error() ? 'mtx-hint mtx-err' : 'mtx-hint'"
+        data-testid="mtx-a"
+        (input)="edit('a', $any($event.target).value)"
+      ></textarea>
+    </div>
+    @if (needsB()) {
+      <div class="field">
+        <label for="mtx-b">{{ i18n.t('mtx.b') }}</label>
+        <textarea
+          id="mtx-b"
+          rows="6"
+          spellcheck="false"
+          autocomplete="off"
+          [value]="b()"
+          [placeholder]="i18n.t('mtx.ph')"
+          [attr.aria-invalid]="badField() === 'B' ? 'true' : null"
+          [attr.aria-describedby]="error() ? 'mtx-hint mtx-err' : 'mtx-hint'"
+          data-testid="mtx-b"
+          (input)="edit('b', $any($event.target).value)"
+        ></textarea>
+      </div>
+    }
+  </div>
+  <p id="mtx-hint" class="hint">{{ i18n.t('mtx.hint') }}</p>
+
+  <div class="row">
+    <div class="field">
+      <label for="mtx-op">{{ i18n.t('mtx.op') }}</label>
+      <select id="mtx-op" data-testid="mtx-op" (change)="setOp($any($event.target).value)">
+        @for (o of ops; track o) {
+          <option [value]="o" [selected]="o === op()">{{ i18n.t('mtx.op.' + o) }}</option>
+        }
+      </select>
+    </div>
+    @if (op() === 'power') {
+      <div class="field narrow">
+        <label for="mtx-exp">{{ i18n.t('mtx.exp') }}</label>
+        <input id="mtx-exp" type="text" autocomplete="off" [value]="exp()" data-testid="mtx-exp" (input)="edit('exp', $any($event.target).value)" />
+      </div>
+    }
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn primary" data-shortcut="run" data-testid="mtx-go" (click)="calculate()">{{ i18n.t('mtx.go') }}</button>
+    @if (needsB()) {
+      <button type="button" class="btn" (click)="swap()">{{ i18n.t('mtx.swap') }}</button>
+    }
+    <button type="button" class="btn" (click)="example()">{{ i18n.t('mtx.example') }}</button>
+    <button type="button" class="btn" data-shortcut="clear" (click)="clear()">{{ i18n.t('mtx.clear') }}</button>
+  </div>
+
+  @if (error()) {
+    <p id="mtx-err" class="tool-error" role="alert" data-testid="mtx-error">{{ error() }}</p>
+  }
+
+  <section class="result" [attr.aria-label]="i18n.t('mtx.result')" aria-live="polite">
+    <div class="result-head">
+      <h2 class="eyebrow">{{ i18n.t('mtx.result') }}</h2>
+      <app-segmented [label]="i18n.t('mtx.format')" [options]="formats()" [(value)]="format" />
+    </div>
+    @if (result(); as r) {
+      @if (cells(); as rows) {
+        <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('mtx.table')">
+          <table data-testid="mtx-result">
+            <tbody>
+              @for (row of rows; track $index) {
+                <tr>
+                  @for (c of row; track $index) {
+                    <td>{{ c }}</td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else if (r.value) {
+        <p class="big" data-testid="mtx-value">{{ show(r.value) }}</p>
+      } @else {
+        <p class="big" data-testid="mtx-value">{{ r.rank }}</p>
+      }
+      <div class="actions">
+        <app-copy-button shortcut="copy" [text]="copyText()" />
+        @if (r.matrix) {
+          <button type="button" class="btn small" data-testid="mtx-use" (click)="useAsA()">{{ i18n.t('mtx.use') }}</button>
+        }
+      </div>
+      @if (stepLines().length) {
+        <details>
+          <summary>{{ i18n.t('mtx.steps', { n: stepLines().length }) }}</summary>
+          <ol data-testid="mtx-steps">
+            @for (s of stepLines(); track $index) {
+              <li>{{ s }}</li>
+            }
+          </ol>
+        </details>
+      }
+    } @else {
+      <p class="hint">{{ i18n.t('mtx.empty') }}</p>
+    }
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="matrix-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
