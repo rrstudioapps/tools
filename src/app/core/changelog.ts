@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: leggi dati CBOR e MessagePack come JSON e notazione diagnostica, e crea i byte partendo da un JSON.',
+        en: 'New tool: read CBOR and MessagePack data as JSON and diagnostic notation, and produce the bytes from JSON.',
+        toolIds: ['cbor-msgpack-decoder'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: convertitore tra chiavi JWK e PEM, anche per interi JWKS, con calcolo dell\'impronta.',
         en: 'New tool: converter between JWK and PEM keys, including whole JWKS sets, with thumbprint calculation.',
         toolIds: ['jwk-pem-converter'],

@@ -3146,4 +3146,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.jwp.title', descriptionKey: 'seo.jwp.desc' },
     loadComponent: () => import('./jwk-pem-converter/jwk-pem-converter.page').then((m) => m.JwkPemConverterPage),
   },
+  {
+    id: 'cbor-msgpack-decoder',
+    path: 'cbor-msgpack-decoder',
+    icon: 'binary',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'cbor messagepack msgpack decodificatore binario hex base64 json codificare notazione diagnostica rfc 8949 cose webauthn',
+      en: 'cbor messagepack msgpack decoder encoder binary hex base64 json diagnostic notation rfc 8949 cose webauthn',
+    },
+    titleKey: 'tool.cbm.title',
+    descriptionKey: 'tool.cbm.desc',
+    seo: { titleKey: 'seo.cbm.title', descriptionKey: 'seo.cbm.desc' },
+    loadComponent: () => import('./cbor-msgpack-decoder/cbor-msgpack-decoder.page').then((m) => m.CborMsgpackDecoderPage),
+  },
 ];

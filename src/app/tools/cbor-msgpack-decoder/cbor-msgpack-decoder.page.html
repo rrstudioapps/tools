@@ -1,0 +1,131 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cbm.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cbm.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('cbm.dir')" [options]="dirs()" [value]="dir()" (valueChange)="dir.set($event)" />
+    <app-segmented [label]="i18n.t('cbm.format')" [options]="formats" [value]="format()" (valueChange)="format.set($event)" />
+  </div>
+
+  <app-file-drop [hint]="i18n.t('cbm.file.hint')" (fileSelected)="onFile($event)">
+    @if (dir() === 'decode') {
+      <div class="field">
+        <label for="cbm-in">{{ i18n.t('cbm.input') }}</label>
+        <textarea
+          id="cbm-in"
+          rows="6"
+          spellcheck="false"
+          autocomplete="off"
+          data-testid="cbm-input"
+          [placeholder]="i18n.t('cbm.input.ph')"
+          [value]="input()"
+          [attr.aria-invalid]="errorText() ? 'true' : null"
+          [attr.aria-describedby]="errorText() ? 'cbm-error' : null"
+          (input)="setInput($any($event.target).value)"
+        ></textarea>
+      </div>
+      @if (file(); as f) {
+        <p class="hint" data-testid="cbm-file">{{ i18n.t('cbm.file.loaded', { name: f.name, n: f.bytes.length }) }}</p>
+      }
+      <div class="field narrow">
+        <label for="cbm-enc">{{ i18n.t('cbm.enc') }}</label>
+        <select id="cbm-enc" (change)="encoding.set($any($event.target).value)">
+          <option value="auto" [selected]="encoding() === 'auto'">{{ i18n.t('cbm.enc.auto') }}</option>
+          <option value="hex" [selected]="encoding() === 'hex'">{{ i18n.t('cbm.enc.hex') }}</option>
+          <option value="base64" [selected]="encoding() === 'base64'">Base64</option>
+        </select>
+      </div>
+    } @else {
+      <div class="field">
+        <label for="cbm-json">{{ i18n.t('cbm.json.input') }}</label>
+        <textarea
+          id="cbm-json"
+          rows="8"
+          spellcheck="false"
+          autocomplete="off"
+          data-testid="cbm-json-input"
+          placeholder='{"a": 1}'
+          [value]="jsonInput()"
+          [attr.aria-invalid]="errorText() ? 'true' : null"
+          [attr.aria-describedby]="errorText() ? 'cbm-error' : null"
+          (input)="jsonInput.set($any($event.target).value)"
+        ></textarea>
+      </div>
+    }
+    <div class="actions">
+      <button type="button" class="btn small" data-testid="cbm-example" (click)="example()">{{ i18n.t('cbm.example') }}</button>
+      <button type="button" class="btn small" data-shortcut="clear" (click)="clear()">{{ i18n.t('cbm.clear') }}</button>
+    </div>
+  </app-file-drop>
+
+  <section class="result" [attr.aria-label]="i18n.t('cbm.result')" aria-live="polite">
+    @if (fileError()) {
+      <p class="tool-error" role="alert">{{ fileError() }}</p>
+    }
+    @if (errorText()) {
+      <p class="tool-error" id="cbm-error" data-testid="cbm-error">{{ errorText() }}</p>
+    } @else if (dir() === 'decode') {
+      @if (decoded().value; as d) {
+        <p class="hint" data-testid="cbm-summary">
+          {{ i18n.t('cbm.summary', { n: d.size, items: d.count }) }}
+          @if (d.encoding) {
+            · {{ i18n.t('cbm.read.' + d.encoding) }}
+          }
+        </p>
+        <div class="head">
+          <h2 class="eyebrow">JSON</h2>
+          <app-copy-button shortcut="copy" [text]="d.json" [ariaLabel]="i18n.t('cbm.copy.json')" />
+        </div>
+        <pre data-testid="cbm-json" tabindex="0">{{ shown(d.json) }}</pre>
+        @if (d.warnings.length) {
+          <ul class="notes" data-testid="cbm-warnings">
+            @for (w of d.warnings; track w) {
+              <li>{{ i18n.t('cbm.warn.' + w) }}</li>
+            }
+          </ul>
+        }
+        <div class="head">
+          <h2 class="eyebrow">{{ i18n.t('cbm.diag') }}</h2>
+          <app-copy-button [text]="d.diag" [ariaLabel]="i18n.t('cbm.copy.diag')" />
+        </div>
+        <pre data-testid="cbm-diag" tabindex="0">{{ shown(d.diag) }}</pre>
+        @if (isCut(d.json) || isCut(d.diag)) {
+          <p class="hint">{{ i18n.t('cbm.cut') }}</p>
+        }
+      } @else if (!fileError()) {
+        <p class="hint">{{ i18n.t('cbm.empty') }}</p>
+      }
+    } @else {
+      @if (encoded().value; as e) {
+        <p class="hint">{{ i18n.t('cbm.size', { n: e.bytes.length }) }}</p>
+        <div class="head">
+          <h2 class="eyebrow">{{ i18n.t('cbm.enc.hex') }}</h2>
+          <app-copy-button shortcut="copy" [text]="e.hex" [ariaLabel]="i18n.t('cbm.copy.hex')" />
+        </div>
+        <pre class="wrap" data-testid="cbm-hex" tabindex="0">{{ shown(e.hex) }}</pre>
+        <div class="head">
+          <h2 class="eyebrow">Base64</h2>
+          <app-copy-button [text]="e.base64" [ariaLabel]="i18n.t('cbm.copy.base64')" />
+        </div>
+        <pre class="wrap" data-testid="cbm-base64" tabindex="0">{{ shown(e.base64) }}</pre>
+        @if (isCut(e.hex)) {
+          <p class="hint">{{ i18n.t('cbm.cut') }}</p>
+        }
+        <div class="actions">
+          <button type="button" class="btn" data-shortcut="download" data-testid="cbm-download" (click)="download(e.bytes)">{{ i18n.t('cbm.download') }}</button>
+        </div>
+      } @else {
+        <p class="hint">{{ i18n.t('cbm.empty.encode') }}</p>
+      }
+    }
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="cbor-msgpack-decoder" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
