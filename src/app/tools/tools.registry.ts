@@ -3461,4 +3461,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.frc.title', descriptionKey: 'seo.frc.desc' },
     loadComponent: () => import('./fraction-calculator/fraction-calculator.page').then((m) => m.FractionCalculatorPage),
   },
+  {
+    id: 'equation-solver',
+    path: 'equation-solver',
+    icon: 'calculator',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'equazioni primo secondo terzo grado sistemi lineari discriminante delta radici complesse ruffini gauss risolvere',
+      en: 'equation solver linear quadratic cubic system of equations discriminant complex roots gauss solve',
+    },
+    titleKey: 'tool.eqs.title',
+    descriptionKey: 'tool.eqs.desc',
+    seo: { titleKey: 'seo.eqs.title', descriptionKey: 'seo.eqs.desc' },
+    loadComponent: () => import('./equation-solver/equation-solver.page').then((m) => m.EquationSolverPage),
+  },
 ];

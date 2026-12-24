@@ -1,0 +1,149 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.eqs.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('eqs.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="eqs">
+    <div class="field kind">
+      <label for="eqs-kind">{{ i18n.t('eqs.kind') }}</label>
+      <select id="eqs-kind" data-testid="eqs-kind" (change)="setKind($any($event.target).value)">
+        @for (k of kinds; track k) {
+          <option [value]="k" [selected]="k === kind()">{{ i18n.t('eqs.kind.' + k) }}</option>
+        }
+      </select>
+    </div>
+
+    <p class="form" id="eqs-form">{{ i18n.t('eqs.form.' + kind()) }}</p>
+
+    @for (row of rows(); track $index; let r = $index) {
+      <fieldset [class.cols-4]="row.length === 4" [class.cols-2]="row.length === 2">
+        <legend [class.visually-hidden]="size() === 0">{{ size() === 0 ? i18n.t('eqs.coefficients') : i18n.t('eqs.sys.equation', { n: r + 1 }) }}</legend>
+        @for (f of row; track f.index) {
+          <div class="field">
+            <label [for]="'eqs-c' + f.index">
+              <span aria-hidden="true">{{ f.label }}</span>
+              <span class="visually-hidden">{{ fieldLabel(r, f) }}</span>
+            </label>
+            <input [id]="'eqs-c' + f.index" type="text" autocomplete="off" spellcheck="false" [attr.maxlength]="maxLength" placeholder="0"
+              [value]="coeffs()[f.index] ?? ''" [attr.aria-invalid]="errorIndex() === f.index"
+              [attr.aria-describedby]="errorIndex() === f.index ? 'eqs-err' : 'eqs-hint'"
+              [attr.data-testid]="'eqs-c' + f.index" (input)="setCoeff(f.index, $any($event.target).value)" />
+          </div>
+        }
+      </fieldset>
+    }
+    <p class="hint" id="eqs-hint">{{ i18n.t('eqs.hint') }}</p>
+
+    <section class="result" [attr.aria-label]="i18n.t('eqs.result')" aria-live="polite">
+      @if (errorText() !== '') {
+        <p id="eqs-err" class="tool-error" data-testid="eqs-error">{{ errorText() }}</p>
+      } @else if (poly(); as p) {
+        <div class="solutions">
+          <p class="equation" data-testid="eqs-equation">{{ p.equation }}</p>
+          @if (p.solution.status === 'none') {
+            <p data-testid="eqs-status">{{ i18n.t('eqs.none') }}</p>
+          } @else if (p.solution.status === 'all') {
+            <p data-testid="eqs-status">{{ i18n.t('eqs.all') }}</p>
+          } @else {
+            <ul>
+              @for (l of p.lines; track l.name) {
+                <li [attr.data-testid]="'eqs-root-' + $index">
+                  <span class="big">{{ l.name }} = {{ l.exact ?? l.approx }}</span>
+                  @if (l.exact && l.approx) {
+                    <span class="approx">≈ {{ l.approx }}</span>
+                  }
+                  @if (l.multiplicity > 1) {
+                    <span class="approx">{{ i18n.t('eqs.multiplicity', { n: l.multiplicity }) }}</span>
+                  }
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      } @else if (system(); as s) {
+        <div class="solutions">
+          @if (s.solution.status === 'none') {
+            <p data-testid="eqs-status">{{ i18n.t('eqs.sys.none') }}</p>
+          } @else {
+            @if (s.solution.status === 'infinite') {
+              <p data-testid="eqs-status">{{ i18n.t('eqs.sys.infinite', { free: s.solution.free.join(', ') }) }}</p>
+            }
+            <ul>
+              @for (l of s.lines; track l.name) {
+                <li [attr.data-testid]="'eqs-root-' + $index">
+                  <span class="big">{{ l.name }} = {{ l.exact }}</span>
+                  @if (l.approx) {
+                    <span class="approx">≈ {{ l.approx }}</span>
+                  }
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      } @else {
+        <p class="hint">{{ i18n.t('eqs.empty') }}</p>
+      }
+      @if (copyText() !== '') {
+        <app-copy-button shortcut="copy" [text]="copyText()" />
+      }
+    </section>
+
+    <div>
+      <button type="button" class="btn" data-shortcut="clear" data-testid="eqs-clear" (click)="clear()">{{ i18n.t('eqs.clear') }}</button>
+    </div>
+
+    @if (poly(); as p) {
+      @if (p.solution.steps.length > 0) {
+        <section aria-labelledby="eqs-steps-title">
+          <h2 class="eyebrow" id="eqs-steps-title">{{ i18n.t('eqs.steps') }}</h2>
+          <ol class="steps" data-testid="eqs-steps">
+            @for (s of p.solution.steps; track $index) {
+              <li>
+                <span>{{ i18n.t('eqs.step.' + s.key) }}</span>
+                @if (s.math) {
+                  <code>{{ s.math }}</code>
+                }
+              </li>
+            }
+          </ol>
+        </section>
+      }
+    }
+    @if (system(); as s) {
+      @if (s.solution.steps.length > 0) {
+        <section aria-labelledby="eqs-sys-steps-title">
+          <h2 class="eyebrow" id="eqs-sys-steps-title">{{ i18n.t('eqs.steps') }}</h2>
+          <p class="hint">{{ i18n.t('eqs.sys.method') }}</p>
+          <ol class="steps" data-testid="eqs-steps">
+            @for (step of s.solution.steps; track $index) {
+              <li>
+                <code>{{ step.op }}</code>
+                <div class="scroll">
+                  <table>
+                    <tbody>
+                      @for (cells of step.rows; track $index) {
+                        <tr>
+                          @for (cell of cells; track $index) {
+                            <td [class.constant]="$last">{{ cell }}</td>
+                          }
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              </li>
+            }
+          </ol>
+        </section>
+      }
+    }
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="equation-solver" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

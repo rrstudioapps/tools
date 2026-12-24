@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo risolutore di equazioni fino al terzo grado e di sistemi 2×2 e 3×3, con soluzioni esatte e passaggi.',
+        en: 'New solver for equations up to degree three and 2×2 and 3×3 systems, with exact solutions and steps.',
+        toolIds: ['equation-solver'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuova calcolatrice di frazioni: operazioni con numeri misti, semplificazione e decimali periodici, con i passaggi.',
         en: 'New fraction calculator: mixed number operations, simplification and repeating decimals, with steps.',
         toolIds: ['fraction-calculator'],
