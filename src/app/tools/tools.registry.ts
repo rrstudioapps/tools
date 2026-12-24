@@ -5426,4 +5426,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.rrl.title', descriptionKey: 'seo.rrl.desc' },
     loadComponent: () => import('./rrule-generator/rrule-generator.page').then((m) => m.RruleGeneratorPage),
   },
+  {
+    id: 'fixed-width-converter',
+    path: 'fixed-width-converter',
+    icon: 'table',
+    category: 'data',
+    added: '2026-12-24',
+    keywords: {
+      it: 'larghezza fissa posizionale tracciato record csv txt convertire colonne windows-1252',
+      en: 'fixed width positional record layout csv txt convert columns windows-1252',
+    },
+    titleKey: 'tool.fxw.title',
+    descriptionKey: 'tool.fxw.desc',
+    seo: { titleKey: 'seo.fxw.title', descriptionKey: 'seo.fxw.desc' },
+    loadComponent: () => import('./fixed-width-converter/fixed-width-converter.page').then((m) => m.FixedWidthConverterPage),
+  },
 ];

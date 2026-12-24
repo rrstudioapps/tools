@@ -1,0 +1,178 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.fxw.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('fxw.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-segmented [label]="i18n.t('fxw.mode')" [options]="modes()" [(value)]="mode" />
+
+  <app-file-drop [hint]="i18n.t(mode() === 'toCsv' ? 'fxw.drop.fixed' : 'fxw.drop.csv')" [accept]="mode() === 'toCsv' ? '.txt,.dat,.prn,text/plain' : '.csv,.tsv,.txt,text/csv'" (fileSelected)="loadFile($event)">
+    <div class="field">
+      <label for="fxw-input">{{ i18n.t(mode() === 'toCsv' ? 'fxw.input.fixed' : 'fxw.input.csv') }}</label>
+      <textarea id="fxw-input" rows="7" wrap="off" spellcheck="false" [value]="text()" [attr.aria-invalid]="error() !== ''" [attr.aria-describedby]="error() ? 'fxw-error' : null" data-testid="fxw-input" (input)="setText($any($event.target).value)"></textarea>
+    </div>
+  </app-file-drop>
+
+  <div class="row">
+    <button type="button" class="btn small" data-testid="fxw-example" (click)="loadExample()">{{ i18n.t('fxw.example') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" (click)="clear()">{{ i18n.t('fxw.clear') }}</button>
+    <label class="inline" for="fxw-encoding">{{ i18n.t('fxw.encoding') }}</label>
+    <select id="fxw-encoding" (change)="setEncoding($any($event.target).value)">
+      <option value="auto" [selected]="encoding() === 'auto'">{{ i18n.t('fxw.encoding.auto') }}</option>
+      <option value="utf-8" [selected]="encoding() === 'utf-8'">UTF-8</option>
+      <option value="windows-1252" [selected]="encoding() === 'windows-1252'">Windows-1252</option>
+    </select>
+    @if (usedEncoding()) {
+      <span class="hint">{{ i18n.t('fxw.encoding.used', { name: usedEncoding() }) }}</span>
+    }
+  </div>
+
+  @if (error()) {
+    <p class="tool-error" id="fxw-error" role="alert" data-testid="fxw-error">{{ error() }}</p>
+  }
+
+  <div class="row">
+    <label class="check">
+      <input type="checkbox" [checked]="header()" (change)="header.set($any($event.target).checked)" />
+      {{ i18n.t('fxw.header') }}
+    </label>
+    @if (mode() === 'toCsv') {
+      <label class="check">
+        <input type="checkbox" [checked]="trim()" (change)="trim.set($any($event.target).checked)" />
+        {{ i18n.t('fxw.trim') }}
+      </label>
+      <label class="check">
+        <input type="checkbox" [checked]="neutralize()" (change)="neutralize.set($any($event.target).checked)" />
+        {{ i18n.t('fxw.neutralize') }}
+      </label>
+    }
+    <label class="inline" for="fxw-delimiter">{{ i18n.t('fxw.delimiter') }}</label>
+    <select id="fxw-delimiter" (change)="delimiter.set($any($event.target).value)">
+      <option value="auto" [selected]="delimiter() === 'auto'">{{ i18n.t('fxw.delimiter.auto') }}</option>
+      @for (d of delimiters; track d.value) {
+        <option [value]="d.value" [selected]="delimiter() === d.value">{{ i18n.t(d.key) }}</option>
+      }
+    </select>
+  </div>
+
+  <section class="panel" aria-labelledby="fxw-layout-title">
+    <h2 class="eyebrow" id="fxw-layout-title">{{ i18n.t('fxw.layout') }}</h2>
+    <div class="row">
+      <button type="button" class="btn" data-testid="fxw-propose" [disabled]="!text()" (click)="propose()">{{ i18n.t('fxw.propose') }}</button>
+      <button type="button" class="btn" data-testid="fxw-add" [disabled]="columns().length >= maxColumns" (click)="addColumn()">{{ i18n.t('fxw.add') }}</button>
+      <button type="button" class="btn" [disabled]="layoutErrors().length > 0" (click)="exportLayout()">{{ i18n.t('fxw.layout.export') }}</button>
+      <label class="btn file">
+        {{ i18n.t('fxw.layout.import') }}
+        <input type="file" class="visually-hidden" accept=".json,application/json" data-testid="fxw-import" (change)="importLayout($event)" />
+      </label>
+    </div>
+    <p class="hint">{{ i18n.t('fxw.layout.hint') }}</p>
+
+    <ol class="cols" data-testid="fxw-columns">
+      @for (c of columns(); track $index; let i = $index) {
+        <li>
+          <fieldset>
+            <legend class="visually-hidden">{{ i18n.t('fxw.col.n', { n: i + 1 }) }}</legend>
+            <div class="field name">
+              <label [for]="'fxw-name-' + i">{{ i18n.t('fxw.col.name') }}</label>
+              <input [id]="'fxw-name-' + i" type="text" autocomplete="off" [value]="c.name" [attr.aria-invalid]="invalid(i, 'name')" (input)="setColumn(i, { name: $any($event.target).value })" />
+            </div>
+            <div class="field">
+              <label [for]="'fxw-start-' + i">{{ i18n.t('fxw.col.start') }}</label>
+              <input [id]="'fxw-start-' + i" type="number" min="1" [value]="c.start" [attr.aria-invalid]="invalid(i, 'start') || invalid(i, 'overlap')" (change)="setColumn(i, { start: toNumber($any($event.target).value) })" />
+            </div>
+            <div class="field">
+              <label [for]="'fxw-length-' + i">{{ i18n.t('fxw.col.length') }}</label>
+              <input [id]="'fxw-length-' + i" type="number" min="1" [value]="c.length" [attr.aria-invalid]="invalid(i, 'length')" (change)="setColumn(i, { length: toNumber($any($event.target).value) })" />
+            </div>
+            <div class="field">
+              <label [for]="'fxw-align-' + i">{{ i18n.t('fxw.col.align') }}</label>
+              <select [id]="'fxw-align-' + i" (change)="setColumn(i, { align: $any($event.target).value })">
+                <option value="left" [selected]="c.align === 'left'">{{ i18n.t('fxw.col.left') }}</option>
+                <option value="right" [selected]="c.align === 'right'">{{ i18n.t('fxw.col.right') }}</option>
+              </select>
+            </div>
+            <div class="field">
+              <label [for]="'fxw-pad-' + i">{{ i18n.t('fxw.col.pad') }}</label>
+              <input [id]="'fxw-pad-' + i" type="text" maxlength="1" autocomplete="off" [value]="c.pad" [attr.aria-invalid]="invalid(i, 'pad')" (input)="setColumn(i, { pad: $any($event.target).value })" />
+            </div>
+            <button type="button" class="btn small" (click)="removeColumn(i)">{{ i18n.t('fxw.col.remove') }}<span class="visually-hidden">&ngsp;{{ c.name }}</span></button>
+          </fieldset>
+        </li>
+      }
+    </ol>
+
+    @if (layoutErrors().length) {
+      <ul class="tool-error" data-testid="fxw-layout-errors">
+        @for (e of layoutErrors().slice(0, 8); track $index) {
+          <li>{{ i18n.t('fxw.err.' + e.code, { n: e.index + 1 }) }}</li>
+        }
+      </ul>
+    } @else {
+      <p class="hint" data-testid="fxw-width">{{ i18n.t('fxw.layout.width', { n: width() }) }}</p>
+    }
+
+    @if (rulerText()) {
+      <pre class="ruler" tabindex="0" role="region" [attr.aria-label]="i18n.t('fxw.ruler')">{{ rulerText() }}</pre>
+    }
+  </section>
+
+  <section class="panel" aria-labelledby="fxw-result-title">
+    <h2 class="eyebrow" id="fxw-result-title">{{ i18n.t('fxw.result') }}</h2>
+    <div aria-live="polite" class="stack" data-testid="fxw-report">
+      @for (line of report().summary; track $index) {
+        <p>{{ line }}</p>
+      }
+    </div>
+    @if (report().details.length) {
+      <details>
+        <summary>{{ i18n.t('fxw.issue.details') }}</summary>
+        <ul class="details" tabindex="0" role="region" [attr.aria-label]="i18n.t('fxw.issue.details')">
+          @for (line of report().details; track $index) {
+            <li>{{ line }}</li>
+          }
+        </ul>
+      </details>
+    }
+    @if (overflowCount()) {
+      @if (blocked()) {
+        <p class="tool-error">{{ i18n.t('fxw.overflow.block') }}</p>
+      }
+      <label class="check">
+        <input type="checkbox" [checked]="truncate()" data-testid="fxw-truncate" (change)="truncate.set($any($event.target).checked)" />
+        {{ i18n.t('fxw.truncate') }}
+      </label>
+    }
+    @if (preview()) {
+      <p class="hint">{{ i18n.t('fxw.preview', { n: previewCount }) }}</p>
+      <pre class="ruler" tabindex="0" role="region" [attr.aria-label]="i18n.t('fxw.result')" data-testid="fxw-output">{{ preview() }}</pre>
+    }
+    <div class="row">
+      <label class="inline" for="fxw-out-encoding">{{ i18n.t('fxw.out.encoding') }}</label>
+      <select id="fxw-out-encoding" (change)="outEncoding.set($any($event.target).value)">
+        <option value="utf-8" [selected]="outEncoding() === 'utf-8'">UTF-8</option>
+        <option value="windows-1252" [selected]="outEncoding() === 'windows-1252'">Windows-1252</option>
+      </select>
+      @if (mode() === 'toFixed') {
+        <label class="check">
+          <input type="checkbox" [checked]="crlf()" (change)="crlf.set($any($event.target).checked)" />
+          {{ i18n.t('fxw.out.crlf') }}
+        </label>
+      }
+    </div>
+    @if (unmappable()) {
+      <p class="tool-error">{{ i18n.t('fxw.unmappable', { list: unmappable() }) }}</p>
+    }
+    <div class="row">
+      <app-copy-button shortcut="copy" [text]="output()" [label]="i18n.t('fxw.copy')" [disabled]="!output()" />
+      <button type="button" class="btn primary" data-shortcut="download" data-testid="fxw-download" [disabled]="!output()" (click)="download()">{{ i18n.t('fxw.download') }}</button>
+    </div>
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="fixed-width-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

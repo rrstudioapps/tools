@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo convertitore tra file a larghezza fissa e CSV, con tracciato che puoi salvare e riusare.',
+        en: 'New converter between fixed-width files and CSV, with a layout you can save and reuse.',
+        toolIds: ['fixed-width-converter'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo generatore di regole di ricorrenza per i calendari: componi o incolla una RRULE e vedi subito le date.',
         en: 'New recurrence rule generator for calendars: build or paste an RRULE and see the dates right away.',
         toolIds: ['rrule-generator'],
