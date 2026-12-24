@@ -79,6 +79,7 @@ Write, compare, sort and clean up text.
 | [**Text similarity**](https://tools.rrstudio.app/text-similarity) | How similar two texts are: Levenshtein, Jaro-Winkler, Jaccard, cosine and highlighted shared passages. |
 | [**Word frequency**](https://tools.rrstudio.app/word-frequency) | The most used words, pairs and triples in a text, with percentages, stop word filters and CSV. |
 | [**Italian hyphenation**](https://tools.rrstudio.app/italian-hyphenation) | Split Italian words and texts into syllables, count them, add soft hyphens or wrap lines at N characters. |
+| [**Chord and scale finder**](https://tools.rrstudio.app/chord-scale-finder) | Chord and scale notes on piano and guitar, chord identification from notes and playback. |
 
 ### Data
 
@@ -186,6 +187,10 @@ Images, PDFs, QR codes and barcodes.
 | [**Label sheets**](https://tools.rrstudio.app/label-sheet) | Make a PDF of labels from a list or CSV on 24, 21, 14 or 8 per sheet or your own sizes, with QR codes or barcodes. |
 | [**Tone and noise generator**](https://tools.rrstudio.app/tone-generator) | Tones at any frequency, sweeps and white, pink or brown noise, to play or save as WAV. |
 | [**Instrument tuner**](https://tools.rrstudio.app/instrument-tuner) | Tune a guitar, bass, ukulele or violin with your microphone, or by ear with reference tones and an adjustable A. |
+| [**Duotone and tritone**](https://tools.rrstudio.app/duotone-image) | Recolour a photo with two or three colours: presets, contrast, intensity and PNG, JPEG or WebP download. |
+| [**App icon generator**](https://tools.rrstudio.app/app-icon-generator) | From one image, icons for iOS, Android, PWA and Windows, with mask previews and a ready ZIP. |
+| [**Meme generator**](https://tools.rrstudio.app/meme-generator) | Memes from your own photo: top, bottom or free text, outline, white bar and PNG or JPEG download. |
+| [**Photo date changer**](https://tools.rrstudio.app/photo-date-changer) | Change or shift the date taken of several JPEG photos, even reading it from the file name, without re-compressing the picture. |
 
 ### Calculators
 
@@ -274,6 +279,9 @@ Percentages, units, dates, time zones and number bases.
 | [**Speed, distance and time**](https://tools.rrstudio.app/speed-distance-time) | Two values give the third, with km/h, mph and knots; trips in stages with stops, arrival time and average speed. |
 | [**Math worksheets**](https://tools.rrstudio.app/math-worksheets) | Addition, subtraction, multiplication, division and fraction worksheets, or times tables, with answers. |
 | [**Periodic table**](https://tools.rrstudio.app/periodic-table) | All 118 elements with atomic weight, electron configuration, electronegativity, search and filters. |
+| [**Molar mass**](https://tools.rrstudio.app/molar-mass) | Molar mass from formulas with brackets and hydrates, percent composition, grams and moles, empirical formula. |
+| [**Maze generator**](https://tools.rrstudio.app/maze-generator) | Printable rectangular and circular mazes with difficulty, seed, optional solution and SVG or PNG download. |
+| [**Scoreboard**](https://tools.rrstudio.app/scoreboard) | Scorekeeper for 2 to 12 players or teams, by taps or rounds, with history, undo, sets and full screen. |
 
 ### Developers
 
@@ -377,6 +385,7 @@ Colors, CSS, SVG and icons.
 | [**Font inspector**](https://tools.rrstudio.app/font-inspector) | Open a TTF, OTF, WOFF or WOFF2 font: names, metrics, OpenType features, covered characters, preview and @font-face code. |
 | [**nginx config generator**](https://tools.rrstudio.app/nginx-config-generator) | nginx server block for static sites, SPAs, proxies, PHP or redirects, with HTTPS, caching and headers explained. |
 | [**SVG badge generator**](https://tools.rrstudio.app/svg-badge-generator) | "Label | value" SVG badges for READMEs and sites: readable colours, three styles, optional icon, Markdown and HTML code. |
+| [**SVG pattern generator**](https://tools.rrstudio.app/svg-pattern-generator) | Dots, stripes, waves, hexagons and more, seamless: export as SVG, CSS or PNG. |
 
 ### Security
 
