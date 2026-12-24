@@ -41,6 +41,8 @@ export class ShortcutsService {
   /** Riporta i dati appena cancellati; null se non c'è niente da annullare. */
   readonly undo = signal<(() => void) | null>(null);
   private source: StateSource | null = null;
+  /** Seconda parte di un «Annulla» appena premuto, finché non è conclusa. */
+  private finishUndo: (() => void) | null = null;
   /** Mac (⌘, ⌥, ⇧) o altro: decide come si mostrano i tasti. */
   readonly mac = signal(false);
   private root: HTMLElement | null = null;
@@ -137,6 +139,8 @@ export class ShortcutsService {
   /** Prima della cancellazione prende nota dei dati; subito dopo, se qualcosa è andato perso, propone «Annulla». */
   private watchClear(): void {
     if (!this.root) return;
+    // un ripristino ancora a metà riscriverebbe i dati dopo questa cancellazione: si conclude prima
+    this.finishUndo?.();
     const source = this.source;
     const state = source?.read() ?? null;
     const fields = snapshotFields(this.root);
@@ -149,10 +153,12 @@ export class ShortcutsService {
         this.dismissUndo();
         if (stateLost) source!.restore(state);
         // dopo il ripristino restano da riscrivere solo i campi che il link non porta
-        setTimeout(() => {
+        this.finishUndo = () => {
+          this.finishUndo = null;
           restoreFields(fields);
           this.say(this.i18n.t('shortcuts.undo.done'));
-        }, 60);
+        };
+        setTimeout(() => this.finishUndo?.(), 60);
       });
     }, 60);
   }

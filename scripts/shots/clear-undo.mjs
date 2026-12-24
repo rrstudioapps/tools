@@ -16,8 +16,18 @@ export default async function ({ shot }) {
       await page.getByTestId('undo-clear').click();
       await valueIs(page, '#sl-in', 'pera\nmela');
       await valueIs(page, '#sl-out', 'mela\npera');
-      // chi ricomincia a scrivere non deve più vedere la proposta
+      // «Cancella» premuto subito dopo «Annulla», mentre il ripristino sta finendo: vince l'ultimo gesto
       await page.locator('[data-shortcut=clear]').click();
+      await page.getByTestId('undo-clear').waitFor();
+      await page.evaluate(async () => {
+        document.querySelector('[data-testid=undo-clear]').click();
+        const clear = document.querySelector('[data-shortcut=clear]');
+        while (clear.disabled) await new Promise((r) => setTimeout(r, 1));
+        clear.click();
+      });
+      await page.getByTestId('undo-clear').waitFor();
+      await valueIs(page, '#sl-in', '');
+      // chi ricomincia a scrivere non deve più vedere la proposta
       await page.getByTestId('undo-clear').waitFor();
       await page.locator('#sl-in').pressSequentially('uva');
       await page.getByTestId('undo-clear').waitFor({ state: 'detached' });
