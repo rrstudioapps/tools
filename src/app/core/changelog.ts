@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuova calcolatrice di frazioni: operazioni con numeri misti, semplificazione e decimali periodici, con i passaggi.',
+        en: 'New fraction calculator: mixed number operations, simplification and repeating decimals, with steps.',
+        toolIds: ['fraction-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Fattori primi, MCD e mcm: scomposizione, divisori e numeri primi in un intervallo, fino a 10^18.',
         en: 'Prime factors, GCD and LCM: factorization, divisors and primes in a range, up to 10^18.',
         toolIds: ['prime-factorization'],

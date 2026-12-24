@@ -3446,4 +3446,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.pfz.title', descriptionKey: 'seo.pfz.desc' },
     loadComponent: () => import('./prime-factorization/prime-factorization.page').then((m) => m.PrimeFactorizationPage),
   },
+  {
+    id: 'fraction-calculator',
+    path: 'fraction-calculator',
+    icon: 'calculator',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'frazioni calcolatrice numeri misti semplificare ridurre minimi termini decimale periodico generatrice somma divisione passaggi',
+      en: 'fraction calculator mixed numbers simplify reduce lowest terms repeating decimal to fraction add divide steps',
+    },
+    titleKey: 'tool.frc.title',
+    descriptionKey: 'tool.frc.desc',
+    seo: { titleKey: 'seo.frc.title', descriptionKey: 'seo.frc.desc' },
+    loadComponent: () => import('./fraction-calculator/fraction-calculator.page').then((m) => m.FractionCalculatorPage),
+  },
 ];
