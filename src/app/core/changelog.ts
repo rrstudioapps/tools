@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: convertitore in notazione scientifica con prefissi SI e cifre significative.',
+        en: 'New: scientific notation converter with SI prefixes and significant figures.',
+        toolIds: ['scientific-notation'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: durata di una batteria, ricariche reali di una powerbank e limiti per portarla in aereo.',
         en: 'New tool: battery runtime, real power bank recharges and the limits for taking it on a plane.',
         toolIds: ['battery-runtime'],

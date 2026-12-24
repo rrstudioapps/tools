@@ -4196,4 +4196,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.bat.title', descriptionKey: 'seo.bat.desc' },
     loadComponent: () => import('./battery-runtime/battery-runtime.page').then((m) => m.BatteryRuntimePage),
   },
+  {
+    id: 'scientific-notation',
+    path: 'scientific-notation',
+    icon: 'calculator',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'notazione scientifica ingegneristica prefissi SI cifre significative esponenziale potenze di 10',
+      en: 'scientific notation engineering SI prefixes significant figures sig figs exponential powers of 10',
+    },
+    titleKey: 'tool.scn.title',
+    descriptionKey: 'tool.scn.desc',
+    seo: { titleKey: 'seo.scn.title', descriptionKey: 'seo.scn.desc' },
+    loadComponent: () => import('./scientific-notation/scientific-notation.page').then((m) => m.ScientificNotationPage),
+  },
 ];

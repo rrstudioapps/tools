@@ -1,0 +1,109 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.scn.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('scn.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="scn-layout">
+    <div class="controls">
+      <app-segmented [label]="i18n.t('scn.mode')" [options]="modes()" [(value)]="mode" />
+
+      <div class="field">
+        <label for="scn-value">{{ i18n.t(mode() === 'calc' ? 'scn.a' : 'scn.value') }}</label>
+        <input
+          id="scn-value" type="text" autocomplete="off" spellcheck="false" [value]="value()" data-testid="scn-value"
+          [attr.aria-invalid]="errorA() ? 'true' : null" [attr.aria-describedby]="errorA() ? 'scn-value-err scn-value-hint' : 'scn-value-hint'"
+          (input)="value.set($any($event.target).value)"
+        />
+        @if (errorA()) {
+          <p id="scn-value-err" class="tool-error" data-testid="scn-value-error">{{ errorA() }}</p>
+        }
+        <p id="scn-value-hint" class="hint">{{ i18n.t('scn.value.hint') }}</p>
+      </div>
+
+      @if (mode() === 'calc') {
+        <div class="field">
+          <label for="scn-op">{{ i18n.t('scn.op') }}</label>
+          <select id="scn-op" data-testid="scn-op" (change)="op.set($any($event.target).value)">
+            @for (o of ops; track o.value) {
+              <option [value]="o.value" [selected]="o.value === op()">{{ o.symbol }} {{ i18n.t('scn.op.' + o.value) }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="scn-b">{{ i18n.t('scn.b') }}</label>
+          <input
+            id="scn-b" type="text" autocomplete="off" spellcheck="false" [value]="b()" data-testid="scn-b"
+            [attr.aria-invalid]="errorB() || divZero() ? 'true' : null" [attr.aria-describedby]="errorB() || divZero() ? 'scn-b-err' : null"
+            (input)="b.set($any($event.target).value)"
+          />
+          @if (errorB()) {
+            <p id="scn-b-err" class="tool-error" data-testid="scn-b-error">{{ errorB() }}</p>
+          } @else if (divZero()) {
+            <p id="scn-b-err" class="tool-error" data-testid="scn-b-error">{{ i18n.t('scn.err.divZero') }}</p>
+          }
+        </div>
+      }
+
+      <div class="row">
+        <div class="field">
+          <label for="scn-sig">{{ i18n.t('scn.sig') }}</label>
+          <input
+            id="scn-sig" type="text" inputmode="numeric" autocomplete="off" [value]="sig()" data-testid="scn-sig"
+            [placeholder]="i18n.t('scn.sig.ph')" [attr.aria-invalid]="sigError() ? 'true' : null"
+            [attr.aria-describedby]="sigError() ? 'scn-sig-err' : null" (input)="sig.set($any($event.target).value)"
+          />
+          @if (sigError()) {
+            <p id="scn-sig-err" class="tool-error" data-testid="scn-sig-error">{{ i18n.t('scn.err.sig') }}</p>
+          }
+        </div>
+        <div class="field">
+          <label for="scn-unit">{{ i18n.t('scn.unit') }}</label>
+          <input
+            id="scn-unit" type="text" autocomplete="off" spellcheck="false" maxlength="10" [value]="unit()" data-testid="scn-unit"
+            [placeholder]="i18n.t('scn.unit.ph')" (input)="unit.set($any($event.target).value)"
+          />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="scn-clear" (click)="clear()">{{ i18n.t('scn.clear') }}</button>
+      </div>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('scn.result')" aria-live="polite">
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('scn.result') }}</h2>
+        @if (view()) {
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        }
+      </div>
+      @let v = view();
+      @if (!v) {
+        <p class="empty">{{ i18n.t('scn.empty') }}</p>
+      } @else {
+        <dl class="forms">
+          @for (f of v.forms; track f.key) {
+            <div>
+              <dt>{{ i18n.t('scn.form.' + f.key) }}</dt>
+              <dd [attr.data-testid]="'scn-' + f.key">{{ f.text }}</dd>
+            </div>
+          }
+        </dl>
+        @for (n of v.notes; track n) {
+          <p class="hint" data-testid="scn-note">{{ n }}</p>
+        }
+        @if (v.exact) {
+          <p class="hint">{{ i18n.t('scn.exact') }} <span class="exact" data-testid="scn-exact">{{ v.exact }}</span></p>
+        }
+      }
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="scientific-notation" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
