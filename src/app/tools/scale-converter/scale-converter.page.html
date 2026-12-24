@@ -1,0 +1,154 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.scv.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('scv.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-segmented [label]="i18n.t('scv.mode')" [options]="modes()" [(value)]="mode" />
+
+  <div class="layout">
+    <div class="panel">
+      @if (mode() === 'convert') {
+        <div class="row2">
+          <div class="field">
+            <label for="scv-scale">{{ i18n.t('scv.scale') }}</label>
+            <input id="scv-scale" data-testid="scv-scale" type="text" autocomplete="off" [value]="scaleText()" [attr.aria-invalid]="scaleError()" [attr.aria-describedby]="scaleError() ? 'scv-scale-err' : null" (input)="scaleText.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="scv-preset">{{ i18n.t('scv.preset') }}</label>
+            <select id="scv-preset" (change)="choosePreset($any($event.target).value)">
+              <option value="">{{ i18n.t('scv.presetPick') }}</option>
+              @for (p of presets(); track p.n) {
+                <option [value]="p.n" [selected]="p.n === scale()">{{ p.label }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        @if (scaleError()) {
+          <p class="tool-error" id="scv-scale-err">{{ i18n.t('scv.err.scale') }}</p>
+        }
+        <div class="field">
+          <span class="label">{{ i18n.t('scv.dir') }}</span>
+          <app-segmented [label]="i18n.t('scv.dir')" [options]="directions()" [value]="direction()" (valueChange)="setDirection($event)" />
+        </div>
+        <div class="field">
+          <span class="label">{{ i18n.t('scv.dim') }}</span>
+          <app-segmented [label]="i18n.t('scv.dim')" [options]="dimensions()" [(value)]="dimension" />
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="scv-value">{{ i18n.t(direction() === 'toScale' ? 'scv.realValue' : 'scv.scaledValue') }}</label>
+            <input id="scv-value" data-testid="scv-value" type="text" inputmode="decimal" autocomplete="off" [value]="valueText()" [attr.aria-invalid]="valueError()" [attr.aria-describedby]="valueError() ? 'scv-value-err' : null" (input)="valueText.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="scv-from">{{ i18n.t('scv.from') }}</label>
+            <select id="scv-from" (change)="fromUnit.set($any($event.target).value)">
+              @for (u of units(); track u) {
+                <option [value]="u" [selected]="u === from()">{{ symbol(u) }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        @if (valueError()) {
+          <p class="tool-error" id="scv-value-err">{{ i18n.t('scv.err.value') }}</p>
+        }
+        <div class="field">
+          <label for="scv-to">{{ i18n.t('scv.to') }}</label>
+          <select id="scv-to" (change)="toUnit.set($any($event.target).value)">
+            @for (u of units(); track u) {
+              <option [value]="u" [selected]="u === to()">{{ symbol(u) }}</option>
+            }
+          </select>
+        </div>
+      } @else {
+        <div class="row2">
+          <div class="field">
+            <label for="scv-real">{{ i18n.t('scv.realLength') }}</label>
+            <input id="scv-real" data-testid="scv-real" type="text" inputmode="decimal" autocomplete="off" [value]="realText()" [attr.aria-invalid]="realError()" [attr.aria-describedby]="realError() ? 'scv-real-err' : null" (input)="realText.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="scv-real-unit">{{ i18n.t('scv.realUnit') }}</label>
+            <select id="scv-real-unit" (change)="realUnit.set($any($event.target).value)">
+              @for (u of lengthUnits; track u) {
+                <option [value]="u" [selected]="u === realUnit()">{{ symbol(u) }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        @if (realError()) {
+          <p class="tool-error" id="scv-real-err">{{ i18n.t('scv.err.length') }}</p>
+        }
+        <div class="row2">
+          <div class="field">
+            <label for="scv-model">{{ i18n.t('scv.modelLength') }}</label>
+            <input id="scv-model" data-testid="scv-model" type="text" inputmode="decimal" autocomplete="off" [value]="modelText()" [attr.aria-invalid]="modelError()" [attr.aria-describedby]="modelError() ? 'scv-model-err' : null" (input)="modelText.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="scv-model-unit">{{ i18n.t('scv.modelUnit') }}</label>
+            <select id="scv-model-unit" (change)="modelUnit.set($any($event.target).value)">
+              @for (u of lengthUnits; track u) {
+                <option [value]="u" [selected]="u === modelUnit()">{{ symbol(u) }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        @if (modelError()) {
+          <p class="tool-error" id="scv-model-err">{{ i18n.t('scv.err.length') }}</p>
+        }
+      }
+      <div class="actions">
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="scv-clear" (click)="clear()">{{ i18n.t('scv.clear') }}</button>
+      </div>
+    </div>
+
+    <section class="panel" [attr.aria-label]="i18n.t('scv.result')" aria-live="polite">
+      <h2 class="eyebrow">{{ i18n.t('scv.result') }}</h2>
+      @if (mode() === 'convert') {
+        @if (result(); as r) {
+          <p class="big" data-testid="scv-result">{{ r.main }}</p>
+          <div class="actions">
+            <app-copy-button shortcut="copy" [text]="r.main" />
+          </div>
+        } @else {
+          <p class="hint">{{ i18n.t('scv.empty') }}</p>
+        }
+        @if (reference(); as ref) {
+          <ul class="reference" data-testid="scv-reference">
+            <li>{{ i18n.t('scv.refCm', { real: ref.real }) }}</li>
+            <li>{{ i18n.t('scv.refM', { scaled: ref.scaled }) }}</li>
+          </ul>
+        }
+        @if (result(); as r) {
+          <h3 class="eyebrow">{{ i18n.t('scv.allUnits') }}</h3>
+          <ul class="all" data-testid="scv-all">
+            @for (u of r.all; track u.unit) {
+              <li>{{ u.text }}</li>
+            }
+          </ul>
+        }
+      } @else {
+        @if (found(); as f) {
+          <p class="big" data-testid="scv-found">{{ f.label }}</p>
+          <p class="hint" data-testid="scv-nearest">
+            {{ f.exact ? i18n.t('scv.isCommon', { scale: f.nearest }) : i18n.t('scv.nearest', { scale: f.nearest, deviation: f.deviation }) }}
+          </p>
+          <div class="actions">
+            <app-copy-button shortcut="copy" [text]="f.label" />
+            <button type="button" class="btn small" data-testid="scv-use" (click)="useFound()">{{ i18n.t('scv.use') }}</button>
+          </div>
+        } @else {
+          <p class="hint">{{ i18n.t('scv.findEmpty') }}</p>
+        }
+      }
+    </section>
+  </div>
+
+  <p class="hint" role="note">{{ i18n.t('scv.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="scale-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

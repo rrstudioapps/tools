@@ -4991,4 +4991,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.erp.title', descriptionKey: 'seo.erp.desc' },
     loadComponent: () => import('./early-repayment/early-repayment.page').then((m) => m.EarlyRepaymentPage),
   },
+  {
+    id: 'scale-converter',
+    path: 'scale-converter',
+    icon: 'ruler',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'scala scale mappa cartina modellino modellismo H0 1:87 1:25000 disegno proporzione riduzione',
+      en: 'scale converter map model making H0 1:87 1:25000 drawing ratio reduction',
+    },
+    titleKey: 'tool.scv.title',
+    descriptionKey: 'tool.scv.desc',
+    seo: { titleKey: 'seo.scv.title', descriptionKey: 'seo.scv.desc' },
+    loadComponent: () => import('./scale-converter/scale-converter.page').then((m) => m.ScaleConverterPage),
+  },
 ];

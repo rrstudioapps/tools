@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: converti le misure per mappe e modellini e trova la scala da due misure.',
+        en: 'New tool: convert measurements for maps and models and work out a scale from two measurements.',
+        toolIds: ['scale-converter'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: scopri quanto risparmi estinguendo in anticipo un mutuo o un prestito.',
         en: 'New tool: see how much you save by repaying a mortgage or loan early.',
         toolIds: ['early-repayment'],
