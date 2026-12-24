@@ -1,0 +1,89 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.csy.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('csy.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="field">
+    <label for="csy-in">{{ i18n.t('csy.input') }}</label>
+    <textarea
+      id="csy-in"
+      rows="7"
+      spellcheck="false"
+      autocapitalize="off"
+      autocomplete="off"
+      [maxLength]="maxInput"
+      [placeholder]="i18n.t('csy.input.ph')"
+      [value]="text()"
+      data-testid="csy-in"
+      [attr.aria-invalid]="errors().length > 0"
+      [attr.aria-describedby]="errors().length > 0 ? 'csy-hint csy-errors' : 'csy-hint'"
+      (input)="text.set($any($event.target).value)"
+    ></textarea>
+    <p id="csy-hint" class="hint">{{ i18n.t('csy.input.hint') }}</p>
+  </div>
+
+  <div class="actions">
+    <app-segmented [label]="i18n.t('csy.order')" [options]="orders()" [(value)]="order" />
+    <button type="button" class="btn small" data-shortcut="clear" data-testid="csy-clear" (click)="text.set('')">{{ i18n.t('csy.clear') }}</button>
+  </div>
+
+  <div aria-live="polite">
+    @if (errors().length > 0) {
+      <ul id="csy-errors" class="tool-error errors" data-testid="csy-errors">
+        @for (e of errors(); track e.n) {
+          <li>{{ i18n.t('csy.err.line', { n: e.n, s: e.selector }) }} {{ i18n.t('csy.err.' + e.error, { p: e.pos }) }}</li>
+        }
+      </ul>
+    }
+    @if (analysis().truncated) {
+      <p class="tool-error">{{ i18n.t('csy.truncated', { n: maxSelectors }) }}</p>
+    }
+  </div>
+
+  <section class="result" [attr.aria-label]="i18n.t('csy.result')" aria-live="polite">
+    <div class="result-head">
+      <h2 class="eyebrow">{{ i18n.t('csy.result') }}</h2>
+      @if (ranked().length > 0) {
+        <app-copy-button shortcut="copy" [text]="copyText()" />
+      }
+    </div>
+    @if (ranked().length === 0) {
+      <p class="hint">{{ i18n.t('csy.empty') }}</p>
+    } @else {
+      <p class="hint">{{ i18n.t('csy.legend') }}</p>
+      <ol class="list" data-testid="csy-list">
+        @for (r of ranked(); track r.n) {
+          <li>
+            <div class="row">
+              <span class="value" data-testid="csy-value">{{ format(r.spec) }}</span>
+              <code data-testid="csy-selector">{{ r.selector }}</code>
+              @if (r.wins) {
+                <span class="wins">{{ i18n.t('csy.wins') }}</span>
+              }
+            </div>
+            <details>
+              <summary>{{ i18n.t('csy.why', { n: r.n }) }}</summary>
+              <ul class="parts">
+                @for (p of r.parts; track $index) {
+                  <li>
+                    <code>{{ p.text }}</code>
+                    <span class="value">{{ format(p.spec) }}</span>
+                    <span class="hint">{{ explain(p) }}</span>
+                  </li>
+                }
+              </ul>
+            </details>
+          </li>
+        }
+      </ol>
+    }
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="css-specificity" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

@@ -3296,4 +3296,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.sog.title', descriptionKey: 'seo.sog.desc' },
     loadComponent: () => import('./schema-org-generator/schema-org-generator.page').then((m) => m.SchemaOrgGeneratorPage),
   },
+  {
+    id: 'css-specificity',
+    path: 'css-specificity',
+    icon: 'sortLines',
+    category: 'web',
+    added: '2026-12-24',
+    keywords: {
+      it: 'css specificità selettore selettori calcolo confronto priorità cascata is not has where nth-child important',
+      en: 'css specificity selector selectors calculator compare priority cascade is not has where nth-child important',
+    },
+    titleKey: 'tool.csy.title',
+    descriptionKey: 'tool.csy.desc',
+    seo: { titleKey: 'seo.csy.title', descriptionKey: 'seo.csy.desc' },
+    loadComponent: () => import('./css-specificity/css-specificity.page').then((m) => m.CssSpecificityPage),
+  },
 ];

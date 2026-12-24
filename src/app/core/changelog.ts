@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: calcolatore di specificità CSS per capire quale selettore prevale e perché.',
+        en: 'New tool: CSS specificity calculator to see which selector wins and why.',
+        toolIds: ['css-specificity'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo generatore di dati strutturati: compila il modulo e copia il codice JSON-LD per la tua pagina.',
         en: 'New structured data generator: fill in the form and copy the JSON-LD code for your page.',
         toolIds: ['schema-org-generator'],
