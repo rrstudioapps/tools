@@ -5171,4 +5171,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.mms.title', descriptionKey: 'seo.mms.desc' },
     loadComponent: () => import('./molar-mass/molar-mass.page').then((m) => m.MolarMassPage),
   },
+  {
+    id: 'chord-scale-finder',
+    path: 'chord-scale-finder',
+    icon: 'speaker',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'accordi scale musica note pianoforte chitarra riconoscere accordo pentatonica modi teoria musicale',
+      en: 'chord scale finder music notes piano guitar identify chord pentatonic modes music theory',
+    },
+    titleKey: 'tool.csf.title',
+    descriptionKey: 'tool.csf.desc',
+    seo: { titleKey: 'seo.csf.title', descriptionKey: 'seo.csf.desc' },
+    loadComponent: () => import('./chord-scale-finder/chord-scale-finder.page').then((m) => m.ChordScaleFinderPage),
+  },
 ];

@@ -1,0 +1,113 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.bar,
+.row,
+.toggles,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+.toggles .btn {
+  min-width: 44px;
+  &.on {
+    background: var(--ink);
+    color: var(--bg);
+  }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  max-width: 34rem;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+}
+.result {
+  margin: var(--space-4) 0;
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+}
+.tones {
+  margin: var(--space-2) 0;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+.degree {
+  display: inline-block;
+  margin-left: var(--space-3);
+}
+.hint {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+// il disegno scorre nel suo riquadro, la pagina no
+.scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+svg {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  &.piano {
+    min-width: 440px;
+  }
+  &.neck {
+    min-width: 520px;
+  }
+}
+.white {
+  fill: var(--bg);
+  stroke: var(--line-control);
+}
+.black {
+  fill: var(--ink-2);
+  stroke: var(--ink-2);
+}
+.string,
+.fret {
+  stroke: var(--line-control);
+}
+.nut {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.mark {
+  fill: var(--ink);
+  stroke: var(--bg);
+  stroke-width: 1.5;
+}
+.label {
+  fill: var(--bg);
+  font-size: 8px;
+  text-anchor: middle;
+}
+.number {
+  fill: var(--muted);
+  font-size: 10px;
+  text-anchor: middle;
+}
+ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-left: var(--space-4);
+}
+.triads ul {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+.roman {
+  color: var(--muted);
+}

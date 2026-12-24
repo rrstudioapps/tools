@@ -1,0 +1,162 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.csf.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('csf.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('csf.mode')" [options]="modes()" [(value)]="mode" />
+    <app-segmented [label]="i18n.t('csf.notation')" [options]="notations()" [value]="notation()" (valueChange)="setNotation($event)" />
+  </div>
+
+  @if (mode() === 'find') {
+    <div class="field">
+      <label for="csf-notes">{{ i18n.t('csf.notes') }}</label>
+      <input
+        id="csf-notes"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        maxlength="100"
+        data-testid="csf-notes"
+        [placeholder]="i18n.t('csf.notes.ph')"
+        [value]="notesText()"
+        [attr.aria-invalid]="bad().length > 0"
+        [attr.aria-describedby]="bad().length > 0 ? 'csf-err' : null"
+        (input)="notesText.set($any($event.target).value)"
+      />
+      @if (bad().length > 0) {
+        <p id="csf-err" class="tool-error" data-testid="csf-error">{{ i18n.t('csf.err.note', { list: bad().join(', ') }) }}</p>
+      }
+    </div>
+    <div class="toggles" role="group" [attr.aria-label]="i18n.t('csf.pick')">
+      @for (t of toggles(); track $index) {
+        <button type="button" class="btn small" [class.on]="t.on" [attr.aria-pressed]="t.on" (click)="toggleNote(t.note)">{{ t.label }}</button>
+      }
+      <button type="button" class="btn small" data-shortcut="clear" (click)="notesText.set('')">{{ i18n.t('csf.clear') }}</button>
+    </div>
+  } @else {
+    <div class="row">
+      <div class="field">
+        <label for="csf-root">{{ i18n.t('csf.root') }}</label>
+        <select id="csf-root" data-testid="csf-root" (change)="root.set($any($event.target).value)">
+          @for (r of roots; track r) {
+            <option [value]="r" [selected]="root() === r">{{ rootLabel(r) }}</option>
+          }
+        </select>
+      </div>
+      @if (mode() === 'chord') {
+        <div class="field">
+          <label for="csf-chord">{{ i18n.t('csf.chord') }}</label>
+          <select id="csf-chord" data-testid="csf-chord" (change)="chord.set($any($event.target).value)">
+            @for (c of chordIds; track c) {
+              <option [value]="c" [selected]="chord() === c">{{ i18n.t('csf.chord.' + c) }}</option>
+            }
+          </select>
+        </div>
+      } @else {
+        <div class="field">
+          <label for="csf-scale">{{ i18n.t('csf.scale') }}</label>
+          <select id="csf-scale" data-testid="csf-scale" (change)="scale.set($any($event.target).value)">
+            @for (s of scaleIds; track s) {
+              <option [value]="s" [selected]="scale() === s">{{ i18n.t('csf.scale.' + s) }}</option>
+            }
+          </select>
+        </div>
+      }
+    </div>
+  }
+
+  <section class="result" aria-live="polite">
+    @if (mode() === 'find') {
+      @if (matches().length > 0) {
+        <ul data-testid="csf-matches">
+          @for (m of matches(); track m.label) {
+            <li><strong>{{ m.label }}</strong> · {{ i18n.t('csf.chord.' + m.chord) }} ({{ m.notes }})</li>
+          }
+        </ul>
+      } @else {
+        <p class="hint">{{ i18n.t('csf.none') }}</p>
+      }
+    }
+    @if (toneRows().length > 0) {
+      @if (title()) {
+        <h2 data-testid="csf-title">{{ title() }}</h2>
+      }
+      <p class="tones" data-testid="csf-tones">{{ noteList() }}</p>
+      @if (mode() !== 'find') {
+        <p class="hint" data-testid="csf-degrees">{{ i18n.t('csf.degrees') }} @for (t of toneRows(); track $index) {<span class="degree">{{ t.degree }}</span>}</p>
+      }
+      <div class="actions">
+        @if (mode() !== 'scale') {
+          <button type="button" class="btn primary" data-shortcut="run" (click)="play(true)">{{ i18n.t('csf.play') }}</button>
+          <button type="button" class="btn" (click)="play(false)">{{ i18n.t('csf.arpeggio') }}</button>
+        } @else {
+          <button type="button" class="btn primary" data-shortcut="run" (click)="play(false)">{{ i18n.t('csf.play') }}</button>
+        }
+        <app-copy-button shortcut="copy" [text]="noteList()" [label]="i18n.t('csf.copy')" />
+      </div>
+    }
+  </section>
+
+  <section class="instrument">
+    <h2 class="eyebrow">{{ i18n.t('csf.piano') }}</h2>
+    <div class="scroll">
+      <svg class="piano" [attr.viewBox]="'0 0 ' + pianoWidth + ' 113'" role="img" [attr.aria-label]="i18n.t('csf.piano.label', { notes: noteList() })">
+        @for (k of keys(); track k.midi) {
+          <rect [class]="k.black ? 'black' : 'white'" [attr.x]="k.px" y="0" [attr.width]="k.width" [attr.height]="k.height" rx="2" />
+          @if (k.label) {
+            @if (k.root) {
+              <rect class="mark" [attr.x]="k.cx - 8" [attr.y]="k.cy - 8" width="16" height="16" />
+            } @else {
+              <circle class="mark" [attr.cx]="k.cx" [attr.cy]="k.cy" r="8" />
+            }
+            <text class="label" [attr.x]="k.cx" [attr.y]="k.cy + 3">{{ k.label }}</text>
+          }
+        }
+      </svg>
+    </div>
+
+    <h2 class="eyebrow">{{ i18n.t('csf.guitar') }}</h2>
+    <div class="scroll">
+      <svg class="neck" [attr.viewBox]="'0 0 ' + neckWidth + ' ' + neckHeight" role="img" [attr.aria-label]="i18n.t('csf.guitar.label', { notes: noteList() })">
+        @for (y of stringLines; track y) {
+          <line class="string" x1="42" [attr.x2]="neckWidth" [attr.y1]="y" [attr.y2]="y" />
+        }
+        @for (x of fretLines; track x) {
+          <line class="fret" [class.nut]="x === 42" [attr.x1]="x" [attr.x2]="x" y1="12" [attr.y2]="neckHeight - 30" />
+        }
+        @for (f of fretNumbers; track f.n) {
+          <text class="number" [attr.x]="f.x" [attr.y]="neckHeight - 4">{{ f.n }}</text>
+        }
+        @for (d of dots(); track d.id) {
+          @if (d.root) {
+            <rect class="mark" [attr.x]="d.x - 10" [attr.y]="d.y - 10" width="20" height="20" />
+          } @else {
+            <circle class="mark" [attr.cx]="d.x" [attr.cy]="d.y" r="10" />
+          }
+          <text class="label" [attr.x]="d.x" [attr.y]="d.y + 3">{{ d.label }}</text>
+        }
+      </svg>
+    </div>
+    <p class="hint">{{ i18n.t('csf.legend') }}</p>
+  </section>
+
+  @if (triads().length > 0) {
+    <section class="triads">
+      <h2 class="eyebrow">{{ i18n.t('csf.triads') }}</h2>
+      <ul data-testid="csf-triads">
+        @for (t of triads(); track $index) {
+          <li><span class="roman">{{ t.roman }}</span>&ngsp;<strong>{{ t.label }}</strong></li>
+        }
+      </ul>
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="chord-scale-finder" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

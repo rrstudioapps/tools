@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovi accordi e scale: note su pianoforte e chitarra, riconoscimento e ascolto.',
+        en: 'New chord and scale finder: notes on piano and guitar, identification and playback.',
+        toolIds: ['chord-scale-finder'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo calcolo della massa molare: composizione, grammi e moli, formula empirica.',
         en: 'New molar mass calculator: composition, grams and moles, empirical formula.',
         toolIds: ['molar-mass'],
