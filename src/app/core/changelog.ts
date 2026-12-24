@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo generatore di regole di ricorrenza per i calendari: componi o incolla una RRULE e vedi subito le date.',
+        en: 'New recurrence rule generator for calendars: build or paste an RRULE and see the dates right away.',
+        toolIds: ['rrule-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Bacheca kanban: organizza le cose da fare in colonne e salvale in un file tuo.',
         en: 'Kanban board: organise your to-dos in columns and save them to your own file.',
         toolIds: ['kanban-board'],

@@ -1,0 +1,309 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.rrl.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('rrl.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('rrl.form')">
+      <div class="grid">
+        <div class="field">
+          <label for="rrl-freq">{{ i18n.t('rrl.freq') }}</label>
+          <select id="rrl-freq" data-testid="rrl-freq" (change)="set('freq', $any($event.target).value)">
+            @for (f of freqs; track f) {
+              <option [value]="f" [selected]="form().freq === f">{{ i18n.t('rrl.freq.' + f) }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="rrl-interval">{{ i18n.t('rrl.interval') }}</label>
+          <input id="rrl-interval" type="number" min="1" max="10000" [value]="form().interval" data-testid="rrl-interval" (input)="set('interval', $any($event.target).value)" />
+        </div>
+      </div>
+
+      <fieldset class="group">
+        <legend>{{ i18n.t('rrl.days') }}</legend>
+        <div class="checks">
+          @for (d of weekdays; track d) {
+            <label class="check">
+              <input type="checkbox" [checked]="form().days.includes(d)" [attr.data-testid]="'rrl-day-' + d" (change)="toggle('days', d)" />
+              {{ weekdayName(d) }}
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      @if (form().freq === 'MONTHLY' || form().freq === 'YEARLY') {
+        <fieldset class="group">
+          <legend>{{ i18n.t('rrl.ordinal') }}</legend>
+          <div class="adder">
+            <div class="field">
+              <label for="rrl-position">{{ i18n.t('rrl.ordinal.which') }}</label>
+              <select id="rrl-position" data-testid="rrl-position" (change)="pickPosition.set(+$any($event.target).value)">
+                @for (p of positions; track p) {
+                  <option [value]="p" [selected]="pickPosition() === p">{{ positionName(p) }}</option>
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label for="rrl-pickday">{{ i18n.t('rrl.ordinal.day') }}</label>
+              <select id="rrl-pickday" data-testid="rrl-pickday" (change)="pickDay.set(+$any($event.target).value)">
+                @for (d of weekdays; track d) {
+                  <option [value]="d" [selected]="pickDay() === d">{{ weekdayName(d) }}</option>
+                }
+              </select>
+            </div>
+            <button type="button" class="btn small" data-testid="rrl-add" (click)="addOrdinal()">{{ i18n.t('rrl.ordinal.add') }}</button>
+          </div>
+          @if (form().ordinals.length) {
+            <ul class="chips" data-testid="rrl-ordinals">
+              @for (o of form().ordinals; track o) {
+                <li>
+                  <span>{{ ordinalName(o) }}</span>
+                  <button type="button" class="btn small" (click)="removeOrdinal(o)">
+                    <span aria-hidden="true">×</span><span class="visually-hidden">{{ i18n.t('rrl.ordinal.remove', { item: ordinalName(o) }) }}</span>
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </fieldset>
+      }
+
+      @if (form().freq !== 'WEEKLY') {
+        <div class="field">
+          <label for="rrl-monthdays">{{ i18n.t('rrl.monthDays') }}</label>
+          <input id="rrl-monthdays" type="text" autocomplete="off" [value]="form().monthDays" aria-describedby="rrl-monthdays-hint" data-testid="rrl-monthdays" (input)="set('monthDays', $any($event.target).value)" />
+          <p class="hint" id="rrl-monthdays-hint">{{ i18n.t('rrl.monthDays.hint') }}</p>
+        </div>
+      }
+
+      <fieldset class="group">
+        <legend>{{ i18n.t('rrl.months') }}</legend>
+        <div class="checks">
+          @for (m of months; track m) {
+            <label class="check">
+              <input type="checkbox" [checked]="form().months.includes(m)" [attr.data-testid]="'rrl-month-' + m" (change)="toggle('months', m)" />
+              {{ monthName(m) }}
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <div class="grid">
+        <div class="field">
+          <label for="rrl-end">{{ i18n.t('rrl.end') }}</label>
+          <select id="rrl-end" data-testid="rrl-end" (change)="set('end', $any($event.target).value)">
+            <option value="never" [selected]="form().end === 'never'">{{ i18n.t('rrl.end.never') }}</option>
+            <option value="count" [selected]="form().end === 'count'">{{ i18n.t('rrl.end.count') }}</option>
+            <option value="until" [selected]="form().end === 'until'">{{ i18n.t('rrl.end.until') }}</option>
+          </select>
+        </div>
+        @if (form().end === 'count') {
+          <div class="field">
+            <label for="rrl-count">{{ i18n.t('rrl.count') }}</label>
+            <input id="rrl-count" type="number" min="1" [value]="form().count" data-testid="rrl-count" (input)="set('count', $any($event.target).value)" />
+          </div>
+        }
+        @if (form().end === 'until') {
+          <div class="field">
+            <label for="rrl-until">{{ i18n.t('rrl.untilDate') }}</label>
+            <input id="rrl-until" type="date" [value]="form().untilDate" data-testid="rrl-until" (input)="set('untilDate', $any($event.target).value)" />
+          </div>
+          @if (!allDay()) {
+            <div class="field">
+              <label for="rrl-untiltime">{{ i18n.t('rrl.untilTime') }}</label>
+              <input id="rrl-untiltime" type="time" [value]="form().untilTime" (input)="set('untilTime', $any($event.target).value)" />
+            </div>
+          }
+        }
+      </div>
+
+      <fieldset class="group">
+        <legend>{{ i18n.t('rrl.start') }}</legend>
+        <label class="check">
+          <input type="checkbox" [checked]="allDay()" data-testid="rrl-allday" (change)="allDay.set($any($event.target).checked)" />
+          {{ i18n.t('rrl.allDay') }}
+        </label>
+        <div class="grid">
+          <div class="field">
+            <label for="rrl-date">{{ i18n.t('rrl.startDate') }}</label>
+            <input
+              id="rrl-date"
+              type="date"
+              [value]="startDate()"
+              [attr.aria-invalid]="problem()?.field === 'start'"
+              [attr.aria-describedby]="problem()?.field === 'start' ? 'rrl-error' : null"
+              data-testid="rrl-date"
+              (input)="startDate.set($any($event.target).value)"
+            />
+          </div>
+          @if (!allDay()) {
+            <div class="field">
+              <label for="rrl-time">{{ i18n.t('rrl.startTime') }}</label>
+              <input
+                id="rrl-time"
+                type="time"
+                [value]="startTime()"
+                [attr.aria-invalid]="problem()?.field === 'time'"
+                [attr.aria-describedby]="problem()?.field === 'time' ? 'rrl-error' : null"
+                (input)="startTime.set($any($event.target).value)"
+              />
+            </div>
+          }
+          <div class="field">
+            <label for="rrl-zone">{{ i18n.t('rrl.zone') }}</label>
+            <select id="rrl-zone" data-testid="rrl-zone" (change)="zone.set($any($event.target).value)">
+              @for (z of zones(); track z) {
+                <option [value]="z" [selected]="zone() === z">{{ z === 'floating' ? i18n.t('rrl.zone.floating') : z }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="rrl-exdates">{{ i18n.t('rrl.exdates') }}</label>
+          <textarea
+            id="rrl-exdates"
+            rows="2"
+            spellcheck="false"
+            [value]="exdates()"
+            [attr.aria-invalid]="problem()?.field === 'exdates'"
+            [attr.aria-describedby]="problem()?.field === 'exdates' ? 'rrl-error' : 'rrl-exdates-hint'"
+            data-testid="rrl-exdates"
+            (input)="exdates.set($any($event.target).value)"
+          ></textarea>
+          <p class="hint" id="rrl-exdates-hint">{{ i18n.t('rrl.exdates.hint') }}</p>
+        </div>
+      </fieldset>
+
+      <details>
+        <summary>{{ i18n.t('rrl.advanced') }}</summary>
+        <div class="stack">
+          <div class="field">
+            <label for="rrl-setpos">{{ i18n.t('rrl.setPos') }}</label>
+            <input id="rrl-setpos" type="text" autocomplete="off" [value]="form().setPos" aria-describedby="rrl-setpos-hint" data-testid="rrl-setpos" (input)="set('setPos', $any($event.target).value)" />
+            <p class="hint" id="rrl-setpos-hint">{{ i18n.t('rrl.setPos.hint') }}</p>
+          </div>
+          <div class="field">
+            <label for="rrl-wkst">{{ i18n.t('rrl.wkst') }}</label>
+            <select id="rrl-wkst" (change)="set('wkst', +$any($event.target).value)">
+              @for (d of weekdays; track d) {
+                <option [value]="d" [selected]="form().wkst === d">{{ weekdayName(d) }}</option>
+              }
+            </select>
+          </div>
+          @if (form().freq === 'YEARLY') {
+            <div class="field">
+              <label for="rrl-yeardays">{{ i18n.t('rrl.yearDays') }}</label>
+              <input id="rrl-yeardays" type="text" autocomplete="off" [value]="form().yearDays" (input)="set('yearDays', $any($event.target).value)" />
+            </div>
+            <div class="field">
+              <label for="rrl-weeknos">{{ i18n.t('rrl.weekNos') }}</label>
+              <input id="rrl-weeknos" type="text" autocomplete="off" [value]="form().weekNos" (input)="set('weekNos', $any($event.target).value)" />
+            </div>
+          }
+        </div>
+      </details>
+
+      <details data-testid="rrl-import">
+        <summary>{{ i18n.t('rrl.import') }}</summary>
+        <div class="stack">
+          <div class="field">
+            <label for="rrl-paste">{{ i18n.t('rrl.import.label') }}</label>
+            <textarea
+              id="rrl-paste"
+              rows="4"
+              spellcheck="false"
+              placeholder="FREQ=MONTHLY;BYDAY=-1FR"
+              [attr.maxlength]="maxInput"
+              [value]="importText()"
+              [attr.aria-invalid]="importError() !== ''"
+              [attr.aria-describedby]="importError() ? 'rrl-import-error' : null"
+              data-testid="rrl-paste"
+              (input)="importText.set($any($event.target).value)"
+            ></textarea>
+          </div>
+          <button type="button" class="btn" data-testid="rrl-read" (click)="readRule()">{{ i18n.t('rrl.import.run') }}</button>
+          @if (importError()) {
+            <p class="tool-error" id="rrl-import-error" role="alert">{{ importError() }}</p>
+          }
+          <p class="hint" role="status">{{ imported() ? i18n.t('rrl.import.done') : '' }}</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="panel out" [attr.aria-label]="i18n.t('rrl.result')">
+      <div aria-live="polite" class="stack">
+        @if (problem(); as p) {
+          <p class="tool-error" id="rrl-error" data-testid="rrl-error">{{ p.text }}</p>
+        } @else {
+          <h2 class="eyebrow">{{ i18n.t('rrl.rule') }}</h2>
+          <p class="code" data-testid="rrl-rule">{{ ruleText() }}</p>
+          <h2 class="eyebrow">{{ i18n.t('rrl.meaning') }}</h2>
+          <p class="meaning" data-testid="rrl-meaning">{{ meaning() }}</p>
+        }
+      </div>
+      <div class="actions">
+        <app-copy-button shortcut="copy" [text]="ruleText()" [label]="i18n.t('rrl.copy')" [disabled]="!!problem()" />
+        <button type="button" class="btn primary" data-shortcut="download" data-testid="rrl-download" [disabled]="!!problem()" (click)="download()">{{ i18n.t('rrl.download') }}</button>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="rrl-title">{{ i18n.t('rrl.title') }}</label>
+          <input id="rrl-title" type="text" autocomplete="off" maxlength="200" [placeholder]="i18n.t('rrl.title.default')" [value]="title()" (input)="title.set($any($event.target).value)" />
+        </div>
+        @if (!allDay()) {
+          <div class="field">
+            <label for="rrl-duration">{{ i18n.t('rrl.duration') }}</label>
+            <input id="rrl-duration" type="number" min="0" [value]="duration()" (input)="duration.set($any($event.target).value)" />
+          </div>
+        }
+      </div>
+
+      @if (occurrences(); as o) {
+        <h2 class="eyebrow">{{ i18n.t('rrl.dates') }}</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="rrl-limit">{{ i18n.t('rrl.dates.limit') }}</label>
+            <select id="rrl-limit" (change)="limit.set(+$any($event.target).value)">
+              @for (n of limits; track n) {
+                <option [value]="n" [selected]="limit() === n">{{ n }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="rrl-from">{{ i18n.t('rrl.dates.from') }}</label>
+            <input id="rrl-from" type="date" [value]="from()" (input)="from.set($any($event.target).value)" />
+          </div>
+        </div>
+        @if (o.mismatch; as m) {
+          <div class="warn" data-testid="rrl-warn">
+            <p>{{ i18n.t('rrl.warn.start', { date: m.text }) }}</p>
+            <button type="button" class="btn small" (click)="useFirst(m.iso)">{{ i18n.t('rrl.warn.useFirst') }}</button>
+          </div>
+        }
+        @if (o.rows.length) {
+          <div class="dates" tabindex="0" role="region" [attr.aria-label]="i18n.t('rrl.dates')">
+            <ol data-testid="rrl-dates">
+              @for (row of o.rows; track row.iso) {
+                <li><time [attr.datetime]="row.iso">{{ row.text }}</time></li>
+              }
+            </ol>
+          </div>
+          @if (o.more) {
+            <p class="hint">{{ i18n.t('rrl.dates.more') }}</p>
+          }
+        } @else {
+          <p class="hint">{{ i18n.t('rrl.dates.none') }}</p>
+        }
+      }
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="rrule-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

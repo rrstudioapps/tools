@@ -5411,4 +5411,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.kbn.title', descriptionKey: 'seo.kbn.desc' },
     loadComponent: () => import('./kanban-board/kanban-board.page').then((m) => m.KanbanBoardPage),
   },
+  {
+    id: 'rrule-generator',
+    path: 'rrule-generator',
+    icon: 'calendar',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'rrule ricorrenza icalendar ics rfc 5545 evento ripetuto calendario ogni settimana mese',
+      en: 'rrule recurrence icalendar ics rfc 5545 repeating event calendar every week month',
+    },
+    titleKey: 'tool.rrl.title',
+    descriptionKey: 'tool.rrl.desc',
+    seo: { titleKey: 'seo.rrl.title', descriptionKey: 'seo.rrl.desc' },
+    loadComponent: () => import('./rrule-generator/rrule-generator.page').then((m) => m.RruleGeneratorPage),
+  },
 ];

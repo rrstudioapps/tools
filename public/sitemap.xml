@@ -5028,6 +5028,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/kanban-board"/>
   </url>
   <url>
+    <loc>https://tools.rrstudio.app/rrule-generator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/rrule-generator"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/rrule-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/rrule-generator"/>
+  </url>
+  <url>
+    <loc>https://tools.rrstudio.app/en/rrule-generator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/rrule-generator"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/rrule-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/rrule-generator"/>
+  </url>
+  <url>
     <loc>https://tools.rrstudio.app/privacy</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/privacy"/>
