@@ -3221,4 +3221,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.sdu.title', descriptionKey: 'seo.sdu.desc' },
     loadComponent: () => import('./systemd-unit-generator/systemd-unit-generator.page').then((m) => m.SystemdUnitGeneratorPage),
   },
+  {
+    id: 'ssh-config-generator',
+    path: 'ssh-config-generator',
+    icon: 'terminal',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'ssh config host proxyjump tunnel inoltro porte chiave jump bastion openssh',
+      en: 'ssh config host proxyjump tunnel port forwarding key jump bastion openssh',
+    },
+    titleKey: 'tool.shc.title',
+    descriptionKey: 'tool.shc.desc',
+    seo: { titleKey: 'seo.shc.title', descriptionKey: 'seo.shc.desc' },
+    loadComponent: () => import('./ssh-config-generator/ssh-config-generator.page').then((m) => m.SshConfigGeneratorPage),
+  },
 ];

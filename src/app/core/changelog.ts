@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: componi e controlla il file di configurazione di SSH con host, salti e inoltri di porte.',
+        en: 'New: build and check your SSH configuration file with hosts, jumps and port forwards.',
+        toolIds: ['ssh-config-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: crea i file systemd per far partire un programma da solo, anche a orari prestabiliti.',
         en: 'New: create the systemd files to run a program automatically, also on a schedule.',
         toolIds: ['systemd-unit-generator'],
