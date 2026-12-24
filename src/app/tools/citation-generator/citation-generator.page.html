@@ -1,0 +1,187 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cit.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cit.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <form class="panel" (submit)="$event.preventDefault(); submit()">
+      <div class="grid">
+        <div class="field">
+          <label for="cit-style">{{ i18n.t('cit.style') }}</label>
+          <select id="cit-style" data-testid="cit-style" (change)="style.set($any($event.target).value)">
+            @for (s of styles; track s) {
+              <option [value]="s" [selected]="style() === s">{{ i18n.t('cit.style.' + s) }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="cit-type">{{ i18n.t('cit.type') }}</label>
+          <select id="cit-type" data-testid="cit-type" (change)="type.set($any($event.target).value)">
+            @for (t of types; track t) {
+              <option [value]="t" [selected]="type() === t">{{ i18n.t('cit.type.' + t) }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cit-authors">{{ i18n.t('cit.f.authors') }}</label>
+        <textarea
+          id="cit-authors"
+          rows="2"
+          spellcheck="false"
+          autocomplete="off"
+          aria-describedby="cit-authors-hint"
+          [placeholder]="i18n.t('cit.f.authors.ph')"
+          [value]="form().authors"
+          (input)="setForm('authors', $any($event.target).value)"
+        ></textarea>
+        <p id="cit-authors-hint" class="hint">{{ i18n.t('cit.f.authors.hint', { org: i18n.lang() === 'en' ? '{World Health Organization}' : '{Istituto Nazionale di Statistica}' }) }}</p>
+      </div>
+      @if (hasEditors()) {
+        <div class="field">
+          <label for="cit-editors">{{ i18n.t('cit.f.editors') }}</label>
+          <textarea id="cit-editors" rows="2" spellcheck="false" autocomplete="off" [value]="form().editors" (input)="setForm('editors', $any($event.target).value)"></textarea>
+        </div>
+      }
+      <div class="field">
+        <label for="cit-title">{{ i18n.t('cit.f.title') }}</label>
+        <input
+          id="cit-title"
+          type="text"
+          autocomplete="off"
+          [value]="form().text.title"
+          [attr.aria-invalid]="errorKey() === 'cit.err.title'"
+          [attr.aria-describedby]="errorKey() ? 'cit-error' : 'cit-title-hint'"
+          (input)="setText('title', $any($event.target).value)"
+        />
+        <p id="cit-title-hint" class="hint">{{ i18n.t('cit.f.title.hint') }}</p>
+      </div>
+
+      <div class="grid">
+        @for (k of fields(); track k) {
+          <div class="field">
+            <label [for]="'cit-' + k">{{ i18n.t(labelKey(k)) }}</label>
+            @if (k === 'month') {
+              <select id="cit-month" (change)="setText('month', $any($event.target).value)">
+                <option value="" [selected]="!form().text.month">{{ i18n.t('cit.month.none') }}</option>
+                @for (m of months(); track m.value) {
+                  <option [value]="m.value" [selected]="form().text.month === m.value">{{ m.label }}</option>
+                }
+              </select>
+            } @else if (k === 'accessed') {
+              <div class="with-button">
+                <input id="cit-accessed" type="date" [value]="form().text.accessed" (input)="setText('accessed', $any($event.target).value)" />
+                <button type="button" class="btn small" (click)="today()">{{ i18n.t('cit.today') }}</button>
+              </div>
+            } @else {
+              <input [id]="'cit-' + k" type="text" autocomplete="off" [value]="form().text[k]" (input)="setText(k, $any($event.target).value)" />
+            }
+          </div>
+        }
+        @if (type() === 'thesis') {
+          <div class="field">
+            <label for="cit-thesis">{{ i18n.t('cit.f.thesisType') }}</label>
+            <select id="cit-thesis" (change)="setThesisType($any($event.target).value)">
+              <option value="phd" [selected]="form().thesisType === 'phd'">{{ i18n.t('cit.thesis.phd') }}</option>
+              <option value="master" [selected]="form().thesisType === 'master'">{{ i18n.t('cit.thesis.master') }}</option>
+            </select>
+          </div>
+        }
+      </div>
+
+      @if (errorKey()) {
+        <p id="cit-error" class="tool-error" role="alert" data-testid="cit-error">{{ i18n.t(errorKey(), { max: max }) }}</p>
+      }
+      <div class="actions">
+        <button type="submit" class="btn primary" data-shortcut="run" data-testid="cit-add">
+          {{ editing() === null ? i18n.t('cit.add') : i18n.t('cit.save') }}
+        </button>
+        <button type="button" class="btn" data-shortcut="clear" data-testid="cit-clear" (click)="clearForm()">{{ i18n.t('cit.clearForm') }}</button>
+      </div>
+    </form>
+
+    <div class="side">
+      <section class="panel" [attr.aria-label]="i18n.t('cit.preview')">
+        <h2 class="eyebrow">{{ i18n.t('cit.preview') }}</h2>
+        <div aria-live="polite">
+          @if (preview().length > 0) {
+            <p class="cite" data-testid="cit-preview">
+              @for (r of preview(); track $index) {
+                @if (r.i) {<em>{{ r.t }}</em>} @else {<span>{{ r.t }}</span>}
+              }
+            </p>
+          } @else {
+            <p class="hint">{{ i18n.t('cit.preview.empty') }}</p>
+          }
+        </div>
+        <div class="actions">
+          <app-copy-button shortcut="copy" [text]="previewText()" [label]="i18n.t('cit.copy')" [disabled]="!previewText()" />
+        </div>
+      </section>
+
+      <section class="panel" [attr.aria-label]="i18n.t('cit.bib', { n: rows().length })">
+        <h2 class="eyebrow">{{ i18n.t('cit.bib', { n: rows().length }) }}</h2>
+        @if (rows().length === 0) {
+          <p class="hint">{{ i18n.t('cit.bib.empty') }}</p>
+        } @else {
+          <ul class="bib" data-testid="cit-bib">
+            @for (row of rows(); track row.id) {
+              <li>
+                <p class="cite">
+                  @for (r of row.runs; track $index) {
+                    @if (r.i) {<em>{{ r.t }}</em>} @else {<span>{{ r.t }}</span>}
+                  }
+                </p>
+                <div class="actions">
+                  <button type="button" class="btn small" [attr.aria-label]="i18n.t('cit.edit.label', { title: row.title })" (click)="edit(row.id)">{{ i18n.t('cit.edit') }}</button>
+                  <button type="button" class="btn small" [attr.aria-label]="i18n.t('cit.remove.label', { title: row.title })" (click)="remove(row.id)">{{ i18n.t('cit.remove') }}</button>
+                </div>
+              </li>
+            }
+          </ul>
+          <div class="actions">
+            <app-copy-button [text]="bibText()" [label]="i18n.t('cit.copyAll')" />
+            <button type="button" class="btn small" data-testid="cit-rich" (click)="copyRich()">{{ i18n.t('cit.copyRich') }}</button>
+            <button type="button" class="btn small" data-testid="cit-txt" (click)="download('txt')">{{ i18n.t('cit.downloadTxt') }}</button>
+            <button type="button" class="btn small" data-testid="cit-bibfile" (click)="download('bib')">{{ i18n.t('cit.downloadBib') }}</button>
+            <button type="button" class="btn small" data-testid="cit-ris" (click)="download('ris')">{{ i18n.t('cit.downloadRis') }}</button>
+            <button type="button" class="btn small" (click)="clearBib()">{{ i18n.t('cit.clearBib') }}</button>
+          </div>
+          <p class="hint" role="status">{{ richState() ? i18n.t(richState()) : '' }}</p>
+        }
+      </section>
+
+      <section class="panel" [attr.aria-label]="i18n.t('cit.import')">
+        <h2 class="eyebrow">{{ i18n.t('cit.import') }}</h2>
+        <app-file-drop [hint]="i18n.t('cit.import.drop')" accept=".bib,.ris,.txt" (fileSelected)="onFile($event)">
+          <div class="field">
+            <label for="cit-import">{{ i18n.t('cit.import.text') }}</label>
+            <textarea id="cit-import" rows="4" spellcheck="false" [value]="importInput()" (input)="importInput.set($any($event.target).value)"></textarea>
+          </div>
+        </app-file-drop>
+        <div class="actions">
+          <button type="button" class="btn" data-testid="cit-import-run" [disabled]="!importInput().trim()" (click)="runImport()">{{ i18n.t('cit.import.run') }}</button>
+        </div>
+        <div aria-live="polite">
+          @if (importResult(); as res) {
+            <p [class]="res.error ? 'tool-error' : 'hint'" data-testid="cit-import-result">{{ i18n.t(res.key, { n: res.n }) }}</p>
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <p class="hint">{{ i18n.t('cit.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    @if (tooLongToShare()) {
+      <p class="hint">{{ i18n.t('cit.share.long') }}</p>
+    }
+    <app-share-link toolId="citation-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

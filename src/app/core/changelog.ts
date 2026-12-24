@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: generatore di citazioni e bibliografie in APA, MLA, Chicago e ISO 690, con importazione ed esportazione BibTeX e RIS.',
+        en: 'New: citation and bibliography generator for APA, MLA, Chicago and ISO 690, with BibTeX and RIS import and export.',
+        toolIds: ['citation-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: caratteri speciali da cercare e copiare con un clic, con codici e scorciatoie da tastiera.',
         en: 'New: search special characters and copy them with one click, with codes and keyboard shortcuts.',
         toolIds: ['special-characters'],

@@ -3986,4 +3986,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.spc.title', descriptionKey: 'seo.spc.desc' },
     loadComponent: () => import('./special-characters/special-characters.page').then((m) => m.SpecialCharactersPage),
   },
+  {
+    id: 'citation-generator',
+    path: 'citation-generator',
+    icon: 'paragraph',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'citazione bibliografia apa mla chicago iso 690 bibtex ris riferimenti tesi fonti generatore di citazioni',
+      en: 'citation bibliography reference generator apa mla chicago iso 690 bibtex ris sources cite thesis',
+    },
+    titleKey: 'tool.cit.title',
+    descriptionKey: 'tool.cit.desc',
+    seo: { titleKey: 'seo.cit.title', descriptionKey: 'seo.cit.desc' },
+    loadComponent: () => import('./citation-generator/citation-generator.page').then((m) => m.CitationGeneratorPage),
+  },
 ];
