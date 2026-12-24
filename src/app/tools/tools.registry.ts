@@ -3641,4 +3641,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.cko.title', descriptionKey: 'seo.cko.desc' },
     loadComponent: () => import('./cooking-converter/cooking-converter.page').then((m) => m.CookingConverterPage),
   },
+  {
+    id: 'paint-tile-calculator',
+    path: 'paint-tile-calculator',
+    icon: 'home',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'pittura vernice litri pareti piastrelle mattonelle fuga stucco scatole carta da parati rotoli battiscopa ristrutturazione',
+      en: 'paint litres walls tiles grout joint boxes wallpaper rolls skirting baseboard renovation',
+    },
+    titleKey: 'tool.ptc.title',
+    descriptionKey: 'tool.ptc.desc',
+    seo: { titleKey: 'seo.ptc.title', descriptionKey: 'seo.ptc.desc' },
+    loadComponent: () => import('./paint-tile-calculator/paint-tile-calculator.page').then((m) => m.PaintTileCalculatorPage),
+  },
 ];

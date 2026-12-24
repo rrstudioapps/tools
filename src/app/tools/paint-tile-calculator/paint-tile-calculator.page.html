@@ -1,0 +1,114 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.ptc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('ptc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('ptc.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  <section class="panel" [attr.aria-label]="i18n.t('ptc.mode.' + mode())">
+    <div class="grid">
+      @for (f of fields(); track f.key) {
+        <div class="field">
+          <label [for]="'ptc-' + f.key">{{ i18n.t('ptc.f.' + f.key) }}</label>
+          <input
+            [id]="'ptc-' + f.key"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            [value]="text()[f.key]"
+            [attr.aria-invalid]="values()[f.key] === null"
+            [attr.aria-describedby]="values()[f.key] === null ? 'ptc-err' : null"
+            (input)="setText(f.key, $any($event.target).value)"
+          />
+        </div>
+      }
+      @if (mode() === 'tiles') {
+        <div class="field">
+          <label for="ptc-price">{{ i18n.t('ptc.f.price') }}</label>
+          <input
+            id="ptc-price"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            [value]="text().price"
+            [attr.aria-invalid]="priceError()"
+            [attr.aria-describedby]="priceError() ? 'ptc-price-err' : null"
+            (input)="setText('price', $any($event.target).value)"
+          />
+          @if (priceError()) {
+            <p id="ptc-price-err" class="tool-error">{{ i18n.t('ptc.err.price') }}</p>
+          }
+        </div>
+      }
+    </div>
+
+    @if (mode() === 'paint') {
+      <label class="check">
+        <input type="checkbox" data-testid="ptc-ceiling" [checked]="ceiling()" (change)="ceiling.set($any($event.target).checked)" />
+        {{ i18n.t('ptc.ceiling') }}
+      </label>
+    }
+
+    @if (usesOpenings()) {
+      <fieldset>
+        <legend class="eyebrow">{{ i18n.t('ptc.openings') }}</legend>
+        @for (o of openings(); track o.id; let i = $index) {
+          <div class="opening" role="group" [attr.aria-label]="i18n.t('ptc.opening', { n: i + 1 })">
+            <div class="field">
+              <label [for]="'ptc-ow-' + o.id">{{ i18n.t('ptc.f.width') }}</label>
+              <input [id]="'ptc-ow-' + o.id" type="text" inputmode="decimal" [value]="o.width" [attr.aria-invalid]="openingBad(o, 'width')" [attr.aria-describedby]="openingBad(o, 'width') ? 'ptc-err' : null" (input)="setOpening(o.id, { width: $any($event.target).value })" />
+            </div>
+            <div class="field">
+              <label [for]="'ptc-oh-' + o.id">{{ i18n.t('ptc.f.height') }}</label>
+              <input [id]="'ptc-oh-' + o.id" type="text" inputmode="decimal" [value]="o.height" [attr.aria-invalid]="openingBad(o, 'height')" [attr.aria-describedby]="openingBad(o, 'height') ? 'ptc-err' : null" (input)="setOpening(o.id, { height: $any($event.target).value })" />
+            </div>
+            <div class="field">
+              <label [for]="'ptc-on-' + o.id">{{ i18n.t('ptc.count') }}</label>
+              <input [id]="'ptc-on-' + o.id" type="text" inputmode="numeric" [value]="o.count" [attr.aria-invalid]="openingBad(o, 'count')" [attr.aria-describedby]="openingBad(o, 'count') ? 'ptc-err' : null" (input)="setOpening(o.id, { count: $any($event.target).value })" />
+            </div>
+            <label class="check">
+              <input type="checkbox" [checked]="o.door" (change)="setOpening(o.id, { door: $any($event.target).checked })" />
+              {{ i18n.t('ptc.door') }}
+            </label>
+            <button type="button" class="btn small" [attr.aria-label]="i18n.t('ptc.remove.label', { n: i + 1 })" (click)="removeOpening(o.id)">
+              {{ i18n.t('ptc.remove') }}
+            </button>
+          </div>
+        }
+        <button type="button" class="btn small" data-testid="ptc-add" [disabled]="openings().length >= maxOpenings" (click)="addOpening()">
+          {{ i18n.t('ptc.add') }}
+        </button>
+      </fieldset>
+    }
+
+    <div aria-live="polite">
+      @if (error()) {
+        <p id="ptc-err" class="tool-error" data-testid="ptc-error">{{ i18n.t(error()) }}</p>
+      } @else {
+        <dl class="results">
+          @for (r of rows(); track r.key) {
+            <div>
+              <dt>{{ i18n.t(r.key) }}</dt>
+              <dd [attr.data-testid]="r.key.replaceAll('.', '-')">{{ r.value }}</dd>
+            </div>
+          }
+        </dl>
+      }
+    </div>
+    @if (!error()) {
+      <app-copy-button shortcut="copy" [text]="copyText()" [label]="i18n.t('ptc.copy')" />
+    }
+  </section>
+
+  <p class="hint">{{ i18n.t('ptc.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="paint-tile-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo calcolatore per lavori in casa: pittura, piastrelle, carta da parati e battiscopa.',
+        en: 'New home improvement calculator: paint, tiles, wallpaper and skirting.',
+        toolIds: ['paint-tile-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo convertitore di cucina: tazze in grammi, temperature del forno, dosi per più persone e teglie.',
         en: 'New cooking converter: cups to grams, oven temperatures, recipe scaling and pan sizes.',
         toolIds: ['cooking-converter'],
