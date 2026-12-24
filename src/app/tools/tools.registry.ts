@@ -3326,4 +3326,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.esg.title', descriptionKey: 'seo.esg.desc' },
     loadComponent: () => import('./email-signature-generator/email-signature-generator.page').then((m) => m.EmailSignatureGeneratorPage),
   },
+  {
+    id: 'css-easing-generator',
+    path: 'css-easing-generator',
+    icon: 'chart',
+    category: 'web',
+    added: '2026-12-24',
+    keywords: {
+      it: 'css easing cubic-bezier linear molla spring rimbalzo bounce transizione animazione curva timing function',
+      en: 'css easing cubic-bezier linear spring bounce transition animation curve timing function',
+    },
+    titleKey: 'tool.cse.title',
+    descriptionKey: 'tool.cse.desc',
+    seo: { titleKey: 'seo.cse.title', descriptionKey: 'seo.cse.desc' },
+    loadComponent: () => import('./css-easing-generator/css-easing-generator.page').then((m) => m.CssEasingGeneratorPage),
+  },
 ];

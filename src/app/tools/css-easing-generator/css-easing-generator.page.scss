@@ -1,0 +1,152 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  h2 {
+    margin: 0;
+  }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  input,
+  select {
+    width: 100%;
+  }
+  input[aria-invalid='true'] {
+    border-style: dashed;
+    border-color: var(--danger);
+  }
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: var(--space-3);
+}
+.self {
+  align-self: flex-start;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.plot {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  margin-inline: auto;
+  overflow: visible;
+}
+.frame {
+  fill: var(--surface-2);
+  stroke: var(--line);
+}
+.diag {
+  stroke: var(--muted);
+  stroke-dasharray: 3 5;
+}
+.curve {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.arm {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+.hit {
+  fill: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+.handle {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 3;
+  cursor: grab;
+  touch-action: none;
+  &:focus-visible {
+    fill: var(--ink);
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+}
+.out {
+  display: block;
+  max-height: 160px;
+  overflow: auto;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+// il margine ai lati lascia spazio alle curve che escono da 0 e 1
+.track {
+  padding-inline: 22%;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.rail {
+  position: relative;
+  height: 32px;
+  margin-right: 24px;
+}
+.ball {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink);
+  &.ref {
+    background: var(--muted);
+    animation-timing-function: linear;
+  }
+  &.run {
+    animation-name: cse-move;
+    animation-fill-mode: forwards;
+  }
+}
+@keyframes cse-move {
+  from {
+    left: 0;
+  }
+  to {
+    left: 100%;
+  }
+}

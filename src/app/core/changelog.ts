@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo generatore di easing CSS: curve cubic-bezier, molle e rimbalzi con anteprima animata.',
+        en: 'New CSS easing generator: cubic-bezier curves, springs and bounces with animated preview.',
+        toolIds: ['css-easing-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: generatore di firma email con quattro modelli, anteprima e copia pronta per la posta.',
         en: 'New tool: email signature generator with four templates, a preview and ready-to-paste copy.',
         toolIds: ['email-signature-generator'],

@@ -1,0 +1,160 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cse.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cse.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="tool-toolbar">
+    <app-segmented [label]="i18n.t('cse.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  <div class="layout">
+    <section class="block" [attr.aria-label]="i18n.t('cse.settings')">
+      @if (mode() === 'bezier') {
+        <div class="field">
+          <label for="cse-preset">{{ i18n.t('cse.preset') }}</label>
+          <select id="cse-preset" data-testid="cse-preset" (change)="setPreset($any($event.target).value)">
+            <option value="" [selected]="presetId() === ''">{{ i18n.t('cse.preset.custom') }}</option>
+            @for (p of presets; track p.id) {
+              <option [value]="p.id" [selected]="presetId() === p.id">{{ p.id }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="cse-text">{{ i18n.t('cse.text') }}</label>
+          <input
+            id="cse-text"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="100"
+            data-testid="cse-text"
+            [value]="text()"
+            [attr.aria-invalid]="textError()"
+            [attr.aria-describedby]="textError() ? 'cse-text-err' : null"
+            (input)="setText($any($event.target).value)"
+          />
+          @if (textError()) {
+            <p id="cse-text-err" class="tool-error" data-testid="cse-error">{{ i18n.t('cse.err.text') }}</p>
+          }
+        </div>
+        <div class="grid">
+          @for (c of coords; track c.key) {
+            <div class="field">
+              <label [for]="'cse-' + c.key">{{ c.key }}</label>
+              <input [id]="'cse-' + c.key" type="number" step="0.01" [min]="c.min" [max]="c.max" [value]="curve()[c.key]" (change)="setCoord(c.key, $event.target, c.min, c.max)" />
+            </div>
+          }
+        </div>
+      } @else if (mode() === 'spring') {
+        <div class="grid">
+          @for (f of springFields; track f.key) {
+            <div class="field">
+              <label [for]="'cse-' + f.key">{{ i18n.t('cse.' + f.key) }}</label>
+              <input [id]="'cse-' + f.key" type="number" [step]="f.step" [min]="f.min" [max]="f.max" [value]="spring()[f.key]" (change)="setSpring(f.key, $event.target, f.min, f.max)" />
+            </div>
+          }
+        </div>
+        <p class="hint">{{ i18n.t('cse.spring.hint') }}</p>
+        @if (tooSlow()) {
+          <p class="tool-error" role="alert" data-testid="cse-slow">{{ i18n.t('cse.err.slow') }}</p>
+        }
+      } @else {
+        <div class="grid">
+          @for (f of bounceFields; track f.key) {
+            <div class="field">
+              <label [for]="'cse-' + f.key">{{ i18n.t('cse.' + f.key) }}</label>
+              <input [id]="'cse-' + f.key" type="number" [step]="f.step" [min]="f.min" [max]="f.max" [value]="bounce()[f.key]" (change)="setBounce(f.key, $event.target, f.min, f.max)" />
+            </div>
+          }
+        </div>
+      }
+      @if (mode() !== 'spring') {
+        <div class="field">
+          <label for="cse-duration">{{ i18n.t('cse.duration') }}</label>
+          <input id="cse-duration" type="number" min="50" max="10000" step="50" [value]="duration()" (change)="setDuration($event.target)" />
+        </div>
+      }
+      <button type="button" class="btn small self" data-shortcut="clear" data-testid="cse-reset" (click)="reset()">{{ i18n.t('cse.reset') }}</button>
+    </section>
+
+    <section class="block" [attr.aria-label]="i18n.t('cse.graph')">
+      <svg
+        class="plot"
+        [attr.viewBox]="viewBox()"
+        data-testid="cse-plot"
+        (pointermove)="drag($event)"
+        (pointerup)="endDrag()"
+        (pointercancel)="endDrag()"
+      >
+        <rect class="frame" x="0" y="0" [attr.width]="unit" [attr.height]="unit" />
+        <line class="diag" x1="0" [attr.y1]="unit" [attr.x2]="unit" y2="0" />
+        <path class="curve" [attr.d]="path()" />
+        @if (mode() === 'bezier') {
+          @for (h of handles(); track h.n) {
+            <line class="arm" [attr.x1]="h.ax" [attr.y1]="h.ay" [attr.x2]="h.cx" [attr.y2]="h.cy" />
+            <circle class="hit" r="18" [attr.cx]="h.cx" [attr.cy]="h.cy" (pointerdown)="startDrag(h.n, $event)" />
+            <circle
+              class="handle"
+              r="9"
+              tabindex="0"
+              role="slider"
+              aria-valuemin="0"
+              aria-valuemax="1"
+              [attr.aria-valuenow]="h.x"
+              [attr.aria-valuetext]="h.text"
+              [attr.aria-label]="i18n.t('cse.handle', { n: h.n })"
+              [attr.data-testid]="'cse-handle-' + h.n"
+              [attr.cx]="h.cx"
+              [attr.cy]="h.cy"
+              (pointerdown)="startDrag(h.n, $event)"
+              (keydown)="handleKey(h.n, $event)"
+            />
+          }
+        }
+      </svg>
+      @if (mode() === 'bezier') {
+        <p class="hint">{{ i18n.t('cse.handle.hint') }}</p>
+      }
+    </section>
+  </div>
+
+  <section class="block" aria-live="polite" [attr.aria-label]="i18n.t('cse.result')">
+    @if (easing()) {
+      <div class="head">
+        <h2 class="eyebrow">{{ i18n.t('cse.result') }}</h2>
+        <app-copy-button shortcut="copy" [text]="easing()" [label]="i18n.t('cse.copy')" />
+      </div>
+      <code class="out" data-testid="cse-result">{{ easing() }}</code>
+      <code class="out" data-testid="cse-transition">{{ transition() }}</code>
+      <div class="head">
+        <span class="hint" data-testid="cse-ms">{{ i18n.t('cse.lasts', { s: seconds() }) }}</span>
+        <app-copy-button [text]="transition()" [label]="i18n.t('cse.copy.transition')" />
+      </div>
+    }
+  </section>
+
+  <section class="block" [attr.aria-label]="i18n.t('cse.preview')">
+    <div class="head">
+      <h2 class="eyebrow">{{ i18n.t('cse.preview') }}</h2>
+      <button type="button" class="btn primary" data-shortcut="run" data-testid="cse-play" [disabled]="!easing()" (click)="replay()">{{ i18n.t('cse.play') }}</button>
+    </div>
+    @for (id of [play()]; track id) {
+      <span class="hint">{{ i18n.t('cse.preview.yours') }}</span>
+      <div class="track" aria-hidden="true">
+        <div class="rail"><span class="ball" [class.run]="id > 0" [style.animation-duration.ms]="ms()" [style.animation-timing-function]="easing()"></span></div>
+      </div>
+      <span class="hint">{{ i18n.t('cse.preview.linear') }}</span>
+      <div class="track" aria-hidden="true">
+        <div class="rail"><span class="ball ref" [class.run]="id > 0" [style.animation-duration.ms]="ms()"></span></div>
+      </div>
+    }
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="css-easing-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
