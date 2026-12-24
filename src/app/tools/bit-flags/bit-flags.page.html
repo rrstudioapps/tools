@@ -53,8 +53,10 @@
         @for (f of forms(); track f.id) {
           <div>
             <dt>{{ f.label }}</dt>
-            <dd [attr.data-testid]="'bfl-' + f.id">{{ f.text }}</dd>
-            <app-copy-button [text]="f.text" />
+            <dd>
+              <span [attr.data-testid]="'bfl-' + f.id">{{ f.text }}</span>
+              <app-copy-button [text]="f.text" />
+            </dd>
           </div>
         }
       </dl>
@@ -96,8 +98,9 @@
     <p class="hint">{{ i18n.t('bfl.bits.hint') }}</p>
     <div class="bits">
       @for (b of bits(); track b.bit) {
-        <button type="button" class="bit" [class.on]="b.on" [class.named]="b.named" [attr.aria-pressed]="b.on" [attr.aria-label]="b.label"
-          [title]="b.label" [disabled]="current() === null" (click)="flipBit(b.mask)">
+        <button type="button" class="bit" [class.on]="b.on" [class.named]="b.named" [attr.aria-pressed]="b.on" [title]="b.label"
+          [disabled]="current() === null" (click)="flipBit(b.mask)">
+          <span class="visually-hidden">{{ b.label }}</span>
           <span class="n" aria-hidden="true">{{ b.bit }}</span>
           <span class="v" aria-hidden="true">{{ b.on ? 1 : 0 }}</span>
         </button>
