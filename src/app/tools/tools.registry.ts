@@ -5201,4 +5201,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.dtn.title', descriptionKey: 'seo.dtn.desc' },
     loadComponent: () => import('./duotone-image/duotone-image.page').then((m) => m.DuotoneImagePage),
   },
+  {
+    id: 'svg-pattern-generator',
+    path: 'svg-pattern-generator',
+    icon: 'palette',
+    category: 'web',
+    added: '2026-12-24',
+    keywords: {
+      it: 'pattern svg motivo sfondo ripetuto seamless css punti righe quadretti onde esagoni zigzag trama',
+      en: 'svg pattern generator seamless background css dots stripes grid waves hexagons zigzag tile',
+    },
+    titleKey: 'tool.spg.title',
+    descriptionKey: 'tool.spg.desc',
+    seo: { titleKey: 'seo.spg.title', descriptionKey: 'seo.spg.desc' },
+    loadComponent: () => import('./svg-pattern-generator/svg-pattern-generator.page').then((m) => m.SvgPatternGeneratorPage),
+  },
 ];

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: generatore di motivi ripetuti senza giunture, con esportazione in SVG, CSS e PNG.',
+        en: 'New tool: seamless repeating pattern generator, exporting to SVG, CSS and PNG.',
+        toolIds: ['svg-pattern-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: bicromia e tricromia delle foto, con preset, contrasto e download a piena risoluzione.',
         en: 'New tool: duotone and tritone photos, with presets, contrast and full resolution download.',
         toolIds: ['duotone-image'],

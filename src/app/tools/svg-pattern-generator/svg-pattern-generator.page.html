@@ -1,0 +1,87 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.spg.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('spg.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="workspace">
+    <section class="panel" [attr.aria-label]="i18n.t('spg.settings')">
+      <div class="field">
+        <label for="spg-type">{{ i18n.t('spg.type') }}</label>
+        <select id="spg-type" data-testid="spg-type" (change)="setType($any($event.target).value)">
+          @for (p of patterns; track p) {
+            <option [value]="p" [selected]="settings().type === p">{{ i18n.t('spg.type.' + p) }}</option>
+          }
+        </select>
+      </div>
+      <div class="slider">
+        <label for="spg-step">{{ i18n.t('spg.step') }}</label>
+        <output for="spg-step">{{ settings().step }}</output>
+        <input id="spg-step" type="range" [min]="limits.step.min" [max]="limits.step.max" [value]="settings().step" (input)="setStep($any($event.target).value)" />
+      </div>
+      <div class="slider">
+        <label for="spg-thickness">{{ i18n.t(settings().type === 'dots' ? 'spg.diameter' : 'spg.thickness') }}</label>
+        <output for="spg-thickness">{{ thickness() }}</output>
+        <input id="spg-thickness" type="range" min="1" [max]="thicknessMax()" [value]="thickness()" (input)="setThickness($any($event.target).value)" />
+      </div>
+      <div class="field">
+        <label for="spg-angle">{{ i18n.t('spg.angle') }}</label>
+        <select id="spg-angle" data-testid="spg-angle" (change)="setAngle($any($event.target).value)">
+          @for (a of angles(); track a.deg) {
+            <option [value]="a.deg" [selected]="angle() === a.deg">{{ degrees(a.deg) }}°</option>
+          }
+        </select>
+      </div>
+      <div class="row">
+        <div class="color">
+          <label for="spg-color">{{ i18n.t('spg.color') }}</label>
+          <input id="spg-color" type="color" data-testid="spg-color" [value]="settings().color" (input)="setColor('color', $any($event.target).value)" />
+        </div>
+        <div class="color">
+          <label for="spg-background">{{ i18n.t('spg.background') }}</label>
+          <input id="spg-background" type="color" [value]="settings().background" [disabled]="settings().transparent" (input)="setColor('background', $any($event.target).value)" />
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" data-testid="spg-transparent" [checked]="settings().transparent" (change)="setTransparent($any($event.target).checked)" /> {{ i18n.t('spg.transparent') }}</label>
+      <button type="button" class="btn small start" data-shortcut="clear" (click)="reset()">{{ i18n.t('spg.reset') }}</button>
+    </section>
+
+    <section class="result" [attr.aria-label]="i18n.t('spg.result')">
+      <div class="preview" role="img" data-testid="spg-preview" [attr.aria-label]="i18n.t('spg.preview.alt')" [style]="previewStyle()"></div>
+      <p class="hint" role="status" aria-live="polite" data-testid="spg-size">{{ i18n.t('spg.size', { w: tile().width, h: tile().height }) }}</p>
+      <div class="row">
+        <img class="tile" [src]="uri()" [width]="tile().width" [height]="tile().height" [alt]="i18n.t('spg.tile.alt')" />
+      </div>
+      <div class="row">
+        <button type="button" class="btn primary" data-testid="spg-svg" (click)="downloadSvg()"><app-icon name="download" /> {{ i18n.t('spg.svg') }}</button>
+        <button type="button" class="btn small" data-testid="spg-png" (click)="downloadPng()"><app-icon name="download" /> {{ i18n.t('spg.png') }}</button>
+        <div class="color">
+          <label for="spg-scale">{{ i18n.t('spg.scale') }}</label>
+          <select id="spg-scale" (change)="setScale($any($event.target).value)">
+            @for (k of [1, 2, 3, 4, 6, 8]; track k) {
+              <option [value]="k" [selected]="scale() === k">{{ k }}×</option>
+            }
+          </select>
+        </div>
+      </div>
+      @if (error()) {
+        <p class="tool-error" role="alert">{{ error() }}</p>
+      }
+      <div class="field">
+        <label for="spg-css">{{ i18n.t('spg.css') }}</label>
+        <textarea id="spg-css" rows="6" readonly data-testid="spg-css" [value]="css()"></textarea>
+      </div>
+      <div class="row">
+        <app-copy-button shortcut="copy" [text]="css()" [label]="i18n.t('spg.copy.css')" />
+        <app-copy-button [text]="tile().svg" [label]="i18n.t('spg.copy.svg')" />
+      </div>
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="svg-pattern-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
