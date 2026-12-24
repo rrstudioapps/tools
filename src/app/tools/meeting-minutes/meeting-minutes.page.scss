@@ -1,0 +1,148 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+.form,
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.panel {
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  input,
+  textarea {
+    width: 100%;
+    min-width: 0;
+  }
+  textarea {
+    font-family: inherit;
+  }
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  legend {
+    padding: 0 var(--space-2);
+  }
+}
+.action {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.preview {
+  overflow-wrap: anywhere;
+  p {
+    margin: 0 0 var(--space-1);
+  }
+  .name {
+    margin: 0 0 var(--space-3);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  h3 {
+    margin: var(--space-4) 0 var(--space-2);
+    font-size: 1rem;
+  }
+  ul,
+  ol {
+    margin: 0;
+    padding-left: var(--space-5);
+  }
+  .kicker {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+  .body {
+    white-space: pre-wrap;
+  }
+}
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  th,
+  td {
+    padding: var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+}
+.signatures {
+  display: none;
+}
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .btn {
+    min-height: 40px;
+  }
+}
+@media print {
+  .layout {
+    display: block;
+  }
+  .panel {
+    padding: 0;
+    border: 0;
+  }
+  .actions {
+    display: none;
+  }
+  .signatures {
+    display: flex;
+    justify-content: space-between;
+    gap: 40pt;
+    margin-top: 40pt;
+    break-inside: avoid;
+    span {
+      flex: 1;
+      padding-top: 4pt;
+      border-top: 0.5pt solid #000;
+    }
+  }
+}

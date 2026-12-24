@@ -1,0 +1,186 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.mmt.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('mmt.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <div class="form no-print">
+      <div class="field">
+        <label for="mmt-title">{{ i18n.t('mmt.title') }}</label>
+        <input id="mmt-title" type="text" autocomplete="off" [attr.maxlength]="maxShort" [placeholder]="i18n.t('mmt.title.ph')" [value]="data().title" data-testid="mmt-title" (input)="set('title', $any($event.target).value)" />
+      </div>
+      <div class="grid">
+        @for (f of headFields; track f.key) {
+          <div class="field">
+            <label [for]="'mmt-' + f.key">{{ i18n.t('mmt.' + f.key) }}</label>
+            <input
+              [id]="'mmt-' + f.key"
+              [type]="f.type"
+              autocomplete="off"
+              [attr.maxlength]="maxShort"
+              [value]="data()[f.key]"
+              [attr.aria-invalid]="f.key === 'end' && timeError()"
+              [attr.aria-describedby]="f.key === 'end' && timeError() ? 'mmt-time-error' : null"
+              [attr.data-testid]="'mmt-' + f.key"
+              (input)="set(f.key, $any($event.target).value)"
+            />
+          </div>
+        }
+      </div>
+      <div aria-live="polite">
+        @if (timeError()) {
+          <p class="tool-error" id="mmt-time-error" data-testid="mmt-time-error">{{ i18n.t('mmt.err.time') }}</p>
+        } @else if (durationText()) {
+          <p class="hint" data-testid="mmt-duration">{{ durationText() }}</p>
+        }
+      </div>
+      @for (a of areas; track a.key) {
+        <div class="field">
+          <label [for]="'mmt-' + a.key">{{ i18n.t('mmt.' + a.key) }}</label>
+          <textarea
+            [id]="'mmt-' + a.key"
+            [rows]="a.rows"
+            [attr.maxlength]="maxLong"
+            [attr.aria-describedby]="a.hint ? 'mmt-hint-' + a.key : null"
+            [value]="data()[a.key]"
+            [attr.data-testid]="'mmt-' + a.key"
+            (input)="set(a.key, $any($event.target).value)"
+          ></textarea>
+          @if (a.hint) {
+            <p class="hint" [id]="'mmt-hint-' + a.key">{{ i18n.t(a.hint) }}</p>
+          }
+        </div>
+      }
+
+      <fieldset class="group">
+        <legend class="eyebrow">{{ i18n.t('mmt.actions') }}</legend>
+        @for (a of data().actions; track $index; let i = $index) {
+          <div class="action" role="group" [attr.aria-label]="i18n.t('mmt.action', { n: i + 1 })">
+            <div class="field">
+              <label [for]="'mmt-what-' + i">{{ i18n.t('mmt.what') }}</label>
+              <input [id]="'mmt-what-' + i" type="text" autocomplete="off" [attr.maxlength]="maxShort" [value]="a.what" [attr.data-testid]="'mmt-what-' + i" (input)="setAction(i, 'what', $any($event.target).value)" />
+            </div>
+            <div class="grid">
+              <div class="field">
+                <label [for]="'mmt-who-' + i">{{ i18n.t('mmt.who') }}</label>
+                <input [id]="'mmt-who-' + i" type="text" autocomplete="off" [attr.maxlength]="maxShort" [value]="a.who" [attr.data-testid]="'mmt-who-' + i" (input)="setAction(i, 'who', $any($event.target).value)" />
+              </div>
+              <div class="field">
+                <label [for]="'mmt-due-' + i">{{ i18n.t('mmt.due') }}</label>
+                <input [id]="'mmt-due-' + i" type="date" [value]="a.due" [attr.data-testid]="'mmt-due-' + i" (input)="setAction(i, 'due', $any($event.target).value)" />
+              </div>
+            </div>
+            <div>
+              <button type="button" class="btn small" (click)="removeAction(i)">
+                {{ i18n.t('mmt.remove') }}<span class="visually-hidden">&ngsp;{{ i18n.t('mmt.action', { n: i + 1 }) }}</span>
+              </button>
+            </div>
+          </div>
+        }
+        <div>
+          <button type="button" class="btn small" data-testid="mmt-add-action" [disabled]="data().actions.length >= maxActions" (click)="addAction()">{{ i18n.t('mmt.action.add') }}</button>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="mmt-next">{{ i18n.t('mmt.next') }}</label>
+        <input id="mmt-next" type="text" autocomplete="off" [attr.maxlength]="maxShort" [value]="data().next" data-testid="mmt-next" (input)="set('next', $any($event.target).value)" />
+      </div>
+      <label class="check">
+        <input type="checkbox" [checked]="signatures()" data-testid="mmt-signatures" (change)="signatures.set($any($event.target).checked)" />
+        {{ i18n.t('mmt.signatures') }}
+      </label>
+    </div>
+
+    <section class="panel" [attr.aria-label]="i18n.t('mmt.preview')">
+      <p class="eyebrow no-print">{{ i18n.t('mmt.preview') }}</p>
+      <div class="actions">
+        <app-copy-button shortcut="copy" [text]="markdown()" [label]="i18n.t('mmt.copy.md')" [disabled]="empty()" />
+        <app-copy-button [text]="plain()" [label]="i18n.t('mmt.copy.text')" [disabled]="empty()" />
+        <button type="button" class="btn primary" data-shortcut="download" data-testid="mmt-pdf" [disabled]="empty() || busy()" (click)="download()">{{ i18n.t('mmt.pdf') }}</button>
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="mmt-clear" (click)="clear()">{{ i18n.t('mmt.clear') }}</button>
+      </div>
+      @if (lost()) {
+        <p class="tool-error no-print" role="status" data-testid="mmt-lost">{{ i18n.t('mmt.lost', { chars: lost() }) }}</p>
+      }
+      @if (pdfError()) {
+        <p class="tool-error no-print" role="alert">{{ i18n.t('mmt.pdfError') }}</p>
+      }
+      <p class="hint no-print" role="status" data-testid="mmt-status">{{ done() ? i18n.t('mmt.done') : '' }}</p>
+
+      <article class="preview" data-testid="mmt-preview">
+        @if (empty()) {
+          <p class="hint no-print">{{ i18n.t('mmt.preview.empty') }}</p>
+        } @else {
+          @let d = doc();
+          <h2 class="kicker">{{ d.heading }}</h2>
+          @if (d.title) {
+            <p class="name">{{ d.title }}</p>
+          }
+          @for (f of d.facts; track f.label) {
+            <p><strong>{{ f.label }}:</strong>&ngsp;{{ f.value }}</p>
+          }
+          @for (s of d.sections; track s.title) {
+            <h3>{{ s.title }}</h3>
+            @switch (s.kind) {
+              @case ('text') {
+                <p class="body">{{ s.text }}</p>
+              }
+              @case ('list') {
+                <ul>
+                  @for (item of s.items; track $index) {
+                    <li>{{ item }}</li>
+                  }
+                </ul>
+              }
+              @case ('numbered') {
+                <ol>
+                  @for (item of s.items; track $index) {
+                    <li>{{ item }}</li>
+                  }
+                </ol>
+              }
+              @case ('actions') {
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">{{ i18n.t('mmt.what') }}</th>
+                        <th scope="col">{{ i18n.t('mmt.who') }}</th>
+                        <th scope="col">{{ i18n.t('mmt.due') }}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (r of s.rows; track $index) {
+                        <tr>
+                          <td>{{ r.what }}</td>
+                          <td>{{ r.who }}</td>
+                          <td>{{ r.due }}</td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              }
+            }
+          }
+          @if (signatures()) {
+            <div class="signatures">
+              <span>{{ i18n.t('mmt.chair') }}</span>
+              <span>{{ i18n.t('mmt.secretary') }}</span>
+            </div>
+          }
+        }
+      </article>
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-print-button [title]="i18n.t('tool.mmt.title')" />
+    <app-share-link toolId="meeting-minutes" settingsOnly [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

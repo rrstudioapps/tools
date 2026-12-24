@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: scrivi il verbale di una riunione e condividilo come testo, Markdown o PDF.',
+        en: 'New: write up meeting minutes and share them as text, Markdown or PDF.',
+        toolIds: ['meeting-minutes'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: prepara ricevute e note spese e scaricale in PDF o CSV.',
         en: 'New: make receipts and expense reports and download them as PDF or CSV.',
         toolIds: ['receipt-expense-report'],

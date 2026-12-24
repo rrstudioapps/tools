@@ -4541,4 +4541,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.rcx.title', descriptionKey: 'seo.rcx.desc' },
     loadComponent: () => import('./receipt-expense-report/receipt-expense-report.page').then((m) => m.ReceiptExpenseReportPage),
   },
+  {
+    id: 'meeting-minutes',
+    path: 'meeting-minutes',
+    icon: 'pencil',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'verbale di riunione assemblea presenti ordine del giorno decisioni azioni responsabile scadenza modello pdf',
+      en: 'meeting minutes template attendees agenda decisions action items owner due date pdf notes',
+    },
+    titleKey: 'tool.mmt.title',
+    descriptionKey: 'tool.mmt.desc',
+    seo: { titleKey: 'seo.mmt.title', descriptionKey: 'seo.mmt.desc' },
+    loadComponent: () => import('./meeting-minutes/meeting-minutes.page').then((m) => m.MeetingMinutesPage),
+  },
 ];
