@@ -3491,4 +3491,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.prp.title', descriptionKey: 'seo.prp.desc' },
     loadComponent: () => import('./proportion-calculator/proportion-calculator.page').then((m) => m.ProportionCalculatorPage),
   },
+  {
+    id: 'geometry-calculator',
+    path: 'geometry-calculator',
+    icon: 'ruler',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'geometria area perimetro volume superficie calcolo cerchio triangolo quadrato rettangolo trapezio rombo ellisse cilindro cono sfera cubo piramide formule inverse',
+      en: 'geometry area perimeter volume surface calculator circle triangle square rectangle trapezoid rhombus ellipse cylinder cone sphere cube pyramid formulas',
+    },
+    titleKey: 'tool.geo.title',
+    descriptionKey: 'tool.geo.desc',
+    seo: { titleKey: 'seo.geo.title', descriptionKey: 'seo.geo.desc' },
+    loadComponent: () => import('./geometry-calculator/geometry-calculator.page').then((m) => m.GeometryCalculatorPage),
+  },
 ];

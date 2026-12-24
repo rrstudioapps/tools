@@ -1,0 +1,109 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.geo.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('geo.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <section class="panel" [attr.aria-label]="i18n.t('geo.data')">
+    <div class="grid">
+      <div class="field">
+        <label for="geo-shape">{{ i18n.t('geo.shape') }}</label>
+        <select id="geo-shape" data-testid="geo-shape" (change)="setShape($any($event.target).value)">
+          <optgroup [label]="i18n.t('geo.flat')">
+            @for (s of flat; track s.id) {
+              <option [value]="s.id" [selected]="s.id === shapeId()">{{ i18n.t('geo.shape.' + s.id) }}</option>
+            }
+          </optgroup>
+          <optgroup [label]="i18n.t('geo.solids')">
+            @for (s of solids; track s.id) {
+              <option [value]="s.id" [selected]="s.id === shapeId()">{{ i18n.t('geo.shape.' + s.id) }}</option>
+            }
+          </optgroup>
+        </select>
+      </div>
+      <div class="field">
+        <label for="geo-unit">{{ i18n.t('geo.unit') }}</label>
+        <select id="geo-unit" (change)="unit.set($any($event.target).value)">
+          @for (u of units; track u) {
+            <option [value]="u" [selected]="u === unit()">{{ u === 'none' ? i18n.t('geo.unit.none') : u }}</option>
+          }
+        </select>
+      </div>
+    </div>
+    <div class="grid">
+      @for (d of shape().dims; track d; let i = $index) {
+        <div class="field">
+          <label [for]="'geo-dim-' + d">{{ i18n.t('geo.dim.' + d) }}</label>
+          <input
+            [id]="'geo-dim-' + d"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            [value]="texts()[i] ?? ''"
+            [attr.aria-invalid]="errorDim() === d"
+            [attr.aria-describedby]="errorDim() === d ? 'geo-err' : null"
+            (input)="setDim(i, $any($event.target).value)"
+          />
+        </div>
+      }
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" data-shortcut="clear" data-testid="geo-clear" (click)="clear()">{{ i18n.t('geo.clear') }}</button>
+    </div>
+  </section>
+
+  <section class="result" aria-live="polite" [attr.aria-label]="i18n.t('geo.results')">
+    @if (errorText()) {
+      <p class="tool-error" id="geo-err" data-testid="geo-error">{{ errorText() }}</p>
+    } @else {
+      <h2 class="eyebrow">{{ i18n.t('geo.results') }}</h2>
+      <dl>
+        @for (r of rows(); track r.formula) {
+          <div class="item">
+            <dt>{{ r.label }}</dt>
+            <dd>
+              <span class="value" data-testid="geo-value">{{ r.value }}</span>
+              <span class="formula">{{ r.formula }}</span>
+            </dd>
+          </div>
+        }
+      </dl>
+      <app-copy-button shortcut="copy" [text]="allText()" [label]="i18n.t('geo.copy')" />
+    }
+  </section>
+
+  <section class="panel inverse" [attr.aria-label]="i18n.t('geo.inverse')">
+    <h2 class="eyebrow">{{ i18n.t('geo.inverse') }}</h2>
+    <div class="field">
+      <label for="geo-target">{{ i18n.t(shape().solid ? 'geo.target.volume' : 'geo.target.area', { unit: suffix(targetPower()) }) }}</label>
+      <input
+        id="geo-target"
+        type="text"
+        inputmode="decimal"
+        autocomplete="off"
+        [value]="target()"
+        [attr.aria-invalid]="!!inverse()?.error"
+        aria-describedby="geo-inverse-out"
+        (input)="target.set($any($event.target).value)"
+      />
+    </div>
+    <p class="formula">{{ shape().inverseFormula }}</p>
+    <div id="geo-inverse-out" aria-live="polite">
+      @if (inverse(); as inv) {
+        @if (inv.error) {
+          <p class="tool-error" data-testid="geo-inverse-error">{{ inv.error }}</p>
+        } @else {
+          <p class="solved">{{ i18n.t('geo.dim.' + shape().main) }}: <strong data-testid="geo-inverse">{{ inv.text }}</strong></p>
+          <button type="button" class="btn small" data-testid="geo-use" (click)="useInverse()">{{ i18n.t('geo.use') }}</button>
+        }
+      }
+    </div>
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="geometry-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

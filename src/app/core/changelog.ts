@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: aree, perimetri, volumi e superfici di 20 figure, con formule e calcolo inverso.',
+        en: 'New tool: areas, perimeters, volumes and surfaces of 20 shapes, with formulas and reverse calculation.',
+        toolIds: ['geometry-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: calcolo delle proporzioni, regola del tre diretta, inversa e composta e riparto proporzionale al centesimo.',
         en: 'New tool: proportion calculator with direct, inverse and compound rule of three and proportional splits to the cent.',
         toolIds: ['proportion-calculator'],
