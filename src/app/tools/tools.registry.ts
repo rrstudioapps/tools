@@ -4076,4 +4076,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.gpa.title', descriptionKey: 'seo.gpa.desc' },
     loadComponent: () => import('./gpx-analyzer/gpx-analyzer.page').then((m) => m.GpxAnalyzerPage),
   },
+  {
+    id: 'percentile-zscore',
+    path: 'percentile-zscore',
+    icon: 'chart',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'percentile punteggio z score normale gaussiana t student probabilità valore critico intervallo di confidenza statistica tavole',
+      en: 'percentile z score normal distribution student t probability critical value confidence interval statistics table',
+    },
+    titleKey: 'tool.pzs.title',
+    descriptionKey: 'tool.pzs.desc',
+    seo: { titleKey: 'seo.pzs.title', descriptionKey: 'seo.pzs.desc' },
+    loadComponent: () => import('./percentile-zscore/percentile-zscore.page').then((m) => m.PercentileZscorePage),
+  },
 ];

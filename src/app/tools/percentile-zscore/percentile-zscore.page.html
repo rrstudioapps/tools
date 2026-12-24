@@ -1,0 +1,77 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.pzs.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('pzs.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="panel">
+    <app-segmented [label]="i18n.t('pzs.mode')" [options]="modes()" [(value)]="mode" />
+    <app-segmented [label]="i18n.t('pzs.dist')" [options]="dists()" [(value)]="dist" />
+    @if (mode() === 'critical') {
+      <app-segmented [label]="i18n.t('pzs.tail')" [options]="tails()" [(value)]="tail" />
+    }
+    <div class="fields">
+      @for (f of fields(); track f.id) {
+        <div class="field">
+          <label [for]="'pzs-' + f.id">{{ f.label }}</label>
+          <input
+            [id]="'pzs-' + f.id"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            maxlength="30"
+            [value]="values[f.id]()"
+            [attr.aria-invalid]="invalid() === f.id"
+            [attr.aria-describedby]="invalid() === f.id ? 'pzs-err' : null"
+            (input)="values[f.id].set($any($event.target).value)"
+          />
+        </div>
+      }
+    </div>
+    @if (mode() === 'ci') {
+      <p class="hint">{{ i18n.t('pzs.ci.hint') }}</p>
+    }
+  </div>
+
+  <section class="result" aria-labelledby="pzs-result">
+    <div class="head">
+      <h2 class="eyebrow" id="pzs-result">{{ i18n.t('pzs.result') }}</h2>
+      <app-copy-button shortcut="copy" [text]="copyText()" [disabled]="!copyText()" />
+    </div>
+    <div aria-live="polite">
+      @if (error()) {
+        <p class="tool-error" id="pzs-err" data-testid="pzs-err">{{ error() }}</p>
+      } @else {
+        <dl>
+          @for (r of rows(); track r.key) {
+            <div>
+              <dt>{{ r.label }}</dt>
+              <dd [attr.data-testid]="'pzs-r-' + r.key">{{ r.value }}</dd>
+            </div>
+          }
+        </dl>
+      }
+    </div>
+    @if (graph(); as g) {
+      <svg class="plot" data-testid="pzs-plot" [attr.viewBox]="viewBox" role="img" [attr.aria-label]="i18n.t('pzs.graph')">
+        @for (a of g.areas; track $index) {
+          <path class="area" [attr.d]="a" />
+        }
+        <line class="axis" x1="0" [attr.y1]="baseline" [attr.x2]="width" [attr.y2]="baseline" />
+        <path class="curve" [attr.d]="g.line" />
+        @for (t of g.ticks; track t.pos) {
+          <line class="axis" [attr.x1]="t.pos" [attr.y1]="baseline" [attr.x2]="t.pos" [attr.y2]="baseline + 4" />
+          <text [attr.x]="t.pos" [attr.y]="baseline + 18" text-anchor="middle">{{ t.label }}</text>
+        }
+      </svg>
+      <p class="hint">{{ i18n.t('pzs.graph.hint') }}</p>
+    }
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="percentile-zscore" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

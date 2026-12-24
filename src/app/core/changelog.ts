@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: calcolo di percentile e punteggio z, con t di Student, valori critici, intervalli di confidenza e curva.',
+        en: 'New: percentile and z-score calculator, with Student\'s t, critical values, confidence intervals and a curve.',
+        toolIds: ['percentile-zscore'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuova analisi delle tracce GPX: distanza, dislivello, profilo, parziali ed esportazione senza partenza e arrivo.',
         en: 'New GPX track analyzer: distance, elevation gain, profile, splits and export without start and finish.',
         toolIds: ['gpx-analyzer'],
