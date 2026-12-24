@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: salva fotogrammi e fogli di anteprime da un video, senza caricarlo online.',
+        en: 'New tool: save frames and contact sheets from a video, without uploading it.',
+        toolIds: ['video-frame-extractor'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: estrai i fotogrammi da una GIF animata, con i tempi, in PNG, ZIP o su un foglio unico.',
         en: 'New tool: extract the frames of an animated GIF, with timings, as PNG, ZIP or a single sheet.',
         toolIds: ['gif-frame-extractor'],

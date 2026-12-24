@@ -3851,4 +3851,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.gfe.title', descriptionKey: 'seo.gfe.desc' },
     loadComponent: () => import('./gif-frame-extractor/gif-frame-extractor.page').then((m) => m.GifFrameExtractorPage),
   },
+  {
+    id: 'video-frame-extractor',
+    path: 'video-frame-extractor',
+    icon: 'image',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'video fotogramma estrai immagine screenshot mp4 webm mov anteprime foglio contatto miniature png jpg zip',
+      en: 'video frame extract image screenshot snapshot mp4 webm mov thumbnails contact sheet png jpg zip',
+    },
+    titleKey: 'tool.vfe.title',
+    descriptionKey: 'tool.vfe.desc',
+    seo: { titleKey: 'seo.vfe.title', descriptionKey: 'seo.vfe.desc' },
+    loadComponent: () => import('./video-frame-extractor/video-frame-extractor.page').then((m) => m.VideoFrameExtractorPage),
+  },
 ];

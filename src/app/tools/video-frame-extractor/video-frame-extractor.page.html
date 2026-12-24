@@ -1,0 +1,181 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.vfe.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('vfe.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('vfe.drop')" accept="video/*,.mkv,.mov" (fileSelected)="onFile($event)">
+    <div role="status" aria-live="polite">
+      @if (loading()) {
+        <p class="tool-ok">{{ i18n.t('vfe.loading') }}</p>
+      }
+    </div>
+    @if (error()) {
+      <p class="tool-error" role="alert" data-testid="vfe-error">{{ error() }}</p>
+    }
+
+    @if (source()) {
+      <p class="summary" data-testid="vfe-info">{{ info() }}</p>
+      <video #player class="player" controls muted playsinline preload="auto" [src]="url()" [attr.aria-label]="i18n.t('vfe.player')"></video>
+    }
+
+    <section class="settings" [attr.aria-label]="i18n.t('vfe.settings')">
+      <app-segmented [label]="i18n.t('vfe.mode')" [options]="modes()" [(value)]="mode" />
+
+      @if (mode() === 'single') {
+        <div class="fields">
+          <label class="field" for="vfe-time">
+            <span>{{ i18n.t('vfe.time') }}</span>
+            <input id="vfe-time" type="text" inputmode="decimal" maxlength="20" autocomplete="off" data-testid="vfe-time" [value]="time()"
+              [attr.aria-invalid]="!!timeError()" aria-describedby="vfe-time-err" (input)="time.set($any($event.target).value)" (change)="goTo()" />
+          </label>
+          <label class="field" for="vfe-fps">
+            <span>{{ i18n.t('vfe.fps') }}</span>
+            <input id="vfe-fps" type="number" inputmode="decimal" [min]="limits.fps.min" [max]="limits.fps.max" step="any" [value]="fps() || ''"
+              (input)="setNumber('fps', $any($event.target).value)" />
+          </label>
+        </div>
+        <div id="vfe-time-err">
+          @if (timeError()) {
+            <p class="tool-error" role="alert">{{ timeError() }}</p>
+          }
+        </div>
+        <div class="row">
+          <button type="button" class="btn small" [disabled]="!source()" (click)="nudge(-1)">{{ i18n.t('vfe.prevFrame') }}</button>
+          <button type="button" class="btn small" [disabled]="!source()" (click)="nudge(1)">{{ i18n.t('vfe.nextFrame') }}</button>
+          <button type="button" class="btn small" data-testid="vfe-use-time" [disabled]="!source()" (click)="useCurrent('time')">{{ i18n.t('vfe.useCurrent') }}</button>
+        </div>
+      } @else if (mode() === 'interval') {
+        <div class="fields">
+          <label class="field" for="vfe-every">
+            <span>{{ i18n.t('vfe.every') }}</span>
+            <input id="vfe-every" type="number" inputmode="decimal" [min]="limits.every.min" [max]="limits.every.max" step="any" data-testid="vfe-every" [value]="every() || ''"
+              [attr.aria-invalid]="!!planError()" aria-describedby="vfe-plan-err" (input)="setNumber('every', $any($event.target).value)" />
+          </label>
+          <label class="field" for="vfe-start">
+            <span>{{ i18n.t('vfe.start') }}</span>
+            <input id="vfe-start" type="text" inputmode="decimal" maxlength="20" autocomplete="off" data-testid="vfe-start" [value]="start()"
+              [attr.aria-invalid]="!!planError()" aria-describedby="vfe-plan-err" (input)="start.set($any($event.target).value)" />
+          </label>
+          <label class="field" for="vfe-end">
+            <span>{{ i18n.t('vfe.end') }}</span>
+            <input id="vfe-end" type="text" inputmode="decimal" maxlength="20" autocomplete="off" data-testid="vfe-end" [value]="end()"
+              [attr.aria-invalid]="!!planError()" aria-describedby="vfe-plan-err" (input)="end.set($any($event.target).value)" />
+          </label>
+        </div>
+        <div class="row">
+          <button type="button" class="btn small" [disabled]="!source()" (click)="useCurrent('start')">{{ i18n.t('vfe.useStart') }}</button>
+          <button type="button" class="btn small" [disabled]="!source()" (click)="useCurrent('end')">{{ i18n.t('vfe.useEnd') }}</button>
+        </div>
+        <div id="vfe-plan-err">
+          @if (planError()) {
+            <p class="tool-error" role="alert" data-testid="vfe-plan-error">{{ planError() }}</p>
+          }
+        </div>
+      } @else {
+        <div class="fields">
+          <label class="field" for="vfe-cols">
+            <span>{{ i18n.t('vfe.cols') }}</span>
+            <input id="vfe-cols" type="number" inputmode="numeric" [min]="limits.cols.min" [max]="limits.cols.max" data-testid="vfe-cols" [value]="cols() || ''"
+              [attr.aria-invalid]="!!sheetError()" aria-describedby="vfe-sheet-err" (input)="setNumber('cols', $any($event.target).value)" />
+          </label>
+          <label class="field" for="vfe-rows">
+            <span>{{ i18n.t('vfe.rows') }}</span>
+            <input id="vfe-rows" type="number" inputmode="numeric" [min]="limits.rows.min" [max]="limits.rows.max" data-testid="vfe-rows" [value]="rows() || ''"
+              [attr.aria-invalid]="!!sheetError()" aria-describedby="vfe-sheet-err" (input)="setNumber('rows', $any($event.target).value)" />
+          </label>
+          <label class="field" for="vfe-cell">
+            <span>{{ i18n.t('vfe.cell') }}</span>
+            <input id="vfe-cell" type="number" inputmode="numeric" [min]="limits.cell.min" [max]="limits.cell.max" [value]="cell() || ''"
+              [attr.aria-invalid]="!!sheetError()" aria-describedby="vfe-sheet-err" (input)="setNumber('cell', $any($event.target).value)" />
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" [checked]="stamps()" (change)="stamps.set($any($event.target).checked)" /> {{ i18n.t('vfe.stamps') }}</label>
+        <div id="vfe-sheet-err">
+          @if (sheetError()) {
+            <p class="tool-error" role="alert" data-testid="vfe-sheet-error">{{ sheetError() }}</p>
+          }
+        </div>
+      }
+
+      <div class="row">
+        <span class="hint">{{ i18n.t('vfe.format') }}</span>
+        <app-segmented [label]="i18n.t('vfe.format')" [options]="formats" [(value)]="format" />
+        @if (format() === 'jpg') {
+          <label class="quality" for="vfe-quality">
+            <span>{{ i18n.t('vfe.quality', { n: quality() }) }}</span>
+            <input id="vfe-quality" type="range" [min]="limits.quality.min" [max]="limits.quality.max" [value]="quality()" (input)="quality.set(+$any($event.target).value)" />
+          </label>
+        }
+      </div>
+      @if (mode() !== 'sheet') {
+        <label class="field narrow" for="vfe-width">
+          <span>{{ i18n.t('vfe.width') }}</span>
+          <input id="vfe-width" type="number" inputmode="numeric" [min]="limits.width.min" [max]="limits.width.max" data-testid="vfe-width" [value]="width()"
+            [attr.aria-invalid]="!!widthError()" aria-describedby="vfe-width-err" (input)="setNumber('width', $any($event.target).value)" />
+        </label>
+        <div id="vfe-width-err">
+          @if (widthError()) {
+            <p class="tool-error" role="alert">{{ widthError() }}</p>
+          }
+        </div>
+      }
+    </section>
+
+    <div class="row">
+      @switch (mode()) {
+        @case ('single') {
+          <button type="button" class="btn primary" data-shortcut="run" data-testid="vfe-one" [disabled]="!source() || working() || !!timeError() || !!widthError()" (click)="extractOne()">
+            {{ i18n.t('vfe.extractOne') }}
+          </button>
+        }
+        @case ('interval') {
+          <button type="button" class="btn primary" data-shortcut="run" data-testid="vfe-many" [disabled]="!planCount() || working() || !!widthError()" (click)="extractInterval()">
+            {{ i18n.t('vfe.extractMany', { n: planCount() }) }}
+          </button>
+        }
+        @case ('sheet') {
+          <button type="button" class="btn primary" data-shortcut="run" data-testid="vfe-sheet" [disabled]="!sheetSize() || working()" (click)="downloadSheet()">
+            <app-icon name="download" /> {{ i18n.t('vfe.sheet') }}
+          </button>
+          <span class="hint" data-testid="vfe-sheet-size">{{ sheetSize() }}</span>
+        }
+      }
+      @if (working()) {
+        <button type="button" class="btn" (click)="cancel()">{{ i18n.t('vfe.cancel') }}</button>
+      }
+    </div>
+    <p class="hint">{{ progress() }}</p>
+    <p class="tool-ok" role="status" aria-live="polite" data-testid="vfe-status">{{ working() ? i18n.t('vfe.working') : status() }}</p>
+
+    @if (items().length > 0) {
+      <h2 class="eyebrow">{{ i18n.t('vfe.frames') }}</h2>
+      <div class="row">
+        <button type="button" class="btn" data-shortcut="download" data-testid="vfe-zip" [disabled]="working()" (click)="downloadZip()">
+          <app-icon name="download" /> {{ i18n.t('vfe.zip', { n: items().length }) }}
+        </button>
+        <button type="button" class="btn small" data-shortcut="clear" [disabled]="working()" (click)="clear()">{{ i18n.t('vfe.clear') }}</button>
+      </div>
+      <ul class="shots" data-testid="vfe-shots">
+        @for (s of items(); track s.id) {
+          <li>
+            <img [src]="s.thumb" [alt]="s.alt" />
+            <strong data-testid="vfe-shot-time">{{ s.time }}</strong>
+            <span class="hint">{{ s.meta }}</span>
+            <div class="row">
+              <button type="button" class="btn small" [attr.aria-label]="s.save" (click)="download(s.id)">{{ s.ext }}</button>
+              <button type="button" class="btn small" [disabled]="working()" [attr.aria-label]="s.remove" (click)="remove(s.id)">{{ i18n.t('vfe.remove') }}</button>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </app-file-drop>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="video-frame-extractor" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
