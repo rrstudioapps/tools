@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento per incorniciare screenshot e foto: sfondo, angoli tondi, ombra, cerchio trasparente.',
+        en: 'New tool to frame screenshots and photos: background, round corners, shadow, transparent circle.',
+        toolIds: ['image-frame'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento per applicare filtri alle foto, anche a più file insieme, con confronto prima e dopo.',
         en: 'New tool to apply filters to photos, many at once, with a before and after view.',
         toolIds: ['image-filters'],

@@ -1,0 +1,110 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.ifr.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('ifr.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('ifr.drop')" [accept]="accept" (fileSelected)="onFile($event)">
+    <div role="status" aria-live="polite">
+      @if (error()) {
+        <p class="tool-error" role="alert" data-testid="ifr-error">{{ error() }}</p>
+      }
+    </div>
+
+    <div class="workspace">
+      <section class="stage" [attr.aria-label]="i18n.t('ifr.preview')">
+        @if (ready()) {
+          <p class="hint">{{ fileName() }} · <span data-testid="ifr-size">{{ outputSize() }}</span></p>
+          <canvas #preview role="img" data-testid="ifr-preview" [attr.aria-label]="i18n.t('ifr.preview.alt')"></canvas>
+        } @else {
+          <p class="hint">{{ i18n.t('ifr.empty') }}</p>
+        }
+      </section>
+
+      <section class="panel" [attr.aria-label]="i18n.t('ifr.settings')">
+        <h2 class="eyebrow">{{ i18n.t('ifr.settings') }}</h2>
+        <app-segmented [label]="i18n.t('ifr.shape')" [options]="shapes()" [value]="settings().shape" (valueChange)="patch({ shape: $event })" />
+
+        <div class="slider">
+          <label for="ifr-padding">{{ i18n.t('ifr.padding') }}</label>
+          <output for="ifr-padding">{{ settings().padding }}%</output>
+          <input id="ifr-padding" type="range" [min]="limits.padding.min" [max]="limits.padding.max" [value]="settings().padding" (input)="setNumber('padding', $any($event.target).value)" />
+        </div>
+        @if (settings().shape === 'rect') {
+          <div class="slider">
+            <label for="ifr-radius">{{ i18n.t('ifr.radius') }}</label>
+            <output for="ifr-radius">{{ settings().radius }}%</output>
+            <input id="ifr-radius" type="range" [min]="limits.radius.min" [max]="limits.radius.max" [value]="settings().radius" (input)="setNumber('radius', $any($event.target).value)" />
+          </div>
+        }
+        <div class="slider">
+          <label for="ifr-border">{{ i18n.t('ifr.border') }}</label>
+          <output for="ifr-border">{{ settings().border }}%</output>
+          <input id="ifr-border" type="range" [min]="limits.border.min" [max]="limits.border.max" [value]="settings().border" (input)="setNumber('border', $any($event.target).value)" />
+        </div>
+        @if (settings().border > 0) {
+          <div class="row">
+            <label for="ifr-border-color">{{ i18n.t('ifr.borderColor') }}</label>
+            <input id="ifr-border-color" type="color" [value]="settings().borderColor" (input)="setColor('borderColor', $any($event.target).value)" />
+          </div>
+        }
+        <div class="slider">
+          <label for="ifr-shadow">{{ i18n.t('ifr.shadow') }}</label>
+          <output for="ifr-shadow">{{ settings().shadow }}</output>
+          <input id="ifr-shadow" type="range" [min]="limits.shadow.min" [max]="limits.shadow.max" [value]="settings().shadow" (input)="setNumber('shadow', $any($event.target).value)" />
+        </div>
+
+        <h2 class="eyebrow">{{ i18n.t('ifr.bg') }}</h2>
+        <app-segmented [label]="i18n.t('ifr.bg')" [options]="backgrounds()" [value]="settings().background" (valueChange)="patch({ background: $event })" />
+        @if (settings().background !== 'none') {
+          <div class="row">
+            <label for="ifr-color">{{ i18n.t('ifr.color') }}</label>
+            <input id="ifr-color" type="color" [value]="settings().color" (input)="setColor('color', $any($event.target).value)" />
+            @if (settings().background === 'gradient') {
+              <label for="ifr-color2">{{ i18n.t('ifr.color2') }}</label>
+              <input id="ifr-color2" type="color" [value]="settings().color2" (input)="setColor('color2', $any($event.target).value)" />
+            }
+          </div>
+        }
+        @if (settings().background === 'gradient') {
+          <div class="row" role="group" [attr.aria-label]="i18n.t('ifr.presets')">
+            @for (p of presets; track p.id) {
+              <button type="button" class="btn small" (click)="patch({ color: p.color, color2: p.color2 })">
+                <span class="swatch" aria-hidden="true" [style.background]="'linear-gradient(135deg, ' + p.color + ', ' + p.color2 + ')'"></span>
+                {{ i18n.t('ifr.preset.' + p.id) }}
+              </button>
+            }
+          </div>
+          <div class="slider">
+            <label for="ifr-angle">{{ i18n.t('ifr.angle') }}</label>
+            <output for="ifr-angle">{{ settings().angle }}°</output>
+            <input id="ifr-angle" type="range" [min]="limits.angle.min" [max]="limits.angle.max" step="5" [value]="settings().angle" (input)="setNumber('angle', $any($event.target).value)" />
+          </div>
+        }
+
+        <h2 class="eyebrow">{{ i18n.t('ifr.format') }}</h2>
+        <app-segmented [label]="i18n.t('ifr.format')" [options]="formats" [(value)]="format" />
+        @if (format() === 'jpeg' && settings().background === 'none') {
+          <p class="hint">{{ i18n.t('ifr.jpegWhite') }}</p>
+        }
+        <div class="row">
+          <button data-shortcut="download" type="button" class="btn primary" data-testid="ifr-download" [disabled]="working() || !ready()" (click)="download()">
+            <app-icon name="download" /> {{ i18n.t('ifr.download') }}
+          </button>
+          <app-send-to from="image-frame" kind="image" [files]="resultFiles" [disabled]="working() || !ready()" />
+          <button data-shortcut="clear" type="button" class="btn small" [disabled]="!ready()" (click)="clear()">
+            <app-icon name="trash" /> {{ i18n.t('ifr.clear') }}
+          </button>
+        </div>
+        <p class="hint" role="status" aria-live="polite" data-testid="ifr-status">{{ status() }}</p>
+      </section>
+    </div>
+  </app-file-drop>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="image-frame" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

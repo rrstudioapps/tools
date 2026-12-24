@@ -3761,4 +3761,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.ifl.title', descriptionKey: 'seo.ifl.desc' },
     loadComponent: () => import('./image-filters/image-filters.page').then((m) => m.ImageFiltersPage),
   },
+  {
+    id: 'image-frame',
+    path: 'image-frame',
+    icon: 'crop',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'cornice bordo angoli arrotondati cerchio ombra sfondo sfumatura screenshot avatar foto profilo png trasparente',
+      en: 'frame border rounded corners circle shadow background gradient screenshot avatar profile picture transparent png',
+    },
+    titleKey: 'tool.ifr.title',
+    descriptionKey: 'tool.ifr.desc',
+    seo: { titleKey: 'seo.ifr.title', descriptionKey: 'seo.ifr.desc' },
+    loadComponent: () => import('./image-frame/image-frame.page').then((m) => m.ImageFramePage),
+  },
 ];
