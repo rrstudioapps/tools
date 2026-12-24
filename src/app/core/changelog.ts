@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: prepara una VPN WireGuard con chiavi, file per server e dispositivi e codice QR.',
+        en: 'New: set up a WireGuard VPN with keys, files for server and devices and a QR code.',
+        toolIds: ['wireguard-config'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: calcola peso, bitrate e durata di video e audio.',
         en: 'New tool: work out video and audio file size, bitrate and duration.',
         toolIds: ['video-bitrate-calculator'],

@@ -4901,4 +4901,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.vbr.title', descriptionKey: 'seo.vbr.desc' },
     loadComponent: () => import('./video-bitrate-calculator/video-bitrate-calculator.page').then((m) => m.VideoBitrateCalculatorPage),
   },
+  {
+    id: 'wireguard-config',
+    path: 'wireguard-config',
+    icon: 'lock',
+    category: 'security',
+    added: '2026-12-24',
+    keywords: {
+      it: 'wireguard vpn configurazione chiavi x25519 wg0.conf wg-quick client server qr preshared allowedips tunnel',
+      en: 'wireguard vpn config generator keys x25519 wg0.conf wg-quick client server qr preshared allowedips tunnel',
+    },
+    titleKey: 'tool.wgc.title',
+    descriptionKey: 'tool.wgc.desc',
+    seo: { titleKey: 'seo.wgc.title', descriptionKey: 'seo.wgc.desc' },
+    loadComponent: () => import('./wireguard-config/wireguard-config.page').then((m) => m.WireguardConfigPage),
+  },
 ];

@@ -1,0 +1,330 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page" (input)="touched.set(true)" (change)="touched.set(true)">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.wgc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('wgc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <div class="column">
+      <section class="panel" [attr.aria-label]="i18n.t('wgc.net')">
+        <h2 class="eyebrow">{{ i18n.t('wgc.net') }}</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="wgc-endpoint">{{ i18n.t('wgc.endpoint') }}</label>
+            <input
+              id="wgc-endpoint"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="vpn.example.com"
+              [value]="settings().endpoint"
+              [attr.aria-invalid]="hasError('endpoint')"
+              [attr.aria-describedby]="hasError('endpoint') ? 'wgc-errors' : null"
+              data-testid="wgc-endpoint"
+              (input)="set('endpoint', $any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label for="wgc-port">{{ i18n.t('wgc.port') }}</label>
+            <input
+              id="wgc-port"
+              type="text"
+              inputmode="numeric"
+              [value]="settings().port"
+              [attr.aria-invalid]="hasError('port')"
+              [attr.aria-describedby]="hasError('port') ? 'wgc-errors' : null"
+              data-testid="wgc-port"
+              (input)="set('port', $any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label for="wgc-net4">{{ i18n.t('wgc.net4') }}</label>
+            <input
+              id="wgc-net4"
+              type="text"
+              spellcheck="false"
+              [value]="settings().network4"
+              [attr.aria-invalid]="hasError('network4') || hasError('tooMany')"
+              [attr.aria-describedby]="hasError('network4') || hasError('tooMany') ? 'wgc-errors' : null"
+              data-testid="wgc-net4"
+              (input)="set('network4', $any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label for="wgc-net6">{{ i18n.t('wgc.net6') }}</label>
+            <input
+              id="wgc-net6"
+              type="text"
+              spellcheck="false"
+              placeholder="fd00:8::/64"
+              [value]="settings().network6"
+              [attr.aria-invalid]="hasError('network6')"
+              [attr.aria-describedby]="hasError('network6') ? 'wgc-errors' : null"
+              data-testid="wgc-net6"
+              (input)="set('network6', $any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label for="wgc-dns">{{ i18n.t('wgc.dns') }}</label>
+            <input
+              id="wgc-dns"
+              type="text"
+              spellcheck="false"
+              [value]="settings().dns"
+              [attr.aria-invalid]="hasError('dns')"
+              [attr.aria-describedby]="hasError('dns') ? 'wgc-errors' : null"
+              data-testid="wgc-dns"
+              (input)="set('dns', $any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label for="wgc-keepalive">{{ i18n.t('wgc.keepalive') }}</label>
+            <input
+              id="wgc-keepalive"
+              type="text"
+              inputmode="numeric"
+              [value]="settings().keepalive"
+              [attr.aria-invalid]="hasError('keepalive')"
+              [attr.aria-describedby]="hasError('keepalive') ? 'wgc-errors' : null"
+              data-testid="wgc-keepalive"
+              (input)="set('keepalive', $any($event.target).value)"
+            />
+          </div>
+        </div>
+        <div class="field">
+          <label for="wgc-mode">{{ i18n.t('wgc.allowed') }}</label>
+          <select id="wgc-mode" aria-describedby="wgc-mode-hint" data-testid="wgc-mode" (change)="set('allowedMode', $any($event.target).value)">
+            @for (m of modes; track m) {
+              <option [value]="m" [selected]="m === settings().allowedMode">{{ i18n.t('wgc.allowed.' + m) }}</option>
+            }
+          </select>
+          <p id="wgc-mode-hint" class="hint">{{ i18n.t('wgc.allowed.hint.' + settings().allowedMode) }}</p>
+        </div>
+        @if (settings().allowedMode === 'custom') {
+          <div class="field">
+            <label for="wgc-custom">{{ i18n.t('wgc.custom') }}</label>
+            <input
+              id="wgc-custom"
+              type="text"
+              spellcheck="false"
+              placeholder="192.168.1.0/24, 10.8.0.0/24"
+              [value]="settings().allowedCustom"
+              [attr.aria-invalid]="hasError('allowed')"
+              [attr.aria-describedby]="hasError('allowed') ? 'wgc-errors' : null"
+              data-testid="wgc-custom"
+              (input)="set('allowedCustom', $any($event.target).value)"
+            />
+          </div>
+        }
+        <label class="check">
+          <input type="checkbox" [checked]="settings().usePsk" data-testid="wgc-psk" (change)="set('usePsk', $any($event.target).checked)" />
+          {{ i18n.t('wgc.usePsk') }}
+        </label>
+        <label class="check">
+          <input type="checkbox" [checked]="settings().nat" aria-describedby="wgc-nat-warn" data-testid="wgc-nat" (change)="set('nat', $any($event.target).checked)" />
+          {{ i18n.t('wgc.nat') }}
+        </label>
+        <p id="wgc-nat-warn" class="warn">{{ i18n.t('wgc.nat.warn') }}</p>
+        @if (settings().nat) {
+          <div class="field">
+            <label for="wgc-iface">{{ i18n.t('wgc.iface') }}</label>
+            <input
+              id="wgc-iface"
+              type="text"
+              spellcheck="false"
+              [value]="settings().iface"
+              [attr.aria-invalid]="hasError('iface')"
+              [attr.aria-describedby]="hasError('iface') ? 'wgc-errors' : null"
+              data-testid="wgc-iface"
+              (input)="set('iface', $any($event.target).value)"
+            />
+          </div>
+        }
+      </section>
+
+      <section class="panel" [attr.aria-label]="i18n.t('wgc.keys')">
+        <h2 class="eyebrow">{{ i18n.t('wgc.keys') }}</h2>
+        @if (x25519() === false) {
+          <p class="warn" role="status">{{ i18n.t('wgc.noX25519') }}</p>
+        }
+        <div class="actions">
+          <button type="button" class="btn primary" data-shortcut="run" data-testid="wgc-generate" (click)="generate(false)">{{ i18n.t('wgc.generate') }}</button>
+          <button type="button" class="btn" data-testid="wgc-regenerate" (click)="generate(true)">{{ i18n.t('wgc.regenerate') }}</button>
+          <button type="button" class="btn" data-shortcut="clear" data-testid="wgc-reset" (click)="reset()">{{ i18n.t('wgc.reset') }}</button>
+        </div>
+
+        <fieldset class="group">
+          <legend class="eyebrow">{{ i18n.t('wgc.server') }}</legend>
+          <div class="field">
+            <label for="wgc-server-priv">{{ i18n.t('wgc.priv') }}</label>
+            <input
+              id="wgc-server-priv"
+              class="mono"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              [value]="server().priv"
+              [attr.aria-invalid]="badKey(server().priv)"
+              [attr.aria-describedby]="badKey(server().priv) ? 'wgc-server-priv-err' : null"
+              data-testid="wgc-server-priv"
+              (input)="setServerKey('priv', $any($event.target).value)"
+            />
+            @if (badKey(server().priv)) {
+              <p id="wgc-server-priv-err" class="tool-error">{{ i18n.t('wgc.badKey') }}</p>
+            }
+          </div>
+          <div class="field">
+            <label for="wgc-server-pub">{{ i18n.t('wgc.pub') }}</label>
+            <input
+              id="wgc-server-pub"
+              class="mono"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              [readOnly]="x25519() !== false"
+              [value]="server().pub"
+              [attr.aria-invalid]="badKey(server().pub)"
+              data-testid="wgc-server-pub"
+              (input)="setServerKey('pub', $any($event.target).value)"
+            />
+          </div>
+        </fieldset>
+
+        @for (c of clients(); track c.id; let i = $index) {
+          <fieldset class="group">
+            <legend class="eyebrow">{{ i18n.t('wgc.client', { n: i + 1 }) }}</legend>
+            <div class="field">
+              <label [for]="'wgc-name-' + i">{{ i18n.t('wgc.name') }}</label>
+              <input
+                [id]="'wgc-name-' + i"
+                type="text"
+                autocomplete="off"
+                [maxLength]="maxName"
+                [placeholder]="'client' + (i + 1)"
+                [value]="c.name"
+                [attr.data-testid]="'wgc-name-' + i"
+                (input)="setClient(c.id, 'name', $any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label [for]="'wgc-priv-' + i">{{ i18n.t('wgc.priv') }}</label>
+              <input
+                [id]="'wgc-priv-' + i"
+                class="mono"
+                type="text"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                [value]="c.priv"
+                [attr.aria-invalid]="badKey(c.priv)"
+                [attr.aria-describedby]="badKey(c.priv) ? 'wgc-priv-err-' + i : null"
+                [attr.data-testid]="'wgc-priv-' + i"
+                (input)="setClient(c.id, 'priv', $any($event.target).value)"
+              />
+              @if (badKey(c.priv)) {
+                <p [id]="'wgc-priv-err-' + i" class="tool-error">{{ i18n.t('wgc.badKey') }}</p>
+              }
+            </div>
+            <div class="field">
+              <label [for]="'wgc-pub-' + i">{{ i18n.t('wgc.pub') }}</label>
+              <input
+                [id]="'wgc-pub-' + i"
+                class="mono"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                [readOnly]="x25519() !== false"
+                [value]="c.pub"
+                [attr.aria-invalid]="badKey(c.pub)"
+                [attr.data-testid]="'wgc-pub-' + i"
+                (input)="setClient(c.id, 'pub', $any($event.target).value)"
+              />
+            </div>
+            @if (settings().usePsk) {
+              <div class="field">
+                <label [for]="'wgc-pskv-' + i">{{ i18n.t('wgc.pskValue') }}</label>
+                <input
+                  [id]="'wgc-pskv-' + i"
+                  class="mono"
+                  type="text"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  [value]="c.psk"
+                  [attr.aria-invalid]="badKey(c.psk)"
+                  [attr.data-testid]="'wgc-pskv-' + i"
+                  (input)="setClient(c.id, 'psk', $any($event.target).value)"
+                />
+              </div>
+            }
+            @if (clients().length > 1) {
+              <div>
+                <button type="button" class="btn small" (click)="removeClient(c.id)">{{ i18n.t('wgc.remove') }}<span class="visually-hidden">&ngsp;{{ i18n.t('wgc.client', { n: i + 1 }) }}</span></button>
+              </div>
+            }
+          </fieldset>
+        }
+        <div>
+          <button type="button" class="btn small" data-testid="wgc-add" [disabled]="clients().length >= maxClients" (click)="addClient()">{{ i18n.t('wgc.add') }}</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel out" [attr.aria-label]="i18n.t('wgc.out')">
+      <h2 class="eyebrow">{{ i18n.t('wgc.out') }}</h2>
+      <div aria-live="polite">
+        @if (errors().length > 0) {
+          <div id="wgc-errors" [class]="touched() ? 'tool-error' : 'hint'" data-testid="wgc-error">
+            <strong>{{ i18n.t(touched() ? 'wgc.errors' : 'wgc.todo') }}</strong>
+            <ul>
+              @for (e of errors(); track e) {
+                <li>{{ i18n.t('wgc.err.' + e) }}</li>
+              }
+            </ul>
+          </div>
+        } @else {
+          <p class="hint" data-testid="wgc-ready">{{ i18n.t('wgc.ready', { n: files().length }) }}</p>
+        }
+      </div>
+      @if (current(); as file) {
+        <div class="field">
+          <label for="wgc-file">{{ i18n.t('wgc.file') }}</label>
+          <select id="wgc-file" data-testid="wgc-file" (change)="selected.set(+$any($event.target).value)">
+            @for (f of files(); track f.name; let i = $index) {
+              <option [value]="i" [selected]="f.name === file.name">{{ f.name }} ({{ f.client || i18n.t('wgc.server') }})</option>
+            }
+          </select>
+        </div>
+        <pre class="code" tabindex="0" [attr.aria-label]="file.name" data-testid="wgc-output">{{ file.text }}</pre>
+        <p class="warn">{{ i18n.t('wgc.secretWarn') }}</p>
+        <div class="actions">
+          <app-copy-button shortcut="copy" [text]="file.text" [label]="i18n.t('wgc.copy')" />
+          <button type="button" class="btn" data-testid="wgc-download" (click)="downloadCurrent()">{{ i18n.t('wgc.download') }}</button>
+          <button type="button" class="btn primary" data-shortcut="download" data-testid="wgc-zip" (click)="downloadZip()">{{ i18n.t('wgc.zip') }}</button>
+        </div>
+        @if (zipError()) {
+          <p class="tool-error" role="alert">{{ i18n.t('wgc.zipError') }}</p>
+        }
+        @if (file.client) {
+          @if (qr(); as src) {
+            <figure class="qr">
+              <img [src]="src" width="280" height="280" [alt]="i18n.t('wgc.qrAlt', { name: file.name })" data-testid="wgc-qr" />
+              <figcaption class="hint">{{ i18n.t('wgc.qrHint') }}</figcaption>
+            </figure>
+          } @else {
+            <p class="hint">{{ i18n.t('wgc.qrTooLong') }}</p>
+          }
+        }
+      }
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="wireguard-config" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
