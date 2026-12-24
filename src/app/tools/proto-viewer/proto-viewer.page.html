@@ -1,0 +1,147 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.prv.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('prv.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('prv.drop')" accept=".proto,text/plain" (fileSelected)="openFile($event)">
+    <div class="field">
+      <label for="prv-input">{{ i18n.t('prv.input') }}</label>
+      <textarea
+        id="prv-input"
+        rows="10"
+        spellcheck="false"
+        [placeholder]="i18n.t('prv.input.ph')"
+        [value]="source()"
+        [attr.aria-describedby]="fileError() ? 'prv-file-error' : null"
+        data-testid="prv-input"
+        (input)="source.set($any($event.target).value)"
+      ></textarea>
+    </div>
+  </app-file-drop>
+  @if (fileError()) {
+    <p id="prv-file-error" class="tool-error" role="alert">{{ i18n.t('prv.err.file') }}</p>
+  }
+  <div class="actions">
+    <button type="button" class="btn small" data-testid="prv-example" (click)="loadExample()">{{ i18n.t('prv.example') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" data-testid="prv-clear" (click)="clear()">{{ i18n.t('prv.clear') }}</button>
+  </div>
+
+  <div aria-live="polite">
+    @if (file(); as f) {
+      <p class="summary" data-testid="prv-summary">{{ summary() }}</p>
+      @if (f.imports.length) {
+        <p class="hint">{{ i18n.t('prv.imports', { list: f.imports.join(', ') }) }}</p>
+      }
+      <h2 class="eyebrow">{{ i18n.t('prv.issues') }}</h2>
+      @if (issues().length) {
+        <ul class="issues" data-testid="prv-issues">
+          @for (i of issues(); track $index) {
+            <li [class.error]="i.level === 'error'"><strong>{{ i.levelText }}.</strong>&ngsp;{{ i.text }}</li>
+          }
+        </ul>
+      } @else {
+        <p data-testid="prv-ok">{{ i18n.t('prv.ok') }}</p>
+      }
+    } @else {
+      <p class="hint">{{ i18n.t('prv.todo') }}</p>
+    }
+  </div>
+
+  @if (file()?.definitions?.length) {
+    <div class="field">
+      <label for="prv-search">{{ i18n.t('prv.search') }}</label>
+      <input id="prv-search" type="search" autocomplete="off" maxlength="80" [value]="query()" data-testid="prv-search" (input)="query.set($any($event.target).value)" />
+    </div>
+    <p class="hint" aria-live="polite" data-testid="prv-count">{{ i18n.t('prv.search.count', { shown: shown().length, total: file()!.definitions.length }) }}</p>
+    <div class="defs">
+      @for (d of shown(); track $index) {
+        <details class="def" [open]="shown().length <= 8" data-testid="prv-def">
+          <summary><span class="kind">{{ i18n.t('prv.kind.' + d.kind) }}</span>&ngsp;<strong>{{ d.name }}</strong></summary>
+          @if (d.comment) {
+            <p class="comment">{{ d.comment }}</p>
+          }
+          @if (d.fields.length || d.values.length) {
+            <div class="scroll" tabindex="0" role="region" [attr.aria-label]="d.name">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">{{ i18n.t('prv.col.number') }}</th>
+                    <th scope="col">{{ i18n.t('prv.col.name') }}</th>
+                    @if (d.kind !== 'enum') {
+                      <th scope="col">{{ i18n.t('prv.col.type') }}</th>
+                    }
+                    <th scope="col">{{ i18n.t('prv.col.comment') }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (field of d.fields; track $index) {
+                    <tr>
+                      <td>{{ field.number }}</td>
+                      <td><code>{{ field.name }}</code></td>
+                      <td><code>{{ typeText(field) }}</code></td>
+                      <td class="note">{{ notes(field) }}</td>
+                    </tr>
+                  }
+                  @for (v of d.values; track $index) {
+                    <tr>
+                      <td>{{ v.number }}</td>
+                      <td><code>{{ v.name }}</code></td>
+                      <td class="note">{{ v.comment }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+          @if (d.rpcs.length) {
+            <ul class="rpcs">
+              @for (r of d.rpcs; track $index) {
+                <li>
+                  <code>{{ rpcText(r) }}</code>
+                  @if (r.comment) {
+                    <span class="comment">{{ r.comment }}</span>
+                  }
+                </li>
+              }
+            </ul>
+          }
+          @if (d.reserved.length || d.reservedNames.length) {
+            <p class="hint">{{ i18n.t('prv.reserved', { list: ranges(d.reserved, d.reservedNames) }) }}</p>
+          }
+          @if (d.extensions.length) {
+            <p class="hint">{{ i18n.t('prv.extensions', { list: ranges(d.extensions) }) }}</p>
+          }
+        </details>
+      }
+    </div>
+    @if (truncated()) {
+      <p class="hint">{{ i18n.t('prv.search.more') }}</p>
+    }
+  }
+
+  @if (json()) {
+    <section class="json" [attr.aria-label]="i18n.t('prv.json')">
+      <h2 class="eyebrow">{{ i18n.t('prv.json') }}</h2>
+      <div class="field">
+        <label for="prv-message">{{ i18n.t('prv.json.message') }}</label>
+        <select id="prv-message" data-testid="prv-message" (change)="selected.set($any($event.target).value)">
+          @for (m of messages(); track m) {
+            <option [value]="m" [selected]="m === current()">{{ m }}</option>
+          }
+        </select>
+      </div>
+      <pre class="code" tabindex="0" [attr.aria-label]="i18n.t('prv.json')" data-testid="prv-json">{{ json() }}</pre>
+      <div class="actions">
+        <app-copy-button shortcut="copy" [text]="json()" [label]="i18n.t('prv.json.copy')" />
+      </div>
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="proto-viewer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: visualizzatore .proto per leggere schemi Protocol Buffers, trovare errori nei numeri dei campi e preparare il JSON.',
+        en: 'New tool: .proto viewer to read Protocol Buffers schemas, find field number mistakes and prepare the JSON.',
+        toolIds: ['proto-viewer'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: Conventional Commits, per scrivere o controllare i messaggi di commit e sapere che versione ne segue.',
         en: 'New tool: Conventional Commits, to write or check commit messages and see which version follows.',
         toolIds: ['conventional-commit'],

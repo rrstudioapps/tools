@@ -4721,4 +4721,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.cvc.title', descriptionKey: 'seo.cvc.desc' },
     loadComponent: () => import('./conventional-commit/conventional-commit.page').then((m) => m.ConventionalCommitPage),
   },
+  {
+    id: 'proto-viewer',
+    path: 'proto-viewer',
+    icon: 'tree',
+    category: 'data',
+    added: '2026-12-24',
+    keywords: {
+      it: 'proto protobuf protocol buffers grpc visualizzatore schema messaggi campi enum servizi proto2 proto3 json',
+      en: 'proto protobuf protocol buffers grpc viewer schema messages fields enum services proto2 proto3 json',
+    },
+    titleKey: 'tool.prv.title',
+    descriptionKey: 'tool.prv.desc',
+    seo: { titleKey: 'seo.prv.title', descriptionKey: 'seo.prv.desc' },
+    loadComponent: () => import('./proto-viewer/proto-viewer.page').then((m) => m.ProtoViewerPage),
+  },
 ];
