@@ -104,7 +104,7 @@
 
   <section class="instrument">
     <h2 class="eyebrow">{{ i18n.t('csf.piano') }}</h2>
-    <div class="scroll">
+    <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('csf.piano')">
       <svg class="piano" [attr.viewBox]="'0 0 ' + pianoWidth + ' 113'" role="img" [attr.aria-label]="i18n.t('csf.piano.label', { notes: noteList() })">
         @for (k of keys(); track k.midi) {
           <rect [class]="k.black ? 'black' : 'white'" [attr.x]="k.px" y="0" [attr.width]="k.width" [attr.height]="k.height" rx="2" />
@@ -121,7 +121,7 @@
     </div>
 
     <h2 class="eyebrow">{{ i18n.t('csf.guitar') }}</h2>
-    <div class="scroll">
+    <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('csf.guitar')">
       <svg class="neck" [attr.viewBox]="'0 0 ' + neckWidth + ' ' + neckHeight" role="img" [attr.aria-label]="i18n.t('csf.guitar.label', { notes: noteList() })">
         @for (y of stringLines; track y) {
           <line class="string" x1="42" [attr.x2]="neckWidth" [attr.y1]="y" [attr.y2]="y" />

@@ -26,10 +26,15 @@ export default async function ({ shot, expectValue, must }) {
       await page.getByTestId('scb-undo').click();
       await expectValue(page, '[data-testid=scb-score-0]', '40', 'annulla');
       // lasciando la pagina dall'interno del sito viene chiesta conferma
-      page.once('dialog', (d) => void d.dismiss());
+      let asked = '';
+      page.once('dialog', (d) => {
+        asked = d.type();
+        void d.dismiss();
+      });
       await page.locator('app-header a[href="/"]').first().click();
       await page.waitForTimeout(300);
-      must(new URL(page.url()).pathname === '/scoreboard/', 'con punti segnati non si lascia la pagina senza conferma');
+      must(asked === 'confirm', 'la richiesta di conferma compare');
+      must(/^\/scoreboard\/?$/.test(new URL(page.url()).pathname), 'con punti segnati non si lascia la pagina senza conferma');
       await round(['35', '15', '20'], ['75', '40', '15']);
     },
   });

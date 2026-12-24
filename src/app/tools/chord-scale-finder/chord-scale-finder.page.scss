@@ -49,6 +49,9 @@
   color: var(--muted);
 }
 // il disegno scorre nel suo riquadro, la pagina no
+.instrument .eyebrow {
+  margin: var(--space-4) 0 var(--space-2);
+}
 .scroll {
   max-width: 100%;
   overflow-x: auto;
