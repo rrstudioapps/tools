@@ -97,6 +97,7 @@ Tables and structured formats.
 | [**.eml email viewer**](https://tools.rrstudio.app/eml-viewer) | Open a saved .eml email: body, attachments, headers, delivery path and SPF, DKIM and DMARC results, with remote resources blocked. |
 | [**VCF and CSV contact converter**](https://tools.rrstudio.app/vcf-csv-converter) | Convert a .vcf address book to Google or Outlook CSV and back, with column mapping, duplicate merging and preview. |
 | [**ICS file viewer**](https://tools.rrstudio.app/ics-viewer) | Open an .ics calendar: events in a table, time zones, repetitions explained in words and CSV export. |
+| [**Flatten JSON**](https://tools.rrstudio.app/json-flatten) | Turn nested JSON into paths such as a.b[0] and rebuild it without losses. |
 
 ### Images, PDF & codes
 
@@ -222,6 +223,15 @@ Encode, decode and compute.
 | [**Base32, Base58, Base85 encoder**](https://tools.rrstudio.app/base-n-encoder) | Encode and decode text, hex and files in Base16, Base32 (RFC 4648, hex, Crockford), Base58, Base58Check, Ascii85 and Z85, with errors that show the position. |
 | [**HTTP reference**](https://tools.rrstudio.app/http-reference) | HTTP status codes, MIME types, headers and methods on one page with search, in Italian and English. |
 | [**User-agent parser**](https://tools.rrstudio.app/user-agent-parser) | Parse one or many user-agent strings: browser, engine, operating system, device type and known bots, with counts for logs. |
+| [**HAR analyzer**](https://tools.rrstudio.app/har-analyzer) | Open a HAR file: request waterfall, weight by type and domain, errors. Download a copy without cookies and tokens. |
+| [**Diff and patch viewer**](https://tools.rrstudio.app/diff-viewer) | Read a diff or git patch file by file, side by side or unified, and apply it to a text. |
+| [**JSON Patch and Merge Patch**](https://tools.rrstudio.app/json-patch-apply) | Apply a JSON Patch or Merge Patch to a document, or generate one from two versions. |
+| [**HTML to JSX**](https://tools.rrstudio.app/html-to-jsx) | Convert HTML and SVG to JSX for React: className, style objects, camelCase and a ready component. |
+| [**Directory tree generator**](https://tools.rrstudio.app/directory-tree-generator) | Draw a project tree from paths, indented text or a folder, with aligned comments. |
+| [**License generator**](https://tools.rrstudio.app/license-generator) | MIT, BSD, ISC or GPL license text with year and name, plus a quick comparison. |
+| [**Checksum and CRC calculator**](https://tools.rrstudio.app/checksum-calculator) | CRC, Adler-32 and Fletcher of text and files, plus Luhn, Verhoeff, Damm and EAN check digits. |
+| [**CBOR and MessagePack**](https://tools.rrstudio.app/cbor-msgpack-decoder) | Decode CBOR and MessagePack from hex, Base64 or a file into JSON and diagnostic notation, or encode JSON. |
+| [**ASN.1 viewer**](https://tools.rrstudio.app/asn1-viewer) | Browse DER and PEM files or hex and Base64 bytes as a tree: tags, lengths, offsets and named OIDs. |
 
 ### Web & design
 
@@ -261,6 +271,8 @@ Strong passwords, two-factor codes, encrypted files and photo metadata.
 | [**Encrypt and decrypt files**](https://tools.rrstudio.app/file-encrypt) | Encrypt files and text with a passphrase: AES-256-GCM, key from PBKDF2-SHA256 (600,000 iterations, random salt), documented `.rrenc` format with an authenticated header, clear error on a wrong passphrase or tampering. Files up to 256 MB, text as Base64. |
 | [**Passphrase generator**](https://tools.rrstudio.app/passphrase-generator) | Diceware-style secret phrases: words picked at random from a list of 1024, with bits of entropy and the estimated time to crack them. |
 | [**Text anonymiser**](https://tools.rrstudio.app/text-anonymizer) | Hides emails, phone numbers, IBANs, tax codes and names behind placeholders, and puts them back when needed. |
+| [**SAML decoder**](https://tools.rrstudio.app/saml-decoder) | Decode SAMLRequest and SAMLResponse: formatted XML, issuer, recipient, expiry times and attributes, in your browser. |
+| [**JWK and PEM converter**](https://tools.rrstudio.app/jwk-pem-converter) | Convert JWK or JWKS keys to PEM and back (RSA, EC, Ed25519) and compute the RFC 7638 thumbprint. |
 
 ### Italy: tax & banking
 

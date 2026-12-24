@@ -42,6 +42,7 @@ jobs:
   check:
     name: ${{ matrix.name }}
     needs: build
+    timeout-minutes: 25 # normally 6-8 minutes; a stuck browser download must not block the run
     runs-on: ubuntu-24.04 # Playwright 1.59 non supporta ancora Chromium su ubuntu 26.04 (ubuntu-latest)
     strategy:
       fail-fast: false
