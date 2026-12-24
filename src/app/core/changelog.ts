@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo ispettore di font: apri un file e vedi metriche, caratteri coperti, anteprima e codice CSS.',
+        en: 'New font inspector: open a file to see its metrics, covered characters, a preview and the CSS code.',
+        toolIds: ['font-inspector'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: formattatore GraphQL per query e schemi, con minificazione ed errori per riga.',
         en: 'New tool: GraphQL formatter for queries and schemas, with minifying and errors by line.',
         toolIds: ['graphql-formatter'],

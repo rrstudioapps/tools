@@ -4406,4 +4406,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.gql.title', descriptionKey: 'seo.gql.desc' },
     loadComponent: () => import('./graphql-formatter/graphql-formatter.page').then((m) => m.GraphqlFormatterPage),
   },
+  {
+    id: 'font-inspector',
+    path: 'font-inspector',
+    icon: 'type',
+    category: 'web',
+    added: '2026-12-24',
+    keywords: {
+      it: 'font carattere tipografico ttf otf woff woff2 ispeziona metriche glifi opentype variabile font-face unicode-range',
+      en: 'font typeface ttf otf woff woff2 inspector metrics glyphs opentype variable font-face unicode-range',
+    },
+    titleKey: 'tool.fin.title',
+    descriptionKey: 'tool.fin.desc',
+    seo: { titleKey: 'seo.fin.title', descriptionKey: 'seo.fin.desc' },
+    loadComponent: () => import('./font-inspector/font-inspector.page').then((m) => m.FontInspectorPage),
+  },
 ];

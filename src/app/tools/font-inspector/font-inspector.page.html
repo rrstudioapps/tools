@@ -1,0 +1,191 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.fin.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('fin.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('fin.drop', { max: maxMb })" accept=".ttf,.otf,.ttc,.woff,.woff2,font/*" (fileSelected)="load($event)">
+    @if (info()) {
+      <div class="loaded">
+        <span class="file-name" data-testid="fin-file">{{ fileName() }}</span>
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="fin-clear" (click)="clear()">{{ i18n.t('fin.clear') }}</button>
+      </div>
+    }
+  </app-file-drop>
+
+  <div aria-live="polite">
+    @if (loading()) {
+      <p class="hint">{{ i18n.t('fin.loading') }}</p>
+    }
+    @if (errorText()) {
+      <p class="tool-error" data-testid="fin-error">{{ errorText() }}</p>
+    }
+  </div>
+
+  @if (info(); as font) {
+    <div class="results">
+      @if (!font.readable) {
+        <p class="note" data-testid="fin-partial">{{ i18n.t('fin.partial') }}</p>
+      }
+      @if (font.faces > 1) {
+        <p class="note">{{ i18n.t('fin.collection', { n: font.faces }) }}</p>
+      }
+
+      <section class="panel" [attr.aria-label]="i18n.t('fin.preview')">
+        <h2 class="eyebrow">{{ i18n.t('fin.preview') }}</h2>
+        <div class="field">
+          <label for="fin-text">{{ i18n.t('fin.previewText') }}</label>
+          <textarea id="fin-text" rows="2" maxlength="300" [value]="text()" data-testid="fin-text" (input)="setText($any($event.target).value)"></textarea>
+        </div>
+        <div class="field">
+          <label for="fin-size">{{ i18n.t('fin.size', { n: size() }) }}</label>
+          <input id="fin-size" type="range" min="8" max="160" step="1" [value]="size()" data-testid="fin-size" (input)="setSize($any($event.target).value)" />
+        </div>
+        @if (previewFailed()) {
+          <p class="tool-error">{{ i18n.t('fin.previewFailed') }}</p>
+        } @else if (family()) {
+          <p
+            class="preview"
+            data-testid="fin-preview"
+            [style.font-family]="family()"
+            [style.font-size.px]="size()"
+            [style.font-variation-settings]="variationSettings()"
+            [style.font-feature-settings]="featureSettings()"
+          >{{ text() }}</p>
+        }
+        @if (axes().length > 0) {
+          <h3 class="eyebrow">{{ i18n.t('fin.axes') }}</h3>
+          <div class="grid">
+            @for (a of axes(); track $index; let i = $index) {
+              <div class="field">
+                <label [for]="'fin-axis-' + i">{{ a.name }} ({{ a.tag }}): {{ number(a.value, 2) }}</label>
+                <input [id]="'fin-axis-' + i" type="range" [min]="a.min" [max]="a.max" step="any" [value]="a.value" (input)="setAxis(a.tag, $any($event.target).value)" />
+              </div>
+            }
+          </div>
+          @if (font.instances.length > 0) {
+            <h3 class="eyebrow">{{ i18n.t('fin.instances') }}</h3>
+            <div class="chips">
+              @for (n of font.instances; track $index) {
+                <button type="button" class="btn small" (click)="setInstance(n.coords)">{{ n.name }}</button>
+              }
+            </div>
+          }
+        }
+      </section>
+
+      @if (font.readable) {
+        <section class="panel" [attr.aria-label]="i18n.t('fin.features')">
+          <h2 class="eyebrow">{{ i18n.t('fin.features') }}</h2>
+          @if (font.features.length === 0) {
+            <p class="hint">{{ i18n.t('fin.features.none') }}</p>
+          } @else {
+            @if (toggles().length > 0) {
+              <p class="hint">{{ i18n.t('fin.features.hint') }}</p>
+              <div class="grid">
+                @for (f of toggles(); track f.tag) {
+                  <label class="check">
+                    <input type="checkbox" [checked]="f.on" (change)="setFeature(f.tag, $any($event.target).checked)" />
+                    {{ f.label }} ({{ f.tag }})
+                  </label>
+                }
+              </div>
+            }
+            <p class="hint wrap" data-testid="fin-features">{{ i18n.t('fin.features.all', { list: font.features.join(', ') }) }}</p>
+          }
+        </section>
+      }
+
+      <div class="columns">
+        <section class="panel" [attr.aria-label]="i18n.t('fin.info')">
+          <h2 class="eyebrow">{{ i18n.t('fin.info') }}</h2>
+          <dl data-testid="fin-info">
+            @for (row of details(); track row.key) {
+              <div>
+                <dt>{{ row.label }}</dt>
+                <dd>{{ row.value }}</dd>
+              </div>
+            }
+          </dl>
+        </section>
+        @if (font.readable) {
+          <section class="panel" [attr.aria-label]="i18n.t('fin.metrics')">
+            <h2 class="eyebrow">{{ i18n.t('fin.metrics') }}</h2>
+            <dl data-testid="fin-metrics">
+              @for (row of metrics(); track row.key) {
+                <div>
+                  <dt>{{ row.label }}</dt>
+                  <dd>{{ row.value }}</dd>
+                </div>
+              }
+            </dl>
+          </section>
+        }
+      </div>
+
+      @if (font.readable) {
+        <section class="panel" [attr.aria-label]="i18n.t('fin.coverage')">
+          <h2 class="eyebrow">{{ i18n.t('fin.coverage') }}</h2>
+          <table data-testid="fin-coverage">
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('fin.coverage.block') }}</th>
+                <th scope="col">{{ i18n.t('fin.coverage.count') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (b of coverage(); track b.id) {
+                <tr>
+                  <th scope="row">{{ i18n.t('fin.block.' + b.id) }}</th>
+                  <td>{{ number(b.covered) }} / {{ number(b.size) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+          @if (family()) {
+            <ul class="glyphs">
+              @for (c of characters(); track c.code) {
+                <li [title]="c.hex">
+                  <span [style.font-family]="family()">{{ c.char }}</span>
+                  <small>{{ c.hex }}</small>
+                </li>
+              }
+            </ul>
+            @if (hasMore()) {
+              <div>
+                <button type="button" class="btn small" (click)="more()">{{ i18n.t('fin.coverage.more') }}</button>
+              </div>
+            }
+          }
+        </section>
+      }
+
+      <section class="panel" [attr.aria-label]="i18n.t('fin.css')">
+        <h2 class="eyebrow">{{ i18n.t('fin.css') }}</h2>
+        @if (font.ranges.length > 0) {
+          <label class="check">
+            <input type="checkbox" [checked]="withRange()" data-testid="fin-range" (change)="withRange.set($any($event.target).checked)" />
+            {{ i18n.t('fin.css.range') }}
+          </label>
+        }
+        <pre class="code" tabindex="0" [attr.aria-label]="i18n.t('fin.css')" data-testid="fin-css">{{ css() }}</pre>
+        <p class="hint">{{ i18n.t('fin.css.hint') }}</p>
+        <div>
+          <app-copy-button shortcut="copy" [text]="css()" [label]="i18n.t('fin.css.copy')" />
+        </div>
+      </section>
+
+      <section class="panel" [attr.aria-label]="i18n.t('fin.tables')">
+        <h2 class="eyebrow">{{ i18n.t('fin.tables') }}</h2>
+        <p class="hint wrap">{{ font.tables.join(', ') }}</p>
+      </section>
+    </div>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="font-inspector" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
