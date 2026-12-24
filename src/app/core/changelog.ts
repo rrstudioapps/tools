@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo generatore di comandi rsync, con la prova senza modifiche e la spiegazione di ogni opzione.',
+        en: 'New rsync command builder, with a test run and an explanation of every option.',
+        toolIds: ['rsync-command-builder'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: crea Dockerfile e .dockerignore per il tuo progetto.',
         en: 'New tool: create a Dockerfile and .dockerignore for your project.',
         toolIds: ['dockerfile-generator'],

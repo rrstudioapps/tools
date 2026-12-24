@@ -1,0 +1,115 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.rsy.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('rsy.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('rsy.settings')">
+      <app-segmented [label]="i18n.t('rsy.direction')" [options]="directions()" [value]="input().direction" (valueChange)="set('direction', $event)" />
+
+      <div class="field">
+        <label for="rsy-source">{{ i18n.t(input().direction === 'pull' ? 'rsy.sourceRemote' : 'rsy.source') }}</label>
+        <input id="rsy-source" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-testid="rsy-source"
+          [value]="input().source" [attr.aria-invalid]="invalid('source')" [attr.aria-describedby]="invalid('source') ? 'rsy-errors' : null" (input)="setText('source', $event)" />
+      </div>
+      <div class="field">
+        <label for="rsy-dest">{{ i18n.t(input().direction === 'push' ? 'rsy.destRemote' : 'rsy.dest') }}</label>
+        <input id="rsy-dest" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-testid="rsy-dest"
+          [value]="input().dest" [attr.aria-invalid]="invalid('dest')" [attr.aria-describedby]="invalid('dest') ? 'rsy-errors' : null" (input)="setText('dest', $event)" />
+      </div>
+
+      <app-segmented [label]="i18n.t('rsy.copy')" [options]="copyModes()" [value]="input().copy" (valueChange)="set('copy', $event)" />
+
+      @if (input().direction !== 'local') {
+        <div class="grid">
+          <div class="field">
+            <label for="rsy-host">{{ i18n.t('rsy.host') }}</label>
+            <input id="rsy-host" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-testid="rsy-host"
+              [value]="input().host" [attr.aria-invalid]="invalid('host')" [attr.aria-describedby]="invalid('host') ? 'rsy-errors' : null" (input)="setText('host', $event)" />
+          </div>
+          <div class="field">
+            <label for="rsy-user">{{ i18n.t('rsy.user') }}</label>
+            <input id="rsy-user" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-testid="rsy-user"
+              [value]="input().user" [attr.aria-invalid]="invalid('user')" [attr.aria-describedby]="invalid('user') ? 'rsy-errors' : null" (input)="setText('user', $event)" />
+          </div>
+          <div class="field">
+            <label for="rsy-port">{{ i18n.t('rsy.port') }}</label>
+            <input id="rsy-port" type="text" inputmode="numeric" autocomplete="off" data-testid="rsy-port" placeholder="22"
+              [value]="input().port" [attr.aria-invalid]="invalid('port')" [attr.aria-describedby]="invalid('port') ? 'rsy-errors' : null" (input)="setText('port', $event)" />
+          </div>
+          <div class="field">
+            <label for="rsy-key">{{ i18n.t('rsy.key') }}</label>
+            <input id="rsy-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-testid="rsy-key" placeholder="~/.ssh/id_ed25519"
+              [value]="input().key" (input)="setText('key', $event)" />
+          </div>
+        </div>
+      }
+
+      <div class="field">
+        <label for="rsy-excludes">{{ i18n.t('rsy.excludes') }}</label>
+        <textarea id="rsy-excludes" rows="3" spellcheck="false" autocapitalize="off" data-testid="rsy-excludes" [value]="input().excludes" (input)="setText('excludes', $event)"></textarea>
+      </div>
+
+      <fieldset class="group">
+        <legend>{{ i18n.t('rsy.options') }}</legend>
+        @for (f of flags; track f) {
+          <label class="check">
+            <input type="checkbox" [checked]="input()[f]" [attr.data-testid]="'rsy-' + f" (change)="set(f, $any($event.target).checked)" />
+            <span>{{ i18n.t('rsy.flag.' + f) }}</span>
+          </label>
+        }
+        <div class="field">
+          <label for="rsy-bwlimit">{{ i18n.t('rsy.bwlimit') }}</label>
+          <input id="rsy-bwlimit" type="text" inputmode="numeric" autocomplete="off" data-testid="rsy-bwlimit"
+            [value]="input().bwlimit" [attr.aria-invalid]="invalid('bwlimit')" [attr.aria-describedby]="invalid('bwlimit') ? 'rsy-errors' : null" (input)="setText('bwlimit', $event)" />
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" class="btn" data-shortcut="clear" data-testid="rsy-clear" (click)="clear()">{{ i18n.t('rsy.clear') }}</button>
+      </div>
+    </section>
+
+    <section class="panel" [attr.aria-label]="i18n.t('rsy.result')">
+      <div class="out" aria-live="polite">
+        @if (result(); as r) {
+          @for (w of r.warnings; track w) {
+            <p class="warn" [class.danger]="w === 'del' || w === 'root'">{{ i18n.t('rsy.warn.' + w) }}</p>
+          }
+          <h2 class="eyebrow">{{ i18n.t('rsy.test') }}</h2>
+          <pre class="code" tabindex="0" data-testid="rsy-test">{{ r.test }}</pre>
+          <app-copy-button shortcut="copy" [text]="r.test" [label]="i18n.t('rsy.copyTest')" />
+          <h2 class="eyebrow">{{ i18n.t('rsy.real') }}</h2>
+          <pre class="code" tabindex="0" data-testid="rsy-real">{{ r.real }}</pre>
+          <app-copy-button [text]="r.real" [label]="i18n.t('rsy.copyReal')" />
+          <p class="hint" data-testid="rsy-example">{{ i18n.t('rsy.example', r.example) }}</p>
+          <h2 class="eyebrow">{{ i18n.t('rsy.explain') }}</h2>
+          <dl class="parts">
+            @for (p of r.parts; track $index) {
+              <div>
+                <dt><code>{{ p.token }}</code></dt>
+                <dd>{{ i18n.t('rsy.part.' + p.key, p.params) }}</dd>
+              </div>
+            }
+          </dl>
+        } @else {
+          <div id="rsy-errors" [class]="started() ? 'tool-error' : 'hint'" data-testid="rsy-error">
+            <ul>
+              @for (e of errors(); track e) {
+                <li>{{ i18n.t('rsy.err.' + e) }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="rsync-command-builder" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

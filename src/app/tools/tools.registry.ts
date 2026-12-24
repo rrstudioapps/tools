@@ -4616,4 +4616,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.dkf.title', descriptionKey: 'seo.dkf.desc' },
     loadComponent: () => import('./dockerfile-generator/dockerfile-generator.page').then((m) => m.DockerfileGeneratorPage),
   },
+  {
+    id: 'rsync-command-builder',
+    path: 'rsync-command-builder',
+    icon: 'terminal',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'rsync sincronizzare copia backup ssh delete dry-run comando generatore server',
+      en: 'rsync sync copy backup ssh delete dry-run command generator server',
+    },
+    titleKey: 'tool.rsy.title',
+    descriptionKey: 'tool.rsy.desc',
+    seo: { titleKey: 'seo.rsy.title', descriptionKey: 'seo.rsy.desc' },
+    loadComponent: () => import('./rsync-command-builder/rsync-command-builder.page').then((m) => m.RsyncCommandBuilderPage),
+  },
 ];
