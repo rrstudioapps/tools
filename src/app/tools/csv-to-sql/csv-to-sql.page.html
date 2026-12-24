@@ -1,0 +1,133 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.c2s.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('c2s.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('c2s.drop')" accept=".csv,.tsv,.txt" (fileSelected)="onFile($event)">
+    <div class="field">
+      <label for="c2s-input">{{ i18n.t('c2s.input') }}</label>
+      <textarea
+        id="c2s-input"
+        rows="8"
+        spellcheck="false"
+        data-testid="c2s-input"
+        [placeholder]="i18n.t('c2s.placeholder')"
+        [value]="shownInput()"
+        [attr.aria-invalid]="errorText() !== ''"
+        [attr.aria-describedby]="errorText() ? 'c2s-error' : null"
+        (input)="onInput($any($event.target).value)"
+      ></textarea>
+    </div>
+    @if (fileName()) {
+      <p class="hint">{{ i18n.t('c2s.file', { name: fileName() }) }} @if (hiddenInput()) { {{ i18n.t('c2s.fileHidden') }} }</p>
+    }
+  </app-file-drop>
+
+  <fieldset class="options">
+    <legend class="eyebrow">{{ i18n.t('c2s.options') }}</legend>
+    <div class="grid">
+      <div class="field">
+        <label for="c2s-dialect">{{ i18n.t('c2s.dialect') }}</label>
+        <select id="c2s-dialect" data-testid="c2s-dialect" (change)="setDialect($any($event.target).value)">
+          @for (d of dialects; track d) {
+            <option [value]="d" [selected]="options().dialect === d">{{ i18n.t('c2s.dialect.' + d) }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="c2s-table">{{ i18n.t('c2s.table') }}</label>
+        <input id="c2s-table" type="text" autocomplete="off" spellcheck="false" maxlength="300" [placeholder]="'data'" data-testid="c2s-table" [value]="options().table" (input)="set('table', $any($event.target).value)" />
+      </div>
+      <div class="field">
+        <label for="c2s-batch">{{ i18n.t('c2s.batch') }}</label>
+        <input id="c2s-batch" type="number" min="1" [max]="maxBatch" step="1" inputmode="numeric" data-testid="c2s-batch" [value]="options().batch" (change)="setBatch($any($event.target).value)" />
+      </div>
+      <div class="field">
+        <label for="c2s-delim">{{ i18n.t('c2s.delimiter') }}</label>
+        <select id="c2s-delim" (change)="setDelimiter($any($event.target).value)">
+          @for (d of delimiters; track d) {
+            <option [value]="d" [selected]="delimiter() === d">{{ delimiterLabel(d) }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="c2s-dates">{{ i18n.t('c2s.dates') }}</label>
+        <select id="c2s-dates" (change)="setDates($any($event.target).value)">
+          <option value="dmy" [selected]="options().dates === 'dmy'">{{ i18n.t('c2s.dates.dmy') }}</option>
+          <option value="mdy" [selected]="options().dates === 'mdy'">{{ i18n.t('c2s.dates.mdy') }}</option>
+          <option value="iso" [selected]="options().dates === 'iso'">{{ i18n.t('c2s.dates.iso') }}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="c2s-names">{{ i18n.t('c2s.names') }}</label>
+        <select id="c2s-names" (change)="setNames($any($event.target).value)">
+          <option value="keep" [selected]="options().names === 'keep'">{{ i18n.t('c2s.names.keep') }}</option>
+          <option value="snake" [selected]="options().names === 'snake'">{{ i18n.t('c2s.names.snake') }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="checks">
+      @for (k of toggles; track k) {
+        <label class="check">
+          <input type="checkbox" [attr.data-testid]="'c2s-' + k" [checked]="options()[k]" (change)="set(k, $any($event.target).checked)" />
+          {{ i18n.t('c2s.opt.' + k) }}
+        </label>
+      }
+    </div>
+  </fieldset>
+
+  <section class="out" [attr.aria-label]="i18n.t('c2s.output')">
+    <h2 class="eyebrow">{{ i18n.t('c2s.output') }}</h2>
+    <div aria-live="polite">
+      @if (errorText()) {
+        <p id="c2s-error" class="tool-error" data-testid="c2s-error">{{ errorText() }}</p>
+      } @else if (result()) {
+        <p class="hint" data-testid="c2s-summary">{{ summary() }}</p>
+        @if (result()!.ragged > 0) {
+          <p class="hint">{{ i18n.t('c2s.ragged', { n: result()!.ragged }) }}</p>
+        }
+      } @else {
+        <p class="hint">{{ i18n.t('c2s.empty') }}</p>
+      }
+    </div>
+    @if (result()) {
+      <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('c2s.columns')">
+        <table data-testid="c2s-columns">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('c2s.col.name') }}</th>
+              <th scope="col">{{ i18n.t('c2s.col.type') }}</th>
+              <th scope="col">{{ i18n.t('c2s.col.nulls') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of result()!.columns; track $index) {
+              <tr>
+                <td>{{ c.name }}</td>
+                <td>{{ c.sqlType }}</td>
+                <td>{{ c.nulls }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <pre class="code" tabindex="0" [attr.aria-label]="i18n.t('c2s.output')" data-testid="c2s-output">{{ preview() }}</pre>
+      @if (truncated()) {
+        <p class="hint">{{ i18n.t('c2s.truncated') }}</p>
+      }
+    }
+    <div class="actions">
+      <app-copy-button shortcut="copy" [text]="sql()" [disabled]="sql() === ''" />
+      <button type="button" class="btn primary" data-shortcut="download" data-testid="c2s-download" [disabled]="sql() === ''" (click)="download()">{{ i18n.t('c2s.download') }}</button>
+      <button type="button" class="btn small" data-shortcut="clear" data-testid="c2s-clear" (click)="clear()">{{ i18n.t('c2s.clear') }}</button>
+    </div>
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="csv-to-sql" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

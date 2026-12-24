@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: da CSV a SQL, con CREATE TABLE e INSERT per quattro database e tipi riconosciuti dai dati.',
+        en: 'New tool: CSV to SQL, with CREATE TABLE and INSERT for four databases and types detected from the data.',
+        toolIds: ['csv-to-sql'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: unione, divisione e join di file CSV, con scarico in CSV o ZIP.',
         en: 'New tool: merge, split and join CSV files, downloading a CSV or a ZIP.',
         toolIds: ['csv-merge-split'],

@@ -2696,4 +2696,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.cms.title', descriptionKey: 'seo.cms.desc' },
     loadComponent: () => import('./csv-merge-split/csv-merge-split.page').then((m) => m.CsvMergeSplitPage),
   },
+  {
+    id: 'csv-to-sql',
+    path: 'csv-to-sql',
+    icon: 'database',
+    category: 'data',
+    added: '2026-12-24',
+    keywords: {
+      it: 'csv sql insert create table database postgresql mysql sqlite sql server importare convertire tipi',
+      en: 'csv sql insert create table database postgresql mysql sqlite sql server import convert types',
+    },
+    titleKey: 'tool.c2s.title',
+    descriptionKey: 'tool.c2s.desc',
+    seo: { titleKey: 'seo.c2s.title', descriptionKey: 'seo.c2s.desc' },
+    loadComponent: () => import('./csv-to-sql/csv-to-sql.page').then((m) => m.CsvToSqlPage),
+  },
 ];
