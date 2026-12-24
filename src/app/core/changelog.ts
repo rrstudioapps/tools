@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: controlla anagrammi, palindromi, pangrammi e isogrammi, con conteggio e mescolamento delle lettere.',
+        en: 'New tool: check anagrams, palindromes, pangrams and isograms, with letter counting and shuffling.',
+        toolIds: ['anagram-palindrome'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: calcola quanto costa una stampa 3D e a quanto venderla.',
         en: 'New: work out what a 3D print costs and what to charge for it.',
         toolIds: ['3d-print-cost'],

@@ -4256,4 +4256,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.tdp.title', descriptionKey: 'seo.tdp.desc' },
     loadComponent: () => import('./3d-print-cost/3d-print-cost.page').then((m) => m.ThreeDPrintCostPage),
   },
+  {
+    id: 'anagram-palindrome',
+    path: 'anagram-palindrome',
+    icon: 'swap',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'anagramma anagrammi palindromo palindroma pangramma isogramma conta lettere mescola lettere',
+      en: 'anagram checker palindrome pangram isogram letter count word scrambler shuffle letters',
+    },
+    titleKey: 'tool.agr.title',
+    descriptionKey: 'tool.agr.desc',
+    seo: { titleKey: 'seo.agr.title', descriptionKey: 'seo.agr.desc' },
+    loadComponent: () => import('./anagram-palindrome/anagram-palindrome.page').then((m) => m.AnagramPalindromePage),
+  },
 ];

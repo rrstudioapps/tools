@@ -1,0 +1,153 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.agr.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('agr.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="inputs">
+    <div class="field">
+      <label for="agr-a">{{ i18n.t('agr.a') }}</label>
+      <textarea
+        id="agr-a"
+        rows="3"
+        [placeholder]="i18n.t('agr.a.ph')"
+        [value]="a()"
+        data-testid="agr-a"
+        [attr.aria-invalid]="tooLongA()"
+        [attr.aria-describedby]="tooLongA() ? 'agr-a-err' : null"
+        (input)="a.set($any($event.target).value)"
+      ></textarea>
+      @if (tooLongA()) {
+        <p class="tool-error" id="agr-a-err" data-testid="agr-error">{{ tooLongText() }}</p>
+      }
+    </div>
+    <div class="field">
+      <label for="agr-b">{{ i18n.t('agr.b') }}</label>
+      <textarea
+        id="agr-b"
+        rows="3"
+        [placeholder]="i18n.t('agr.b.ph')"
+        [value]="b()"
+        data-testid="agr-b"
+        [attr.aria-invalid]="tooLongB()"
+        [attr.aria-describedby]="tooLongB() ? 'agr-b-err' : null"
+        (input)="b.set($any($event.target).value)"
+      ></textarea>
+      @if (tooLongB()) {
+        <p class="tool-error" id="agr-b-err">{{ tooLongText() }}</p>
+      }
+    </div>
+  </div>
+
+  <div class="options">
+    <label class="check">
+      <input type="checkbox" [checked]="accents()" (change)="accents.set($any($event.target).checked)" />
+      {{ i18n.t('agr.accents') }}
+    </label>
+    <label class="check">
+      <input type="checkbox" [checked]="digits()" (change)="digits.set($any($event.target).checked)" />
+      {{ i18n.t('agr.digits') }}
+    </label>
+    <button type="button" class="btn small" data-testid="agr-example" (click)="example()">{{ i18n.t('agr.example') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" (click)="clear()">{{ i18n.t('agr.clear') }}</button>
+  </div>
+
+  <section class="result" [attr.aria-label]="i18n.t('agr.result')">
+    <h2 class="eyebrow">{{ i18n.t('agr.result') }}</h2>
+    <div class="verdicts" aria-live="polite">
+      @let r = analysis();
+      @if (!r) {
+        <p class="hint">{{ i18n.t('agr.empty') }}</p>
+      } @else {
+        <div class="verdict" data-testid="agr-anagram">
+          <h3>{{ i18n.t('agr.anagram') }}</h3>
+          @if (anagram(); as an) {
+            <p class="answer">{{ i18n.t('agr.anagram.' + an.verdict) }}</p>
+            @if (an.onlyA) {
+              <p class="hint">{{ i18n.t('agr.anagram.onlyA', { list: an.onlyA }) }}</p>
+            }
+            @if (an.onlyB) {
+              <p class="hint">{{ i18n.t('agr.anagram.onlyB', { list: an.onlyB }) }}</p>
+            }
+          } @else {
+            <p class="hint">{{ i18n.t('agr.anagram.wait') }}</p>
+          }
+        </div>
+        <div class="verdict" data-testid="agr-palindrome">
+          <h3>{{ i18n.t('agr.palindrome') }}</h3>
+          <p class="answer">{{ i18n.t('agr.palindrome.' + r.palindrome) }}</p>
+          <p class="hint">{{ i18n.t('agr.palindrome.reversed', { text: r.reversed }) }}</p>
+        </div>
+        <div class="verdict" data-testid="agr-pangram">
+          <h3>{{ i18n.t('agr.pangram') }}</h3>
+          <p>{{ r.missingIt ? i18n.t('agr.pangram.it.no', { list: r.missingIt }) : i18n.t('agr.pangram.it.yes') }}</p>
+          <p>{{ r.missingEn ? i18n.t('agr.pangram.en.no', { list: r.missingEn }) : i18n.t('agr.pangram.en.yes') }}</p>
+        </div>
+        <div class="verdict" data-testid="agr-isogram">
+          <h3>{{ i18n.t('agr.isogram') }}</h3>
+          <p class="answer">{{ r.repeated ? i18n.t('agr.isogram.no', { list: r.repeated }) : i18n.t('agr.isogram.yes') }}</p>
+          @if (r.isograms) {
+            <p class="hint">{{ i18n.t('agr.isogram.words', { list: r.isograms }) }}</p>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  @if (analysis(); as r) {
+    <section class="block">
+      <h2 class="eyebrow">{{ i18n.t('agr.counts') }}</h2>
+      <p class="hint">{{ i18n.t('agr.counts.total', { n: r.total, d: r.counts.length }) }}</p>
+      <ul class="counts" data-testid="agr-counts">
+        @for (c of r.counts; track c.letter) {
+          <li>
+            <span class="visually-hidden">{{ i18n.t('agr.counts.letter') }}</span>
+            <strong>{{ c.letter }}</strong>
+            <span class="visually-hidden">{{ i18n.t('agr.counts.count') }}</span>
+            <span>{{ c.count }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  <section class="block">
+    <h2 class="eyebrow">{{ i18n.t('agr.shuffle') }}</h2>
+    <app-segmented [label]="i18n.t('agr.shuffle.mode')" [options]="modes()" [(value)]="mode" />
+    <div class="field seed">
+      <label for="agr-seed">{{ i18n.t('agr.shuffle.seed') }}</label>
+      <input
+        id="agr-seed"
+        type="text"
+        maxlength="40"
+        autocomplete="off"
+        spellcheck="false"
+        [value]="seed()"
+        data-testid="agr-seed"
+        aria-describedby="agr-seed-hint"
+        (input)="seed.set($any($event.target).value)"
+      />
+      <p class="hint" id="agr-seed-hint">{{ i18n.t('agr.shuffle.hint') }}</p>
+    </div>
+    <div class="options">
+      <button type="button" class="btn primary" data-shortcut="run" data-testid="agr-shuffle" [disabled]="!analysis()" (click)="newSeed()">
+        {{ i18n.t('agr.shuffle.go') }}
+      </button>
+      @if (shuffled()) {
+        <app-copy-button shortcut="copy" [text]="shuffled()" />
+      }
+    </div>
+    <div aria-live="polite">
+      @if (shuffled()) {
+        <p class="shuffled"><span class="visually-hidden">{{ i18n.t('agr.shuffle.out') }}: </span><span data-testid="agr-shuffled">{{ shuffled() }}</span></p>
+      }
+    </div>
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="anagram-palindrome" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
