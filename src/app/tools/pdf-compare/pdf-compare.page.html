@@ -1,0 +1,161 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.pcm.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('pcm.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="sources">
+    @for (s of sides; track s) {
+      <section [attr.aria-label]="i18n.t('pcm.side.' + s)" [attr.data-testid]="'pcm-' + s">
+        <h2 class="eyebrow">{{ i18n.t('pcm.side.' + s) }}</h2>
+        <app-file-drop [hint]="i18n.t('pcm.drop.' + s)" accept="application/pdf,.pdf" (fileSelected)="pick(s, $event)">
+          <div aria-live="polite">
+            @if (slots[s]().loading) {
+              <p class="hint">{{ i18n.t('pcm.loading') }}</p>
+            } @else if (slots[s]().error; as e) {
+              <p class="tool-error" role="alert" [attr.data-testid]="'pcm-error-' + s">{{ i18n.t('pcm.err.' + e) }}</p>
+            } @else if (slots[s]().source; as src) {
+              <p class="hint" [attr.data-testid]="'pcm-info-' + s">{{ info(src) }}</p>
+            }
+          </div>
+        </app-file-drop>
+      </section>
+    }
+  </div>
+
+  <div class="options">
+    <app-segmented [label]="i18n.t('pcm.align')" [options]="alignOptions()" [value]="align()" (valueChange)="setAlign($event)" />
+    <label class="check">
+      <input type="checkbox" [checked]="ignoreCase()" data-testid="pcm-case" (change)="ignoreCase.set($any($event.target).checked)" />
+      {{ i18n.t('pcm.ignoreCase') }}
+    </label>
+    <button type="button" class="btn small" data-testid="pcm-swap" [disabled]="!ready()" (click)="swap()">{{ i18n.t('pcm.swap') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" data-testid="pcm-clear" (click)="clear()">{{ i18n.t('pcm.clear') }}</button>
+  </div>
+
+  @if (progress(); as p) {
+    <p class="hint">{{ i18n.t('pcm.scanning', { done: p.done, total: p.total }) }}</p>
+  }
+  <div aria-live="polite">
+    @if (!ready()) {
+      <p class="hint">{{ i18n.t('pcm.wait') }}</p>
+    } @else {
+      @if (identical()) {
+        <p class="summary" data-testid="pcm-summary">{{ i18n.t('pcm.identical') }}</p>
+      } @else if (!counts().pending) {
+        <p class="summary" data-testid="pcm-summary">{{ i18n.t('pcm.summary', counts()) }}</p>
+      }
+      @if (noText()) {
+        <p class="hint">{{ i18n.t('pcm.noText') }}</p>
+      }
+    }
+  </div>
+
+  @if (ready()) {
+    <label class="check">
+      <input type="checkbox" [checked]="onlyChanged()" data-testid="pcm-only" (change)="onlyChanged.set($any($event.target).checked)" />
+      {{ i18n.t('pcm.onlyChanged') }}
+    </label>
+
+    <div class="result">
+      <ul class="pages" [attr.aria-label]="i18n.t('pcm.pages')" data-testid="pcm-pages">
+        @for (r of items(); track r.index) {
+          <li>
+            <button type="button" [class.on]="current()?.index === r.index" [attr.aria-current]="current()?.index === r.index ? 'true' : null" (click)="select(r.index)">
+              <span>{{ r.label }}</span>
+              <span class="status" [class.changed]="r.status !== 'same'">{{ i18n.t('pcm.status.' + r.status) }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+
+      @if (current(); as item) {
+        <section class="detail" data-testid="pcm-detail">
+          <h2>{{ item.label }}</h2>
+          <div class="options">
+            <button type="button" class="btn small" [disabled]="!canStep(-1)" (click)="step(-1)">{{ i18n.t('pcm.prev') }}</button>
+            <button type="button" class="btn small" [disabled]="!canStep(1)" (click)="step(1)">{{ i18n.t('pcm.next') }}</button>
+            <app-segmented [label]="i18n.t('pcm.view')" [options]="viewOptions()" [(value)]="view" />
+          </div>
+          <div class="options">
+            <div class="field">
+              <label for="pcm-threshold">{{ i18n.t('pcm.threshold') }}</label>
+              <select id="pcm-threshold" data-testid="pcm-threshold" (change)="setThreshold($any($event.target).value)">
+                @for (t of thresholds; track t) {
+                  <option [value]="t" [selected]="t === threshold()">{{ i18n.t('pcm.threshold.' + t) }}</option>
+                }
+              </select>
+            </div>
+            @if (view() === 'overlay') {
+              <div class="field">
+                <label for="pcm-opacity">{{ i18n.t('pcm.opacity', { n: opacity() }) }}</label>
+                <input id="pcm-opacity" type="range" min="0" max="100" step="5" [value]="opacity()" data-testid="pcm-opacity" (input)="opacity.set(+$any($event.target).value)" />
+              </div>
+            }
+          </div>
+          <div aria-live="polite">
+            @if (renderFailed()) {
+              <p class="tool-error">{{ i18n.t('pcm.err.render') }}</p>
+            } @else if (percent()) {
+              <p class="hint" data-testid="pcm-pixels">{{ i18n.t('pcm.pixels', { percent: percent() }) }}</p>
+            }
+          </div>
+          <div class="canvases" [class.two]="view() === 'side'">
+            <canvas #main role="img" [attr.aria-label]="i18n.t('pcm.canvas.' + (view() === 'side' ? 'a' : view()))" data-testid="pcm-canvas"></canvas>
+            <canvas #other role="img" [hidden]="view() !== 'side'" [attr.aria-label]="i18n.t('pcm.canvas.b')"></canvas>
+          </div>
+
+          <h3 class="eyebrow">{{ i18n.t('pcm.text') }}</h3>
+          @if (rows().length) {
+            <ul class="lines" data-testid="pcm-lines">
+              @for (r of rows(); track $index) {
+                @if (r.a !== undefined) {
+                  <li class="del">
+                    <span class="tag">− {{ i18n.t('pcm.removedLine') }} {{ r.aNo }}</span>
+                    <span>
+                      @if (r.aSegs) {
+                        @for (s of r.aSegs; track $index) {
+                          <span [class.hl]="s.changed">{{ s.text }}</span>
+                        }
+                      } @else {
+                        {{ r.a }}
+                      }
+                    </span>
+                  </li>
+                }
+                @if (r.b !== undefined) {
+                  <li>
+                    <span class="tag">+ {{ i18n.t('pcm.addedLine') }} {{ r.bNo }}</span>
+                    <span>
+                      @if (r.bSegs) {
+                        @for (s of r.bSegs; track $index) {
+                          <span [class.hl]="s.changed">{{ s.text }}</span>
+                        }
+                      } @else {
+                        {{ r.b }}
+                      }
+                    </span>
+                  </li>
+                }
+              }
+            </ul>
+          } @else {
+            <p class="hint" data-testid="pcm-text-same">{{ i18n.t('pcm.text.same') }}</p>
+          }
+        </section>
+      }
+    </div>
+
+    <div class="options">
+      <button type="button" class="btn primary" data-shortcut="download" data-testid="pcm-report" [disabled]="!!progress()" (click)="downloadReport()">{{ i18n.t('pcm.report') }}</button>
+      <button type="button" class="btn" data-testid="pcm-png" [disabled]="!percent()" (click)="downloadPng()">{{ i18n.t('pcm.png') }}</button>
+    </div>
+  }
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="pdf-compare" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

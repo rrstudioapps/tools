@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento per confrontare due PDF: testo, aspetto e pagine aggiunte o tolte.',
+        en: 'New tool to compare two PDFs: text, appearance and added or removed pages.',
+        toolIds: ['pdf-compare'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo lettore di file ICS: eventi in tabella, ripetizioni spiegate in parole e CSV.',
         en: 'New ICS file viewer: events in a table, repetitions explained in words and CSV.',
         toolIds: ['ics-viewer'],

@@ -2801,4 +2801,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.icw.title', descriptionKey: 'seo.icw.desc' },
     loadComponent: () => import('./ics-viewer/ics-viewer.page').then((m) => m.IcsViewerPage),
   },
+  {
+    id: 'pdf-compare',
+    path: 'pdf-compare',
+    icon: 'swap',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'pdf confronta confronto differenze due versioni contratto pagine',
+      en: 'pdf compare diff differences two versions contract pages',
+    },
+    titleKey: 'tool.pcm.title',
+    descriptionKey: 'tool.pcm.desc',
+    seo: { titleKey: 'seo.pcm.title', descriptionKey: 'seo.pcm.desc' },
+    loadComponent: () => import('./pdf-compare/pdf-compare.page').then((m) => m.PdfComparePage),
+  },
 ];

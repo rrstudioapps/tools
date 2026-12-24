@@ -1,0 +1,150 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.sources {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  > section {
+    min-width: 0;
+  }
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+}
+.hint {
+  margin: var(--space-1) 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.summary {
+  margin: var(--space-3) 0;
+  font-weight: 600;
+}
+.result {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  margin-top: var(--space-3);
+}
+.pages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 640px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  button {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--fs-sm);
+    text-align: left;
+    cursor: pointer;
+    &.on {
+      background: var(--surface-2);
+      box-shadow: inset 3px 0 0 var(--ink);
+    }
+  }
+}
+.status {
+  color: var(--muted);
+  &.changed {
+    color: var(--ink);
+    font-weight: 600;
+  }
+}
+.detail {
+  min-width: 0;
+  h2 {
+    margin: 0;
+  }
+}
+.canvases {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  &.two {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  canvas {
+    max-width: 100%;
+    height: auto;
+    justify-self: center;
+    // le pagine restano su carta bianca anche nel tema scuro
+    background: white;
+    border: 1px solid var(--line);
+  }
+}
+.lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 360px;
+  overflow: auto;
+  font-size: var(--fs-sm);
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    &.del {
+      background: var(--surface-2);
+    }
+  }
+}
+.tag {
+  color: var(--muted);
+  font-family: var(--mono);
+}
+.hl {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  font-weight: 600;
+}
+.del .hl {
+  text-decoration-line: line-through;
+}
+@media (max-width: 860px) {
+  .sources,
+  .result {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pages {
+    max-height: 240px;
+  }
+}
+@media (max-width: 480px) {
+  .btn {
+    min-height: 40px;
+  }
+  .canvases.two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
