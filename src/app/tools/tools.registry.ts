@@ -5036,4 +5036,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.stc.title', descriptionKey: 'seo.stc.desc' },
     loadComponent: () => import('./stair-calculator/stair-calculator.page').then((m) => m.StairCalculatorPage),
   },
+  {
+    id: 'tank-volume',
+    path: 'tank-volume',
+    icon: 'calculator',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'volume serbatoio cisterna piscina vasca botte litri capacità cilindro orizzontale sfera cono galloni riempimento',
+      en: 'tank volume cistern pool litres capacity horizontal cylinder sphere cone gallons fill time',
+    },
+    titleKey: 'tool.tkv.title',
+    descriptionKey: 'tool.tkv.desc',
+    seo: { titleKey: 'seo.tkv.title', descriptionKey: 'seo.tkv.desc' },
+    loadComponent: () => import('./tank-volume/tank-volume.page').then((m) => m.TankVolumePage),
+  },
 ];

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo calcolo del volume di serbatoi e piscine, anche a riempimento parziale, con il tempo per riempirli.',
+        en: 'New tank and pool volume calculator, including partial levels and filling time.',
+        toolIds: ['tank-volume'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo calcolo delle scale: alzata, pedata, sviluppo e disegno in scala a partire dal dislivello.',
         en: 'New stair calculator: riser, tread, run and a scale drawing from the total height.',
         toolIds: ['stair-calculator'],

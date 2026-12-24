@@ -1,0 +1,109 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.tkv.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('tkv.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <section class="panel" [attr.aria-label]="i18n.t('tkv.data')">
+    <div class="grid">
+      <div class="field">
+        <label for="tkv-shape">{{ i18n.t('tkv.shape') }}</label>
+        <select id="tkv-shape" data-testid="tkv-shape" (change)="setShape($any($event.target).value)">
+          @for (s of shapes; track s) {
+            <option [value]="s" [selected]="s === shape()">{{ i18n.t('tkv.shape.' + s) }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="tkv-unit">{{ i18n.t('tkv.unit') }}</label>
+        <select id="tkv-unit" data-testid="tkv-unit" (change)="setUnit($any($event.target).value)">
+          @for (u of units; track u) {
+            <option [value]="u" [selected]="u === unit()">{{ i18n.t('tkv.unit.' + u) }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="grid">
+      @for (key of dimKeys(); track key) {
+        <div class="field">
+          <label [for]="'tkv-' + key">{{ i18n.t('tkv.f.' + key) }} ({{ unit() }})</label>
+          <input
+            [id]="'tkv-' + key"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            [value]="text()[key]"
+            [attr.aria-invalid]="invalid()[key]"
+            [attr.aria-describedby]="invalid()[key] ? 'tkv-err' : null"
+            (input)="setText(key, $any($event.target).value)"
+          />
+        </div>
+      }
+      <div class="field">
+        <label for="tkv-level">{{ i18n.t('tkv.f.level') }} ({{ unit() }})</label>
+        <input
+          id="tkv-level"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          [value]="text().level"
+          [attr.aria-invalid]="invalid().level"
+          [attr.aria-describedby]="invalid().level ? 'tkv-err' : null"
+          (input)="setText('level', $any($event.target).value)"
+        />
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="tkv-flow">{{ i18n.t('tkv.f.flow') }}</label>
+        <input
+          id="tkv-flow"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          [value]="text().flow"
+          [attr.aria-invalid]="invalid().flow"
+          [attr.aria-describedby]="invalid().flow ? 'tkv-err' : null"
+          (input)="setText('flow', $any($event.target).value)"
+        />
+      </div>
+      <div class="field">
+        <label for="tkv-flowunit">{{ i18n.t('tkv.flowUnit') }}</label>
+        <select id="tkv-flowunit" (change)="setFlowUnit($any($event.target).value)">
+          @for (u of flowUnits; track u) {
+            <option [value]="u" [selected]="u === flowUnit()">{{ i18n.t('tkv.flowUnit.' + u) }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div aria-live="polite">
+      @if (error()) {
+        <p id="tkv-err" class="tool-error" data-testid="tkv-error">{{ i18n.t(error()) }}</p>
+      } @else {
+        <dl class="results">
+          @for (r of rows(); track r.key) {
+            <div>
+              <dt>{{ i18n.t(r.key) }}</dt>
+              <dd [attr.data-testid]="r.key.replaceAll('.', '-')">{{ r.value }}</dd>
+            </div>
+          }
+        </dl>
+      }
+    </div>
+    @if (!error()) {
+      <app-copy-button shortcut="copy" [text]="copyText()" [label]="i18n.t('tkv.copy')" />
+    }
+  </section>
+
+  <p class="hint">{{ i18n.t('tkv.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="tank-volume" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
