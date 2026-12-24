@@ -1,0 +1,281 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.rsc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('rsc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <fieldset class="group no-print">
+    <legend class="eyebrow">{{ i18n.t('rsc.tables') }}</legend>
+    @for (t of condo().tables; track $index; let i = $index) {
+      <div class="entry">
+        <div class="field">
+          <label [for]="'rsc-table-' + i">{{ i18n.t('rsc.table.name', { n: i + 1 }) }}</label>
+          <input
+            [id]="'rsc-table-' + i"
+            type="text"
+            autocomplete="off"
+            [attr.maxlength]="maxName"
+            [placeholder]="i18n.t('rsc.table.ph')"
+            [value]="t"
+            (input)="setTable(i, $any($event.target).value)"
+          />
+        </div>
+        <button
+          type="button"
+          class="btn small"
+          [disabled]="condo().tables.length <= 1"
+          [attr.aria-label]="i18n.t('rsc.table.remove', { n: i + 1 })"
+          (click)="dropTable(i)"
+        >
+          {{ i18n.t('rsc.remove') }}
+        </button>
+      </div>
+    }
+    <div>
+      <button
+        type="button"
+        class="btn small"
+        data-testid="rsc-add-table"
+        [disabled]="condo().tables.length >= maxTables"
+        (click)="addTable()"
+      >
+        {{ i18n.t('rsc.table.add') }}
+      </button>
+    </div>
+  </fieldset>
+
+  <fieldset class="group no-print">
+    <legend class="eyebrow">{{ i18n.t('rsc.units') }}</legend>
+    @for (u of condo().units; track $index; let i = $index) {
+      <div class="unit">
+        <div class="field">
+          <label [for]="'rsc-unit-' + i">{{ i18n.t('rsc.unit.default', { n: i + 1 }) }}</label>
+          <input
+            [id]="'rsc-unit-' + i"
+            type="text"
+            autocomplete="off"
+            [attr.maxlength]="maxName"
+            [placeholder]="i18n.t('rsc.unit.ph')"
+            [value]="u.name"
+            (input)="setUnitName(i, $any($event.target).value)"
+          />
+        </div>
+        @for (share of u.shares; track $index; let t = $index) {
+          <div class="field">
+            <label [for]="'rsc-share-' + i + '-' + t"
+              >{{ tableName(t) }}<span class="visually-hidden">, {{ unitName(i) }}</span></label
+            >
+            <input
+              [id]="'rsc-share-' + i + '-' + t"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              maxlength="12"
+              [value]="share"
+              [attr.aria-invalid]="hasProblem('share', i, t)"
+              [attr.aria-describedby]="hasProblem('share', i, t) ? 'rsc-errors' : null"
+              (input)="setShare(i, t, $any($event.target).value)"
+            />
+          </div>
+        }
+        <button
+          type="button"
+          class="btn small"
+          [disabled]="condo().units.length <= 1"
+          [attr.aria-label]="i18n.t('rsc.unit.remove', { n: i + 1 })"
+          (click)="removeUnit(i)"
+        >
+          {{ i18n.t('rsc.remove') }}
+        </button>
+      </div>
+    }
+    <div>
+      <button
+        type="button"
+        class="btn small"
+        data-testid="rsc-add-unit"
+        [disabled]="condo().units.length >= maxUnits"
+        (click)="addUnit()"
+      >
+        {{ i18n.t('rsc.unit.add') }}
+      </button>
+    </div>
+    <ul class="sums" data-testid="rsc-sums" aria-live="polite">
+      @for (s of sumTexts(); track $index) {
+        <li [class.wrong]="!s.ok">{{ s.text }}</li>
+      }
+    </ul>
+  </fieldset>
+
+  <fieldset class="group no-print">
+    <legend class="eyebrow">{{ i18n.t('rsc.expenses') }}</legend>
+    @for (e of condo().expenses; track $index; let i = $index) {
+      <div class="expense">
+        <div class="field">
+          <label [for]="'rsc-label-' + i">{{ i18n.t('rsc.expense.label', { n: i + 1 }) }}</label>
+          <input
+            [id]="'rsc-label-' + i"
+            type="text"
+            autocomplete="off"
+            [attr.maxlength]="maxName"
+            [placeholder]="i18n.t('rsc.expense.ph')"
+            [value]="e.label"
+            (input)="setExpense(i, 'label', $any($event.target).value)"
+          />
+        </div>
+        <div class="field">
+          <label [for]="'rsc-amount-' + i"
+            >{{ i18n.t('rsc.amount')
+            }}<span class="visually-hidden">, {{ expenseName(i) }}</span></label
+          >
+          <input
+            [id]="'rsc-amount-' + i"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            maxlength="20"
+            [value]="e.amount"
+            [attr.aria-invalid]="hasProblem('amount', i)"
+            [attr.aria-describedby]="hasProblem('amount', i) ? 'rsc-errors' : null"
+            (input)="setExpense(i, 'amount', $any($event.target).value)"
+          />
+        </div>
+        <div class="field">
+          <label [for]="'rsc-split-' + i"
+            >{{ i18n.t('rsc.split')
+            }}<span class="visually-hidden">, {{ expenseName(i) }}</span></label
+          >
+          <select
+            [id]="'rsc-split-' + i"
+            [attr.aria-invalid]="hasProblem('emptyTable', i)"
+            [attr.aria-describedby]="hasProblem('emptyTable', i) ? 'rsc-errors' : null"
+            (change)="setExpenseTable(i, $any($event.target).value)"
+          >
+            @for (t of condo().tables; track $index; let k = $index) {
+              <option [value]="k" [selected]="k === e.table">{{ tableName(k) }}</option>
+            }
+            <option [value]="equal" [selected]="e.table === equal">
+              {{ i18n.t('rsc.equal') }}
+            </option>
+          </select>
+        </div>
+        <button
+          type="button"
+          class="btn small"
+          [disabled]="condo().expenses.length <= 1"
+          [attr.aria-label]="i18n.t('rsc.expense.remove', { n: i + 1 })"
+          (click)="removeExpense(i)"
+        >
+          {{ i18n.t('rsc.remove') }}
+        </button>
+      </div>
+    }
+    <div class="actions">
+      <button
+        type="button"
+        class="btn small"
+        data-testid="rsc-add-expense"
+        [disabled]="condo().expenses.length >= maxExpenses"
+        (click)="addExpense()"
+      >
+        {{ i18n.t('rsc.expense.add') }}
+      </button>
+      <button
+        type="button"
+        class="btn small"
+        data-shortcut="clear"
+        data-testid="rsc-clear"
+        (click)="clear()"
+      >
+        {{ i18n.t('rsc.clear') }}
+      </button>
+    </div>
+  </fieldset>
+
+  <section class="result" [attr.aria-label]="i18n.t('rsc.out')">
+    <h2 class="eyebrow">{{ i18n.t('rsc.out') }}</h2>
+    <div aria-live="polite">
+      @if (problemTexts().length > 0) {
+        <div id="rsc-errors" class="tool-error" data-testid="rsc-error">
+          <ul>
+            @for (p of problemTexts(); track $index) {
+              <li>{{ p }}</li>
+            }
+          </ul>
+        </div>
+      } @else if (ready()) {
+        <p class="grand" data-testid="rsc-total">
+          {{ i18n.t('rsc.grand', { total: money(statement().total) }) }}
+        </p>
+      } @else {
+        <p class="hint">{{ i18n.t('rsc.empty') }}</p>
+      }
+    </div>
+    @if (ready()) {
+      <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('rsc.out')">
+        <table data-testid="rsc-statement">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('rsc.unit') }}</th>
+              @for (g of groups(); track g.table) {
+                <th scope="col" class="num">{{ tableName(g.table) }}</th>
+              }
+              <th scope="col" class="num">{{ i18n.t('rsc.total') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (u of condo().units; track $index; let i = $index) {
+              <tr>
+                <th scope="row">{{ unitName(i) }}</th>
+                @for (g of groups(); track g.table) {
+                  <td class="num">{{ money(g.parts[i]) }}</td>
+                }
+                <td class="num strong">{{ money(statement().totals[i]) }}</td>
+              </tr>
+            }
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">{{ i18n.t('rsc.total') }}</th>
+              @for (g of groups(); track g.table) {
+                <td class="num">{{ money(g.cents) }}</td>
+              }
+              <td class="num strong">{{ money(statement().total) }}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <ul class="spent" [attr.aria-label]="i18n.t('rsc.expenses')">
+        @for (r of statement().rows; track r.index) {
+          <li>{{ expenseName(r.index) }}: {{ money(r.cents) }} ({{ tableName(r.table) }})</li>
+        }
+      </ul>
+      <div class="actions">
+        <button
+          type="button"
+          class="btn primary"
+          data-shortcut="download"
+          data-testid="rsc-csv"
+          (click)="download()"
+        >
+          {{ i18n.t('rsc.csv') }}
+        </button>
+      </div>
+    }
+  </section>
+
+  <p class="tool-warn">{{ i18n.t('rsc.warn') }}</p>
+
+  <div class="tool-foot">
+    <app-print-button [title]="i18n.t('tool.rsc.title')" [params]="printParams()" />
+    <app-share-link
+      toolId="ripartizione-spese-condominio"
+      [schema]="shareSchema"
+      [state]="shareState"
+      (restored)="restoreShared($event)"
+    />
+  </div>
+</div>

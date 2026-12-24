@@ -2981,4 +2981,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.qbo.title', descriptionKey: 'seo.qbo.desc' },
     loadComponent: () => import('./qr-bonifico/qr-bonifico.page').then((m) => m.QrBonificoPage),
   },
+  {
+    id: 'ripartizione-spese-condominio',
+    path: 'ripartizione-spese-condominio',
+    icon: 'home',
+    category: 'italy',
+    added: '2026-12-24',
+    keywords: {
+      it: 'condominio millesimi spese ripartizione tabelle riparto amministratore',
+      en: 'condominium millesimal shares expenses split apportionment building',
+    },
+    titleKey: 'tool.rsc.title',
+    descriptionKey: 'tool.rsc.desc',
+    seo: { titleKey: 'seo.rsc.title', descriptionKey: 'seo.rsc.desc' },
+    loadComponent: () => import('./ripartizione-spese-condominio/ripartizione-spese-condominio.page').then((m) => m.RipartizioneSpeseCondominioPage),
+  },
 ];

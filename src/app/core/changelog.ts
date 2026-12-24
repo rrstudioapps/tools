@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: ripartisci le spese condominiali per millesimi.',
+        en: 'New tool: split condominium expenses by millesimal shares.',
+        toolIds: ['ripartizione-spese-condominio'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: crea il codice QR che compila un bonifico SEPA.',
         en: 'New tool: create a QR code that fills in a SEPA credit transfer.',
         toolIds: ['qr-bonifico'],
