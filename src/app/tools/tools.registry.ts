@@ -4961,4 +4961,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.bev.title', descriptionKey: 'seo.bev.desc' },
     loadComponent: () => import('./break-even-calculator/break-even-calculator.page').then((m) => m.BreakEvenCalculatorPage),
   },
+  {
+    id: 'loan-comparison',
+    path: 'loan-comparison',
+    icon: 'columns',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'confronto prestiti finanziamento rata interessi tan taeg costo totale spese istruttoria',
+      en: 'loan comparison compare financing instalment interest apr total cost fees',
+    },
+    titleKey: 'tool.lnc.title',
+    descriptionKey: 'tool.lnc.desc',
+    seo: { titleKey: 'seo.lnc.title', descriptionKey: 'seo.lnc.desc' },
+    loadComponent: () => import('./loan-comparison/loan-comparison.page').then((m) => m.LoanComparisonPage),
+  },
 ];

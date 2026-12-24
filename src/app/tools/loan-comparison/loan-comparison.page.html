@@ -1,0 +1,178 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.lnc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('lnc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="loans">
+    @for (v of views(); track v.f.id) {
+      <fieldset class="panel">
+        <legend class="eyebrow">{{ i18n.t('lnc.loan', { letter: v.f.letter }) }}</legend>
+        <div class="field">
+          <label [for]="'lnc-' + v.f.id + '-amount'">{{ i18n.t('lnc.amount') }}</label>
+          <input [id]="'lnc-' + v.f.id + '-amount'" type="text" inputmode="decimal" autocomplete="off" [value]="v.f.amount()" [attr.aria-invalid]="v.errors.amount" [attr.aria-describedby]="v.errors.amount ? 'lnc-' + v.f.id + '-amount-err' : null" (input)="v.f.amount.set($any($event.target).value)" />
+          @if (v.errors.amount) {
+            <p class="tool-error" [id]="'lnc-' + v.f.id + '-amount-err'">{{ i18n.t('lnc.err.amount') }}</p>
+          }
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label [for]="'lnc-' + v.f.id + '-tan'">{{ i18n.t('lnc.tan') }}</label>
+            <input [id]="'lnc-' + v.f.id + '-tan'" type="text" inputmode="decimal" autocomplete="off" [value]="v.f.tan()" [attr.aria-invalid]="v.errors.tan" [attr.aria-describedby]="v.errors.tan ? 'lnc-' + v.f.id + '-tan-err' : null" (input)="v.f.tan.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label [for]="'lnc-' + v.f.id + '-months'">{{ i18n.t('lnc.months') }}</label>
+            <input [id]="'lnc-' + v.f.id + '-months'" type="text" inputmode="numeric" autocomplete="off" [value]="v.f.months()" [attr.aria-invalid]="v.errors.months" [attr.aria-describedby]="v.errors.months ? 'lnc-' + v.f.id + '-months-err' : null" (input)="v.f.months.set($any($event.target).value)" />
+          </div>
+        </div>
+        @if (v.errors.tan) {
+          <p class="tool-error" [id]="'lnc-' + v.f.id + '-tan-err'">{{ i18n.t('lnc.err.tan') }}</p>
+        }
+        @if (v.errors.months) {
+          <p class="tool-error" [id]="'lnc-' + v.f.id + '-months-err'">{{ i18n.t('lnc.err.months') }}</p>
+        }
+        <div class="row2">
+          <div class="field">
+            <label [for]="'lnc-' + v.f.id + '-upfront'">{{ i18n.t('lnc.upfront') }}</label>
+            <input [id]="'lnc-' + v.f.id + '-upfront'" type="text" inputmode="decimal" autocomplete="off" [value]="v.f.upfront()" [attr.aria-invalid]="v.errors.upfront" [attr.aria-describedby]="v.errors.upfront ? 'lnc-' + v.f.id + '-upfront-err' : null" (input)="v.f.upfront.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label [for]="'lnc-' + v.f.id + '-monthly'">{{ i18n.t('lnc.monthly') }}</label>
+            <input [id]="'lnc-' + v.f.id + '-monthly'" type="text" inputmode="decimal" autocomplete="off" [value]="v.f.monthly()" [attr.aria-invalid]="v.errors.monthly" [attr.aria-describedby]="v.errors.monthly ? 'lnc-' + v.f.id + '-monthly-err' : null" (input)="v.f.monthly.set($any($event.target).value)" />
+          </div>
+        </div>
+        @if (v.errors.upfront) {
+          <p class="tool-error" [id]="'lnc-' + v.f.id + '-upfront-err'">{{ i18n.t('lnc.err.cost') }}</p>
+        }
+        @if (v.errors.monthly) {
+          <p class="tool-error" [id]="'lnc-' + v.f.id + '-monthly-err'">{{ i18n.t('lnc.err.cost') }}</p>
+        }
+      </fieldset>
+    }
+  </div>
+
+  <div class="actions">
+    <label class="check"><input type="checkbox" data-testid="lnc-three" [checked]="three()" (change)="three.set($any($event.target).checked)" /> {{ i18n.t('lnc.three') }}</label>
+    <button type="button" class="btn small" data-shortcut="clear" data-testid="lnc-clear" (click)="clear()">{{ i18n.t('lnc.clear') }}</button>
+  </div>
+
+  <section class="block" [attr.aria-label]="i18n.t('lnc.result')" aria-live="polite">
+    <h2 class="eyebrow">{{ i18n.t('lnc.result') }}</h2>
+    @if (done().length) {
+      @if (cheapest().length) {
+        <p class="verdict" data-testid="lnc-cheapest">{{ i18n.t('lnc.cheapest', { letters: cheapest().join(', ') }) }}</p>
+      }
+      @if (bestRate().length) {
+        <p class="verdict" data-testid="lnc-bestrate">{{ i18n.t('lnc.bestRate', { letters: bestRate().join(', ') }) }}</p>
+      }
+      @if (differentAmounts()) {
+        <p class="tool-warn">{{ i18n.t('lnc.differentAmounts') }}</p>
+      }
+      <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('lnc.result')">
+        <table data-testid="lnc-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('lnc.item') }}</th>
+              @for (d of done(); track d.letter) {
+                <th scope="col">{{ i18n.t('lnc.loan', { letter: d.letter }) }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">{{ i18n.t('lnc.payment') }}</th>
+              @for (d of done(); track d.letter) {
+                <td [attr.data-testid]="'lnc-payment-' + d.letter">{{ money(d.s.payment) }} €</td>
+              }
+            </tr>
+            <tr>
+              <th scope="row">{{ i18n.t('lnc.outlay') }}</th>
+              @for (d of done(); track d.letter) {
+                <td>{{ money(d.s.monthlyOutlay) }} €</td>
+              }
+            </tr>
+            <tr>
+              <th scope="row">{{ i18n.t('lnc.interest') }}</th>
+              @for (d of done(); track d.letter) {
+                <td>{{ money(d.s.interest) }} €</td>
+              }
+            </tr>
+            <tr>
+              <th scope="row">{{ i18n.t('lnc.fees') }}</th>
+              @for (d of done(); track d.letter) {
+                <td>{{ money(d.s.fees) }} €</td>
+              }
+            </tr>
+            <tr class="strong">
+              <th scope="row">{{ i18n.t('lnc.cost') }}</th>
+              @for (d of done(); track d.letter) {
+                <td [attr.data-testid]="'lnc-cost-' + d.letter">{{ money(d.s.cost) }} €</td>
+              }
+            </tr>
+            <tr>
+              <th scope="row">{{ i18n.t('lnc.totalPaid') }}</th>
+              @for (d of done(); track d.letter) {
+                <td>{{ money(d.s.totalPaid) }} €</td>
+              }
+            </tr>
+            <tr>
+              <th scope="row">{{ i18n.t('lnc.effective') }}</th>
+              @for (d of done(); track d.letter) {
+                <td [attr.data-testid]="'lnc-rate-' + d.letter">{{ pct(d.s.effectiveRate) }}</td>
+              }
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <app-copy-button shortcut="copy" [text]="summaryText()" />
+      </div>
+    } @else {
+      <p class="hint">{{ i18n.t('lnc.empty') }}</p>
+    }
+  </section>
+
+  @if (timeline().length) {
+    <section class="block" [attr.aria-label]="i18n.t('lnc.timeline')">
+      <h2 class="eyebrow">{{ i18n.t('lnc.timeline') }}</h2>
+      <p class="hint">{{ i18n.t('lnc.timelineHint', { letter: done()[0].letter }) }}</p>
+      <div class="table-wrap scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('lnc.timeline')">
+        <table data-testid="lnc-timeline">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('lnc.month') }}</th>
+              @for (d of done(); track d.letter) {
+                <th scope="col">{{ i18n.t('lnc.loan', { letter: d.letter }) }} (€)</th>
+              }
+              @for (d of done().slice(1); track d.letter) {
+                <th scope="col">{{ d.letter }} − {{ done()[0].letter }} (€)</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of timeline(); track row.month) {
+              <tr>
+                <th scope="row">{{ row.month }}</th>
+                @for (c of row.costs; track $index) {
+                  <td>{{ money(c) }}</td>
+                }
+                @for (x of row.diffs; track $index) {
+                  <td>{{ signed(x) }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  <p class="hint" role="note">{{ i18n.t('lnc.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="loan-comparison" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
