@@ -1,0 +1,90 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro no-print">
+    <h1>{{ i18n.t('tool.mzg.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('mzg.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="settings no-print">
+    <app-segmented [label]="i18n.t('mzg.shape')" [options]="shapes()" [(value)]="shape" />
+    <div class="fields">
+      <div class="field">
+        <label for="mzg-difficulty">{{ i18n.t('mzg.difficulty') }}</label>
+        <select id="mzg-difficulty" data-testid="mzg-difficulty" (change)="difficulty.set($any($event.target).value)">
+          @for (d of difficulties; track d) {
+            <option [value]="d" [selected]="difficulty() === d">{{ i18n.t('mzg.difficulty.' + d) }}</option>
+          }
+        </select>
+      </div>
+      @for (k of fields(); track k) {
+        <div class="field">
+          <label [for]="'mzg-' + k">{{ i18n.t('mzg.' + k) }}</label>
+          <input
+            [id]="'mzg-' + k"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            [value]="values[k]()"
+            [attr.aria-invalid]="invalid().includes(k)"
+            [attr.aria-describedby]="invalid().includes(k) ? 'mzg-err' : null"
+            [attr.data-testid]="'mzg-' + k"
+            (input)="values[k].set($any($event.target).value)"
+          />
+        </div>
+      }
+    </div>
+    <div class="actions">
+      <button type="button" class="btn primary" data-shortcut="run" data-testid="mzg-new" (click)="newSeed()">{{ i18n.t('mzg.seed.new') }}</button>
+      <label class="check">
+        <input type="checkbox" [checked]="solution()" data-testid="mzg-solution" (change)="solution.set($any($event.target).checked)" />
+        {{ i18n.t('mzg.solution') }}
+      </label>
+    </div>
+    @if (errors().length > 0) {
+      <div id="mzg-err" class="tool-error" data-testid="mzg-error">
+        @for (e of errors(); track e) {
+          <p>{{ e }}</p>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="actions no-print">
+    <button type="button" class="btn" data-shortcut="print" aria-keyshortcuts="Alt+Shift+P" data-testid="mzg-print" [disabled]="sheets().length === 0" (click)="print()">{{ i18n.t('mzg.print') }}</button>
+    <button type="button" class="btn" data-testid="mzg-svg" [disabled]="busy() || sheets().length === 0" (click)="download('svg')">{{ i18n.t('mzg.svg') }}</button>
+    <button type="button" class="btn" data-testid="mzg-png" [disabled]="busy() || sheets().length === 0" (click)="download('png')">{{ i18n.t('mzg.png') }}</button>
+  </div>
+
+  <div aria-live="polite" class="no-print">
+    @if (exportError()) {
+      <p class="tool-error">{{ exportError() }}</p>
+    } @else if (sheets().length > 0) {
+      <p class="visually-hidden">{{ i18n.t('mzg.count', { n: sheets().length }) }}</p>
+    }
+  </div>
+
+  @if (sheets().length > 0) {
+    <section class="sheets" [attr.aria-label]="i18n.t('mzg.preview')">
+      @for (s of sheets(); track $index) {
+        <figure data-testid="mzg-sheet">
+          <svg [attr.viewBox]="s.viewBox" role="img" [attr.aria-label]="alt(s)">
+            <path class="walls" [attr.d]="s.walls" />
+            @if (s.goal; as g) {
+              <circle class="goal" [attr.cx]="g.x" [attr.cy]="g.y" r="0.3" />
+            }
+            @if (solution()) {
+              <path class="solution" data-testid="mzg-path" [attr.d]="s.solution" />
+            }
+          </svg>
+          <figcaption>{{ i18n.t('mzg.sheet', { seed: s.seed }) }}</figcaption>
+        </figure>
+      }
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="maze-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

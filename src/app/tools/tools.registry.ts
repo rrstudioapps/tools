@@ -5261,4 +5261,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.pdc.title', descriptionKey: 'seo.pdc.desc' },
     loadComponent: () => import('./photo-date-changer/photo-date-changer.page').then((m) => m.PhotoDateChangerPage),
   },
+  {
+    id: 'maze-generator',
+    path: 'maze-generator',
+    icon: 'dice',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'generatore labirinti da stampare labirinto per bambini circolare rettangolare soluzione svg png pdf gioco scuola passatempo',
+      en: 'maze generator printable labyrinth for kids circular rectangular solution svg png pdf puzzle school activity',
+    },
+    titleKey: 'tool.mzg.title',
+    descriptionKey: 'tool.mzg.desc',
+    seo: { titleKey: 'seo.mzg.title', descriptionKey: 'seo.mzg.desc' },
+    loadComponent: () => import('./maze-generator/maze-generator.page').then((m) => m.MazeGeneratorPage),
+  },
 ];

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: generatore di labirinti rettangolari e circolari da stampare, con soluzione facoltativa e più fogli alla volta.',
+        en: 'New tool: rectangular and circular printable maze generator with optional solution and several sheets at once.',
+        toolIds: ['maze-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: cambia la data di scatto a più foto JPEG insieme (impostala, spostala o ricavala dal nome del file) senza perdere qualità.',
         en: 'New tool: change the date taken of several JPEG photos at once (set, shift or read from the file name) without losing quality.',
         toolIds: ['photo-date-changer'],

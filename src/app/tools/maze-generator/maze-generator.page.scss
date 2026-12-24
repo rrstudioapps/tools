@@ -1,0 +1,100 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.settings {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 48rem;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  input,
+  select {
+    width: 100%;
+    min-width: 0;
+    border-color: var(--line-control);
+  }
+  input[aria-invalid='true'] {
+    border-style: dashed;
+    border-color: var(--danger);
+  }
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+.tool-error p {
+  margin: 0;
+}
+.sheets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-4);
+}
+figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+}
+svg {
+  width: 100%;
+  max-width: 36rem;
+  max-height: 80vh;
+  height: auto;
+}
+.walls,
+.solution {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+.walls {
+  stroke-width: 0.12;
+}
+.solution {
+  stroke-width: 0.14;
+  stroke-dasharray: 0.3 0.25;
+}
+.goal {
+  fill: currentColor;
+}
+figcaption {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+// un labirinto per pagina
+@media print {
+  .sheets {
+    display: block;
+  }
+  figure {
+    break-inside: avoid;
+    break-after: page;
+    &:last-child {
+      break-after: auto;
+    }
+  }
+  svg {
+    max-width: 100%;
+    max-height: 240mm;
+  }
+}
