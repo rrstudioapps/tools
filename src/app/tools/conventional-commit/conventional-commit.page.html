@@ -1,0 +1,193 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cvc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cvc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('cvc.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t(mode() === 'build' ? 'cvc.mode.build' : 'cvc.mode.check')">
+      @if (mode() === 'build') {
+        <div class="grid">
+          <div class="field">
+            <label for="cvc-type">{{ i18n.t('cvc.type') }}</label>
+            <input
+              id="cvc-type"
+              type="text"
+              list="cvc-types"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="40"
+              [value]="draft().type"
+              [attr.aria-invalid]="has('type')"
+              [attr.aria-describedby]="has('type') ? 'cvc-field-errors' : 'cvc-type-hint'"
+              data-testid="cvc-type"
+              (input)="set('type', $any($event.target).value)"
+            />
+            <datalist id="cvc-types">
+              @for (t of types; track t) {
+                <option [value]="t"></option>
+              }
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="cvc-scope">{{ i18n.t('cvc.scope') }}</label>
+            <input
+              id="cvc-scope"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="60"
+              [placeholder]="i18n.t('cvc.scope.ph')"
+              [value]="draft().scope"
+              [attr.aria-invalid]="has('scope')"
+              [attr.aria-describedby]="has('scope') ? 'cvc-field-errors' : null"
+              data-testid="cvc-scope"
+              (input)="set('scope', $any($event.target).value)"
+            />
+          </div>
+        </div>
+        <p id="cvc-type-hint" class="hint">{{ i18n.t('cvc.type.hint') }}</p>
+        <div class="field">
+          <label for="cvc-description">{{ i18n.t('cvc.description') }}</label>
+          <input
+            id="cvc-description"
+            type="text"
+            autocomplete="off"
+            maxlength="300"
+            [placeholder]="i18n.t('cvc.description.ph')"
+            [value]="draft().description"
+            [attr.aria-invalid]="has('description')"
+            [attr.aria-describedby]="has('description') ? 'cvc-field-errors' : null"
+            data-testid="cvc-description"
+            (input)="set('description', $any($event.target).value)"
+          />
+        </div>
+        <label class="check">
+          <input type="checkbox" [checked]="draft().breaking" data-testid="cvc-breaking" (change)="set('breaking', $any($event.target).checked)" />
+          {{ i18n.t('cvc.breaking') }}
+        </label>
+        <div class="field">
+          <label for="cvc-body">{{ i18n.t('cvc.body') }}</label>
+          <textarea id="cvc-body" rows="4" maxlength="4000" [value]="draft().body" data-testid="cvc-body" (input)="set('body', $any($event.target).value)"></textarea>
+        </div>
+        <div class="field">
+          <label for="cvc-breaking-text">{{ i18n.t('cvc.breakingText') }}</label>
+          <textarea id="cvc-breaking-text" rows="2" maxlength="1000" [value]="draft().breakingText" data-testid="cvc-breaking-text" (input)="set('breakingText', $any($event.target).value)"></textarea>
+        </div>
+        <div class="field">
+          <label for="cvc-footers">{{ i18n.t('cvc.footers') }}</label>
+          <textarea
+            id="cvc-footers"
+            rows="2"
+            maxlength="2000"
+            spellcheck="false"
+            [value]="draft().footers"
+            [attr.aria-invalid]="has('footers')"
+            [attr.aria-describedby]="has('footers') ? 'cvc-field-errors' : 'cvc-footers-hint'"
+            data-testid="cvc-footers"
+            (input)="set('footers', $any($event.target).value)"
+          ></textarea>
+          <p id="cvc-footers-hint" class="hint">{{ i18n.t('cvc.footers.hint') }}</p>
+        </div>
+      } @else {
+        <div class="field">
+          <label for="cvc-message">{{ i18n.t('cvc.message') }}</label>
+          <textarea
+            id="cvc-message"
+            class="mono"
+            rows="10"
+            maxlength="20000"
+            spellcheck="false"
+            [placeholder]="i18n.t('cvc.message.ph')"
+            [value]="message()"
+            data-testid="cvc-message"
+            (input)="message.set($any($event.target).value)"
+          ></textarea>
+        </div>
+      }
+      <div class="actions">
+        @if (mode() === 'check') {
+          <button type="button" class="btn small" data-testid="cvc-example" (click)="loadExample()">{{ i18n.t('cvc.example') }}</button>
+        }
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="cvc-clear" (click)="clear()">{{ i18n.t('cvc.clear') }}</button>
+      </div>
+    </section>
+
+    <section class="panel out" [attr.aria-label]="i18n.t('cvc.result')">
+      <h2 class="eyebrow">{{ i18n.t('cvc.result') }}</h2>
+      @if (shownErrors().length) {
+        <ul id="cvc-field-errors" class="tool-error" data-testid="cvc-field-errors">
+          @for (e of shownErrors(); track e) {
+            <li>{{ i18n.t('cvc.field.' + e) }}</li>
+          }
+        </ul>
+      }
+      <div aria-live="polite">
+        @if (parsed(); as p) {
+          @if (mode() === 'build') {
+            <pre class="code" tabindex="0" [attr.aria-label]="i18n.t('cvc.preview')" data-testid="cvc-preview">{{ text() }}</pre>
+          }
+          <p class="verdict" data-testid="cvc-verdict"><strong>{{ i18n.t(p.valid ? 'cvc.valid' : 'cvc.invalid') }}</strong></p>
+          <p class="hint" data-testid="cvc-length">{{ i18n.t('cvc.length', { n: p.headerLength }) }}</p>
+          @if (issues().length) {
+            <ul class="issues" data-testid="cvc-issues">
+              @for (i of issues(); track $index) {
+                <li [class.error]="i.level === 'error'"><strong>{{ i.levelText }}.</strong>&ngsp;{{ i.text }}</li>
+              }
+            </ul>
+          }
+          @if (p.valid) {
+            <h3 class="eyebrow">{{ i18n.t('cvc.bump') }}</h3>
+            <p data-testid="cvc-bump">{{ i18n.t('cvc.bump.' + p.bump) }}</p>
+          }
+        } @else {
+          <p class="hint">{{ i18n.t(mode() === 'build' ? 'cvc.todo' : 'cvc.todo.check') }}</p>
+        }
+      </div>
+      <div class="field">
+        <label for="cvc-version">{{ i18n.t('cvc.version') }}</label>
+        <input
+          id="cvc-version"
+          type="text"
+          autocomplete="off"
+          maxlength="30"
+          [placeholder]="i18n.t('cvc.version.ph')"
+          [value]="version()"
+          [attr.aria-invalid]="versionBad()"
+          [attr.aria-describedby]="versionBad() ? 'cvc-version-error' : null"
+          data-testid="cvc-version"
+          (input)="version.set($any($event.target).value)"
+        />
+      </div>
+      @if (versionBad()) {
+        <p id="cvc-version-error" class="tool-error">{{ i18n.t('cvc.version.bad') }}</p>
+      }
+      <div aria-live="polite">
+        @if (next(); as n) {
+          @if (n.value) {
+            <p data-testid="cvc-next">{{ i18n.t('cvc.version.next', { v: n.value }) }}</p>
+            @if (n.zero) {
+              <p class="hint">{{ i18n.t('cvc.version.zero') }}</p>
+            }
+          }
+        }
+      </div>
+      @if (mode() === 'build') {
+        <div class="actions">
+          <app-copy-button shortcut="copy" [text]="text()" [label]="i18n.t('cvc.copy')" [disabled]="!text()" />
+        </div>
+      }
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="conventional-commit" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

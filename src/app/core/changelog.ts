@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: Conventional Commits, per scrivere o controllare i messaggi di commit e sapere che versione ne segue.',
+        en: 'New tool: Conventional Commits, to write or check commit messages and see which version follows.',
+        toolIds: ['conventional-commit'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: crea la configurazione nginx del tuo sito o della tua applicazione, con spiegazioni.',
         en: 'New: create the nginx configuration for your site or application, with explanations.',
         toolIds: ['nginx-config-generator'],

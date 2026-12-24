@@ -4706,4 +4706,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.ngx.title', descriptionKey: 'seo.ngx.desc' },
     loadComponent: () => import('./nginx-config-generator/nginx-config-generator.page').then((m) => m.NginxConfigGeneratorPage),
   },
+  {
+    id: 'conventional-commit',
+    path: 'conventional-commit',
+    icon: 'pencil',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'conventional commits git messaggio commit feat fix breaking change semver versione validatore generatore commitlint',
+      en: 'conventional commits git commit message feat fix breaking change semver version validator generator commitlint',
+    },
+    titleKey: 'tool.cvc.title',
+    descriptionKey: 'tool.cvc.desc',
+    seo: { titleKey: 'seo.cvc.title', descriptionKey: 'seo.cvc.desc' },
+    loadComponent: () => import('./conventional-commit/conventional-commit.page').then((m) => m.ConventionalCommitPage),
+  },
 ];
