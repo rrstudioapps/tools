@@ -1,0 +1,287 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro no-print">
+    <h1>{{ i18n.t('tool.mws.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('mws.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar no-print">
+    <app-segmented [label]="i18n.t('mws.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  <section class="panel no-print" [attr.aria-label]="i18n.t('mws.settings')">
+    @if (mode() === 'sheet') {
+      <fieldset class="ops" [attr.aria-describedby]="errors().ops ? 'mws-errors' : null">
+        <legend>{{ i18n.t('mws.ops') }}</legend>
+        @for (op of opList; track op) {
+          <label class="check">
+            <input type="checkbox" [checked]="ops().includes(op)" [attr.data-testid]="'mws-op-' + op" (change)="setOp(op, $any($event.target).checked)" />
+            {{ i18n.t('mws.op.' + op) }}
+          </label>
+        }
+      </fieldset>
+
+      <div class="grid">
+        @if (needsRanges()) {
+          @for (k of rangeFields; track k) {
+            <div class="field">
+              <label [for]="'mws-' + k">{{ i18n.t('mws.' + k) }}</label>
+              <input
+                [id]="'mws-' + k"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                maxlength="4"
+                [value]="bounds()[k]"
+                [attr.aria-invalid]="!!errors()[k]"
+                [attr.aria-describedby]="errors()[k] ? 'mws-errors' : ops().includes('div') ? 'mws-div-hint' : null"
+                [attr.data-testid]="'mws-' + k"
+                (input)="setBound(k, $any($event.target).value)"
+              />
+            </div>
+          }
+        }
+        <div class="field">
+          <label for="mws-count">{{ i18n.t('mws.count') }}</label>
+          <input
+            id="mws-count"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="3"
+            [value]="countText()"
+            [attr.aria-invalid]="!!errors().count"
+            [attr.aria-describedby]="errors().count ? 'mws-errors' : null"
+            data-testid="mws-count"
+            (input)="countText.set($any($event.target).value)"
+          />
+        </div>
+        <div class="field">
+          <label for="mws-columns">{{ i18n.t('mws.columns') }}</label>
+          <select id="mws-columns" (change)="columns.set(+$any($event.target).value)">
+            @for (n of [2, 3, 4]; track n) {
+              <option [value]="n" [selected]="columns() === n">{{ n }}</option>
+            }
+          </select>
+        </div>
+        @if (ops().includes('add') || ops().includes('sub')) {
+          <div class="field">
+            <label for="mws-carry">{{ i18n.t('mws.carry') }}</label>
+            <select id="mws-carry" data-testid="mws-carry" (change)="setCarry($any($event.target).value)">
+              @for (c of ['any', 'with', 'without']; track c) {
+                <option [value]="c" [selected]="carry() === c">{{ i18n.t('mws.carry.' + c) }}</option>
+              }
+            </select>
+          </div>
+        }
+        @if (ops().includes('frac')) {
+          <div class="field">
+            <label for="mws-den">{{ i18n.t('mws.maxDen') }}</label>
+            <input
+              id="mws-den"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              maxlength="2"
+              [value]="maxDenText()"
+              [attr.aria-invalid]="!!errors().maxDen"
+              [attr.aria-describedby]="errors().maxDen ? 'mws-errors' : null"
+              data-testid="mws-den"
+              (input)="maxDenText.set($any($event.target).value)"
+            />
+          </div>
+        }
+        <div class="field">
+          <label for="mws-seed">{{ i18n.t('mws.seed') }}</label>
+          <input
+            id="mws-seed"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="6"
+            [value]="seedText()"
+            [attr.aria-invalid]="!!errors().seed"
+            [attr.aria-describedby]="errors().seed ? 'mws-errors' : 'mws-seed-hint'"
+            data-testid="mws-seed"
+            (input)="seedText.set($any($event.target).value)"
+          />
+        </div>
+      </div>
+      @if (ops().includes('div')) {
+        <p class="hint" id="mws-div-hint">{{ i18n.t('mws.divHint') }}</p>
+        <label class="check">
+          <input type="checkbox" [checked]="remainder()" data-testid="mws-remainder" (change)="remainder.set($any($event.target).checked)" />
+          {{ i18n.t('mws.remainder') }}
+        </label>
+      }
+      @if (ops().includes('frac')) {
+        <label class="check">
+          <input type="checkbox" [checked]="sameDen()" data-testid="mws-sameden" (change)="sameDen.set($any($event.target).checked)" />
+          {{ i18n.t('mws.sameDen') }}
+        </label>
+      }
+      <p class="hint" id="mws-seed-hint">{{ i18n.t('mws.seedHint') }}</p>
+    } @else {
+      <div class="grid">
+        <div class="field">
+          <label for="mws-size">{{ i18n.t('mws.size') }}</label>
+          <input
+            id="mws-size"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="2"
+            [value]="sizeText()"
+            [attr.aria-invalid]="!!errors().size"
+            [attr.aria-describedby]="errors().size ? 'mws-errors' : null"
+            data-testid="mws-size"
+            (input)="sizeText.set($any($event.target).value)"
+          />
+        </div>
+      </div>
+      <label class="check">
+        <input type="checkbox" [checked]="blank()" data-testid="mws-blank" (change)="blank.set($any($event.target).checked)" />
+        {{ i18n.t('mws.blank') }}
+      </label>
+    }
+
+    <div class="field">
+      <label for="mws-title">{{ i18n.t('mws.title') }}</label>
+      <input
+        id="mws-title"
+        type="text"
+        autocomplete="off"
+        [attr.maxlength]="limits.title"
+        [placeholder]="i18n.t(mode() === 'sheet' ? 'mws.defaultTitle' : 'mws.tableTitle')"
+        [value]="title()"
+        data-testid="mws-title"
+        (input)="title.set($any($event.target).value)"
+      />
+    </div>
+    @if (mode() === 'sheet' || blank()) {
+      <label class="check">
+        <input type="checkbox" [checked]="solutions()" data-testid="mws-solutions" (change)="solutions.set($any($event.target).checked)" />
+        {{ i18n.t('mws.solutions') }}
+      </label>
+    }
+
+    @if (errorList().length) {
+      <div class="tool-error" id="mws-errors" data-testid="mws-errors">
+        @for (e of errorList(); track $index) {
+          <p>{{ e }}</p>
+        }
+      </div>
+    }
+    <div class="actions">
+      @if (mode() === 'sheet') {
+        <button type="button" class="btn" data-shortcut="run" data-testid="mws-new" (click)="newSheet()">{{ i18n.t('mws.new') }}</button>
+      }
+      <button type="button" class="btn primary" data-testid="mws-print" [disabled]="!canPrint()" (click)="print()">{{ i18n.t('mws.print') }}</button>
+    </div>
+  </section>
+
+  <div aria-live="polite" class="status no-print">
+    @if (sheet(); as s) {
+      @if (s.empty.length) {
+        <p class="tool-error" data-testid="mws-empty">{{ i18n.t('mws.emptyOps', { ops: emptyOps() }) }}</p>
+      }
+      @if (s.repeated) {
+        <p class="hint" data-testid="mws-repeated">{{ i18n.t('mws.repeated') }}</p>
+      }
+      <p class="hint" data-testid="mws-total">{{ i18n.t('mws.total', { n: s.items.length }) }}</p>
+    }
+  </div>
+
+  @if (sheet(); as s) {
+    @if (s.items.length) {
+      <section class="paper" [attr.aria-label]="i18n.t('mws.preview')" data-testid="mws-sheet">
+        <h2>{{ title().trim() || i18n.t('mws.defaultTitle') }}</h2>
+        <p class="who">
+          <span>{{ i18n.t('mws.name') }} <span class="line"></span></span>
+          <span>{{ i18n.t('mws.date') }} <span class="line short"></span></span>
+        </p>
+        <ol class="list" [style.--cols]="columns()">
+          @for (x of s.items; track $index) {
+            <li>
+              <span class="expr">
+                @for (p of x.question; track $index) {
+                  @if (isFraction(p)) {
+                    <span class="frac"><span>{{ p.n }}</span><span class="visually-hidden">/</span><span>{{ p.d }}</span></span>
+                  } @else {
+                    <span>{{ p }}</span>
+                  }
+                }
+                <span>=</span><span class="blank"></span>
+              </span>
+            </li>
+          }
+        </ol>
+        <p class="foot">{{ i18n.t('mws.number', { seed: seedText().trim() }) }}</p>
+      </section>
+
+      @if (solutions()) {
+        <section class="paper answers" [attr.aria-label]="i18n.t('mws.answers')" data-testid="mws-answers">
+          <h2>{{ i18n.t('mws.answers') }}</h2>
+          <ol class="list" [style.--cols]="columns()">
+            @for (x of s.items; track $index) {
+              <li>
+                <span class="expr">
+                  @for (p of x.question; track $index) {
+                    @if (isFraction(p)) {
+                      <span class="frac"><span>{{ p.n }}</span><span class="visually-hidden">/</span><span>{{ p.d }}</span></span>
+                    } @else {
+                      <span>{{ p }}</span>
+                    }
+                  }
+                  <span>=</span>
+                  @if (isFraction(x.answer)) {
+                    <strong class="frac"><span>{{ x.answer.n }}</span><span class="visually-hidden">/</span><span>{{ x.answer.d }}</span></strong>
+                  } @else {
+                    <strong>{{ x.answer }}</strong>
+                  }
+                </span>
+              </li>
+            }
+          </ol>
+          <p class="foot">{{ i18n.t('mws.number', { seed: seedText().trim() }) }}</p>
+        </section>
+      }
+    }
+  }
+
+  @if (table(); as rows) {
+    @for (kind of blank() && solutions() ? ['work', 'answers'] : ['work']; track kind) {
+      <section class="paper" [class.answers]="kind === 'answers'" [attr.aria-label]="i18n.t(kind === 'answers' ? 'mws.answers' : 'mws.preview')" [attr.data-testid]="'mws-table-' + kind">
+        <h2>{{ kind === 'answers' ? i18n.t('mws.answers') : title().trim() || i18n.t('mws.tableTitle') }}</h2>
+        <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t(kind === 'answers' ? 'mws.scroll.answers' : 'mws.scroll.work')">
+          <table [class.big]="rows.length > 12">
+            <thead>
+              <tr>
+                <th scope="col">×</th>
+                @for (h of rows[0]; track h) {
+                  <th scope="col">{{ h }}</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of rows; track $index) {
+                <tr>
+                  <th scope="row">{{ $index + 1 }}</th>
+                  @for (v of row; track $index) {
+                    <td>{{ blank() && kind === 'work' ? '' : v }}</td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="math-worksheets" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

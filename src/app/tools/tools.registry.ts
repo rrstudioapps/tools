@@ -5081,4 +5081,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.fcd.title', descriptionKey: 'seo.fcd.desc' },
     loadComponent: () => import('./flashcards/flashcards.page').then((m) => m.FlashcardsPage),
   },
+  {
+    id: 'math-worksheets',
+    path: 'math-worksheets',
+    icon: 'printer',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'schede matematica esercizi da stampare tabelline tavola pitagorica addizioni sottrazioni moltiplicazioni divisioni frazioni scuola primaria',
+      en: 'math worksheets printable exercises times table multiplication chart addition subtraction division fractions school',
+    },
+    titleKey: 'tool.mws.title',
+    descriptionKey: 'tool.mws.desc',
+    seo: { titleKey: 'seo.mws.title', descriptionKey: 'seo.mws.desc' },
+    loadComponent: () => import('./math-worksheets/math-worksheets.page').then((m) => m.MathWorksheetsPage),
+  },
 ];

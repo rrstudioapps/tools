@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: schede di matematica e tavole pitagoriche da stampare, con soluzioni e numero per rifare la stessa scheda.',
+        en: 'New tool: printable math worksheets and times tables, with answers and a number to recreate the same sheet.',
+        toolIds: ['math-worksheets'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: flashcard da un elenco, con ripasso a scatole di Leitner, risposta scritta, stampa fronte-retro e file per continuare.',
         en: 'New tool: flashcards from a list, with Leitner box review, typed answers, double-sided printing and a file to continue later.',
         toolIds: ['flashcards'],
