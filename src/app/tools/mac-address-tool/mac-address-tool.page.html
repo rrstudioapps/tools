@@ -1,0 +1,179 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.mac.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('mac.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="field main-field">
+    <label for="mac-in">{{ i18n.t('mac.input') }}</label>
+    <input
+      id="mac-in"
+      type="text"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      maxlength="40"
+      placeholder="00:00:5E:00:53:AF"
+      data-testid="mac-in"
+      aria-describedby="mac-in-msg"
+      [attr.aria-invalid]="invalid()"
+      [value]="input()"
+      (input)="input.set($any($event.target).value)"
+    />
+    <p id="mac-in-msg" [class]="invalid() ? 'tool-error' : 'hint'" data-testid="mac-msg">
+      {{ invalid() ? i18n.t('mac.err.input') : i18n.t('mac.input.hint') }}
+    </p>
+  </div>
+
+  <div class="options">
+    <label class="check">
+      <input type="checkbox" [checked]="upper()" (change)="upper.set($any($event.target).checked)" />
+      {{ i18n.t('mac.upper') }}
+    </label>
+    <button type="button" class="btn small" data-shortcut="clear" (click)="clear()">{{ i18n.t('common.clear') }}</button>
+  </div>
+
+  <div class="results" aria-live="polite">
+    @if (result(); as r) {
+      <section class="box">
+        <h2 class="eyebrow">{{ i18n.t('mac.formats') }}</h2>
+        <dl>
+          @for (row of r.rows; track row.id) {
+            <div class="row">
+              <dt>{{ i18n.t('mac.format.' + row.id) }}</dt>
+              <dd>
+                <code [attr.data-testid]="'mac-out-' + row.id">{{ row.value }}</code>
+                <app-copy-button
+                  [compact]="true"
+                  [shortcut]="row.id === 'colon' ? 'copy' : ''"
+                  [ariaLabel]="i18n.t('mac.copy', { what: i18n.t('mac.format.' + row.id) })"
+                  [text]="row.value"
+                />
+              </dd>
+            </div>
+          }
+        </dl>
+      </section>
+
+      <section class="box">
+        <h2 class="eyebrow">{{ i18n.t('mac.props') }}</h2>
+        <dl>
+          <div class="row">
+            <dt>{{ i18n.t('mac.ig') }}</dt>
+            <dd data-testid="mac-ig">{{ i18n.t(r.info.multicast ? 'mac.multicast' : 'mac.unicast') }}</dd>
+          </div>
+          <div class="row">
+            <dt>{{ i18n.t('mac.ul') }}</dt>
+            <dd data-testid="mac-ul">{{ i18n.t(r.info.local ? 'mac.local' : 'mac.universal') }}</dd>
+          </div>
+          <div class="row">
+            <dt>{{ i18n.t('mac.bits') }}</dt>
+            <dd><code data-testid="mac-bits">{{ r.info.firstBits }}</code></dd>
+          </div>
+          @if (r.info.slap; as slap) {
+            <div class="row">
+              <dt>{{ i18n.t('mac.slap') }}</dt>
+              <dd data-testid="mac-slap">{{ i18n.t('mac.slap.' + slap) }}</dd>
+            </div>
+          }
+          @if (r.info.special; as special) {
+            <div class="row">
+              <dt>{{ i18n.t('mac.special') }}</dt>
+              <dd data-testid="mac-special">{{ i18n.t('mac.special.' + special) }}</dd>
+            </div>
+          }
+        </dl>
+      </section>
+
+      <section class="box">
+        <h2 class="eyebrow">{{ i18n.t('mac.ipv6') }}</h2>
+        @if (r.linkLocal) {
+          <dl>
+            <div class="row">
+              <dt>{{ i18n.t('mac.eui64') }}</dt>
+              <dd>
+                <code data-testid="mac-eui64">{{ r.eui64 }}</code>
+                <app-copy-button [compact]="true" [ariaLabel]="i18n.t('mac.copy', { what: i18n.t('mac.eui64') })" [text]="r.eui64" />
+              </dd>
+            </div>
+            <div class="row">
+              <dt>{{ i18n.t('mac.linklocal') }}</dt>
+              <dd>
+                <code data-testid="mac-linklocal">{{ r.linkLocal }}</code>
+                <app-copy-button [compact]="true" [ariaLabel]="i18n.t('mac.copy', { what: i18n.t('mac.linklocal') })" [text]="r.linkLocal" />
+              </dd>
+            </div>
+          </dl>
+          <p class="hint">{{ i18n.t('mac.ipv6.hint') }}</p>
+        } @else {
+          <p class="hint" data-testid="mac-noipv6">{{ i18n.t('mac.ipv6.none') }}</p>
+        }
+      </section>
+    }
+  </div>
+
+  <section class="box gen">
+    <h2 class="eyebrow">{{ i18n.t('mac.gen') }}</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="mac-count">{{ i18n.t('mac.count', { max }) }}</label>
+        <input id="mac-count" type="text" inputmode="numeric" autocomplete="off" maxlength="3" data-testid="mac-count" [value]="count()" (input)="count.set($any($event.target).value)" />
+      </div>
+      <div class="field">
+        <label for="mac-kind">{{ i18n.t('mac.kind') }}</label>
+        <select id="mac-kind" data-testid="mac-kind" (change)="kind.set($any($event.target).value)">
+          <option value="aai" [selected]="kind() === 'aai'">{{ i18n.t('mac.kind.aai') }}</option>
+          <option value="any" [selected]="kind() === 'any'">{{ i18n.t('mac.kind.any') }}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="mac-format">{{ i18n.t('mac.format') }}</label>
+        <select id="mac-format" data-testid="mac-format" (change)="format.set($any($event.target).value)">
+          @for (f of formats; track f) {
+            <option [value]="f" [selected]="format() === f">{{ i18n.t('mac.format.' + f) }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="mac-prefix">{{ i18n.t('mac.prefix') }}</label>
+        <input
+          id="mac-prefix"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="20"
+          placeholder="02:AB"
+          data-testid="mac-prefix"
+          aria-describedby="mac-gen-err"
+          [attr.aria-invalid]="genError() !== '' && genError() !== 'count'"
+          [value]="prefix()"
+          (input)="prefix.set($any($event.target).value)"
+        />
+      </div>
+    </div>
+    <div>
+      <button type="button" class="btn primary" data-shortcut="run" data-testid="mac-go" (click)="generate()">{{ i18n.t('mac.go') }}</button>
+    </div>
+    <div id="mac-gen-err" aria-live="polite">
+      @if (genError()) {
+        <p class="tool-error" data-testid="mac-gen-error">{{ i18n.t('mac.err.' + genError(), { max }) }}</p>
+      }
+    </div>
+    <div aria-live="polite">
+      @if (list().length) {
+        <div class="gen-head">
+          <span class="hint">{{ i18n.t('mac.generated', { n: list().length }) }}</span>
+          <app-copy-button [text]="listText()" />
+        </div>
+        <pre tabindex="0" data-testid="mac-list" [attr.aria-label]="i18n.t('mac.gen')">{{ listText() }}</pre>
+      }
+    </div>
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="mac-address-tool" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

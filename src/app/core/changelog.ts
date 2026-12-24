@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: indirizzo MAC, con formati, proprietà, IPv6 link-local e generatore di indirizzi locali.',
+        en: 'New tool: MAC address, with formats, properties, IPv6 link-local and a local address generator.',
+        toolIds: ['mac-address-tool'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: incolla un ID di Discord o X, un UUID o un ULID e scopri quando è stato creato.',
         en: 'New tool: paste a Discord or X ID, a UUID or a ULID and see when it was created.',
         toolIds: ['snowflake-id-decoder'],

@@ -4376,4 +4376,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.snw.title', descriptionKey: 'seo.snw.desc' },
     loadComponent: () => import('./snowflake-id-decoder/snowflake-id-decoder.page').then((m) => m.SnowflakeIdDecoderPage),
   },
+  {
+    id: 'mac-address-tool',
+    path: 'mac-address-tool',
+    icon: 'scan',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'mac address indirizzo fisico scheda di rete eui-64 ipv6 link-local unicast multicast locale generatore cisco',
+      en: 'mac address hardware address network card eui-64 ipv6 link-local unicast multicast local generator cisco',
+    },
+    titleKey: 'tool.mac.title',
+    descriptionKey: 'tool.mac.desc',
+    seo: { titleKey: 'seo.mac.title', descriptionKey: 'seo.mac.desc' },
+    loadComponent: () => import('./mac-address-tool/mac-address-tool.page').then((m) => m.MacAddressToolPage),
+  },
 ];
