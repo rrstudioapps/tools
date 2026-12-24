@@ -62,6 +62,7 @@ Write, compare, sort and clean up text.
 | [**Readability score**](https://tools.rrstudio.app/readability-score) | Measure how easy a text is: Gulpease for Italian, Flesch and Flesch-Kincaid for English, reading time, long sentences and frequent words. |
 | [**HTML to Markdown**](https://tools.rrstudio.app/html-to-markdown) | Paste HTML or rich text from the web, Word or Google Docs and get GitHub Flavored Markdown. |
 | [**Subtitle editor**](https://tools.rrstudio.app/subtitle-editor) | Sync, convert and clean SRT, VTT and SBV subtitles and spot cues that are too fast. |
+| [**Mail merge**](https://tools.rrstudio.app/mail-merge) | Turn a template with placeholders and a CSV into one document per row, with conditions and defaults: ZIP, single text or print. |
 
 ### Data
 
@@ -153,6 +154,14 @@ Images, PDFs, QR codes and barcodes.
 | [**Image compare**](https://tools.rrstudio.app/image-compare) | Compare two images with a before and after slider, an overlay or highlighted pixel differences. |
 | [**ID photo print sheet**](https://tools.rrstudio.app/photo-print-sheet) | Repeat an ID photo on a 10×15, 13×18 or A4 sheet with cutting guides: 300 dpi JPEG or PDF. |
 | [**Printable paper**](https://tools.rrstudio.app/printable-paper) | Lined, squared, dot, isometric, music, graph and Cornell paper as PDF, with exact measurements. |
+| [**Image filters**](https://tools.rrstudio.app/image-filters) | Brightness, contrast, black and white, sepia, sharpness, blur and vignette on one or many photos. |
+| [**Image frame**](https://tools.rrstudio.app/image-frame) | Rounded corners, border, shadow and gradient background for screenshots and photos, or a transparent circle crop. |
+| [**Add text to image**](https://tools.rrstudio.app/image-add-text) | Write on a photo with outline, box or meme style, move the text with mouse or keyboard and download. |
+| [**Image to ASCII**](https://tools.rrstudio.app/image-to-ascii) | Turn a photo into character art, in colour too, to copy or download as TXT, HTML or PNG. |
+| [**Image dithering**](https://tools.rrstudio.app/image-dither) | Reduce an image to a few colours with Floyd-Steinberg, Atkinson or Bayer: black and white, Game Boy, web or pixel art. |
+| [**GIF frame extractor**](https://tools.rrstudio.app/gif-frame-extractor) | Split an animated GIF into its frames: single PNGs, a ZIP or one sheet, with the duration of each. |
+| [**Video frame extractor**](https://tools.rrstudio.app/video-frame-extractor) | Save images from a video: a precise moment, one frame every N seconds or a contact sheet. |
+| [**Label sheets**](https://tools.rrstudio.app/label-sheet) | Make a PDF of labels from a list or CSV on 24, 21, 14 or 8 per sheet or your own sizes, with QR codes or barcodes. |
 
 ### Calculators
 
@@ -203,6 +212,8 @@ Percentages, units, dates, time zones and number bases.
 | [**Week number**](https://tools.rrstudio.app/week-number) | ISO and US week of a date, dates of a week, yearly list, day of the year and Julian day. |
 | [**Sunrise and sunset**](https://tools.rrstudio.app/sunrise-sunset) | When the sun rises and sets in your city or at any coordinates, with twilight times and a monthly table. |
 | [**Moon phases**](https://tools.rrstudio.app/moon-phase) | The Moon phase on any date, the next four phases and a monthly lunar calendar. |
+| [**Heart rate zones and 1RM**](https://tools.rrstudio.app/training-zones) | Your heart rate zones, also with Karvonen, and your estimated one-rep max with a load table. |
+| [**Savings goal calculator**](https://tools.rrstudio.app/savings-goal) | How much to set aside each month for a goal, or how long it takes, with interest too. |
 
 ### Developers
 
@@ -286,6 +297,7 @@ Colors, CSS, SVG and icons.
 | [**CSS easing generator**](https://tools.rrstudio.app/css-easing-generator) | Draw cubic-bezier curves and build springs and bounces with linear(), with preview and ready CSS. |
 | [**CSS shape generator**](https://tools.rrstudio.app/css-shape-generator) | Eight-value border-radius, SVG blobs and waves, clip-path cut-outs: copy the CSS or SVG. |
 | [**Color blindness simulator**](https://tools.rrstudio.app/color-blindness-simulator) | See images and palettes as colour-blind people do and find which colours get confused. |
+| [**Sprite sheet generator**](https://tools.rrstudio.app/sprite-sheet-generator) | Combine several images into one PNG with CSS and JSON: packed or grid layout, margins and @2x version. |
 
 ### Security
 

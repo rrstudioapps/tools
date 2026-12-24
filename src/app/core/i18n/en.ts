@@ -1095,7 +1095,7 @@ export const en: Dict = {
   'seo.rnd.title': 'Random number generator, dice and name picker | rrstudio tools',
   'seo.rnd.desc': 'Generate random numbers, roll dice, draw names, make teams, spin a wheel of names and call 90-ball bingo. Secure browser randomness, all on your device.',
   'tool.mmg.title': 'Mail merge',
-  'tool.mmg.desc': 'Turn a template with {{field}} and a CSV into one document per row, with conditions and defaults: ZIP, single text or print.',
+  'tool.mmg.desc': 'Turn a template with placeholders and a CSV into one document per row, with conditions and defaults: ZIP, single text or print.',
   'seo.mmg.title': 'Online mail merge from CSV: letters and texts | rrstudio Tools',
   'seo.mmg.desc': 'Mail merge in your browser: a template with fields, conditions and defaults plus a CSV. Row preview, ZIP, single text and printing. Nothing is uploaded.',
   'tool.lbs.title': 'Label sheets',

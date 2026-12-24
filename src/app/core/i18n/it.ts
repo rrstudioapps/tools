@@ -1094,7 +1094,7 @@ export const it = {
   'seo.rnd.title': 'Generatore di numeri casuali, dadi e sorteggi | rrstudio tools',
   'seo.rnd.desc': 'Genera numeri casuali, tira i dadi, estrai nomi, forma squadre, gira la ruota della fortuna e chiama i numeri della tombola. Tutto sul tuo dispositivo.',
   'tool.mmg.title': 'Stampa unione',
-  'tool.mmg.desc': 'Da un modello con {{campo}} e un CSV ottieni un documento per riga, con condizioni e predefiniti: ZIP, testo unico o stampa.',
+  'tool.mmg.desc': 'Da un modello con segnaposto e un CSV ottieni un documento per riga, con condizioni e predefiniti: ZIP, testo unico o stampa.',
   'seo.mmg.title': 'Stampa unione online da CSV: lettere e testi | rrstudio Tools',
   'seo.mmg.desc': 'Stampa unione nel browser: modello con campi, condizioni e valori predefiniti più un CSV. Anteprima per riga, ZIP, testo unico e stampa. Nessun invio.',
   'tool.lbs.title': 'Etichette su fogli',
