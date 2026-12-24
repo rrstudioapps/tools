@@ -4118,6 +4118,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/steganography"/>
   </url>
   <url>
+    <loc>https://tools.rrstudio.app/gantt-chart</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/gantt-chart"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/gantt-chart"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/gantt-chart"/>
+  </url>
+  <url>
+    <loc>https://tools.rrstudio.app/en/gantt-chart</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/gantt-chart"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/gantt-chart"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/gantt-chart"/>
+  </url>
+  <url>
     <loc>https://tools.rrstudio.app/privacy</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/privacy"/>

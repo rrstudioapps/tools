@@ -4436,4 +4436,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.stg.title', descriptionKey: 'seo.stg.desc' },
     loadComponent: () => import('./steganography/steganography.page').then((m) => m.SteganographyPage),
   },
+  {
+    id: 'gantt-chart',
+    path: 'gantt-chart',
+    icon: 'chart',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'diagramma di gantt cronoprogramma progetto attività durata dipendenze traguardi milestone pianificazione svg png csv',
+      en: 'gantt chart project timeline tasks duration dependencies milestones schedule planner svg png csv',
+    },
+    titleKey: 'tool.gnt.title',
+    descriptionKey: 'tool.gnt.desc',
+    seo: { titleKey: 'seo.gnt.title', descriptionKey: 'seo.gnt.desc' },
+    loadComponent: () => import('./gantt-chart/gantt-chart.page').then((m) => m.GanttChartPage),
+  },
 ];

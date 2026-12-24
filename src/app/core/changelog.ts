@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: disegna un diagramma di Gantt con dipendenze e traguardi.',
+        en: 'New: draw a Gantt chart with dependencies and milestones.',
+        toolIds: ['gantt-chart'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento di steganografia: nascondi un testo in un\'immagine PNG, anche con password, e rileggilo.',
         en: 'New steganography tool: hide a text in a PNG image, optionally with a password, and read it back.',
         toolIds: ['steganography'],

@@ -1,0 +1,175 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.gnt.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('gnt.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <section class="panel" [attr.aria-label]="i18n.t('gnt.tasks')">
+    <ol class="tasks">
+      @for (r of rows(); track r.id; let i = $index) {
+        <li class="task" [class.bad]="invalidRows().has(i + 1)">
+          <span class="num" aria-hidden="true">{{ i + 1 }}</span>
+          <div class="field wide">
+            <label [for]="'gnt-name-' + i">{{ i18n.t('gnt.col.nameN', { n: i + 1 }) }}</label>
+            <input [id]="'gnt-name-' + i" type="text" autocomplete="off" [maxLength]="maxName" [value]="r.name" [attr.aria-invalid]="invalidRows().has(i + 1)" [attr.aria-describedby]="invalidRows().has(i + 1) ? 'gnt-errors' : null" (input)="edit(r.id, 'name', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label [for]="'gnt-group-' + i">{{ i18n.t('gnt.col.group') }}</label>
+            <input [id]="'gnt-group-' + i" type="text" autocomplete="off" [maxLength]="maxName" [value]="r.group" (input)="edit(r.id, 'group', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label [for]="'gnt-start-' + i">{{ i18n.t('gnt.col.start') }}</label>
+            <input [id]="'gnt-start-' + i" type="date" [value]="r.start" (input)="edit(r.id, 'start', $any($event.target).value)" />
+          </div>
+          @if (!r.milestone) {
+            <div class="field">
+              <label [for]="'gnt-duration-' + i">{{ i18n.t('gnt.col.duration') }}</label>
+              <input [id]="'gnt-duration-' + i" type="text" inputmode="numeric" autocomplete="off" maxlength="4" [value]="r.duration" (input)="edit(r.id, 'duration', $any($event.target).value)" />
+            </div>
+            <div class="field">
+              <label [for]="'gnt-end-' + i">{{ i18n.t('gnt.col.end') }}</label>
+              <input [id]="'gnt-end-' + i" type="date" [value]="r.end" (input)="edit(r.id, 'end', $any($event.target).value)" />
+            </div>
+            <div class="field">
+              <label [for]="'gnt-progress-' + i">{{ i18n.t('gnt.col.progress') }}</label>
+              <input [id]="'gnt-progress-' + i" type="text" inputmode="numeric" autocomplete="off" maxlength="4" [value]="r.progress" (input)="edit(r.id, 'progress', $any($event.target).value)" />
+            </div>
+          }
+          <div class="field">
+            <label [for]="'gnt-deps-' + i">{{ i18n.t('gnt.col.deps') }}</label>
+            <input [id]="'gnt-deps-' + i" type="text" inputmode="numeric" autocomplete="off" maxlength="60" [value]="r.deps" (input)="edit(r.id, 'deps', $any($event.target).value)" />
+          </div>
+          <div class="row-end">
+            <label class="check">
+              <input type="checkbox" [checked]="r.milestone" [attr.data-testid]="'gnt-milestone-' + i" (change)="setMilestone(r.id, $any($event.target).checked)" />
+              {{ i18n.t('gnt.milestone') }}
+            </label>
+            <button type="button" class="btn small" (click)="remove(i + 1)">{{ i18n.t('gnt.remove') }}<span class="visually-hidden"> {{ i + 1 }}</span></button>
+          </div>
+        </li>
+      }
+    </ol>
+    <div class="actions">
+      <button type="button" class="btn" data-testid="gnt-add" [disabled]="full()" (click)="add()">{{ i18n.t('gnt.add') }}</button>
+      <button type="button" class="btn" data-testid="gnt-example" (click)="example()">{{ i18n.t('gnt.example') }}</button>
+      <button type="button" class="btn" data-shortcut="clear" data-testid="gnt-reset" (click)="reset()">{{ i18n.t('gnt.reset') }}</button>
+    </div>
+    <label class="check">
+      <input type="checkbox" [checked]="workdays()" data-testid="gnt-workdays" (change)="workdays.set($any($event.target).checked)" />
+      {{ i18n.t('gnt.workdays') }}
+    </label>
+    @if (workdays()) {
+      <div class="field">
+        <label for="gnt-holidays">{{ i18n.t('gnt.holidays') }}</label>
+        <input id="gnt-holidays" type="text" autocomplete="off" [value]="holidaysText()" [placeholder]="i18n.t('gnt.holidays.ph')" [attr.aria-invalid]="!!holidayError()" [attr.aria-describedby]="holidayError() ? 'gnt-holidays-error' : null" (input)="holidaysText.set($any($event.target).value)" />
+        @if (holidayError()) {
+          <p id="gnt-holidays-error" class="tool-error">{{ i18n.t('gnt.err.holidays', { list: holidayError() }) }}</p>
+        }
+      </div>
+    }
+    <app-file-drop accept=".csv,text/csv" [hint]="i18n.t('gnt.import')" (fileSelected)="importFile($event)" />
+    <p class="hint">{{ i18n.t('gnt.import.hint') }}</p>
+    <div aria-live="polite">
+      @if (fileError()) {
+        <p class="tool-error" data-testid="gnt-file-error">{{ i18n.t(fileError()) }}</p>
+      }
+      @if (errors().length) {
+        <ul id="gnt-errors" class="tool-error errors" data-testid="gnt-errors">
+          @for (e of errors(); track $index) {
+            <li>{{ e.text }}</li>
+          }
+        </ul>
+      }
+    </div>
+  </section>
+
+  <section class="panel" [attr.aria-label]="i18n.t('gnt.chart')">
+    <div class="head">
+      <h2 class="eyebrow">{{ i18n.t('gnt.chart') }}</h2>
+      <app-segmented [label]="i18n.t('gnt.view')" [options]="viewOptions()" [(value)]="view" />
+    </div>
+    @if (scene(); as sc) {
+      <div class="chart" tabindex="0" role="region" [attr.aria-label]="i18n.t('gnt.chart')">
+        <svg [attr.width]="sc.width" [attr.height]="sc.height" [attr.viewBox]="'0 0 ' + sc.width + ' ' + sc.height" role="img" [attr.aria-label]="i18n.t('gnt.chart.alt', { n: results().length })" data-testid="gnt-chart">
+          @for (s of sc.shapes; track $index) {
+            @switch (s.kind) {
+              @case ('rect') {
+                <svg:rect [attr.class]="'f-' + s.role" [attr.x]="s.x" [attr.y]="s.y" [attr.width]="s.w" [attr.height]="s.h" />
+              }
+              @case ('line') {
+                <svg:line [attr.class]="'s-' + s.role" [attr.x1]="s.x1" [attr.y1]="s.y1" [attr.x2]="s.x2" [attr.y2]="s.y2" />
+              }
+              @case ('poly') {
+                <svg:polygon [attr.class]="'f-' + s.role" [attr.points]="points(s.points)" />
+              }
+              @case ('text') {
+                <svg:text [attr.class]="'f-' + s.role" [attr.x]="s.x" [attr.y]="s.y" [attr.font-size]="s.size" [attr.font-weight]="s.bold ? 'bold' : null">{{ s.text }}</svg:text>
+              }
+            }
+          }
+        </svg>
+      </div>
+    } @else {
+      <p class="hint">{{ i18n.t('gnt.empty') }}</p>
+    }
+    <div aria-live="polite">
+      @if (results().length) {
+        <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('gnt.table')">
+          <table data-testid="gnt-table">
+            <caption class="visually-hidden">{{ i18n.t('gnt.table') }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('gnt.col.n') }}</th>
+                <th scope="col">{{ i18n.t('gnt.col.name') }}</th>
+                <th scope="col">{{ i18n.t('gnt.col.group') }}</th>
+                <th scope="col">{{ i18n.t('gnt.col.start') }}</th>
+                <th scope="col">{{ i18n.t('gnt.col.end') }}</th>
+                <th scope="col">{{ i18n.t('gnt.col.duration') }}</th>
+                <th scope="col">{{ i18n.t('gnt.col.progress') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (t of results(); track t.n) {
+                <tr>
+                  <td>{{ t.n }}</td>
+                  <td>{{ t.name }}</td>
+                  <td>{{ t.group }}</td>
+                  <td>
+                    {{ t.start }}
+                    @if (t.pushed) {
+                      <small>{{ i18n.t('gnt.pushed') }}</small>
+                    }
+                  </td>
+                  <td>{{ t.end }}</td>
+                  <td>{{ t.duration }}</td>
+                  <td>{{ t.progress }}%</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+      @if (failed()) {
+        <p class="tool-error">{{ i18n.t('gnt.err.export') }}</p>
+      }
+    </div>
+    <div class="actions">
+      <button type="button" class="btn primary" data-testid="gnt-svg" [disabled]="!scene()" (click)="downloadSvg()">{{ i18n.t('gnt.svg') }}</button>
+      <button type="button" class="btn" data-testid="gnt-png" [disabled]="!scene()" (click)="downloadPng()">{{ i18n.t('gnt.png') }}</button>
+      <button type="button" class="btn" data-testid="gnt-pdf" [disabled]="!scene() || busy()" (click)="downloadPdf()">{{ i18n.t('gnt.pdf') }}</button>
+      <button type="button" class="btn" data-testid="gnt-csv" [disabled]="!results().length" (click)="downloadCsv()">{{ i18n.t('gnt.csv') }}</button>
+    </div>
+    <div aria-live="polite">
+      @if (replaced()) {
+        <p class="hint" data-testid="gnt-pdf-warning">{{ i18n.t('gnt.pdf.replaced', { list: replaced() }) }}</p>
+      }
+    </div>
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="gantt-chart" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
