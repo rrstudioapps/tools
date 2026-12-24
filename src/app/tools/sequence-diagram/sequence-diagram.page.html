@@ -1,0 +1,77 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.sqd.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('sqd.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="field">
+    <label for="sqd-text">{{ i18n.t('sqd.text') }}</label>
+    <textarea
+      id="sqd-text"
+      data-testid="sqd-text"
+      rows="12"
+      spellcheck="false"
+      [attr.maxlength]="maxText"
+      [placeholder]="i18n.t('sqd.ph')"
+      [value]="text()"
+      [attr.aria-invalid]="error() !== ''"
+      [attr.aria-describedby]="error() ? 'sqd-error' : null"
+      (input)="text.set($any($event.target).value)"
+    ></textarea>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn small" data-testid="sqd-example" (click)="example()">{{ i18n.t('sqd.example.load') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" (click)="clear()">{{ i18n.t('sqd.clear') }}</button>
+  </div>
+
+  <details>
+    <summary>{{ i18n.t('sqd.syntax') }}</summary>
+    <ul>
+      @for (key of syntax; track key) {
+        <li>{{ i18n.t('sqd.syn.' + key) }}</li>
+      }
+    </ul>
+  </details>
+
+  @if (error()) {
+    <p class="tool-error" id="sqd-error" role="alert" data-testid="sqd-error">{{ error() }}</p>
+  }
+
+  <section class="result" aria-live="polite" [attr.aria-label]="i18n.t('sqd.result')">
+    @if (drawing()) {
+      <p class="hint" data-testid="sqd-count">{{ i18n.t('sqd.count', { participants: participantCount(), messages: messages().length }) }}</p>
+    } @else if (!error()) {
+      <p class="hint">{{ i18n.t('sqd.empty') }}</p>
+    }
+  </section>
+
+  @if (drawing(); as d) {
+    <label class="check"><input type="checkbox" [checked]="fit()" (change)="fit.set($any($event.target).checked)" /> {{ i18n.t('sqd.fit') }}</label>
+    <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('sqd.result')">
+      <img data-testid="sqd-preview" [class.fit]="fit()" [src]="d.src" [width]="d.width" [height]="d.height" [alt]="i18n.t('sqd.alt')" />
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" (click)="downloadSvg()">{{ i18n.t('sqd.download.svg') }}</button>
+      <button type="button" class="btn" (click)="downloadPng()">{{ i18n.t('sqd.download.png') }}</button>
+    </div>
+    @if (pngFailed()) {
+      <p class="tool-error" role="alert">{{ i18n.t('sqd.err.png') }}</p>
+    }
+    <details>
+      <summary>{{ i18n.t('sqd.list') }}</summary>
+      <ol data-testid="sqd-list">
+        @for (m of messages(); track $index) {
+          <li>{{ m }}</li>
+        }
+      </ol>
+    </details>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="sequence-diagram" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

@@ -5366,4 +5366,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.erd.title', descriptionKey: 'seo.erd.desc' },
     loadComponent: () => import('./er-diagram/er-diagram.page').then((m) => m.ErDiagramPage),
   },
+  {
+    id: 'sequence-diagram',
+    path: 'sequence-diagram',
+    icon: 'layers',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'diagramma di sequenza uml messaggi partecipanti attori testo interazioni api',
+      en: 'sequence diagram uml messages participants actors text interactions api',
+    },
+    titleKey: 'tool.sqd.title',
+    descriptionKey: 'tool.sqd.desc',
+    seo: { titleKey: 'seo.sqd.title', descriptionKey: 'seo.sqd.desc' },
+    loadComponent: () => import('./sequence-diagram/sequence-diagram.page').then((m) => m.SequenceDiagramPage),
+  },
 ];

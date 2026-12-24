@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Diagramma di sequenza: scrivi chi parla con chi e il disegno si crea da solo.',
+        en: 'Sequence diagram: write who talks to whom and the drawing builds itself.',
+        toolIds: ['sequence-diagram'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Diagramma ER: incolla lo schema SQL e vedi tabelle e relazioni in un disegno.',
         en: 'ER diagram: paste your SQL schema and see tables and relationships as a drawing.',
         toolIds: ['er-diagram'],

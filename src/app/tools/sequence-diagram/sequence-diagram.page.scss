@@ -1,0 +1,62 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line-control);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  white-space: pre;
+  &[aria-invalid='true'] {
+    border: 1px dashed var(--danger);
+  }
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.scroll {
+  position: relative;
+  max-height: 70vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff; /* il disegno ha sempre il fondo bianco, anche con il tema scuro */
+}
+img {
+  display: block;
+  margin: 0 auto;
+  max-width: none;
+  &.fit {
+    max-width: 100%;
+    height: auto;
+  }
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+details {
+  overflow-wrap: anywhere;
+}
+summary {
+  cursor: pointer;
+  display: list-item; /* con flex sparisce il triangolino */
+  padding-block: 8px;
+  line-height: 24px;
+}
