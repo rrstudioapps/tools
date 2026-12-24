@@ -1,0 +1,189 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.pvt.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('pvt.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('pvt.drop')" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values" (fileSelected)="loadFile($event)">
+    <div class="field">
+      <label for="pvt-text">{{ i18n.t('pvt.data') }}</label>
+      <textarea
+        id="pvt-text"
+        data-testid="pvt-text"
+        rows="7"
+        spellcheck="false"
+        [attr.maxlength]="maxText"
+        [placeholder]="i18n.t('pvt.data.ph')"
+        [value]="text()"
+        [attr.aria-invalid]="error() !== ''"
+        [attr.aria-describedby]="error() ? 'pvt-error' : null"
+        (input)="setText($any($event.target).value)"
+      ></textarea>
+    </div>
+  </app-file-drop>
+
+  <div class="actions">
+    <button type="button" class="btn small" data-testid="pvt-example" (click)="example()">{{ i18n.t('pvt.example.load') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" (click)="clear()">{{ i18n.t('pvt.clear') }}</button>
+    <label class="check"><input type="checkbox" [checked]="header()" (change)="header.set($any($event.target).checked)" /> {{ i18n.t('pvt.header') }}</label>
+  </div>
+
+  @if (error()) {
+    <p class="tool-error" id="pvt-error" role="alert" data-testid="pvt-error">{{ error() }}</p>
+  }
+
+  @if (table()) {
+    <div class="settings">
+      <div class="field">
+        <label for="pvt-row">{{ i18n.t('pvt.row') }}</label>
+        <select id="pvt-row" (change)="row.set(+$any($event.target).value)">
+          @for (c of columns(); track $index) {
+            <option [value]="$index" [selected]="$index === rowField()">{{ c }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="pvt-row2">{{ i18n.t('pvt.row2') }}</label>
+        <select id="pvt-row2" (change)="row2.set(+$any($event.target).value)">
+          <option value="-1" [selected]="row2Field() === -1">{{ i18n.t('pvt.none') }}</option>
+          @for (c of columns(); track $index) {
+            <option [value]="$index" [selected]="$index === row2Field()" [disabled]="$index === rowField()">{{ c }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="pvt-col">{{ i18n.t('pvt.col') }}</label>
+        <select id="pvt-col" (change)="col.set(+$any($event.target).value)">
+          <option value="-1" [selected]="colField() === -1">{{ i18n.t('pvt.none') }}</option>
+          @for (c of columns(); track $index) {
+            <option [value]="$index" [selected]="$index === colField()">{{ c }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="pvt-value">{{ i18n.t('pvt.value') }}</label>
+        <select id="pvt-value" (change)="value.set(+$any($event.target).value)">
+          <option value="-1" [selected]="valueField() === -1">{{ i18n.t('pvt.value.rows') }}</option>
+          @for (c of columns(); track $index) {
+            <option [value]="$index" [selected]="$index === valueField()">{{ c }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="pvt-agg">{{ i18n.t('pvt.agg') }}</label>
+        <select id="pvt-agg" [disabled]="valueField() === -1" (change)="agg.set($any($event.target).value)">
+          @for (a of aggs; track a) {
+            <option [value]="a" [selected]="a === usedAgg()">{{ i18n.t('pvt.agg.' + a) }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="pvt-percent">{{ i18n.t('pvt.percent') }}</label>
+        <select id="pvt-percent" [disabled]="!percentAllowed()" (change)="percent.set($any($event.target).value)">
+          @for (p of percents; track p) {
+            <option [value]="p" [selected]="p === usedPercent()">{{ i18n.t('pvt.percent.' + p) }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="pvt-sort">{{ i18n.t('pvt.sort') }}</label>
+        <select id="pvt-sort" (change)="sort.set($any($event.target).value)">
+          @for (s of sorts; track s) {
+            <option [value]="s" [selected]="s === sort()">{{ i18n.t('pvt.sort.' + s) }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="pvt-numbers">{{ i18n.t('pvt.numbers') }}</label>
+        <select id="pvt-numbers" (change)="numbers.set($any($event.target).value)">
+          @for (n of conventions; track n) {
+            <option [value]="n" [selected]="n === numbers()">{{ i18n.t('pvt.numbers.' + n) }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="pvt-filter">{{ i18n.t('pvt.filter') }}</label>
+        <select id="pvt-filter" (change)="setFilterField(+$any($event.target).value)">
+          <option value="-1" [selected]="filterField() === -1">{{ i18n.t('pvt.none') }}</option>
+          @for (c of columns(); track $index) {
+            <option [value]="$index" [selected]="$index === filterField()">{{ c }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    @if (filterValues(); as f) {
+      <fieldset class="filter">
+        <legend>{{ i18n.t('pvt.filter.values') }}</legend>
+        @for (v of f.items; track v.value) {
+          <label class="check"><input type="checkbox" [checked]="v.on" (change)="toggle(v.value, $any($event.target).checked)" /> {{ label(v.value) }}</label>
+        }
+        @if (f.total > f.items.length) {
+          <p class="hint">{{ i18n.t('pvt.filter.more', { shown: f.items.length, total: f.total }) }}</p>
+        }
+      </fieldset>
+    }
+  }
+
+  <section class="result" aria-live="polite" [attr.aria-label]="i18n.t('pvt.result')">
+    @if (grid(); as g) {
+      <p class="hint" data-testid="pvt-info">{{ i18n.t('pvt.info', { records: g.records, groups: g.groups }) }}</p>
+      @if (g.ignored) {
+        <p class="hint" data-testid="pvt-ignored">{{ i18n.t('pvt.ignored', { n: g.ignored }) }}</p>
+      }
+      <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('pvt.result')">
+        <table data-testid="pvt-table">
+          <thead>
+            <tr>
+              @for (h of g.rowHeads; track $index) {
+                <th scope="col">{{ h }}</th>
+              }
+              @for (h of g.colHeads; track $index) {
+                <th scope="col" class="num">{{ h }}</th>
+              }
+              <th scope="col" class="num total">{{ g.totalHead }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of g.body; track r.id) {
+              <tr>
+                @for (k of r.keys; track $index) {
+                  <th scope="row">{{ k }}</th>
+                }
+                @for (c of r.cells; track $index) {
+                  <td class="num">{{ c }}</td>
+                }
+                <td class="num total">{{ r.total }}</td>
+              </tr>
+            }
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" [attr.colspan]="g.rowHeads.length">{{ i18n.t('pvt.total') }}</th>
+              @for (c of g.foot; track $index) {
+                <td class="num">{{ c }}</td>
+              }
+              <td class="num total" data-testid="pvt-grand">{{ g.grand }}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      @if (g.hidden) {
+        <p class="hint">{{ i18n.t('pvt.hidden', { n: g.hidden }) }}</p>
+      }
+      <div class="actions">
+        <app-copy-button shortcut="copy" [text]="csv()" [label]="i18n.t('pvt.copy')" />
+        <button type="button" class="btn small" data-shortcut="download" (click)="download()">{{ i18n.t('pvt.download') }}</button>
+      </div>
+    } @else if (!error()) {
+      <p class="hint">{{ i18n.t('pvt.empty') }}</p>
+    }
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="pivot-table" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

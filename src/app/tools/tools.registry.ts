@@ -4451,4 +4451,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.gnt.title', descriptionKey: 'seo.gnt.desc' },
     loadComponent: () => import('./gantt-chart/gantt-chart.page').then((m) => m.GanttChartPage),
   },
+  {
+    id: 'pivot-table',
+    path: 'pivot-table',
+    icon: 'table',
+    category: 'data',
+    added: '2026-12-24',
+    keywords: {
+      it: 'tabella pivot csv excel raggruppa somma media conteggio totali incrocio riepilogo percentuali',
+      en: 'pivot table csv excel group by sum average count totals crosstab summary percentages',
+    },
+    titleKey: 'tool.pvt.title',
+    descriptionKey: 'tool.pvt.desc',
+    seo: { titleKey: 'seo.pvt.title', descriptionKey: 'seo.pvt.desc' },
+    loadComponent: () => import('./pivot-table/pivot-table.page').then((m) => m.PivotTablePage),
+  },
 ];

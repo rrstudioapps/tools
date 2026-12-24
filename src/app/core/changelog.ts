@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: crea tabelle pivot da un CSV, con totali, percentuali e filtro.',
+        en: 'New tool: build pivot tables from a CSV, with totals, percentages and filter.',
+        toolIds: ['pivot-table'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: disegna un diagramma di Gantt con dipendenze e traguardi.',
         en: 'New: draw a Gantt chart with dependencies and milestones.',
         toolIds: ['gantt-chart'],
