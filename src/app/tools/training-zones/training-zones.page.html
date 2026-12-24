@@ -1,0 +1,157 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.trz.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('trz.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-segmented [label]="i18n.t('trz.mode')" [options]="modes()" [(value)]="mode" />
+
+  @if (mode() === 'heart') {
+    <div class="controls">
+      <div class="row">
+        <div class="field">
+          <label for="trz-age">{{ i18n.t('trz.age') }}</label>
+          <input id="trz-age" type="text" inputmode="numeric" autocomplete="off" data-testid="trz-age" [value]="ageText()" [attr.aria-invalid]="hrError() === 'age'" [attr.aria-describedby]="hrError() === 'age' ? 'trz-hr-err' : null" (input)="ageText.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="trz-max">{{ i18n.t('trz.max') }}</label>
+          <input id="trz-max" type="text" inputmode="numeric" autocomplete="off" data-testid="trz-max" [value]="maxText()" [attr.aria-invalid]="hrError() === 'max'" [attr.aria-describedby]="hrError() === 'max' ? 'trz-hr-err' : 'trz-max-hint'" (input)="maxText.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="trz-rest">{{ i18n.t('trz.rest') }}</label>
+          <input id="trz-rest" type="text" inputmode="numeric" autocomplete="off" data-testid="trz-rest" [value]="restText()" [attr.aria-invalid]="hrError() === 'rest' || hrError() === 'restHigh'" [attr.aria-describedby]="hrError() === 'rest' || hrError() === 'restHigh' || hrError() === 'restMissing' ? 'trz-hr-err' : null" (input)="restText.set($any($event.target).value)" />
+        </div>
+      </div>
+      <p id="trz-max-hint" class="hint">{{ i18n.t('trz.max.hint') }}</p>
+      <div class="field">
+        <span class="label">{{ i18n.t('trz.method') }}</span>
+        <app-segmented [label]="i18n.t('trz.method')" [options]="methods()" [(value)]="method" />
+      </div>
+      <div class="field">
+        <label for="trz-formula">{{ i18n.t('trz.formula') }}</label>
+        <select id="trz-formula" (change)="setFormula($any($event.target).value)">
+          <option value="tanaka" [selected]="formula() === 'tanaka'">{{ i18n.t('trz.formula.tanaka') }}</option>
+          <option value="fox" [selected]="formula() === 'fox'">{{ i18n.t('trz.formula.fox') }}</option>
+        </select>
+      </div>
+      <div>
+        <button type="button" class="btn" data-shortcut="clear" data-testid="trz-clear" (click)="clear()">{{ i18n.t('trz.clear') }}</button>
+      </div>
+      @if (hrError(); as e) {
+        <p id="trz-hr-err" class="tool-error" data-testid="trz-hr-error">{{ i18n.t('trz.err.' + e) }}</p>
+      }
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('trz.zones')" aria-live="polite">
+      <h2 class="eyebrow">{{ i18n.t('trz.zones') }}</h2>
+      @if (zones(); as z) {
+        <p class="headline" data-testid="trz-hrmax">{{ i18n.t(z.measured ? 'trz.hrmax.measured' : 'trz.hrmax.estimated', { n: z.maxHr }) }}</p>
+        <div class="table-wrap">
+          <table data-testid="trz-zones">
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('trz.col.zone') }}</th>
+                <th scope="col">{{ i18n.t('trz.col.pct') }}</th>
+                <th scope="col">{{ i18n.t('trz.col.bpm') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of z.zones; track row.n) {
+                <tr [attr.data-testid]="'trz-zone-' + row.n">
+                  <th scope="row">Z{{ row.n }} · {{ i18n.t('trz.zone.' + row.n) }}</th>
+                  <td>{{ row.lowPct }}–{{ row.highPct }}%</td>
+                  <td>{{ row.from }}–{{ row.to }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <app-copy-button shortcut="copy" [text]="zonesText()" [label]="i18n.t('trz.zones.copy')" />
+      } @else {
+        <p class="hint">{{ i18n.t('trz.zones.empty') }}</p>
+      }
+    </section>
+  } @else {
+    <div class="controls">
+      <div class="field">
+        <span class="label">{{ i18n.t('trz.unit') }}</span>
+        <app-segmented [label]="i18n.t('trz.unit')" [options]="units" [(value)]="unit" />
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="trz-weight">{{ i18n.t('trz.weight', { unit: unit() }) }}</label>
+          <input id="trz-weight" type="text" inputmode="decimal" autocomplete="off" data-testid="trz-weight" [value]="weightText()" [attr.aria-invalid]="rmError() === 'weight'" [attr.aria-describedby]="rmError() === 'weight' ? 'trz-rm-err' : null" (input)="weightText.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="trz-reps">{{ i18n.t('trz.reps') }}</label>
+          <input id="trz-reps" type="text" inputmode="numeric" autocomplete="off" data-testid="trz-reps" [value]="repsText()" [attr.aria-invalid]="rmError() === 'reps'" [attr.aria-describedby]="rmError() === 'reps' ? 'trz-rm-err' : null" (input)="repsText.set($any($event.target).value)" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="trz-rm-formula">{{ i18n.t('trz.rmFormula') }}</label>
+          <select id="trz-rm-formula" (change)="setRmFormula($any($event.target).value)">
+            <option value="avg" [selected]="rmFormula() === 'avg'">{{ i18n.t('trz.rmFormula.avg') }}</option>
+            <option value="epley" [selected]="rmFormula() === 'epley'">Epley</option>
+            <option value="brzycki" [selected]="rmFormula() === 'brzycki'">Brzycki</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="trz-step">{{ i18n.t('trz.step') }}</label>
+          <select id="trz-step" (change)="setStep($any($event.target).value)">
+            @for (s of steps; track s) {
+              <option [value]="s" [selected]="s === step()">{{ fmt(s) }} {{ unit() }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      <div>
+        <button type="button" class="btn" data-shortcut="clear" data-testid="trz-clear" (click)="clear()">{{ i18n.t('trz.clear') }}</button>
+      </div>
+      @if (rmError(); as e) {
+        <p id="trz-rm-err" class="tool-error" data-testid="trz-rm-error">{{ i18n.t('trz.err.' + e) }}</p>
+      }
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('trz.rm')" aria-live="polite">
+      <h2 class="eyebrow">{{ i18n.t('trz.rm') }}</h2>
+      @if (rm(); as r) {
+        <p class="headline" data-testid="trz-rm">{{ fmt(r.chosen) }} {{ unit() }}</p>
+        <p class="hint" data-testid="trz-rm-both">Epley: {{ fmt(r.epley) }} {{ unit() }} · Brzycki: {{ fmt(r.brzycki) }} {{ unit() }}</p>
+        @if (lowReliability()) {
+          <p class="note">{{ i18n.t('trz.lowReliability') }}</p>
+        }
+        <div class="table-wrap">
+          <table data-testid="trz-loads">
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('trz.col.percent') }}</th>
+                <th scope="col">{{ i18n.t('trz.col.load') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (l of loads(); track l.pct) {
+                <tr [attr.data-testid]="'trz-load-' + l.pct">
+                  <th scope="row">{{ l.pct }}%</th>
+                  <td>{{ fmt(l.rounded) }} {{ unit() }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <app-copy-button shortcut="copy" [text]="loadsText()" [label]="i18n.t('trz.loads.copy')" />
+      } @else {
+        <p class="hint">{{ i18n.t('trz.rm.empty') }}</p>
+      }
+    </section>
+  }
+
+  <p class="disclaimer" role="note">{{ i18n.t('trz.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="training-zones" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

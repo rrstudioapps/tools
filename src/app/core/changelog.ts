@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: zone di frequenza cardiaca, anche con il metodo Karvonen, e stima del massimale con la tabella dei carichi.',
+        en: 'New tool: heart rate zones, also with the Karvonen method, and a one-rep max estimate with a load table.',
+        toolIds: ['training-zones'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Fasi lunari: la Luna in una data qualsiasi, le prossime fasi e il calendario del mese.',
         en: 'Moon phases: the Moon on any date, the next phases and a monthly calendar.',
         toolIds: ['moon-phase'],

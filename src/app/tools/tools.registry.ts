@@ -3716,4 +3716,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.moo.title', descriptionKey: 'seo.moo.desc' },
     loadComponent: () => import('./moon-phase/moon-phase.page').then((m) => m.MoonPhasePage),
   },
+  {
+    id: 'training-zones',
+    path: 'training-zones',
+    icon: 'clock',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'zone cardio frequenza cardiaca massima karvonen tanaka battiti bpm allenamento corsa massimale 1rm epley brzycki palestra pesi carichi',
+      en: 'heart rate zones maximum karvonen tanaka bpm training running one rep max 1rm epley brzycki gym weights loads',
+    },
+    titleKey: 'tool.trz.title',
+    descriptionKey: 'tool.trz.desc',
+    seo: { titleKey: 'seo.trz.title', descriptionKey: 'seo.trz.desc' },
+    loadComponent: () => import('./training-zones/training-zones.page').then((m) => m.TrainingZonesPage),
+  },
 ];
