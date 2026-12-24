@@ -86,6 +86,12 @@ Tables and structured formats.
 | [**JSON Schema ↔ XSD converter**](https://tools.rrstudio.app/json-schema-xsd) | Convert a JSON Schema to XSD and an XSD to JSON Schema; anything with no equivalent is listed as a warning. |
 | [**XSD validator**](https://tools.rrstudio.app/xsd-validator) | Check an XML against an XSD schema: types, facets, element order and count, required attributes and IDs, with the XPath of every problem. |
 | [**.ics event and .vcf contact generator**](https://tools.rrstudio.app/ics-vcard-generator) | Create an .ics file for an event (time zone, reminder, repetition) or a .vcf contact in vCard 3.0 or 4.0, with a live text preview. |
+| [**JSON Schema validator**](https://tools.rrstudio.app/json-schema-validator) | Check JSON against its schema, draft 7 or 2020-12, with the path of every error. |
+| [**JSON repair**](https://tools.rrstudio.app/json-repair) | Fixes broken JSON (commas, quotes, brackets, comments) and lists every change. |
+| [**CSV editor**](https://tools.rrstudio.app/csv-editor) | Edit a CSV in a table: columns, filters, sorting, duplicates, find and replace, undo and redo. |
+| [**Merge and split CSV**](https://tools.rrstudio.app/csv-merge-split) | Merge several CSV files, split one by rows or column value, or join two files on a column. |
+| [**CSV to SQL**](https://tools.rrstudio.app/csv-to-sql) | Generate CREATE TABLE and INSERT statements from a CSV, with inferred types for PostgreSQL, MySQL, SQLite and SQL Server. |
+| [**JSONL converter**](https://tools.rrstudio.app/jsonl-converter) | Convert between JSONL (NDJSON), JSON arrays and CSV, with per-line errors and field statistics. |
 
 ### Images, PDF & codes
 
