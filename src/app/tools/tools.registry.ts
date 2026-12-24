@@ -2831,4 +2831,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.ppo.title', descriptionKey: 'seo.ppo.desc' },
     loadComponent: () => import('./pdf-poster/pdf-poster.page').then((m) => m.PdfPosterPage),
   },
+  {
+    id: 'gif-maker',
+    path: 'gif-maker',
+    icon: 'image',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'gif animata creare immagini foto animazione fotogrammi ciclo',
+      en: 'gif animated maker create images photos animation frames loop',
+    },
+    titleKey: 'tool.gfm.title',
+    descriptionKey: 'tool.gfm.desc',
+    seo: { titleKey: 'seo.gfm.title', descriptionKey: 'seo.gfm.desc' },
+    loadComponent: () => import('./gif-maker/gif-maker.page').then((m) => m.GifMakerPage),
+  },
 ];

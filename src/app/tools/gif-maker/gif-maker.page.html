@@ -1,0 +1,123 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.gfm.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('gfm.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('gfm.drop', { max: maxFrames })" [accept]="accept" [multiple]="true" (filesSelected)="onFiles($event)">
+    <div class="tool-status" role="status" aria-live="polite">
+      @if (loading()) {
+        <p class="tool-ok">{{ i18n.t('gfm.loading') }}</p>
+      }
+      @if (announce()) {
+        <p class="visually-hidden">{{ announce() }}</p>
+      }
+    </div>
+    @if (error()) {
+      <p class="tool-error" role="alert" data-testid="gfm-error">{{ error() }}</p>
+    }
+
+    @if (count() > 0) {
+      <section class="panel" [attr.aria-label]="i18n.t('gfm.frames')">
+        <h2 class="eyebrow">{{ i18n.t('gfm.frames') }} ({{ count() }}/{{ maxFrames }})</h2>
+        <ol class="frames" data-testid="gfm-list">
+          @for (f of frames(); track f.id; let i = $index) {
+            <li>
+              <img [src]="f.url" alt="" />
+              <span class="fname" data-testid="gfm-name">{{ i + 1 }}. {{ f.name }}</span>
+              <label class="fld" [for]="'gfm-delay-' + f.id">
+                <span>{{ i18n.t('gfm.frameDelay') }}</span>
+                <input [id]="'gfm-delay-' + f.id" type="number" inputmode="numeric" [min]="limits.delayMs.min" [max]="limits.delayMs.max" step="10" [placeholder]="shown(settings().delayMs)" [value]="f.delay ?? ''" [attr.aria-invalid]="badDelay(f.delay)" [attr.aria-describedby]="badDelay(f.delay) ? 'gfm-settings-err' : null" data-testid="gfm-frame-delay" (input)="setDelay(f, $any($event.target).value)" />
+              </label>
+              <span class="btns">
+                <button type="button" class="btn small" [disabled]="i === 0" [attr.aria-label]="i18n.t('gfm.up', { name: f.name })" data-testid="gfm-up" (click)="move(i, -1)"><app-icon name="up" /></button>
+                <button type="button" class="btn small" [disabled]="i === count() - 1" [attr.aria-label]="i18n.t('gfm.down', { name: f.name })" data-testid="gfm-down" (click)="move(i, 1)"><app-icon name="down" /></button>
+                <button type="button" class="btn small" [attr.aria-label]="i18n.t('gfm.remove', { name: f.name })" data-testid="gfm-remove" (click)="remove(f)"><app-icon name="close" /></button>
+              </span>
+            </li>
+          }
+        </ol>
+        <div class="row">
+          <button type="button" class="btn small" [disabled]="count() < 2" data-testid="gfm-reverse" (click)="reverse()">{{ i18n.t('gfm.reverse') }}</button>
+          <button type="button" class="btn small" data-shortcut="clear" data-testid="gfm-clear" (click)="clear()">{{ i18n.t('gfm.clear') }}</button>
+        </div>
+      </section>
+    }
+
+    <section class="panel" [attr.aria-label]="i18n.t('gfm.settings')">
+      <h2 class="eyebrow">{{ i18n.t('gfm.settings') }}</h2>
+      <div class="row">
+        <label class="fld" for="gfm-delay">
+          <span>{{ i18n.t('gfm.delay') }}</span>
+          <input id="gfm-delay" type="number" inputmode="numeric" [min]="limits.delayMs.min" [max]="limits.delayMs.max" step="10" [value]="shown(settings().delayMs)" [attr.aria-invalid]="invalid() === 'delay'" [attr.aria-describedby]="invalid() === 'delay' ? 'gfm-settings-err' : null" data-testid="gfm-delay" (input)="setNumber('delayMs', $any($event.target).value)" />
+        </label>
+        <label class="fld" for="gfm-plays">
+          <span>{{ i18n.t('gfm.plays') }}</span>
+          <input id="gfm-plays" type="number" inputmode="numeric" [min]="limits.plays.min" [max]="limits.plays.max" [value]="shown(settings().plays)" [attr.aria-invalid]="invalid() === 'plays'" [attr.aria-describedby]="invalid() === 'plays' ? 'gfm-settings-err' : 'gfm-plays-hint'" data-testid="gfm-plays" (input)="setNumber('plays', $any($event.target).value)" />
+        </label>
+        <label class="fld" for="gfm-width">
+          <span>{{ i18n.t('gfm.width') }}</span>
+          <input id="gfm-width" type="number" inputmode="numeric" [min]="limits.side.min" [max]="limits.side.max" [value]="shown(settings().width)" [attr.aria-invalid]="invalid() === 'size' || invalid() === 'pixels'" [attr.aria-describedby]="invalid() === 'size' || invalid() === 'pixels' ? 'gfm-settings-err' : null" data-testid="gfm-width" (input)="setNumber('width', $any($event.target).value)" />
+        </label>
+        <label class="fld" for="gfm-height">
+          <span>{{ i18n.t('gfm.height') }}</span>
+          <input id="gfm-height" type="number" inputmode="numeric" [min]="limits.side.min" [max]="limits.side.max" [value]="shown(settings().height)" [attr.aria-invalid]="invalid() === 'size' || invalid() === 'pixels'" [attr.aria-describedby]="invalid() === 'size' || invalid() === 'pixels' ? 'gfm-settings-err' : null" data-testid="gfm-height" (input)="setNumber('height', $any($event.target).value)" />
+        </label>
+        <label class="fld" for="gfm-colors">
+          <span>{{ i18n.t('gfm.colors') }}</span>
+          <input id="gfm-colors" type="number" inputmode="numeric" [min]="limits.colors.min" [max]="limits.colors.max" [value]="shown(settings().colors)" [attr.aria-invalid]="invalid() === 'colors'" [attr.aria-describedby]="invalid() === 'colors' ? 'gfm-settings-err' : null" data-testid="gfm-colors" (input)="setNumber('colors', $any($event.target).value)" />
+        </label>
+        <label class="fld" for="gfm-bg">
+          <span>{{ i18n.t('gfm.bg') }}</span>
+          <input id="gfm-bg" type="color" [value]="settings().background" (input)="setBackground($any($event.target).value)" />
+        </label>
+      </div>
+      <p id="gfm-plays-hint" class="hint">{{ i18n.t('gfm.plays.hint') }}</p>
+      <div class="fld">
+        <span>{{ i18n.t('gfm.fit') }}</span>
+        <app-segmented [label]="i18n.t('gfm.fit')" [options]="fits()" [value]="settings().fit" (valueChange)="patch({ fit: $event })" />
+      </div>
+      <label class="check"><input type="checkbox" data-testid="gfm-dither" [checked]="settings().dither" (change)="patch({ dither: $any($event.target).checked })" /> {{ i18n.t('gfm.dither') }}</label>
+    </section>
+
+    <div class="tool-status" role="status" aria-live="polite">
+      @if (invalidText()) {
+        <p id="gfm-settings-err" class="tool-error" data-testid="gfm-settings-error">{{ invalidText() }}</p>
+      } @else if (count() > 0) {
+        <p class="hint" data-testid="gfm-duration">{{ i18n.t('gfm.duration', { n: count(), s: duration() }) }}</p>
+      }
+    </div>
+
+    @if (count() > 0) {
+      <div class="row">
+        <button type="button" class="btn primary" data-shortcut="run" data-testid="gfm-create" [disabled]="progress() > 0 || loading() || !!invalid()" (click)="create()">{{ i18n.t('gfm.create') }}</button>
+        @if (progress() > 0) {
+          <button type="button" class="btn" data-testid="gfm-cancel" (click)="cancel()">{{ i18n.t('gfm.cancel') }}</button>
+        }
+      </div>
+    }
+
+    <div class="result">
+      <div role="status" aria-live="polite">
+        @if (progress() > 0) {
+          <p class="hint">{{ i18n.t('gfm.working', { n: progress(), total: count() }) }}</p>
+        } @else if (result()) {
+          <p class="tool-ok" data-testid="gfm-done">{{ i18n.t('gfm.done', { width: settings().width, height: settings().height, n: count(), size: resultSize() }) }}</p>
+        }
+      </div>
+      @if (result(); as r) {
+        <img class="gif" [src]="r.url" [alt]="i18n.t('gfm.preview.alt')" data-testid="gfm-preview" />
+        <div class="row">
+          <button type="button" class="btn primary" data-shortcut="download" data-testid="gfm-download" (click)="download()"><app-icon name="download" /> {{ i18n.t('gfm.download') }}</button>
+        </div>
+      }
+    </div>
+  </app-file-drop>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="gif-maker" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

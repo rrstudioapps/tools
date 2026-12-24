@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: Crea GIF animata, per trasformare le tue immagini in un\'animazione.',
+        en: 'New: GIF maker, to turn your pictures into an animation.',
+        toolIds: ['gif-maker'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: Poster su più fogli, per stampare in grande un PDF o un\'immagine e incollare i fogli.',
         en: 'New: Poster printer, to print a PDF or picture large and glue the sheets together.',
         toolIds: ['pdf-poster'],
