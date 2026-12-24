@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: calcola peso, bitrate e durata di video e audio.',
+        en: 'New tool: work out video and audio file size, bitrate and duration.',
+        toolIds: ['video-bitrate-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: calcola il fermo consentito da una percentuale di disponibilità e viceversa.',
         en: 'New tool: work out allowed downtime from an availability percentage and back.',
         toolIds: ['uptime-calculator'],

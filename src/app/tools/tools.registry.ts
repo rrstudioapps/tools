@@ -4886,4 +4886,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.upt.title', descriptionKey: 'seo.upt.desc' },
     loadComponent: () => import('./uptime-calculator/uptime-calculator.page').then((m) => m.UptimeCalculatorPage),
   },
+  {
+    id: 'video-bitrate-calculator',
+    path: 'video-bitrate-calculator',
+    icon: 'calculator',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'bitrate video peso file durata registrazione calcolatore mbps kbps spazio audio',
+      en: 'video bitrate calculator file size duration recording mbps kbps storage audio',
+    },
+    titleKey: 'tool.vbr.title',
+    descriptionKey: 'tool.vbr.desc',
+    seo: { titleKey: 'seo.vbr.title', descriptionKey: 'seo.vbr.desc' },
+    loadComponent: () => import('./video-bitrate-calculator/video-bitrate-calculator.page').then((m) => m.VideoBitrateCalculatorPage),
+  },
 ];
