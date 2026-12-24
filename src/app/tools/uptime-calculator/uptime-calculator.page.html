@@ -1,0 +1,209 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.upt.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('upt.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('upt.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  <section class="panel" [attr.aria-label]="i18n.t('upt.input')">
+    @switch (mode()) {
+      @case ('downtime') {
+        <div class="pair">
+          <div class="field">
+            <label for="upt-down">{{ i18n.t('upt.down') }}</label>
+            <input
+              id="upt-down"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              [value]="downText()"
+              [attr.aria-invalid]="downInvalid()"
+              [attr.aria-describedby]="downInvalid() ? 'upt-down-err' : null"
+              (input)="downText.set($any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label for="upt-unit">{{ i18n.t('upt.unit') }}</label>
+            <select id="upt-unit" (change)="setUnit($any($event.target).value)">
+              @for (u of units; track u) {
+                <option [value]="u" [selected]="unit() === u">{{ i18n.t('upt.unit.long.' + u) }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="upt-period">{{ i18n.t('upt.in') }}</label>
+            <select id="upt-period" (change)="setPeriod($any($event.target).value)">
+              @for (p of periods; track p) {
+                <option [value]="p" [selected]="period() === p">{{ i18n.t('upt.period.' + p) }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        @if (downInvalid()) {
+          <p id="upt-down-err" class="tool-error" data-testid="upt-error">{{ i18n.t('upt.err.down') }}</p>
+        }
+      }
+      @case ('combine') {
+        <app-segmented [label]="i18n.t('upt.topology')" [options]="topologies()" [(value)]="topology" />
+        <div class="field">
+          <label for="upt-services">{{ i18n.t('upt.services') }}</label>
+          <textarea
+            id="upt-services"
+            rows="6"
+            spellcheck="false"
+            autocomplete="off"
+            [value]="services()"
+            [attr.aria-invalid]="servicesError() !== ''"
+            [attr.aria-describedby]="servicesError() ? 'upt-services-err' : 'upt-services-hint'"
+            (input)="services.set($any($event.target).value)"
+          ></textarea>
+          <p id="upt-services-hint" class="hint">{{ i18n.t('upt.services.hint') }}</p>
+          @if (servicesError()) {
+            <p id="upt-services-err" class="tool-error" data-testid="upt-error">{{ servicesError() }}</p>
+          }
+        </div>
+        <div>
+          <button type="button" class="btn small" data-testid="upt-example" (click)="example()">{{ i18n.t('upt.example') }}</button>
+        </div>
+      }
+      @default {
+        <div class="field">
+          <label for="upt-percent">{{ i18n.t(mode() === 'budget' ? 'upt.target' : 'upt.percent') }}</label>
+          <input
+            id="upt-percent"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            [value]="percentText()"
+            [attr.aria-invalid]="percentInvalid()"
+            [attr.aria-describedby]="percentInvalid() ? 'upt-percent-err' : null"
+            (input)="percentText.set($any($event.target).value)"
+          />
+          @if (percentInvalid()) {
+            <p id="upt-percent-err" class="tool-error" data-testid="upt-error">{{ i18n.t('upt.err.percent') }}</p>
+          }
+        </div>
+        <div class="chips">
+          @for (p of presets; track p) {
+            <button type="button" class="btn small" (click)="setPreset(p)">{{ num(p) }}%</button>
+          }
+        </div>
+        @if (mode() === 'budget') {
+          <div class="pair">
+            <div class="field">
+              <label for="upt-days">{{ i18n.t('upt.days') }}</label>
+              <input
+                id="upt-days"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                [value]="daysText()"
+                [attr.aria-invalid]="daysInvalid()"
+                [attr.aria-describedby]="daysInvalid() ? 'upt-budget-err' : null"
+                (input)="daysText.set($any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label for="upt-spent">{{ i18n.t('upt.spent') }}</label>
+              <input
+                id="upt-spent"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                [value]="spentText()"
+                [attr.aria-invalid]="spentInvalid()"
+                [attr.aria-describedby]="spentInvalid() ? 'upt-budget-err' : null"
+                (input)="spentText.set($any($event.target).value)"
+              />
+            </div>
+          </div>
+          @if (daysInvalid() || spentInvalid()) {
+            <p id="upt-budget-err" class="tool-error">{{ i18n.t('upt.err.budget') }}</p>
+          }
+        }
+      }
+    }
+  </section>
+
+  <section class="panel block" [attr.aria-label]="i18n.t('upt.result')">
+    <h2 class="eyebrow">{{ i18n.t('upt.result') }}</h2>
+    <div aria-live="polite">
+      @if (mode() === 'budget') {
+        @if (budget(); as b) {
+          <p class="hint">{{ i18n.t(b.over ? 'upt.budget.over' : 'upt.budget.remaining') }}</p>
+          <p class="big" data-testid="upt-remaining">{{ b.remaining }}</p>
+          <p data-testid="upt-allowed">{{ i18n.t('upt.budget.allowed') }}: {{ b.allowed }}</p>
+          @if (b.used) {
+            <p data-testid="upt-used">{{ i18n.t('upt.budget.used') }}: {{ b.used }}</p>
+          }
+        }
+      } @else if (view(); as v) {
+        <p class="hint">{{ i18n.t('upt.availability') }}</p>
+        <p class="big" data-testid="upt-availability">{{ v.availability }}</p>
+        @if (v.nines) {
+          <p class="hint">{{ v.nines }}</p>
+        }
+        <table data-testid="upt-table">
+          <caption>{{ i18n.t('upt.allowed') }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('upt.periodHead') }}</th>
+              <th scope="col">{{ i18n.t('upt.downHead') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of v.rows; track r.id) {
+              <tr>
+                <th scope="row">{{ i18n.t('upt.period.' + r.id) }}</th>
+                <td [attr.data-testid]="'upt-' + r.id">{{ r.time }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <p class="hint">{{ i18n.t('upt.empty') }}</p>
+      }
+    </div>
+    @if (copyText()) {
+      <div>
+        <app-copy-button shortcut="copy" [text]="copyText()" [label]="i18n.t('upt.copy')" />
+      </div>
+    }
+    @if (mode() === 'combine' && components().length > 0) {
+      <div class="scroll">
+        <table>
+          <caption>{{ i18n.t('upt.components') }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('upt.name') }}</th>
+              <th scope="col">{{ i18n.t('upt.single') }}</th>
+              <th scope="col">{{ i18n.t('upt.replicas') }}</th>
+              <th scope="col">{{ i18n.t('upt.total') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of components(); track $index) {
+              <tr>
+                <th scope="row">{{ c.name }}</th>
+                <td>{{ c.single }}</td>
+                <td>{{ c.replicas }}</td>
+                <td>{{ c.total }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+    <p class="hint">{{ i18n.t('upt.assumption') }}</p>
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="uptime-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

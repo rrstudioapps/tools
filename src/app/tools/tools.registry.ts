@@ -4871,4 +4871,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.rdc.title', descriptionKey: 'seo.rdc.desc' },
     loadComponent: () => import('./raid-calculator/raid-calculator.page').then((m) => m.RaidCalculatorPage),
   },
+  {
+    id: 'uptime-calculator',
+    path: 'uptime-calculator',
+    icon: 'clock',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'uptime disponibilità sla downtime fermo nove 99,9 error budget slo serie parallelo',
+      en: 'uptime availability sla downtime nines 99.9 error budget slo series parallel',
+    },
+    titleKey: 'tool.upt.title',
+    descriptionKey: 'tool.upt.desc',
+    seo: { titleKey: 'seo.upt.title', descriptionKey: 'seo.upt.desc' },
+    loadComponent: () => import('./uptime-calculator/uptime-calculator.page').then((m) => m.UptimeCalculatorPage),
+  },
 ];

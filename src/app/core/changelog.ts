@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: calcola il fermo consentito da una percentuale di disponibilità e viceversa.',
+        en: 'New tool: work out allowed downtime from an availability percentage and back.',
+        toolIds: ['uptime-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: calcola lo spazio utile e la tolleranza ai guasti di RAID e RAID-Z.',
         en: 'New tool: work out usable space and fault tolerance of RAID and RAID-Z.',
         toolIds: ['raid-calculator'],
