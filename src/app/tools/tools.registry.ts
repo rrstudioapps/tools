@@ -4946,4 +4946,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.npi.title', descriptionKey: 'seo.npi.desc' },
     loadComponent: () => import('./npv-irr-calculator/npv-irr-calculator.page').then((m) => m.NpvIrrCalculatorPage),
   },
+  {
+    id: 'break-even-calculator',
+    path: 'break-even-calculator',
+    icon: 'calculator',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'punto di pareggio break even margine di contribuzione costi fissi variabili utile margine di sicurezza',
+      en: 'break even point contribution margin fixed variable costs profit margin of safety',
+    },
+    titleKey: 'tool.bev.title',
+    descriptionKey: 'tool.bev.desc',
+    seo: { titleKey: 'seo.bev.title', descriptionKey: 'seo.bev.desc' },
+    loadComponent: () => import('./break-even-calculator/break-even-calculator.page').then((m) => m.BreakEvenCalculatorPage),
+  },
 ];

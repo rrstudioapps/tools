@@ -1,0 +1,167 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.bev.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('bev.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <div class="panel">
+      <div class="field">
+        <label for="bev-fixed">{{ i18n.t('bev.fixed') }}</label>
+        <input id="bev-fixed" data-testid="bev-fixed" type="text" inputmode="decimal" autocomplete="off" [value]="fixedText()" [attr.aria-invalid]="fixedError()" [attr.aria-describedby]="fixedError() ? 'bev-fixed-err' : null" (input)="fixedText.set($any($event.target).value)" />
+        @if (fixedError()) {
+          <p class="tool-error" id="bev-fixed-err">{{ i18n.t('bev.err.money') }}</p>
+        }
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="bev-price">{{ i18n.t('bev.price') }}</label>
+          <input id="bev-price" data-testid="bev-price" type="text" inputmode="decimal" autocomplete="off" [value]="priceText()" [attr.aria-invalid]="priceError()" [attr.aria-describedby]="priceError() ? 'bev-price-err' : null" (input)="priceText.set($any($event.target).value)" />
+          @if (priceError()) {
+            <p class="tool-error" id="bev-price-err">{{ i18n.t('bev.err.money') }}</p>
+          }
+        </div>
+        <div class="field">
+          <label for="bev-variable">{{ i18n.t('bev.variable') }}</label>
+          <input id="bev-variable" data-testid="bev-variable" type="text" inputmode="decimal" autocomplete="off" [value]="variableText()" [attr.aria-invalid]="variableError()" [attr.aria-describedby]="variableError() ? 'bev-variable-err' : null" (input)="variableText.set($any($event.target).value)" />
+          @if (variableError()) {
+            <p class="tool-error" id="bev-variable-err">{{ i18n.t('bev.err.money') }}</p>
+          }
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="bev-target">{{ i18n.t('bev.target') }}</label>
+          <input id="bev-target" data-testid="bev-target" type="text" inputmode="decimal" autocomplete="off" [value]="targetText()" [attr.aria-invalid]="targetError()" [attr.aria-describedby]="targetError() ? 'bev-target-err' : null" (input)="targetText.set($any($event.target).value)" />
+          @if (targetError()) {
+            <p class="tool-error" id="bev-target-err">{{ i18n.t('bev.err.money') }}</p>
+          }
+        </div>
+        <div class="field">
+          <label for="bev-expected">{{ i18n.t('bev.expected') }}</label>
+          <input id="bev-expected" data-testid="bev-expected" type="text" inputmode="numeric" autocomplete="off" [value]="expectedText()" [attr.aria-invalid]="expectedError()" [attr.aria-describedby]="expectedError() ? 'bev-expected-err' : null" (input)="expectedText.set($any($event.target).value)" />
+          @if (expectedError()) {
+            <p class="tool-error" id="bev-expected-err">{{ i18n.t('bev.err.units') }}</p>
+          }
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="bev-clear" (click)="clear()">{{ i18n.t('bev.clear') }}</button>
+      </div>
+    </div>
+
+    <section class="panel" [attr.aria-label]="i18n.t('bev.result')" aria-live="polite">
+      <h2 class="eyebrow">{{ i18n.t('bev.result') }}</h2>
+      @if (result(); as r) {
+        <dl class="stats">
+          <div class="big">
+            <dt>{{ i18n.t('bev.units') }}</dt>
+            <dd data-testid="bev-units">{{ num(r.breakEven.units) }}</dd>
+          </div>
+          <div class="big">
+            <dt>{{ i18n.t('bev.revenue') }}</dt>
+            <dd data-testid="bev-revenue">{{ money(r.breakEven.revenue) }} €</dd>
+          </div>
+          <div>
+            <dt>{{ i18n.t('bev.margin') }}</dt>
+            <dd data-testid="bev-margin">{{ money(r.margin) }} € ({{ pct(r.marginPct) }})</dd>
+          </div>
+          <div>
+            <dt>{{ i18n.t('bev.exact') }}</dt>
+            <dd>{{ num(r.exactUnits) }}</dd>
+          </div>
+          @if (r.target; as g) {
+            <div>
+              <dt>{{ i18n.t('bev.targetUnits') }}</dt>
+              <dd data-testid="bev-target-units">{{ num(g.units) }}</dd>
+            </div>
+            <div>
+              <dt>{{ i18n.t('bev.targetRevenue') }}</dt>
+              <dd>{{ money(g.revenue) }} €</dd>
+            </div>
+          }
+          @if (r.expected; as e) {
+            <div>
+              <dt>{{ i18n.t('bev.profit') }}</dt>
+              <dd data-testid="bev-profit">{{ money(e.profit) }} €</dd>
+            </div>
+            <div>
+              <dt>{{ i18n.t('bev.safety') }}</dt>
+              <dd data-testid="bev-safety">
+                {{ i18n.t('bev.safetyValue', { units: num(e.safetyUnits), money: money(e.safetyRevenue) }) }}
+                @if (e.safetyPct !== null) {
+                  ({{ pct(e.safetyPct) }})
+                }
+              </dd>
+            </div>
+          }
+        </dl>
+        @if (r.expected && r.expected.safetyUnits < 0) {
+          <p class="tool-warn">{{ i18n.t('bev.below') }}</p>
+        }
+        <div class="actions">
+          <app-copy-button shortcut="copy" [text]="summary()" />
+        </div>
+      } @else if (problem(); as p) {
+        <p class="tool-error" data-testid="bev-error">{{ i18n.t('bev.err.' + p) }}</p>
+      } @else {
+        <p class="hint">{{ i18n.t('bev.empty') }}</p>
+      }
+    </section>
+  </div>
+
+  @if (chart(); as c) {
+    <section class="block" [attr.aria-label]="i18n.t('bev.chart')">
+      <h2 class="eyebrow">{{ i18n.t('bev.chart') }}</h2>
+      <ul class="legend">
+        <li><svg viewBox="0 0 32 4" aria-hidden="true"><path class="revenue" d="M0 2H32" /></svg> {{ i18n.t('bev.chartRevenue') }}</li>
+        <li><svg viewBox="0 0 32 4" aria-hidden="true"><path class="cost" d="M0 2H32" /></svg> {{ i18n.t('bev.chartCost') }}</li>
+        <li><svg viewBox="0 0 32 4" aria-hidden="true"><path class="fixed" d="M0 2H32" /></svg> {{ i18n.t('bev.chartFixed') }}</li>
+      </ul>
+      <svg class="chart" data-testid="bev-chart" role="img" [attr.viewBox]="'0 0 ' + chartSize.width + ' ' + chartSize.height" [attr.aria-label]="i18n.t('bev.chartAlt', { units: num(result()!.breakEven.units) })">
+        <path class="axis" [attr.d]="'M' + chartSize.left + ' ' + chartSize.top + 'V' + (chartSize.height - chartSize.bottom) + 'H' + (chartSize.width - chartSize.right)" />
+        <path class="revenue" [attr.d]="c.revenue" />
+        <path class="cost" [attr.d]="c.cost" />
+        <path class="fixed" [attr.d]="c.fixed" />
+        <circle class="point" [attr.cx]="c.point.x" [attr.cy]="c.point.y" r="6" />
+      </svg>
+      <p class="hint">{{ i18n.t('bev.scale', { units: num(c.maxUnits), money: money(c.maxMoney) }) }}</p>
+      <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('bev.table')">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('bev.col.units') }}</th>
+              <th scope="col">{{ i18n.t('bev.col.revenue') }}</th>
+              <th scope="col">{{ i18n.t('bev.col.cost') }}</th>
+              <th scope="col">{{ i18n.t('bev.col.profit') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of rows(); track row.units) {
+              <tr [class.strong]="row.units === result()!.breakEven.units">
+                <th scope="row">
+                  {{ num(row.units) }}
+                  @if (row.units === result()!.breakEven.units) {
+                    <span>&ngsp;({{ i18n.t('bev.beTag') }})</span>
+                  }
+                </th>
+                <td>{{ money(row.revenue) }}</td>
+                <td>{{ money(row.cost) }}</td>
+                <td>{{ money(row.profit) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  <p class="hint" role="note">{{ i18n.t('bev.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="break-even-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

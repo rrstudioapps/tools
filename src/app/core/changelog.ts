@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: calcola il punto di pareggio e vedi quanto devi vendere per guadagnare.',
+        en: 'New tool: find your break-even point and how much you need to sell to make a profit.',
+        toolIds: ['break-even-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: valuta un investimento con VAN, TIR e tempo di recupero.',
         en: 'New: assess an investment with NPV, IRR and payback period.',
         toolIds: ['npv-irr-calculator'],
