@@ -1,0 +1,66 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.wvd.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('wvd.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <section class="panel" [attr.aria-label]="i18n.t('wvd.data')">
+    <div class="actions">
+      <app-segmented [label]="i18n.t('wvd.system')" [options]="systems()" [(value)]="system" />
+      <app-segmented [label]="i18n.t('wvd.material')" [options]="materials()" [(value)]="material" />
+    </div>
+
+    <div class="grid">
+      @for (f of fields(); track f) {
+        <div class="field">
+          <label [for]="'wvd-' + f">{{ i18n.t('wvd.f.' + f) }}</label>
+          <input
+            [id]="'wvd-' + f"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            [attr.list]="f === 'section' ? 'wvd-sections' : null"
+            [value]="text()[f]"
+            [attr.aria-invalid]="values()[f] === null"
+            [attr.aria-describedby]="values()[f] === null ? 'wvd-err' : null"
+            (input)="setText(f, $any($event.target).value)"
+          />
+        </div>
+      }
+    </div>
+    <datalist id="wvd-sections">
+      @for (s of sections; track s) {
+        <option [value]="s"></option>
+      }
+    </datalist>
+    <p class="hint">{{ i18n.t('wvd.lengthHint') }}</p>
+
+    <div aria-live="polite">
+      @if (error()) {
+        <p id="wvd-err" class="tool-error" data-testid="wvd-error">{{ i18n.t(error()) }}</p>
+      } @else {
+        <p class="verdict" data-testid="wvd-verdict">{{ verdict() }}</p>
+        <dl class="results">
+          @for (r of rows(); track r.key) {
+            <div>
+              <dt>{{ i18n.t('wvd.out.' + r.key) }}</dt>
+              <dd [attr.data-testid]="'wvd-' + r.key">{{ r.value }}</dd>
+            </div>
+          }
+        </dl>
+      }
+    </div>
+    @if (!error()) {
+      <app-copy-button shortcut="copy" [text]="copyText()" [label]="i18n.t('wvd.copy')" />
+    }
+  </section>
+
+  <p class="hint">{{ i18n.t('wvd.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="wire-voltage-drop" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

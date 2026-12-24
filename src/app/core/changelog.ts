@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: calcola la caduta di tensione in un cavo e la sezione che serve.',
+        en: 'New: calculate the voltage drop along a cable and the size you need.',
+        toolIds: ['wire-voltage-drop'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: calcolo del grasso corporeo con il metodo US Navy, massa magra e FFMI.',
         en: 'New: body fat calculator with the US Navy method, lean mass and FFMI.',
         toolIds: ['body-fat-calculator'],

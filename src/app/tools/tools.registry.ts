@@ -4226,4 +4226,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.bfc.title', descriptionKey: 'seo.bfc.desc' },
     loadComponent: () => import('./body-fat-calculator/body-fat-calculator.page').then((m) => m.BodyFatCalculatorPage),
   },
+  {
+    id: 'wire-voltage-drop',
+    path: 'wire-voltage-drop',
+    icon: 'sliders',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'caduta di tensione cavo sezione conduttore elettrico monofase trifase rame alluminio mm2 impianto fotovoltaico camper 12v',
+      en: 'voltage drop cable wire size gauge single phase three phase copper aluminium mm2 solar rv 12v',
+    },
+    titleKey: 'tool.wvd.title',
+    descriptionKey: 'tool.wvd.desc',
+    seo: { titleKey: 'seo.wvd.title', descriptionKey: 'seo.wvd.desc' },
+    loadComponent: () => import('./wire-voltage-drop/wire-voltage-drop.page').then((m) => m.WireVoltageDropPage),
+  },
 ];
