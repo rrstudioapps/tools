@@ -4676,4 +4676,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.ffc.title', descriptionKey: 'seo.ffc.desc' },
     loadComponent: () => import('./ffmpeg-command-builder/ffmpeg-command-builder.page').then((m) => m.FfmpegCommandBuilderPage),
   },
+  {
+    id: 'openssl-command-builder',
+    path: 'openssl-command-builder',
+    icon: 'key',
+    category: 'security',
+    added: '2026-12-24',
+    keywords: {
+      it: 'openssl certificato csr san chiave privata rsa ed25519 autofirmato pem der pfx s_client impronta cifrare file tls ssl',
+      en: 'openssl certificate csr san private key rsa ed25519 self signed pem der pfx s_client fingerprint encrypt file tls ssl',
+    },
+    titleKey: 'tool.osc.title',
+    descriptionKey: 'tool.osc.desc',
+    seo: { titleKey: 'seo.osc.title', descriptionKey: 'seo.osc.desc' },
+    loadComponent: () => import('./openssl-command-builder/openssl-command-builder.page').then((m) => m.OpensslCommandBuilderPage),
+  },
 ];

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: scegli un compito e ottieni i comandi OpenSSL per chiavi e certificati, spiegati riga per riga.',
+        en: 'New: pick a task and get the OpenSSL commands for keys and certificates, explained.',
+        toolIds: ['openssl-command-builder'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: scegli cosa fare con un video e ottieni il comando ffmpeg già pronto e spiegato.',
         en: 'New: choose what to do with a video and get a ready, explained ffmpeg command.',
         toolIds: ['ffmpeg-command-builder'],
