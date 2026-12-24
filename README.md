@@ -70,6 +70,9 @@ Write, compare, sort and clean up text.
 | [**NATO phonetic alphabet**](https://tools.rrstudio.app/nato-alphabet) | Spell text with the NATO, Italian or German alphabet, hear it aloud or turn words back into letters. |
 | [**Typing test**](https://tools.rrstudio.app/typing-test) | Measure words per minute, accuracy and mistyped keys, in Italian, English or with your own text. |
 | [**Word cloud**](https://tools.rrstudio.app/word-cloud) | Make a word cloud from any text, without common words, with your colours and format. Download it as SVG or PNG. |
+| [**Anagrams and palindromes**](https://tools.rrstudio.app/anagram-palindrome) | Check anagrams, palindromes, pangrams and isograms, count letters and shuffle them with a seed. |
+| [**Speed reader**](https://tools.rrstudio.app/speed-reader) | Read a text one word at a time at your chosen speed, with a fixation point and pauses on punctuation. |
+| [**Word search and crossword maker**](https://tools.rrstudio.app/crossword-wordsearch-generator) | Make word searches and crosswords from your own words and download a printable PDF with answers. |
 
 ### Data
 
@@ -238,6 +241,9 @@ Percentages, units, dates, time zones and number bases.
 | [**Body fat**](https://tools.rrstudio.app/body-fat-calculator) | Estimate body fat from tape measurements (US Navy formula), with lean mass, FFMI and waist-to-hip and waist-to-height ratios. |
 | [**Wire voltage drop**](https://tools.rrstudio.app/wire-voltage-drop) | Work out the voltage drop of a DC, single-phase or three-phase line and the cable size that keeps it within limits. |
 | [**3D print cost**](https://tools.rrstudio.app/3d-print-cost) | Cost of a 3D print from filament, energy and printer wear, with a suggested selling price. |
+| [**Bingo and tombola cards**](https://tools.rrstudio.app/bingo-card-generator) | Tombola, 75-ball bingo or custom word bingo cards, ready to print as a PDF. |
+| [**Sudoku**](https://tools.rrstudio.app/sudoku-generator) | Generate sudokus with a unique solution, play them, solve your own and print them as PDF. |
+| [**Tournament bracket maker**](https://tools.rrstudio.app/tournament-bracket) | Round-robin schedule with standings or single-elimination bracket, with CSV and printing. |
 
 ### Developers
 
@@ -291,6 +297,10 @@ Encode, decode and compute.
 | [**Keycode info**](https://tools.rrstudio.app/keycode-info) | Press a key and read key, code, keyCode, location and modifiers, with ready-made code. |
 | [**systemd unit generator**](https://tools.rrstudio.app/systemd-unit-generator) | Create .service and .timer files with hardening options, explanations and install commands. |
 | [**SSH config generator**](https://tools.rrstudio.app/ssh-config-generator) | Write ~/.ssh/config with several hosts, jumps and port forwards, or check the file you already have. |
+| [**Bit flags and masks**](https://tools.rrstudio.app/bit-flags) | Name your bits, read a value as a list of flags, try AND, OR, XOR and shifts and copy the constants into your code. |
+| [**Snowflake ID decoder**](https://tools.rrstudio.app/snowflake-id-decoder) | Read the creation date and parts of Snowflake IDs (Discord, X, Instagram), UUID v1, v6 and v7, ULIDs and ObjectIds. |
+| [**MAC address tool**](https://tools.rrstudio.app/mac-address-tool) | MAC address formats, unicast and local bits, EUI-64, IPv6 link-local and a local address generator. |
+| [**GraphQL formatter**](https://tools.rrstudio.app/graphql-formatter) | Format or minify GraphQL queries and schemas, with line and column of syntax errors. |
 
 ### Web & design
 
@@ -322,6 +332,7 @@ Colors, CSS, SVG and icons.
 | [**CSS shape generator**](https://tools.rrstudio.app/css-shape-generator) | Eight-value border-radius, SVG blobs and waves, clip-path cut-outs: copy the CSS or SVG. |
 | [**Color blindness simulator**](https://tools.rrstudio.app/color-blindness-simulator) | See images and palettes as colour-blind people do and find which colours get confused. |
 | [**Sprite sheet generator**](https://tools.rrstudio.app/sprite-sheet-generator) | Combine several images into one PNG with CSS and JSON: packed or grid layout, margins and @2x version. |
+| [**Font inspector**](https://tools.rrstudio.app/font-inspector) | Open a TTF, OTF, WOFF or WOFF2 font: names, metrics, OpenType features, covered characters, preview and @font-face code. |
 
 ### Security
 
@@ -345,6 +356,7 @@ Strong passwords, two-factor codes, encrypted files and photo metadata.
 | [**CSP generator and checker**](https://tools.rrstudio.app/csp-generator) | Build and check a Content-Security-Policy, hash inline scripts and copy it for headers, meta tag, nginx or Apache. |
 | [**SRI hash generator**](https://tools.rrstudio.app/sri-hash-generator) | Integrity attribute and ready-made script or link tags from a file or text, with verification. |
 | [**File type checker**](https://tools.rrstudio.app/file-type-checker) | The real type of a file from its bytes, with warnings about misleading extensions. |
+| [**Image steganography**](https://tools.rrstudio.app/steganography) | Hide a text inside the pixels of a PNG, with an optional password, and read it back. All in your browser. |
 
 ### Italy: tax & banking
 
