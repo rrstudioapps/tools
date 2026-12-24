@@ -3386,4 +3386,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.cspg.title', descriptionKey: 'seo.cspg.desc' },
     loadComponent: () => import('./csp-generator/csp-generator.page').then((m) => m.CspGeneratorPage),
   },
+  {
+    id: 'sri-hash-generator',
+    path: 'sri-hash-generator',
+    icon: 'hash',
+    category: 'security',
+    added: '2026-12-24',
+    keywords: {
+      it: 'sri subresource integrity hash integrity sha384 sha256 sha512 script link cdn crossorigin',
+      en: 'sri subresource integrity hash sha384 sha256 sha512 script link tag cdn crossorigin',
+    },
+    titleKey: 'tool.sri.title',
+    descriptionKey: 'tool.sri.desc',
+    seo: { titleKey: 'seo.sri.title', descriptionKey: 'seo.sri.desc' },
+    loadComponent: () => import('./sri-hash-generator/sri-hash-generator.page').then((m) => m.SriHashGeneratorPage),
+  },
 ];

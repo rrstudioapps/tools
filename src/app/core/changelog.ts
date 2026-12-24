@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: genera e verifica l\'attributo integrity per script e fogli di stile.',
+        en: 'New tool: generate and verify the integrity attribute for scripts and stylesheets.',
+        toolIds: ['sri-hash-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo generatore di Content-Security-Policy: costruiscila, controlla gli errori e calcola gli hash degli script inline.',
         en: 'New Content-Security-Policy generator: build it, check for mistakes and hash your inline scripts.',
         toolIds: ['csp-generator'],
