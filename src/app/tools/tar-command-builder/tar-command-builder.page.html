@@ -1,0 +1,120 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.trc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('trc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('trc.settings')">
+      <app-segmented [label]="i18n.t('trc.mode')" [options]="modes()" [value]="input().mode" (valueChange)="set('mode', $event)" />
+      <div class="field">
+        <label for="trc-archive">{{ i18n.t('trc.archive') }}</label>
+        <input id="trc-archive" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-testid="trc-archive" [placeholder]="'backup' + extensions[input().compression]"
+          [value]="input().archive" [attr.aria-invalid]="invalid('archive')" [attr.aria-describedby]="invalid('archive') ? 'trc-errors' : null" (input)="setText('archive', $event)" />
+      </div>
+      <div class="field">
+        <label for="trc-compression">{{ i18n.t('trc.compression') }}</label>
+        <select id="trc-compression" data-testid="trc-compression" (change)="setCompression($event)">
+          @for (c of compressions; track c) {
+            <option [value]="c" [selected]="input().compression === c">{{ i18n.t('trc.comp.' + c) }} ({{ extensions[c] }})</option>
+          }
+        </select>
+      </div>
+      @if (input().mode === 'create') {
+      <div class="field">
+        <label for="trc-files">{{ i18n.t('trc.files') }}</label>
+        <textarea id="trc-files" rows="3" spellcheck="false" autocapitalize="off" data-testid="trc-files" [value]="input().files" [attr.aria-invalid]="invalid('files')" [attr.aria-describedby]="invalid('files') ? 'trc-errors' : null" (input)="setText('files', $event)"></textarea>
+      </div>
+      <div class="field">
+        <label for="trc-basedir">{{ i18n.t('trc.baseDir') }}</label>
+        <input id="trc-basedir" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-testid="trc-basedir"
+          [value]="input().baseDir" (input)="setText('baseDir', $event)" />
+      </div>
+      <div class="field">
+        <label for="trc-excludes">{{ i18n.t('trc.excludes') }}</label>
+        <textarea id="trc-excludes" rows="2" spellcheck="false" autocapitalize="off" data-testid="trc-excludes" [value]="input().excludes" (input)="setText('excludes', $event)"></textarea>
+      </div>
+      } @else {
+      <div class="field">
+        <label for="trc-members">{{ i18n.t('trc.members') }}</label>
+        <textarea id="trc-members" rows="2" spellcheck="false" autocapitalize="off" data-testid="trc-members" [value]="input().members" (input)="setText('members', $event)"></textarea>
+      </div>
+        @if (input().mode === 'extract') {
+      <div class="field">
+        <label for="trc-destdir">{{ i18n.t('trc.destDir') }}</label>
+        <input id="trc-destdir" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-testid="trc-destdir"
+          [value]="input().destDir" (input)="setText('destDir', $event)" />
+      </div>
+      <label class="check">
+        <input type="checkbox" data-testid="trc-mkdir" [checked]="input().mkdir" (change)="set('mkdir', $any($event.target).checked)" />
+        <span>{{ i18n.t('trc.mkdir') }}</span>
+      </label>
+      <div class="field">
+        <label for="trc-strip">{{ i18n.t('trc.strip') }}</label>
+        <input id="trc-strip" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-testid="trc-strip" inputmode="numeric"
+          [value]="input().strip" [attr.aria-invalid]="invalid('strip')" [attr.aria-describedby]="invalid('strip') ? 'trc-errors' : null" (input)="setText('strip', $event)" />
+      </div>
+      <label class="check">
+        <input type="checkbox" data-testid="trc-keep" [checked]="input().keep" (change)="set('keep', $any($event.target).checked)" />
+        <span>{{ i18n.t('trc.keep') }}</span>
+      </label>
+      <div class="field">
+        <label for="trc-excludes">{{ i18n.t('trc.excludes') }}</label>
+        <textarea id="trc-excludes" rows="2" spellcheck="false" autocapitalize="off" data-testid="trc-excludes" [value]="input().excludes" (input)="setText('excludes', $event)"></textarea>
+      </div>
+        }
+      }
+      <label class="check">
+        <input type="checkbox" data-testid="trc-verbose" [checked]="input().verbose" (change)="set('verbose', $any($event.target).checked)" />
+        <span>{{ i18n.t('trc.verbose') }}</span>
+      </label>
+      <app-segmented [label]="i18n.t('trc.system')" [options]="systems" [value]="input().system" (valueChange)="set('system', $event)" />
+      <div class="actions">
+        <button type="button" class="btn" data-shortcut="clear" data-testid="trc-clear" (click)="clear()">{{ i18n.t('trc.clear') }}</button>
+      </div>
+    </section>
+
+    <section class="panel" [attr.aria-label]="i18n.t('trc.result')">
+      <div class="out" aria-live="polite">
+        @if (result(); as r) {
+          @for (w of r.warnings; track w) {
+            <p class="warn">{{ i18n.t('trc.warn.' + w) }}</p>
+          }
+          <h2 class="eyebrow">{{ i18n.t('trc.result') }}</h2>
+          <pre class="code" tabindex="0" data-testid="trc-command">{{ r.command }}</pre>
+          <app-copy-button shortcut="copy" [text]="r.command" [label]="i18n.t('trc.copy')" />
+          <h2 class="eyebrow">{{ i18n.t('trc.zip') }}</h2>
+          <pre class="code" tabindex="0" data-testid="trc-zip">{{ r.zip.command }}</pre>
+          <app-copy-button [text]="r.zip.command" [label]="i18n.t('trc.copyZip')" />
+          @for (n of r.zip.notes; track n) {
+            <p class="hint">{{ i18n.t('trc.note.' + n) }}</p>
+          }
+          <h2 class="eyebrow">{{ i18n.t('trc.explain') }}</h2>
+          <dl class="parts">
+            @for (p of r.parts; track $index) {
+              <div>
+                <dt><code>{{ p.token }}</code></dt>
+                <dd>{{ i18n.t('trc.part.' + p.key, p.params) }}</dd>
+              </div>
+            }
+          </dl>
+        } @else {
+          <div id="trc-errors" [class]="started() ? 'tool-error' : 'hint'" data-testid="trc-error">
+            <ul>
+              @for (e of errors(); track e) {
+                <li>{{ i18n.t('trc.err.' + e) }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="tar-command-builder" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

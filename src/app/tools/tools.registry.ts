@@ -4646,4 +4646,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.fnd.title', descriptionKey: 'seo.fnd.desc' },
     loadComponent: () => import('./find-command-builder/find-command-builder.page').then((m) => m.FindCommandBuilderPage),
   },
+  {
+    id: 'tar-command-builder',
+    path: 'tar-command-builder',
+    icon: 'layers',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'tar archivio comprimere estrarre gzip xz bzip2 zstd zip unzip comando',
+      en: 'tar archive compress extract gzip xz bzip2 zstd zip unzip command',
+    },
+    titleKey: 'tool.trc.title',
+    descriptionKey: 'tool.trc.desc',
+    seo: { titleKey: 'seo.trc.title', descriptionKey: 'seo.trc.desc' },
+    loadComponent: () => import('./tar-command-builder/tar-command-builder.page').then((m) => m.TarCommandBuilderPage),
+  },
 ];

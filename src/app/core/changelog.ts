@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo generatore di comandi tar, con l’equivalente per zip e unzip.',
+        en: 'New tar command builder, with the zip and unzip equivalent.',
+        toolIds: ['tar-command-builder'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo generatore di comandi find, con esclusioni, avvisi sulle cancellazioni e differenze fra Linux e macOS.',
         en: 'New find command builder, with exclusions, deletion warnings and Linux/macOS differences.',
         toolIds: ['find-command-builder'],
