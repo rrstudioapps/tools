@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: genera il testo di una licenza software con anno e nome.',
+        en: 'New tool: generate a software license text with year and name.',
+        toolIds: ['license-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: disegna l’albero delle cartelle di un progetto, pronto da incollare nel README.',
         en: 'New: draw your project’s folder tree, ready to paste into a README.',
         toolIds: ['directory-tree-generator'],

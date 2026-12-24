@@ -1,0 +1,138 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.lic.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('lic.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <div class="controls">
+      <div class="field">
+        <label for="lic-id">{{ i18n.t('lic.license') }}</label>
+        <select id="lic-id" data-testid="lic-id" (change)="license.set($any($event.target).value)">
+          @for (id of ids; track id) {
+            <option [value]="id" [selected]="id === license()">{{ i18n.t('lic.name.' + id) }}</option>
+          }
+        </select>
+        <p class="hint">{{ i18n.t('lic.about.' + license()) }}</p>
+      </div>
+
+      @if (info().holder) {
+        <div class="field">
+          <label for="lic-year">{{ i18n.t('lic.year') }}</label>
+          <input
+            id="lic-year"
+            type="text"
+            autocomplete="off"
+            maxlength="40"
+            data-testid="lic-year"
+            [value]="year()"
+            [attr.aria-invalid]="badYear()"
+            [attr.aria-describedby]="badYear() ? 'lic-year-error' : null"
+            (input)="year.set($any($event.target).value)"
+          />
+          @if (badYear()) {
+            <p id="lic-year-error" class="tool-error" data-testid="lic-error">{{ i18n.t('lic.err.year') }}</p>
+          }
+        </div>
+        <div class="field">
+          <label for="lic-holder">{{ i18n.t('lic.holder') }}</label>
+          <input
+            id="lic-holder"
+            type="text"
+            autocomplete="off"
+            maxlength="200"
+            data-testid="lic-holder"
+            [placeholder]="i18n.t('lic.holder.ph')"
+            [value]="holder()"
+            (input)="holder.set($any($event.target).value)"
+          />
+        </div>
+      }
+      @if (gnu()) {
+        <div class="field">
+          <label for="lic-project">{{ i18n.t('lic.project') }}</label>
+          <input
+            id="lic-project"
+            type="text"
+            autocomplete="off"
+            maxlength="200"
+            data-testid="lic-project"
+            [placeholder]="i18n.t('lic.project.ph')"
+            [value]="project()"
+            (input)="project.set($any($event.target).value)"
+          />
+        </div>
+        <label class="check">
+          <input type="checkbox" data-testid="lic-later" [checked]="orLater()" (change)="orLater.set($any($event.target).checked)" />
+          {{ i18n.t('lic.orLater') }}
+        </label>
+      }
+      <div class="actions">
+        <button type="button" class="btn small" data-shortcut="clear" (click)="clear()">{{ i18n.t('lic.clear') }}</button>
+      </div>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('lic.result')">
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t(info().output === 'full' ? 'lic.result.full' : 'lic.result.notice') }}</h2>
+        <div class="actions">
+          <app-copy-button shortcut="copy" [text]="text()" [disabled]="!text()" />
+          <button type="button" class="btn small" data-shortcut="download" data-testid="lic-download" [disabled]="!text()" (click)="download()">
+            {{ i18n.t('lic.download') }}
+          </button>
+        </div>
+      </div>
+      <div aria-live="polite">
+        @if (badYear()) {
+          <p class="hint">{{ i18n.t('lic.fix') }}</p>
+        } @else if (missing()) {
+          <p class="hint" data-testid="lic-missing">{{ i18n.t('lic.missing') }}</p>
+        }
+      </div>
+      @if (text()) {
+        <pre class="output" tabindex="0" data-testid="lic-output" [attr.aria-label]="i18n.t('lic.result')">{{ text() }}</pre>
+      }
+      <p class="meta">{{ i18n.t('lic.spdx') }}: <code data-testid="lic-spdx">SPDX-License-Identifier: {{ spdx() }}</code></p>
+      <p class="meta">
+        @if (info().output === 'notice') {
+          {{ i18n.t('lic.notice.hint') }}
+        }
+        <a [href]="info().url" target="_blank" rel="noopener noreferrer">{{ i18n.t('lic.official') }}</a>
+      </p>
+    </section>
+  </div>
+
+  <section class="compare">
+    <h2 class="eyebrow" id="lic-compare">{{ i18n.t('lic.compare') }}</h2>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="lic-compare">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{{ i18n.t('lic.col.license') }}</th>
+            <th scope="col">{{ i18n.t('lic.col.kind') }}</th>
+            <th scope="col">{{ i18n.t('lic.col.keep') }}</th>
+            <th scope="col">{{ i18n.t('lic.col.patent') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (id of ids; track id) {
+            <tr [class.on]="id === license()">
+              <th scope="row">{{ id }}</th>
+              <td>{{ i18n.t('lic.kind.' + licenses[id].kind) }}</td>
+              <td>{{ i18n.t('lic.keep.' + licenses[id].keepNotice) }}</td>
+              <td>{{ i18n.t(licenses[id].patent ? 'lic.yes' : 'lic.no') }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">{{ i18n.t('lic.disclaimer') }}</p>
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="license-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

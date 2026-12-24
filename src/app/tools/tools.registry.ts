@@ -3086,4 +3086,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.dtr.title', descriptionKey: 'seo.dtr.desc' },
     loadComponent: () => import('./directory-tree-generator/directory-tree-generator.page').then((m) => m.DirectoryTreeGeneratorPage),
   },
+  {
+    id: 'license-generator',
+    path: 'license-generator',
+    icon: 'award',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'licenza software mit bsd isc apache gpl agpl mpl unlicense zlib spdx open source copyright',
+      en: 'software license mit bsd isc apache gpl agpl mpl unlicense zlib spdx open source copyright',
+    },
+    titleKey: 'tool.lic.title',
+    descriptionKey: 'tool.lic.desc',
+    seo: { titleKey: 'seo.lic.title', descriptionKey: 'seo.lic.desc' },
+    loadComponent: () => import('./license-generator/license-generator.page').then((m) => m.LicenseGeneratorPage),
+  },
 ];
