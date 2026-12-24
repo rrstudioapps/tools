@@ -4016,4 +4016,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.nat.title', descriptionKey: 'seo.nat.desc' },
     loadComponent: () => import('./nato-alphabet/nato-alphabet.page').then((m) => m.NatoAlphabetPage),
   },
+  {
+    id: 'typing-test',
+    path: 'typing-test',
+    icon: 'keyboard',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'prova battitura test dattilografia velocita tastiera ppm parole al minuto accuratezza errori digitare',
+      en: 'typing test speed wpm words per minute accuracy keyboard practice mistakes',
+    },
+    titleKey: 'tool.typ.title',
+    descriptionKey: 'tool.typ.desc',
+    seo: { titleKey: 'seo.typ.title', descriptionKey: 'seo.typ.desc' },
+    loadComponent: () => import('./typing-test/typing-test.page').then((m) => m.TypingTestPage),
+  },
 ];

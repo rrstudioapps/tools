@@ -1,0 +1,125 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.settings,
+.actions,
+.live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+.settings {
+  margin-bottom: var(--space-4);
+}
+.panel,
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  max-width: 760px;
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  select,
+  textarea {
+    border: 1px solid var(--line-control);
+    min-height: 40px;
+  }
+  textarea {
+    width: 100%;
+    max-width: 760px;
+    font-family: var(--mono);
+  }
+}
+.target {
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  font-size: 1.15rem;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  user-select: none;
+  .ok {
+    color: var(--ink);
+  }
+  /* l'errore si riconosce anche senza colore */
+  .ko {
+    color: var(--danger);
+    text-decoration: underline wavy;
+    outline: 1px dashed var(--danger);
+  }
+  .cur {
+    color: var(--ink);
+    border-bottom: 3px solid var(--ink);
+  }
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.live {
+  font-variant-numeric: tabular-nums;
+}
+.actions .btn {
+  min-height: 40px;
+}
+.results {
+  align-items: flex-start;
+  h2 {
+    margin: 0;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--space-3);
+    width: 100%;
+    margin: 0;
+  }
+  dt {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+    font-family: var(--mono);
+    overflow-wrap: anywhere;
+  }
+  .big {
+    font-size: 2rem;
+  }
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  caption {
+    text-align: left;
+    margin-bottom: var(--space-2);
+  }
+  th,
+  td {
+    padding: var(--space-1) var(--space-3);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  .key {
+    font-family: var(--mono);
+  }
+}

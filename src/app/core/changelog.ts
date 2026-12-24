@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: prova di battitura con parole al minuto, accuratezza, tasti più sbagliati e testo a scelta.',
+        en: 'New tool: typing test with words per minute, accuracy, most mistyped keys and your own text.',
+        toolIds: ['typing-test'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: alfabeto NATO, italiano e tedesco per dettare nomi e codici lettera per lettera, anche al contrario e con lettura vocale.',
         en: 'New: NATO, Italian and German spelling alphabets to dictate names and codes letter by letter, both ways, with read aloud.',
         toolIds: ['nato-alphabet'],

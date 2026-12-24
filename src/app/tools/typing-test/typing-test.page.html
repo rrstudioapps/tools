@@ -1,0 +1,142 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.typ.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('typ.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="settings">
+    <app-segmented [label]="i18n.t('typ.source')" [options]="sources()" [value]="source()" (valueChange)="setSource($event)" />
+    @if (source() === 'words') {
+      <div class="field">
+        <label for="typ-lang">{{ i18n.t('typ.lang') }}</label>
+        <select id="typ-lang" (change)="setLang($any($event.target).value)">
+          <option value="it" [selected]="textLang() === 'it'">{{ i18n.t('typ.lang.it') }}</option>
+          <option value="en" [selected]="textLang() === 'en'">{{ i18n.t('typ.lang.en') }}</option>
+        </select>
+      </div>
+    }
+    <div class="field">
+      <label for="typ-duration">{{ i18n.t('typ.duration') }}</label>
+      <select id="typ-duration" (change)="setDuration($any($event.target).value)">
+        @for (d of durations; track d) {
+          <option [value]="d" [selected]="limit() === d">{{ i18n.t('typ.seconds', { n: d }) }}</option>
+        }
+        @if (source() === 'custom') {
+          <option value="0" [selected]="limit() === 0">{{ i18n.t('typ.duration.all') }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  @if (source() === 'custom') {
+    <div class="field">
+      <label for="typ-custom">{{ i18n.t('typ.custom') }}</label>
+      <textarea
+        id="typ-custom"
+        rows="4"
+        spellcheck="false"
+        [attr.maxlength]="maxCustom"
+        [placeholder]="i18n.t('typ.custom.ph')"
+        [value]="customText()"
+        aria-describedby="typ-custom-hint"
+        data-testid="typ-custom"
+        (input)="setCustom($any($event.target).value)"
+      ></textarea>
+      <p id="typ-custom-hint" class="hint">
+        {{ i18n.t('typ.custom.hint', { max: maxCustom }) }}
+        @if (customText().length > maxShared) {
+          {{ i18n.t('typ.custom.noshare', { max: maxShared }) }}
+        }
+      </p>
+    </div>
+  }
+
+  <section class="panel" [attr.aria-label]="i18n.t('typ.test')">
+    <div class="live">
+      <span>{{ i18n.t(limit() ? 'typ.left' : 'typ.elapsed') }}: <strong data-testid="typ-clock">{{ clockText() }}</strong> s</span>
+      <span>{{ i18n.t('typ.wpm.short') }}: <strong>{{ view().wpm }}</strong></span>
+      <span>{{ i18n.t('typ.accuracy') }}: <strong>{{ view().accuracy }}%</strong></span>
+    </div>
+
+    @if (ready()) {
+      <p class="target" aria-hidden="true" data-testid="typ-target">
+        @for (c of chars(); track c.at) {<span [class]="c.state">{{ c.c }}</span>}
+      </p>
+      <p id="typ-target-text" class="visually-hidden">{{ visibleText() }}</p>
+    } @else if (source() === 'custom') {
+      <p class="hint">{{ i18n.t('typ.custom.empty') }}</p>
+    }
+
+    <div class="field">
+      <label for="typ-in">{{ i18n.t('typ.in') }}</label>
+      <textarea
+        #field
+        id="typ-in"
+        rows="3"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        [disabled]="!ready()"
+        [readOnly]="finished()"
+        [attr.aria-describedby]="ready() ? 'typ-target-text typ-in-hint' : 'typ-in-hint'"
+        data-testid="typ-in"
+        (input)="onType($event)"
+        (compositionend)="onType($event)"
+        (paste)="block($event)"
+        (drop)="block($event)"
+      ></textarea>
+      <p id="typ-in-hint" class="hint">{{ i18n.t('typ.in.hint') }}</p>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn" data-shortcut="clear" data-testid="typ-restart" (click)="restart()">{{ i18n.t('typ.restart') }}</button>
+      @if (source() === 'words') {
+        <button type="button" class="btn" data-shortcut="run" data-testid="typ-new" (click)="newWords()">{{ i18n.t('typ.new') }}</button>
+      }
+    </div>
+  </section>
+
+  <div aria-live="polite">
+    @if (finished()) {
+      <section class="results" data-testid="typ-results">
+        <h2 class="eyebrow">{{ i18n.t('typ.results') }}</h2>
+        <dl>
+          <div><dt>{{ i18n.t('typ.wpm') }}</dt><dd class="big" data-testid="typ-wpm">{{ view().wpm }}</dd></div>
+          <div><dt>{{ i18n.t('typ.accuracy') }}</dt><dd class="big" data-testid="typ-accuracy">{{ view().accuracy }}%</dd></div>
+          <div><dt>{{ i18n.t('typ.raw') }}</dt><dd data-testid="typ-raw">{{ view().raw }}</dd></div>
+          <div><dt>{{ i18n.t('typ.time') }}</dt><dd data-testid="typ-time">{{ view().seconds }} s</dd></div>
+          <div><dt>{{ i18n.t('typ.correct') }}</dt><dd data-testid="typ-correct">{{ view().correct }} / {{ view().typed }}</dd></div>
+          <div><dt>{{ i18n.t('typ.errors') }}</dt><dd data-testid="typ-errors">{{ view().errors }}</dd></div>
+        </dl>
+        <app-copy-button shortcut="copy" [text]="summary()" [label]="i18n.t('typ.copy')" />
+        @if (keys().length) {
+          <table data-testid="typ-keys">
+            <caption class="eyebrow">{{ i18n.t('typ.keys') }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('typ.key') }}</th>
+                <th scope="col">{{ i18n.t('typ.errors') }}</th>
+                <th scope="col">{{ i18n.t('typ.attempts') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (k of keys(); track k.key) {
+                <tr><td class="key">{{ k.label }}</td><td>{{ k.errors }}</td><td>{{ k.total }}</td></tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <p class="hint">{{ i18n.t('typ.keys.none') }}</p>
+        }
+      </section>
+    }
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="typing-test" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
