@@ -30,6 +30,8 @@
 // la tavola scorre dentro il suo riquadro, la pagina no
 .scroll {
   max-width: 100%;
+  // contiene i testi per screen reader (position: absolute), che altrimenti allargano la pagina
+  position: relative;
   overflow-x: auto;
   padding: 3px;
 }

@@ -95,6 +95,8 @@ svg {
   }
 }
 .scroll {
+  // contiene i testi per screen reader (position: absolute), che altrimenti allargano la pagina
+  position: relative;
   overflow-x: auto;
 }
 table {
