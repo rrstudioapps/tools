@@ -5246,4 +5246,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.mem.title', descriptionKey: 'seo.mem.desc' },
     loadComponent: () => import('./meme-generator/meme-generator.page').then((m) => m.MemeGeneratorPage),
   },
+  {
+    id: 'photo-date-changer',
+    path: 'photo-date-changer',
+    icon: 'calendar',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'cambiare data foto modificare data di scatto exif jpeg datetimeoriginal spostare orario fotocamera fuso orario data dal nome file più foto whatsapp zip',
+      en: 'change photo date taken edit exif jpeg datetimeoriginal shift camera time zone date from file name batch whatsapp zip',
+    },
+    titleKey: 'tool.pdc.title',
+    descriptionKey: 'tool.pdc.desc',
+    seo: { titleKey: 'seo.pdc.title', descriptionKey: 'seo.pdc.desc' },
+    loadComponent: () => import('./photo-date-changer/photo-date-changer.page').then((m) => m.PhotoDateChangerPage),
+  },
 ];

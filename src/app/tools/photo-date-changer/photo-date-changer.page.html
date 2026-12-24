@@ -1,0 +1,130 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.pdc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('pdc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop accept="image/jpeg,.jpg,.jpeg" [multiple]="true" [hint]="i18n.t('pdc.drop', { n: maxFiles })" (filesSelected)="addFiles($event)">
+    <fieldset class="settings">
+      <legend class="eyebrow">{{ i18n.t('pdc.settings') }}</legend>
+      <app-segmented [label]="i18n.t('pdc.mode')" [options]="modes()" [(value)]="mode" />
+      <div class="fields">
+        @switch (mode()) {
+          @case ('set') {
+            <div class="field wide">
+              <label for="pdc-date">{{ i18n.t('pdc.date') }}</label>
+              <input
+                id="pdc-date"
+                type="datetime-local"
+                step="1"
+                [value]="date()"
+                [attr.aria-invalid]="!!error()"
+                [attr.aria-describedby]="error() ? 'pdc-err' : 'pdc-date-hint'"
+                data-testid="pdc-date"
+                (input)="date.set($any($event.target).value)"
+              />
+              <p id="pdc-date-hint" class="hint">{{ i18n.t('pdc.date.hint') }}</p>
+            </div>
+          }
+          @case ('shift') {
+            <div class="field">
+              <label for="pdc-sign">{{ i18n.t('pdc.sign') }}</label>
+              <select id="pdc-sign" data-testid="pdc-sign" (change)="sign.set($any($event.target).value)">
+                <option value="plus" [selected]="sign() === 'plus'">{{ i18n.t('pdc.sign.plus') }}</option>
+                <option value="minus" [selected]="sign() === 'minus'">{{ i18n.t('pdc.sign.minus') }}</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pdc-days">{{ i18n.t('pdc.days') }}</label>
+              <input id="pdc-days" type="text" inputmode="numeric" autocomplete="off" [value]="days()" [attr.aria-invalid]="!!error()" [attr.aria-describedby]="error() ? 'pdc-err' : null" data-testid="pdc-days" (input)="days.set($any($event.target).value)" />
+            </div>
+            <div class="field">
+              <label for="pdc-hours">{{ i18n.t('pdc.hours') }}</label>
+              <input id="pdc-hours" type="text" inputmode="numeric" autocomplete="off" [value]="hours()" [attr.aria-invalid]="!!error()" [attr.aria-describedby]="error() ? 'pdc-err' : null" data-testid="pdc-hours" (input)="hours.set($any($event.target).value)" />
+            </div>
+            <div class="field">
+              <label for="pdc-minutes">{{ i18n.t('pdc.minutes') }}</label>
+              <input id="pdc-minutes" type="text" inputmode="numeric" autocomplete="off" [value]="minutes()" [attr.aria-invalid]="!!error()" [attr.aria-describedby]="error() ? 'pdc-err' : null" data-testid="pdc-minutes" (input)="minutes.set($any($event.target).value)" />
+            </div>
+          }
+          @case ('name') {
+            <div class="field wide">
+              <label for="pdc-time">{{ i18n.t('pdc.time') }}</label>
+              <input id="pdc-time" type="time" step="1" [value]="time()" [attr.aria-invalid]="!!error()" [attr.aria-describedby]="error() ? 'pdc-err' : 'pdc-name-hint'" data-testid="pdc-time" (input)="time.set($any($event.target).value)" />
+              <p id="pdc-name-hint" class="hint">{{ i18n.t('pdc.name.hint') }}</p>
+            </div>
+          }
+        }
+        <div class="field">
+          <label for="pdc-offset">{{ i18n.t('pdc.offset') }}</label>
+          <select id="pdc-offset" data-testid="pdc-offset" (change)="offset.set($any($event.target).value)">
+            <option value="keep" [selected]="offset() === 'keep'">{{ i18n.t('pdc.offset.keep') }}</option>
+            @for (o of offsets; track o) {
+              <option [value]="o" [selected]="offset() === o">UTC {{ o }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      @if (error()) {
+        <p id="pdc-err" class="tool-error" data-testid="pdc-error">{{ error() }}</p>
+      }
+    </fieldset>
+  </app-file-drop>
+
+  <div class="actions">
+    <button type="button" class="btn primary" data-shortcut="run" data-testid="pdc-apply" [disabled]="busy() || ready() === 0" (click)="apply()">
+      {{ i18n.t(photos().length === 0 ? 'pdc.apply.none' : photos().length === 1 ? 'pdc.apply.one' : 'pdc.apply.many') }}
+    </button>
+    <button type="button" class="btn" data-shortcut="clear" data-testid="pdc-clear" (click)="clear()">{{ i18n.t('pdc.clear') }}</button>
+  </div>
+
+  <div aria-live="polite">
+    @if (status()) {
+      <p class="status" data-testid="pdc-status">{{ status() }}</p>
+    }
+    @if (problems().length > 0) {
+      <ul class="tool-error problems" data-testid="pdc-problems">
+        @for (p of problems(); track $index) {
+          <li>{{ p }}</li>
+        }
+      </ul>
+    }
+  </div>
+
+  @if (rows().length > 0) {
+    <section [attr.aria-label]="i18n.t('pdc.photos')">
+      <ul class="photos">
+        @for (r of rows(); track r.uid) {
+          <li data-testid="pdc-row">
+            <span class="name">{{ r.name }}</span>
+            <dl>
+              <div>
+                <dt>{{ i18n.t('pdc.col.old') }}</dt>
+                <dd data-testid="pdc-old">{{ r.old || i18n.t('pdc.none') }}</dd>
+              </div>
+              @if (r.next || r.skip) {
+                <div>
+                  <dt>{{ i18n.t('pdc.col.new') }}</dt>
+                  <dd data-testid="pdc-new">{{ r.next || r.skip }}</dd>
+                </div>
+              }
+            </dl>
+            <button type="button" class="btn small" [disabled]="busy()" (click)="remove(r.uid)">
+              {{ i18n.t('pdc.remove') }}<span class="visually-hidden">&ngsp;{{ r.name }}</span>
+            </button>
+            @if (r.other) {
+              <p class="hint">{{ i18n.t('pdc.otherDates') }}</p>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="photo-date-changer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

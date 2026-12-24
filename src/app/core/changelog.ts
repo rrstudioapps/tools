@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: cambia la data di scatto a più foto JPEG insieme (impostala, spostala o ricavala dal nome del file) senza perdere qualità.',
+        en: 'New tool: change the date taken of several JPEG photos at once (set, shift or read from the file name) without losing quality.',
+        toolIds: ['photo-date-changer'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: creatore di meme con le tue foto, testo trascinabile e fascia bianca, senza filigrana.',
         en: 'New tool: meme generator for your own photos, with draggable text and a white bar, no watermark.',
         toolIds: ['meme-generator'],
