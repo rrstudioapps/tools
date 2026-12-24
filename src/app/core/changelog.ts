@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: crea Dockerfile e .dockerignore per il tuo progetto.',
+        en: 'New tool: create a Dockerfile and .dockerignore for your project.',
+        toolIds: ['dockerfile-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: sfoglia i file OpenAPI e Swagger con esempi e comandi curl.',
         en: 'New tool: browse OpenAPI and Swagger files with examples and curl commands.',
         toolIds: ['openapi-viewer'],

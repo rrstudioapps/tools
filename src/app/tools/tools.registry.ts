@@ -4601,4 +4601,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.oav.title', descriptionKey: 'seo.oav.desc' },
     loadComponent: () => import('./openapi-viewer/openapi-viewer.page').then((m) => m.OpenapiViewerPage),
   },
+  {
+    id: 'dockerfile-generator',
+    path: 'dockerfile-generator',
+    icon: 'terminal',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'dockerfile dockerignore docker container generatore node python go java php dotnet nginx multistage',
+      en: 'dockerfile dockerignore docker container generator node python go java php dotnet nginx multistage',
+    },
+    titleKey: 'tool.dkf.title',
+    descriptionKey: 'tool.dkf.desc',
+    seo: { titleKey: 'seo.dkf.title', descriptionKey: 'seo.dkf.desc' },
+    loadComponent: () => import('./dockerfile-generator/dockerfile-generator.page').then((m) => m.DockerfileGeneratorPage),
+  },
 ];

@@ -1,0 +1,254 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.dkf.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('dkf.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="form">
+    <div class="field">
+      <label for="dkf-lang">{{ i18n.t('dkf.lang') }}</label>
+      <select id="dkf-lang" data-testid="dkf-lang" (change)="setLang($any($event.target).value)">
+        @for (l of langs; track l) {
+          <option [value]="l" [selected]="o().lang === l">{{ langName(l) }}</option>
+        }
+      </select>
+    </div>
+    @if (managers().length) {
+      <div class="field">
+        <label for="dkf-pm">{{ i18n.t('dkf.pm') }}</label>
+        <select id="dkf-pm" data-testid="dkf-pm" (change)="set('pm', $any($event.target).value)">
+          @for (m of managers(); track m) {
+            <option [value]="m" [selected]="o().pm === m">{{ m === 'none' ? i18n.t('dkf.pm.none') : m }}</option>
+          }
+        </select>
+      </div>
+    }
+    <div class="field">
+      <label for="dkf-version">{{ i18n.t('dkf.version.' + o().lang) }}</label>
+      <input
+        id="dkf-version"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        [placeholder]="i18n.t('dkf.eg', { v: versionExample() })"
+        [value]="o().version"
+        [attr.aria-invalid]="!!fieldErrors().version"
+        [attr.aria-describedby]="fieldErrors().version ? 'dkf-version-err' : null"
+        data-testid="dkf-version"
+        (input)="set('version', $any($event.target).value)"
+      />
+      @if (fieldErrors().version) {
+        <p id="dkf-version-err" class="tool-error" data-testid="dkf-version-err">{{ fieldErrors().version }}</p>
+      }
+    </div>
+    @if (second()) {
+    <div class="field">
+      <label for="dkf-version2">{{ i18n.t('dkf.version2.' + o().lang) }}</label>
+      <input
+        id="dkf-version2"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        [placeholder]="i18n.t('dkf.eg', { v: secondExample() })"
+        [value]="o().version2"
+        [attr.aria-invalid]="!!fieldErrors().version2"
+        [attr.aria-describedby]="fieldErrors().version2 ? 'dkf-version2-err' : null"
+        data-testid="dkf-version2"
+        (input)="set('version2', $any($event.target).value)"
+      />
+      @if (fieldErrors().version2) {
+        <p id="dkf-version2-err" class="tool-error" data-testid="dkf-version2-err">{{ fieldErrors().version2 }}</p>
+      }
+    </div>
+    }
+    <div class="field">
+      <label for="dkf-port">{{ i18n.t('dkf.port') }}</label>
+      <input
+        id="dkf-port"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        inputmode="numeric"
+        [value]="o().port"
+        [attr.aria-invalid]="!!fieldErrors().port"
+        [attr.aria-describedby]="fieldErrors().port ? 'dkf-port-err' : null"
+        data-testid="dkf-port"
+        (input)="set('port', $any($event.target).value)"
+      />
+      @if (fieldErrors().port) {
+        <p id="dkf-port-err" class="tool-error" data-testid="dkf-port-err">{{ fieldErrors().port }}</p>
+      }
+    </div>
+    <div class="field">
+      <label for="dkf-command">{{ i18n.t('dkf.command') }}</label>
+      <input
+        id="dkf-command"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        [value]="o().command"
+        [attr.aria-invalid]="!!fieldErrors().command"
+        [attr.aria-describedby]="fieldErrors().command ? 'dkf-command-err' : null"
+        data-testid="dkf-command"
+        (input)="set('command', $any($event.target).value)"
+      />
+      @if (fieldErrors().command) {
+        <p id="dkf-command-err" class="tool-error" data-testid="dkf-command-err">{{ fieldErrors().command }}</p>
+      }
+    </div>
+    @if (builds()) {
+    <div class="field">
+      <label for="dkf-build">{{ i18n.t('dkf.build') }}</label>
+      <input
+        id="dkf-build"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        [placeholder]="'npm run build'"
+        [value]="o().buildCommand"
+        [attr.aria-invalid]="!!fieldErrors().buildCommand"
+        [attr.aria-describedby]="fieldErrors().buildCommand ? 'dkf-build-err' : null"
+        data-testid="dkf-build"
+        (input)="set('buildCommand', $any($event.target).value)"
+      />
+      @if (fieldErrors().buildCommand) {
+        <p id="dkf-build-err" class="tool-error" data-testid="dkf-build-err">{{ fieldErrors().buildCommand }}</p>
+      }
+    </div>
+    }
+    @if (o().lang === 'go') {
+    <div class="field">
+      <label for="dkf-package">{{ i18n.t('dkf.package') }}</label>
+      <input
+        id="dkf-package"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        [value]="o().goPackage"
+        [attr.aria-invalid]="!!fieldErrors().goPackage"
+        [attr.aria-describedby]="fieldErrors().goPackage ? 'dkf-package-err' : null"
+        data-testid="dkf-package"
+        (input)="set('goPackage', $any($event.target).value)"
+      />
+      @if (fieldErrors().goPackage) {
+        <p id="dkf-package-err" class="tool-error" data-testid="dkf-package-err">{{ fieldErrors().goPackage }}</p>
+      }
+    </div>
+    }
+    @if (o().lang === 'php') {
+    <div class="field">
+      <label for="dkf-public">{{ i18n.t('dkf.publicDir') }}</label>
+      <input
+        id="dkf-public"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        [placeholder]="'public'"
+        [value]="o().publicDir"
+        [attr.aria-invalid]="!!fieldErrors().publicDir"
+        [attr.aria-describedby]="fieldErrors().publicDir ? 'dkf-public-err' : null"
+        data-testid="dkf-public"
+        (input)="set('publicDir', $any($event.target).value)"
+      />
+      @if (fieldErrors().publicDir) {
+        <p id="dkf-public-err" class="tool-error" data-testid="dkf-public-err">{{ fieldErrors().publicDir }}</p>
+      }
+    </div>
+    }
+    @if (o().lang === 'static') {
+    <div class="field">
+      <label for="dkf-dir">{{ i18n.t(o().staticBuild ? 'dkf.dir.build' : 'dkf.dir') }}</label>
+      <input
+        id="dkf-dir"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        [value]="o().dir"
+        [attr.aria-invalid]="!!fieldErrors().dir"
+        [attr.aria-describedby]="fieldErrors().dir ? 'dkf-dir-err' : null"
+        data-testid="dkf-dir"
+        (input)="set('dir', $any($event.target).value)"
+      />
+      @if (fieldErrors().dir) {
+        <p id="dkf-dir-err" class="tool-error" data-testid="dkf-dir-err">{{ fieldErrors().dir }}</p>
+      }
+    </div>
+    }
+    @if (o().healthcheck) {
+    <div class="field">
+      <label for="dkf-health">{{ i18n.t('dkf.healthPath') }}</label>
+      <input
+        id="dkf-health"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        [value]="o().healthPath"
+        [attr.aria-invalid]="!!fieldErrors().healthPath"
+        [attr.aria-describedby]="fieldErrors().healthPath ? 'dkf-health-err' : null"
+        data-testid="dkf-health"
+        (input)="set('healthPath', $any($event.target).value)"
+      />
+      @if (fieldErrors().healthPath) {
+        <p id="dkf-health-err" class="tool-error" data-testid="dkf-health-err">{{ fieldErrors().healthPath }}</p>
+      }
+    </div>
+    }
+  </div>
+
+  <div class="checks">
+    @if (o().lang === 'static') {
+      <label class="check"><input type="checkbox" data-testid="dkf-static-build" [checked]="o().staticBuild" (change)="flag('staticBuild', $any($event.target).checked)" /> {{ i18n.t('dkf.staticBuild') }}</label>
+      <label class="check"><input type="checkbox" [checked]="o().spa" (change)="flag('spa', $any($event.target).checked)" /> {{ i18n.t('dkf.spa') }}</label>
+    }
+    <label class="check"><input type="checkbox" [checked]="o().healthcheck" (change)="flag('healthcheck', $any($event.target).checked)" /> {{ i18n.t('dkf.healthcheck') }}</label>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn primary" data-shortcut="run" data-testid="dkf-example" (click)="useExamples()">{{ i18n.t('dkf.useExamples') }}</button>
+    <button type="button" class="btn" data-shortcut="clear" data-testid="dkf-clear" (click)="clear()">{{ i18n.t('dkf.reset') }}</button>
+  </div>
+  <p class="hint">{{ i18n.t('dkf.versions.hint') }}</p>
+
+  <div aria-live="polite">
+    @for (w of warns(); track w) {
+      <p class="warn" [attr.data-testid]="'dkf-warn-' + w">{{ i18n.t('dkf.warn.' + w) }}</p>
+    }
+    @if (file()) {
+      <p class="visually-hidden">{{ i18n.t('dkf.ready') }}</p>
+    } @else {
+      <p class="hint" data-testid="dkf-pending">{{ i18n.t(missingVersion() ? 'dkf.needVersion' : 'dkf.fix') }}</p>
+    }
+  </div>
+
+  @if (file()) {
+    <section class="output">
+      <div class="block-head">
+        <h2 class="eyebrow">Dockerfile</h2>
+        <div class="actions">
+          <app-copy-button shortcut="copy" [text]="file()" [label]="i18n.t('dkf.copy.file')" />
+          <button type="button" class="btn small" (click)="download('Dockerfile', file())">{{ i18n.t('dkf.download.file') }}</button>
+        </div>
+      </div>
+      <pre data-testid="dkf-file" tabindex="0">{{ file() }}</pre>
+      <div class="block-head">
+        <h2 class="eyebrow">.dockerignore</h2>
+        <div class="actions">
+          <app-copy-button [text]="ignore()" [label]="i18n.t('dkf.copy.ignore')" />
+          <button type="button" class="btn small" (click)="download('.dockerignore', ignore())">{{ i18n.t('dkf.download.ignore') }}</button>
+        </div>
+      </div>
+      <pre data-testid="dkf-ignore" tabindex="0">{{ ignore() }}</pre>
+      @if (required()) {
+        <p class="hint">{{ i18n.t('dkf.requiredFiles', { files: required() }) }}</p>
+      }
+      <p class="hint">{{ i18n.t('dkf.note.' + o().lang) }}</p>
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="dockerfile-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
