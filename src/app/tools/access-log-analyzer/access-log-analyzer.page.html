@@ -153,7 +153,7 @@
           <summary>{{ i18n.t('alg.invalid.title', { n: num(s.invalid) }) }}</summary>
           <ul>
             @for (r of s.invalidSamples; track r.line) {
-              <li><span class="ln">{{ i18n.t('alg.invalid.row', { n: r.line }) }}</span> <code>{{ r.text }}</code></li>
+              <li><span class="ln">{{ i18n.t('alg.invalid.row', { n: r.line }) }}</span>&ngsp;<code>{{ r.text }}</code></li>
             }
           </ul>
           @if (s.invalid > s.invalidSamples.length) {

@@ -88,7 +88,7 @@
       <h2 class="eyebrow">{{ i18n.t('kci.history') }}</h2>
       <ol class="history">
         @for (h of historyRows(); track h.n) {
-          <li data-testid="kci-history-row"><span>{{ h.combo }}</span> <span class="muted">{{ h.code }} · {{ h.keyCode }}</span></li>
+          <li data-testid="kci-history-row"><span>{{ h.combo }}</span>&ngsp;<span class="muted">{{ h.code }} · {{ h.keyCode }}</span></li>
         }
       </ol>
     </section>

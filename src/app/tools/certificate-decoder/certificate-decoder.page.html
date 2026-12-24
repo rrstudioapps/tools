@@ -100,7 +100,7 @@
               <dd>
                 <ul class="plain" data-testid="cert-san">
                   @for (s of item.san; track $index) {
-                    <li><span class="k mono">{{ sanLabel(s) }}</span> <span class="mono wrap">{{ s.value }}</span></li>
+                    <li><span class="k mono">{{ sanLabel(s) }}</span>&ngsp;<span class="mono wrap">{{ s.value }}</span></li>
                   }
                 </ul>
               </dd>
@@ -172,7 +172,7 @@
         <dd>
           <ul class="plain entries">
             @for (e of entries; track $index) {
-              <li><span class="k mono">{{ e.label }}</span> <span class="wrap">{{ e.value }}</span></li>
+              <li><span class="k mono">{{ e.label }}</span>&ngsp;<span class="wrap">{{ e.value }}</span></li>
             }
           </ul>
         </dd>

@@ -115,7 +115,7 @@
         <h2 class="eyebrow">{{ i18n.t('har.slowest') }}</h2>
         <ol class="slow">
           @for (r of d.summary.slowest; track r.index) {
-            <li data-testid="har-slow"><strong>{{ ms(r.time) }}</strong> <span>{{ r.method }} {{ r.domain }}{{ r.path }}</span></li>
+            <li data-testid="har-slow"><strong>{{ ms(r.time) }}</strong>&ngsp;<span>{{ r.method }} {{ r.domain }}{{ r.path }}</span></li>
           }
         </ol>
       </section>

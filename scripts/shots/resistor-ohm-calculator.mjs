@@ -23,6 +23,8 @@ export default async function ({ shot, expectValue }) {
       await page.selectOption('#roc-count-r', '5');
       await expectValue(page, '[data-testid=roc-result] > div:nth-child(2) dd', 'Giallo, Viola, Verde, Marrone, Oro', 'colori a 5 bande');
       await mode('Colori');
+      // il numero di bande è lo stesso delle altre schede: qui era rimasto a 5
+      await page.selectOption('#roc-count', '4');
       await page.selectOption('#roc-band-2', 'orange');
       await expectValue(page, first, '47 kΩ', 'moltiplicatore arancione');
     },

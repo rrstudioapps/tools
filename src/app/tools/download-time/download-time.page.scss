@@ -91,6 +91,8 @@ h3 {
   dd {
     margin: 0;
     font-family: var(--mono);
+    // «4.000.000.000» deve stare su una riga anche con due colonne a 360 px
+    font-size: 0.875rem;
     overflow-wrap: anywhere;
   }
 }
@@ -112,4 +114,9 @@ tbody th {
 }
 td {
   font-family: var(--mono);
+}
+// numeri e tempi restano interi: a capo va solo il nome della connessione
+td,
+thead th {
+  white-space: nowrap;
 }

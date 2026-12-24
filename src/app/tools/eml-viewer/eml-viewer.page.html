@@ -118,7 +118,7 @@
                 <li>
                   <span class="hint">{{ i18n.t('eml.auth.by', { server: r.server || i18n.t('eml.auth.unknown') }) }}</span>
                   @for (c of r.checks; track $index) {
-                    <div><strong>{{ c.method.toUpperCase() }}: {{ c.result }}</strong> <span class="hint">{{ c.detail }}</span></div>
+                    <div><strong>{{ c.method.toUpperCase() }}: {{ c.result }}</strong>&ngsp;<span class="hint">{{ c.detail }}</span></div>
                   }
                 </li>
               }

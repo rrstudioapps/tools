@@ -89,7 +89,7 @@
         </div>
         @if (xp(); as r) {
           @if (r.ok && r.kind === 'value') {
-            <p class="xp-value"><span class="chip">{{ i18n.t('xv.xp.value') }}</span> <code>{{ r.value }}</code></p>
+            <p class="xp-value"><span class="chip">{{ i18n.t('xv.xp.value') }}</span>&ngsp;<code>{{ r.value }}</code></p>
           } @else if (r.ok && r.kind === 'nodes' && r.items.length) {
             <ul class="xp-list" [attr.aria-label]="i18n.t('xv.xp.results')">
               @for (it of r.items; track $index) {

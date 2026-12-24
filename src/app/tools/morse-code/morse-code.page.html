@@ -126,7 +126,7 @@
     <h2 class="eyebrow">{{ i18n.t('morse.table.title') }}</h2>
     <ul class="table">
       @for (r of table; track r[0]) {
-        <li><span class="ch">{{ r[0] }}</span> <span class="code">{{ r[1] }}</span></li>
+        <li><span class="ch">{{ r[0] }}</span>&ngsp;<span class="code">{{ r[1] }}</span></li>
       }
     </ul>
     <p class="hint">{{ i18n.t('morse.table.note') }}</p>

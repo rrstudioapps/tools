@@ -136,7 +136,7 @@
         @if (semverError()) {
           <p class="empty"></p>
         } @else {
-          <p class="label" data-testid="gsv-normalized"><span class="eyebrow">{{ i18n.t('gsv.normalized') }}</span> <code>{{ normalized() }}</code></p>
+          <p class="label" data-testid="gsv-normalized"><span class="eyebrow">{{ i18n.t('gsv.normalized') }}</span>&ngsp;<code>{{ normalized() }}</code></p>
           @if (semverRows().length === 0) {
             <p class="empty">{{ i18n.t('gsv.empty.versions') }}</p>
           } @else {
