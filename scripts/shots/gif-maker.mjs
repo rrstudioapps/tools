@@ -29,6 +29,8 @@ export default async function ({ shot, expectValue }) {
       await page.getByTestId('gfm-reverse').click();
       await expectValue(page, '[data-testid=gfm-name]', '1. passo-3.png', 'primo dopo l\'inversione');
       await page.getByTestId('gfm-reverse').click();
+      // la lista si ridisegna: scrivere mentre le righe si spostano farebbe perdere il fuoco al campo
+      await expectValue(page, '[data-testid=gfm-name]', '1. passo-1.png', 'primo dopo la seconda inversione');
       await page.getByTestId('gfm-frame-delay').nth(2).fill('1200');
       await expectValue(page, '[data-testid=gfm-duration]', 'Fotogrammi: 3. Durata di un giro: 2,2 secondi.', 'durata');
       await page.getByTestId('gfm-create').click();
