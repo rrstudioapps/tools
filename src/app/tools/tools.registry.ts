@@ -2756,4 +2756,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.v2c.title', descriptionKey: 'seo.v2c.desc' },
     loadComponent: () => import('./vcf-csv-converter/vcf-csv-converter.page').then((m) => m.VcfCsvConverterPage),
   },
+  {
+    id: 'pdf-split',
+    path: 'pdf-split',
+    icon: 'file',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'dividere pdf separare segnalibri capitoli peso massimo mb email allegato pagine vuote scansione zip spezzare',
+      en: 'split pdf separate bookmarks chapters file size mb email attachment blank pages scan zip break apart',
+    },
+    titleKey: 'tool.psb.title',
+    descriptionKey: 'tool.psb.desc',
+    seo: { titleKey: 'seo.psb.title', descriptionKey: 'seo.psb.desc' },
+    loadComponent: () => import('./pdf-split/pdf-split.page').then((m) => m.PdfSplitPage),
+  },
 ];

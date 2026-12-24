@@ -1,0 +1,83 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.psb.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('psb.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-pdf-source toolId="pdf-split" (loaded)="onLoaded($event)" (cleared)="onCleared()">
+    <section class="panel" [attr.aria-label]="i18n.t('psb.mode')">
+      <h2 class="eyebrow">{{ i18n.t('psb.mode') }}</h2>
+      <app-segmented [label]="i18n.t('psb.mode')" [options]="modes()" [value]="mode()" (valueChange)="setMode($event)" />
+      <p class="hint">{{ i18n.t('psb.hint.' + mode()) }}</p>
+      @if (mode() === 'size') {
+        <label class="fld" for="psb-max">
+          <span>{{ i18n.t('psb.max') }}</span>
+          <input
+            id="psb-max"
+            data-testid="psb-max"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            [value]="maxText()"
+            [attr.aria-invalid]="maxInvalid()"
+            [attr.aria-describedby]="maxInvalid() ? 'psb-error' : null"
+            (input)="setNumber('maxMb', $event)"
+          />
+        </label>
+      }
+      @if (mode() === 'blank') {
+        <label class="fld" for="psb-threshold">
+          <span>{{ i18n.t('psb.threshold') }}</span>
+          <input id="psb-threshold" data-testid="psb-threshold" type="text" inputmode="decimal" autocomplete="off" [value]="thresholdText()" (input)="setNumber('threshold', $event)" />
+        </label>
+      }
+      <p class="hint">{{ i18n.t('psb.other') }} <a [routerLink]="i18n.link('pdf-tools')">{{ i18n.t('psb.other.link') }}</a>.</p>
+      <div class="row">
+        <button type="button" class="btn primary" data-shortcut="run" data-testid="psb-run" [disabled]="!pdf() || busy()" (click)="split()">{{ i18n.t('psb.run') }}</button>
+        @if (busy()) {
+          <button type="button" class="btn" data-testid="psb-cancel" (click)="reset()">{{ i18n.t('psb.cancel') }}</button>
+        }
+      </div>
+    </section>
+
+    <div class="tool-status" role="status" aria-live="polite">
+      @if (busy()) {
+        <p class="hint">{{ progress() || i18n.t('pc.working') }}</p>
+      } @else if (errorText()) {
+        <p id="psb-error" class="tool-error" role="alert" data-testid="psb-error">{{ errorText() }}</p>
+      } @else if (rows().length) {
+        <p class="tool-ok" data-testid="psb-count">{{ i18n.t('psb.count', { n: rows().length }) }}</p>
+      }
+    </div>
+
+    <div>
+      @if (rows().length) {
+        <section class="panel" [attr.aria-label]="i18n.t('psb.result')">
+          <h2 class="eyebrow">{{ i18n.t('psb.result') }}</h2>
+          <div class="row">
+            <button type="button" class="btn primary" data-shortcut="download" data-testid="psb-zip" (click)="downloadZip()"><app-icon name="download" /> {{ i18n.t('psb.zip') }}</button>
+          </div>
+          <ol class="parts">
+            @for (r of rows(); track r.name) {
+              <li data-testid="psb-part">
+                <span class="name">{{ r.name }}</span>
+                <span class="meta">{{ r.from === r.to ? i18n.t('psb.page', { n: r.from }) : i18n.t('psb.pages', { from: r.from, to: r.to }) }} · {{ r.size }}</span>
+                @if (r.oversize) {
+                  <span class="warn">{{ i18n.t('psb.oversize') }}</span>
+                }
+                <button type="button" class="btn small" [attr.aria-label]="i18n.t('psb.get.label', { name: r.name })" (click)="downloadPart(r)">{{ i18n.t('psb.get') }}</button>
+              </li>
+            }
+          </ol>
+        </section>
+      }
+    </div>
+  </app-pdf-source>
+
+  <div class="tool-foot">
+    <app-share-link toolId="pdf-split" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: dividi un PDF per segnalibri, per peso massimo o alle pagine vuote.',
+        en: 'New tool: split a PDF by bookmarks, by maximum size or at blank pages.',
+        toolIds: ['pdf-split'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: convertitore di rubriche da .vcf a CSV (Google, Outlook) e da CSV a .vcf, con unione dei doppioni.',
         en: 'New tool: address book converter from .vcf to CSV (Google, Outlook) and from CSV to .vcf, with duplicate merging.',
         toolIds: ['vcf-csv-converter'],
