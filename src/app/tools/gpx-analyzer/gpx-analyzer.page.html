@@ -1,0 +1,155 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.gpa.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('gpa.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('gpa.drop')" accept=".gpx,.kml,.geojson,.json,.csv" (fileSelected)="loadFile($event)">
+    <div class="options">
+      <div class="field">
+        <label for="gpa-smoothing">{{ i18n.t('gpa.smoothing') }}</label>
+        <select id="gpa-smoothing" data-testid="gpa-smoothing" (change)="setSmoothing($any($event.target).value)">
+          @for (s of smoothings; track s) {
+            <option [value]="s" [selected]="smoothing() === s">{{ i18n.t('gpa.smoothing.' + s) }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="gpa-unit">{{ i18n.t('gpa.unit') }}</label>
+        <select id="gpa-unit" data-testid="gpa-unit" (change)="setUnit($any($event.target).value)">
+          <option value="km" [selected]="unit() === 'km'">{{ i18n.t('gpa.unit.km') }}</option>
+          <option value="mi" [selected]="unit() === 'mi'">{{ i18n.t('gpa.unit.mi') }}</option>
+        </select>
+      </div>
+    </div>
+  </app-file-drop>
+
+  <div aria-live="polite">
+    @if (error()) {
+      <p class="tool-error" data-testid="gpa-error">{{ i18n.t(error()) }}</p>
+    }
+    @if (stats(); as s) {
+      <div class="head">
+        <p class="hint" data-testid="gpa-file">{{ i18n.t('gpa.loaded', { name: fileName() }) }}</p>
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="gpa-clear" (click)="clear()">{{ i18n.t('gpa.clear') }}</button>
+      </div>
+      <h2 class="eyebrow">{{ i18n.t('gpa.summary') }}</h2>
+      <dl class="cards">
+        @for (c of cards(); track c.id) {
+          <div class="card-item">
+            <dt>{{ i18n.t('gpa.' + c.id) }}</dt>
+            <dd [attr.data-testid]="'gpa-' + c.id">{{ c.value }}</dd>
+          </div>
+        }
+      </dl>
+      <p class="hint" data-testid="gpa-points">{{ i18n.t('gpa.points', { n: s.points, s: s.segments }) }}</p>
+      @if (s.gain === null) {
+        <p class="hint">{{ i18n.t('gpa.noEle') }}</p>
+      }
+      @if (s.totalTime === null) {
+        <p class="hint">{{ i18n.t('gpa.noTime') }}</p>
+      }
+    }
+  </div>
+
+  @if (stats(); as s) {
+    <div class="layout">
+      <section class="panel">
+        <h2 class="eyebrow">{{ i18n.t('gpa.map') }}</h2>
+        <svg class="map" viewBox="0 0 600 360" role="img" [attr.aria-label]="i18n.t('gpa.map.alt')">
+          @if (changed()) {
+            <path class="ghost" [attr.d]="map().full" />
+          }
+          <path class="line" [attr.d]="map().kept" data-testid="gpa-map-line" />
+        </svg>
+        @if (changed()) {
+          <p class="hint">{{ i18n.t('gpa.map.legend') }}</p>
+        }
+      </section>
+
+      <section class="panel">
+        <h2 class="eyebrow">{{ i18n.t('gpa.export') }}</h2>
+        <div class="field">
+          <label for="gpa-trim">{{ i18n.t('gpa.trim') }}</label>
+          <select id="gpa-trim" data-testid="gpa-trim" (change)="trim.set(+$any($event.target).value)">
+            @for (m of trims; track m) {
+              <option [value]="m" [selected]="trim() === m">{{ m === 0 ? i18n.t('gpa.trim.0') : i18n.t('gpa.trim.m', { n: m }) }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="gpa-tolerance">{{ i18n.t('gpa.tolerance') }}</label>
+          <select id="gpa-tolerance" data-testid="gpa-tolerance" (change)="tolerance.set(+$any($event.target).value)">
+            @for (m of tolerances; track m) {
+              <option [value]="m" [selected]="tolerance() === m">{{ m === 0 ? i18n.t('gpa.tolerance.0') : i18n.t('gpa.trim.m', { n: m }) }}</option>
+            }
+          </select>
+        </div>
+        <label class="check">
+          <input type="checkbox" [checked]="noTimes()" data-testid="gpa-notimes" (change)="noTimes.set($any($event.target).checked)" />
+          {{ i18n.t('gpa.noTimes') }}
+        </label>
+        <p class="hint" aria-live="polite" data-testid="gpa-export-info">{{ exportInfo() }}</p>
+        @if (exportedCount() === 0) {
+          <p class="tool-error">{{ i18n.t('gpa.export.empty') }}</p>
+        }
+        <p class="hint">{{ i18n.t('gpa.export.note') }}</p>
+        <div>
+          <button type="button" class="btn primary" data-shortcut="download" data-testid="gpa-download" [disabled]="exportedCount() === 0" (click)="download()">
+            {{ i18n.t('gpa.download') }}
+          </button>
+        </div>
+      </section>
+    </div>
+
+    @if (profile().line) {
+      <section class="block">
+        <h2 class="eyebrow">{{ i18n.t('gpa.profile') }}</h2>
+        <svg class="profile" viewBox="0 0 600 160" preserveAspectRatio="none" role="img" [attr.aria-label]="profileAlt()">
+          <path class="area" [attr.d]="profile().area" />
+          <path class="line" [attr.d]="profile().line" />
+        </svg>
+        <p class="hint">{{ profileAlt() }}</p>
+      </section>
+    }
+
+    <section class="block">
+      <div class="head">
+        <h2 class="eyebrow">{{ i18n.t('gpa.splits') }}</h2>
+        <app-copy-button shortcut="copy" [text]="splitsText()" [label]="i18n.t('gpa.splits.copy')" />
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('gpa.splits')">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('gpa.split.n') }}</th>
+              <th scope="col">{{ i18n.t('gpa.split.distance') }}</th>
+              <th scope="col">{{ i18n.t('gpa.split.time') }}</th>
+              <th scope="col">{{ i18n.t('gpa.split.ele') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of shownRows(); track r.n) {
+              <tr data-testid="gpa-split">
+                <td>{{ r.n }}</td>
+                <td>{{ r.distance }}</td>
+                <td>{{ r.time }}</td>
+                <td>{{ r.ele }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      @if (rows().length > maxRows) {
+        <p class="hint">{{ i18n.t('gpa.splits.truncated', { n: maxRows }) }}</p>
+      }
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="gpx-analyzer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

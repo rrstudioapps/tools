@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuova analisi delle tracce GPX: distanza, dislivello, profilo, parziali ed esportazione senza partenza e arrivo.',
+        en: 'New GPX track analyzer: distance, elevation gain, profile, splits and export without start and finish.',
+        toolIds: ['gpx-analyzer'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo convertitore di tracce GPX, KML, GeoJSON e CSV e di coordinate, anche UTM.',
         en: 'New converter for GPX, KML, GeoJSON and CSV tracks and for coordinates, including UTM.',
         toolIds: ['geo-converter'],

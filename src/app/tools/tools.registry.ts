@@ -4061,4 +4061,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.gcv.title', descriptionKey: 'seo.gcv.desc' },
     loadComponent: () => import('./geo-converter/geo-converter.page').then((m) => m.GeoConverterPage),
   },
+  {
+    id: 'gpx-analyzer',
+    path: 'gpx-analyzer',
+    icon: 'chart',
+    category: 'data',
+    added: '2026-12-24',
+    keywords: {
+      it: 'gpx traccia analisi distanza dislivello altimetria velocità passo parziali corsa bici trekking riduci punti privacy',
+      en: 'gpx track analyzer distance elevation gain profile speed pace splits running cycling hiking simplify privacy',
+    },
+    titleKey: 'tool.gpa.title',
+    descriptionKey: 'tool.gpa.desc',
+    seo: { titleKey: 'seo.gpa.title', descriptionKey: 'seo.gpa.desc' },
+    loadComponent: () => import('./gpx-analyzer/gpx-analyzer.page').then((m) => m.GpxAnalyzerPage),
+  },
 ];
