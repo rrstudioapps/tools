@@ -5111,4 +5111,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.tsm.title', descriptionKey: 'seo.tsm.desc' },
     loadComponent: () => import('./text-similarity/text-similarity.page').then((m) => m.TextSimilarityPage),
   },
+  {
+    id: 'word-frequency',
+    path: 'word-frequency',
+    icon: 'chart',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'frequenza parole conteggio ricorrenze bigrammi trigrammi n-grammi hapax parole più usate densità csv',
+      en: 'word frequency counter occurrences bigrams trigrams n-grams hapax most used words density csv',
+    },
+    titleKey: 'tool.wfq.title',
+    descriptionKey: 'tool.wfq.desc',
+    seo: { titleKey: 'seo.wfq.title', descriptionKey: 'seo.wfq.desc' },
+    loadComponent: () => import('./word-frequency/word-frequency.page').then((m) => m.WordFrequencyPage),
+  },
 ];

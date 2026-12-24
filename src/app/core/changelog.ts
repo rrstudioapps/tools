@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: frequenza di parole, coppie e terne in un testo, con parole vuote escludibili e CSV.',
+        en: 'New tool: frequency of words, pairs and triples in a text, with stop word filtering and CSV.',
+        toolIds: ['word-frequency'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: somiglianza fra due testi con varie misure e passaggi in comune evidenziati.',
         en: 'New tool: similarity between two texts with several measures and highlighted shared passages.',
         toolIds: ['text-similarity'],

@@ -1,0 +1,167 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.wfq.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('wfq.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('wfq.drop')" accept=".txt,.md,.csv,.srt,text/plain" (fileSelected)="load($event)">
+    <div class="field">
+      <label for="wfq-text">{{ i18n.t('wfq.text') }}</label>
+      <textarea
+        id="wfq-text"
+        class="io-textarea"
+        rows="10"
+        [attr.maxlength]="maxText"
+        [value]="text()"
+        data-testid="wfq-text"
+        (input)="setText($any($event.target).value)"
+      ></textarea>
+    </div>
+  </app-file-drop>
+  @if (fileError()) {
+    <p class="tool-error" role="alert" data-testid="wfq-file-error">{{ i18n.t('wfq.err.file', { max: maxText }) }}</p>
+  }
+
+  <div class="actions">
+    <button type="button" class="btn small" data-testid="wfq-example" (click)="example()">{{ i18n.t('wfq.example.btn') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" data-testid="wfq-clear" (click)="clear()">{{ i18n.t('wfq.clear') }}</button>
+  </div>
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('wfq.size')" [options]="sizes()" [(value)]="size" />
+  </div>
+
+  <div class="options">
+    <div class="field">
+      <label for="wfq-stop">{{ i18n.t('wfq.stop') }}</label>
+      <select id="wfq-stop" data-testid="wfq-stop" (change)="setStop($any($event.target).value)">
+        @for (s of stops; track s) {
+          <option [value]="s" [selected]="stop() === s">{{ i18n.t('wfq.stop.' + s) }}</option>
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label for="wfq-exclude">{{ i18n.t('wfq.exclude') }}</label>
+      <input
+        id="wfq-exclude"
+        type="text"
+        autocomplete="off"
+        [attr.maxlength]="maxExclude"
+        [value]="exclude()"
+        data-testid="wfq-exclude"
+        (input)="exclude.set($any($event.target).value)"
+      />
+    </div>
+    <div class="field narrow">
+      <label for="wfq-min">{{ i18n.t('wfq.min') }}</label>
+      <input
+        id="wfq-min"
+        type="text"
+        inputmode="numeric"
+        autocomplete="off"
+        maxlength="2"
+        [value]="minText()"
+        [attr.aria-invalid]="minLength() === null"
+        [attr.aria-describedby]="minLength() === null ? 'wfq-min-error' : null"
+        data-testid="wfq-min"
+        (input)="minText.set($any($event.target).value)"
+      />
+    </div>
+    <div class="field">
+      <label for="wfq-show">{{ i18n.t('wfq.show') }}</label>
+      <select id="wfq-show" data-testid="wfq-show" (change)="setShow($any($event.target).value)">
+        @for (s of shows; track s) {
+          <option [value]="s" [selected]="show() === s">{{ i18n.t('wfq.show.' + s) }}</option>
+        }
+      </select>
+    </div>
+  </div>
+  @if (minLength() === null) {
+    <p class="tool-error" id="wfq-min-error">{{ i18n.t('wfq.err.min', { max: maxMin }) }}</p>
+  }
+  <div class="options">
+    <label class="check">
+      <input type="checkbox" [checked]="caseSensitive()" (change)="caseSensitive.set($any($event.target).checked)" />
+      {{ i18n.t('wfq.case') }}
+    </label>
+    <label class="check">
+      <input type="checkbox" [checked]="splitElisions()" data-testid="wfq-elisions" (change)="splitElisions.set($any($event.target).checked)" />
+      {{ i18n.t('wfq.elisions') }}
+    </label>
+    <label class="check">
+      <input type="checkbox" [checked]="numbers()" (change)="numbers.set($any($event.target).checked)" />
+      {{ i18n.t('wfq.numbers') }}
+    </label>
+  </div>
+
+  <div aria-live="polite" class="results">
+    @if (result().totalWords) {
+      <dl class="stats">
+        <div>
+          <dt>{{ i18n.t('wfq.total') }}</dt>
+          <dd data-testid="wfq-total">{{ result().totalWords }}</dd>
+        </div>
+        <div>
+          <dt>{{ i18n.t('wfq.distinct') }}</dt>
+          <dd data-testid="wfq-distinct">{{ result().distinctWords }}</dd>
+        </div>
+        <div>
+          <dt>{{ i18n.t('wfq.hapax') }}</dt>
+          <dd data-testid="wfq-hapax">{{ result().hapaxWords }}</dd>
+        </div>
+      </dl>
+      <p class="hint" data-testid="wfq-shown">{{ i18n.t('wfq.shown', { shown: rows().length, n: result().terms.length }) }}</p>
+    } @else {
+      <p class="hint">{{ i18n.t('wfq.empty') }}</p>
+    }
+  </div>
+
+  @if (rows().length) {
+    <section [attr.aria-label]="i18n.t('wfq.table')">
+      <div class="options">
+        <div class="field narrow">
+          <label for="wfq-limit">{{ i18n.t('wfq.limit') }}</label>
+          <select id="wfq-limit" (change)="limit.set(+$any($event.target).value)">
+            @for (n of pageSizes; track n) {
+              <option [value]="n" [selected]="limit() === n">{{ n }}</option>
+            }
+          </select>
+        </div>
+        <div class="actions">
+          <app-copy-button [text]="copyText()" [label]="i18n.t('wfq.copy')" shortcut="copy" />
+          <button type="button" class="btn small" data-shortcut="download" data-testid="wfq-csv" (click)="download()">{{ i18n.t('wfq.download') }}</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table data-testid="wfq-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('wfq.col.term.' + size()) }}</th>
+              <th scope="col" class="num">{{ i18n.t('wfq.col.count') }}</th>
+              <th scope="col" class="num">{{ i18n.t('wfq.col.percent') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of rows(); track r.term) {
+              <tr>
+                <th scope="row">
+                  {{ r.term }}
+                  <span class="bar-line" aria-hidden="true" [style.width.%]="r.width"></span>
+                </th>
+                <td class="num">{{ r.count }}</td>
+                <td class="num">{{ r.percent }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="word-frequency" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
