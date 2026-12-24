@@ -753,6 +753,22 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
         en: 'Audio recorder, Screen recorder and Trim and merge audio: playback on the page did not start, although the downloaded file was fine. It works now.',
         toolIds: ['audio-recorder', 'screen-recorder', 'audio-trim-merge'],
       },
+      {
+        kind: 'feature',
+        it: '«Annulla» dopo «Cancella»: per dieci secondi puoi riavere quello che avevi scritto.',
+        en: '"Undo" after "Clear": for ten seconds you can get back what you had typed.',
+      },
+      {
+        kind: 'improvement',
+        it: 'Ogni strumento ha ora la sua guida, con i passi da seguire e le risposte alle domande più comuni.',
+        en: 'Every tool now has its own guide, with the steps to follow and answers to the most common questions.',
+      },
+      {
+        kind: 'improvement',
+        it: 'Filtri immagine: con le foto molto grandi la pagina resta utilizzabile mentre prepara il file.',
+        en: 'Image filters: with very large photos the page stays usable while it prepares the file.',
+        toolIds: ['image-filters'],
+      },
     ],
   },
   {
