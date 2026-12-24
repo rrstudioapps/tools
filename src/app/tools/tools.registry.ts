@@ -4031,4 +4031,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.typ.title', descriptionKey: 'seo.typ.desc' },
     loadComponent: () => import('./typing-test/typing-test.page').then((m) => m.TypingTestPage),
   },
+  {
+    id: 'word-cloud',
+    path: 'word-cloud',
+    icon: 'type',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'nuvola di parole word cloud tag cloud frequenza testo svg png parole chiave',
+      en: 'word cloud tag cloud generator text frequency svg png keywords',
+    },
+    titleKey: 'tool.wcl.title',
+    descriptionKey: 'tool.wcl.desc',
+    seo: { titleKey: 'seo.wcl.title', descriptionKey: 'seo.wcl.desc' },
+    loadComponent: () => import('./word-cloud/word-cloud.page').then((m) => m.WordCloudPage),
+  },
 ];

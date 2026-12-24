@@ -1,0 +1,147 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.wcl.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('wcl.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('wcl.drop')" accept=".txt,.md,.csv,text/*" (fileSelected)="onFile($event)">
+    <div class="field">
+      <label for="wcl-in">{{ i18n.t('wcl.in') }}</label>
+      <textarea
+        id="wcl-in"
+        rows="7"
+        [attr.maxlength]="maxText"
+        [placeholder]="i18n.t('wcl.in.ph')"
+        [value]="text()"
+        [attr.aria-invalid]="!!error()"
+        [attr.aria-describedby]="error() ? 'wcl-err' : text().length > maxShared ? 'wcl-noshare' : null"
+        data-testid="wcl-in"
+        (input)="setText($any($event.target).value)"
+      ></textarea>
+      @if (error()) {
+        <p id="wcl-err" class="tool-error" role="alert" data-testid="wcl-error">{{ error() }}</p>
+      }
+      @if (text().length > maxShared) {
+        <p id="wcl-noshare" class="hint">{{ i18n.t('wcl.noshare', { max: maxShared }) }}</p>
+      }
+    </div>
+  </app-file-drop>
+
+  <div class="actions">
+    <button type="button" class="btn" data-testid="wcl-example" (click)="example()">{{ i18n.t('wcl.example') }}</button>
+    <button type="button" class="btn" data-shortcut="clear" data-testid="wcl-clear" (click)="clear()">{{ i18n.t('wcl.clear') }}</button>
+  </div>
+
+  <fieldset class="options">
+    <legend class="eyebrow">{{ i18n.t('wcl.options') }}</legend>
+    <div class="field">
+      <label for="wcl-stop">{{ i18n.t('wcl.stop') }}</label>
+      <select id="wcl-stop" (change)="stop.set($any($event.target).value)">
+        @for (v of stops; track v) {
+          <option [value]="v" [selected]="stop() === v">{{ i18n.t('wcl.stop.' + v) }}</option>
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label for="wcl-max">{{ i18n.t('wcl.max') }}</label>
+      <input id="wcl-max" type="number" inputmode="numeric" [min]="minWords" [max]="limitWords" [value]="maxWords()" (change)="setMax($any($event.target).value)" />
+    </div>
+    <div class="field">
+      <label for="wcl-palette">{{ i18n.t('wcl.palette') }}</label>
+      <select id="wcl-palette" (change)="palette.set($any($event.target).value)">
+        @for (v of palettes; track v) {
+          <option [value]="v" [selected]="palette() === v">{{ i18n.t('wcl.palette.' + v) }}</option>
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label for="wcl-font">{{ i18n.t('wcl.font') }}</label>
+      <select id="wcl-font" (change)="font.set($any($event.target).value)">
+        @for (v of fonts; track v) {
+          <option [value]="v" [selected]="font() === v">{{ i18n.t('wcl.font.' + v) }}</option>
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label for="wcl-rotation">{{ i18n.t('wcl.rotation') }}</label>
+      <select id="wcl-rotation" (change)="rotation.set($any($event.target).value)">
+        @for (v of rotations; track v) {
+          <option [value]="v" [selected]="rotation() === v">{{ i18n.t('wcl.rotation.' + v) }}</option>
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label for="wcl-shape">{{ i18n.t('wcl.shape') }}</label>
+      <select id="wcl-shape" (change)="shape.set($any($event.target).value)">
+        @for (v of shapes; track v) {
+          <option [value]="v" [selected]="shape() === v">{{ i18n.t('wcl.shape.' + v) }}</option>
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label for="wcl-seed">{{ i18n.t('wcl.seed') }}</label>
+      <input id="wcl-seed" type="number" inputmode="numeric" min="1" max="999999" [value]="seed()" (change)="setSeed($any($event.target).value)" />
+    </div>
+    <div class="field wide">
+      <label for="wcl-exclude">{{ i18n.t('wcl.exclude') }}</label>
+      <input id="wcl-exclude" type="text" autocomplete="off" maxlength="500" [placeholder]="i18n.t('wcl.exclude.ph')" [value]="exclude()" (input)="exclude.set($any($event.target).value)" />
+    </div>
+    <label class="check">
+      <input type="checkbox" [checked]="transparent()" (change)="transparent.set($any($event.target).checked)" />
+      {{ i18n.t('wcl.transparent') }}
+    </label>
+  </fieldset>
+
+  <section class="result" [attr.aria-label]="i18n.t('wcl.result')">
+    @if (cloud(); as c) {
+      <svg
+        class="cloud"
+        role="img"
+        [attr.aria-label]="i18n.t('wcl.svg', { n: c.words.length })"
+        [attr.viewBox]="'0 0 ' + c.width + ' ' + c.height"
+        [attr.font-family]="fontFamily()"
+        font-weight="700"
+        text-anchor="middle"
+        data-testid="wcl-svg"
+      >
+        <rect [attr.width]="c.width" [attr.height]="c.height" [attr.fill]="background()" />
+        @for (w of c.words; track w.word) {
+          <text [attr.transform]="transformOf(w)" [attr.y]="w.size * baseline" [attr.font-size]="w.size" [attr.fill]="w.color">{{ w.word }}</text>
+        }
+      </svg>
+    } @else {
+      <p class="hint" data-testid="wcl-empty">{{ i18n.t(text().trim() ? 'wcl.nowords' : 'wcl.empty') }}</p>
+    }
+    <p class="hint" aria-live="polite" data-testid="wcl-info">{{ info() }}</p>
+    <div class="actions">
+      <button type="button" class="btn primary" data-shortcut="run" data-testid="wcl-shuffle" [disabled]="!cloud()" (click)="reshuffle()">{{ i18n.t('wcl.shuffle') }}</button>
+      <button type="button" class="btn" data-testid="wcl-svg-dl" [disabled]="!cloud()" (click)="downloadSvg()">{{ i18n.t('wcl.download.svg') }}</button>
+      <button type="button" class="btn" data-testid="wcl-png-dl" [disabled]="!cloud()" (click)="downloadPng()">{{ i18n.t('wcl.download.png') }}</button>
+    </div>
+    @if (items().length) {
+      <details>
+        <summary>{{ i18n.t('wcl.table') }}</summary>
+        <table data-testid="wcl-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('wcl.table.word') }}</th>
+              <th scope="col">{{ i18n.t('wcl.table.count') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (i of items(); track i.word) {
+              <tr><td>{{ i.word }}</td><td>{{ i.count }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </details>
+    }
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="word-cloud" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

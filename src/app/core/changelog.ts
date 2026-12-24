@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: nuvola di parole da un testo, con colori, formati e download in SVG o PNG.',
+        en: 'New tool: word cloud from any text, with colours, formats and SVG or PNG download.',
+        toolIds: ['word-cloud'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: prova di battitura con parole al minuto, accuratezza, tasti più sbagliati e testo a scelta.',
         en: 'New tool: typing test with words per minute, accuracy, most mistyped keys and your own text.',
         toolIds: ['typing-test'],

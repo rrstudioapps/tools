@@ -1,0 +1,93 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--line-control);
+  }
+  input,
+  select {
+    min-height: 40px;
+  }
+  textarea[aria-invalid='true'] {
+    border-color: var(--danger);
+    border-style: dashed;
+  }
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  .btn {
+    min-height: 40px;
+  }
+}
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  align-items: end;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: var(--space-4) 0;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  .wide {
+    grid-column: span 2;
+  }
+  .check {
+    min-height: 40px;
+  }
+}
+@media (max-width: 420px) {
+  .options .wide {
+    grid-column: auto;
+  }
+}
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.cloud {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  max-height: 80vh;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+table {
+  width: 100%;
+  max-width: 480px;
+  border-collapse: collapse;
+  th,
+  td {
+    padding: var(--space-1) var(--space-3);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+}
+summary {
+  min-height: 40px;
+  cursor: pointer;
+}
