@@ -1,0 +1,123 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.twr.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('twr.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div>
+    <app-segmented [label]="i18n.t('twr.op')" [options]="ops()" [(value)]="op" />
+  </div>
+
+  <div class="field">
+    <label for="twr-input">{{ i18n.t('twr.input') }}</label>
+    <textarea id="twr-input" class="io-textarea" rows="8" spellcheck="false" [placeholder]="i18n.t('twr.input.ph')" [value]="text()" [attr.aria-invalid]="error() === 'long'" [attr.aria-describedby]="error() ? 'twr-error' : null" data-testid="twr-input" (input)="text.set($any($event.target).value)"></textarea>
+  </div>
+
+  <fieldset class="options">
+    <legend class="eyebrow">{{ i18n.t('twr.options') }}</legend>
+    @if (wrapping()) {
+      <div class="grid">
+        <div class="field">
+          <label for="twr-width">{{ i18n.t('twr.width') }}</label>
+          <input id="twr-width" type="text" inputmode="numeric" autocomplete="off" [value]="width()" [attr.aria-invalid]="error() === 'width'" [attr.aria-describedby]="error() ? 'twr-error' : null" data-testid="twr-width" (input)="width.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="twr-indent">{{ i18n.t('twr.indent') }}</label>
+          <input id="twr-indent" type="text" inputmode="numeric" autocomplete="off" [value]="indent()" [attr.aria-invalid]="error() === 'indent' || error() === 'indentWide'" [attr.aria-describedby]="error() ? 'twr-error' : null" data-testid="twr-indent" (input)="indent.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="twr-hanging">{{ i18n.t('twr.hanging') }}</label>
+          <input id="twr-hanging" type="text" inputmode="numeric" autocomplete="off" [value]="hanging()" [attr.aria-invalid]="error() === 'indent' || error() === 'indentWide'" [attr.aria-describedby]="error() ? 'twr-error' : null" data-testid="twr-hanging" (input)="hanging.set($any($event.target).value)" />
+        </div>
+      </div>
+      <div class="checks">
+        <label class="check">
+          <input type="checkbox" [checked]="wide()" data-testid="twr-wide" (change)="wide.set($any($event.target).checked)" />
+          {{ i18n.t('twr.wide') }}
+        </label>
+        <label class="check">
+          <input type="checkbox" [checked]="breakWords()" data-testid="twr-breakWords" (change)="breakWords.set($any($event.target).checked)" />
+          {{ i18n.t('twr.breakWords') }}
+        </label>
+        <label class="check">
+          <input type="checkbox" [checked]="reflow()" data-testid="twr-reflow" (change)="reflow.set($any($event.target).checked)" />
+          {{ i18n.t('twr.reflow') }}
+        </label>
+      </div>
+    } @else if (op() === 'join') {
+      <div class="grid">
+        <div class="field">
+          <label for="twr-separator">{{ i18n.t('twr.separator') }}</label>
+          <input id="twr-separator" type="text" autocomplete="off" spellcheck="false" [value]="separator()" aria-describedby="twr-separator-hint" data-testid="twr-separator" (input)="separator.set($any($event.target).value)" />
+          <p id="twr-separator-hint" class="hint">{{ i18n.t('twr.separator.hint') }}</p>
+        </div>
+      </div>
+      <div class="checks">
+        <label class="check">
+          <input type="checkbox" [checked]="trim()" data-testid="twr-trim" (change)="trim.set($any($event.target).checked)" />
+          {{ i18n.t('twr.trim') }}
+        </label>
+        <label class="check">
+          <input type="checkbox" [checked]="skipEmpty()" data-testid="twr-skipEmpty" (change)="skipEmpty.set($any($event.target).checked)" />
+          {{ i18n.t('twr.skipEmpty') }}
+        </label>
+        <label class="check">
+          <input type="checkbox" [checked]="keepParagraphs()" data-testid="twr-keepParagraphs" (change)="keepParagraphs.set($any($event.target).checked)" />
+          {{ i18n.t('twr.keepParagraphs') }}
+        </label>
+      </div>
+    } @else {
+      <div class="grid">
+        <div class="field">
+          <label for="twr-prefix">{{ i18n.t('twr.prefix') }}</label>
+          <input id="twr-prefix" type="text" autocomplete="off" spellcheck="false" [value]="prefix()" data-testid="twr-prefix" (input)="prefix.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="twr-suffix">{{ i18n.t('twr.suffix') }}</label>
+          <input id="twr-suffix" type="text" autocomplete="off" spellcheck="false" [value]="suffix()" data-testid="twr-suffix" (input)="suffix.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="twr-add">{{ i18n.t('twr.add') }}</label>
+          <input id="twr-add" type="text" inputmode="numeric" autocomplete="off" [value]="add()" [attr.aria-invalid]="error() === 'indent'" [attr.aria-describedby]="error() ? 'twr-error' : null" data-testid="twr-add" (input)="add.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="twr-remove">{{ i18n.t('twr.remove') }}</label>
+          <input id="twr-remove" type="text" inputmode="numeric" autocomplete="off" [value]="remove()" [attr.aria-invalid]="error() === 'indent'" [attr.aria-describedby]="error() ? 'twr-error' : null" data-testid="twr-remove" (input)="remove.set($any($event.target).value)" />
+        </div>
+      </div>
+      <div class="checks">
+        <label class="check">
+          <input type="checkbox" [checked]="tab()" data-testid="twr-tab" (change)="tab.set($any($event.target).checked)" />
+          {{ i18n.t('twr.tab') }}
+        </label>
+        <label class="check">
+          <input type="checkbox" [checked]="skipBlank()" data-testid="twr-skipBlank" (change)="skipBlank.set($any($event.target).checked)" />
+          {{ i18n.t('twr.skipBlank') }}
+        </label>
+      </div>
+    }
+  </fieldset>
+
+  @if (error()) {
+    <p id="twr-error" class="tool-error" role="alert" data-testid="twr-error">{{ errorText() }}</p>
+  }
+
+  <div class="field">
+    <label for="twr-output">{{ i18n.t('twr.output') }}</label>
+    <textarea id="twr-output" class="io-textarea" rows="10" wrap="off" readonly spellcheck="false" [value]="output()" data-testid="twr-output"></textarea>
+    <p class="hint" role="status" aria-live="polite" data-testid="twr-stats">{{ stats() }}</p>
+  </div>
+
+  <div class="actions">
+    <app-copy-button shortcut="copy" [text]="output()" [label]="i18n.t('twr.copy')" [disabled]="output() === ''" />
+    <button type="button" class="btn small" data-shortcut="download" data-testid="twr-download" [disabled]="output() === ''" (click)="download()">{{ i18n.t('twr.download') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" data-testid="twr-clear" [disabled]="text() === ''" (click)="text.set('')">{{ i18n.t('twr.clear') }}</button>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="text-wrapper" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

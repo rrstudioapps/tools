@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: a capo a larghezza fissa, giustificazione, unione delle righe, rientri, prefissi e suffissi.',
+        en: 'New tool: fixed-width word wrap, justification, line joining, indents, prefixes and suffixes.',
+        toolIds: ['text-wrapper'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: accordatore per chitarra, basso, ukulele, violino e cromatico, con microfono e toni di riferimento.',
         en: 'New tool: tuner for guitar, bass, ukulele, violin and chromatic use, with microphone and reference tones.',
         toolIds: ['instrument-tuner'],

@@ -3941,4 +3941,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.tun.title', descriptionKey: 'seo.tun.desc' },
     loadComponent: () => import('./instrument-tuner/instrument-tuner.page').then((m) => m.InstrumentTunerPage),
   },
+  {
+    id: 'text-wrapper',
+    path: 'text-wrapper',
+    icon: 'paragraph',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'a capo testo larghezza colonne 72 80 word wrap unisci righe rientro indentare prefisso suffisso citazione giustifica cjk emoji email commit',
+      en: 'word wrap text width columns 72 80 line break join lines indent prefix suffix quote justify cjk emoji email commit reflow',
+    },
+    titleKey: 'tool.twr.title',
+    descriptionKey: 'tool.twr.desc',
+    seo: { titleKey: 'seo.twr.title', descriptionKey: 'seo.twr.desc' },
+    loadComponent: () => import('./text-wrapper/text-wrapper.page').then((m) => m.TextWrapperPage),
+  },
 ];
