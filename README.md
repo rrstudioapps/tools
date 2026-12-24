@@ -191,6 +191,18 @@ Percentages, units, dates, time zones and number bases.
 | [**Area and volume calculator**](https://tools.rrstudio.app/geometry-calculator) | Area, perimeter, volume and surface of 20 shapes and solids, with formulas and reverse calculation. |
 | [**Triangle solver**](https://tools.rrstudio.app/triangle-solver) | From three elements find sides, angles, area and heights of a triangle, with a drawing and both solutions when there are two. |
 | [**Function plotter**](https://tools.rrstudio.app/function-plotter) | Plot up to four functions, find zeros and intersections, build a table and download the graph as SVG or PNG. |
+| [**Combinatorics calculator**](https://tools.rrstudio.app/combinatorics-calculator) | Exact permutations, arrangements and combinations, anagrams, binomial and probability. |
+| [**Unit price comparison**](https://tools.rrstudio.app/unit-price-comparison) | Price per kg, litre or piece for several packs, with 3 for 2 and discounts: which is cheaper. |
+| [**Print size and DPI**](https://tools.rrstudio.app/print-size-dpi) | Convert pixels to print size and back, find the largest print of a photo and the viewing distance. |
+| [**Paper sizes**](https://tools.rrstudio.app/paper-sizes) | A, B, C, US, envelope and photo sizes, to-scale comparison and weight of sheets and parcels. |
+| [**Electricity cost**](https://tools.rrstudio.app/electricity-cost) | Work out the consumption and cost of your appliances from watts, hours of use and price per kWh, standby included. |
+| [**Download time**](https://tools.rrstudio.app/download-time) | Work out how long a file transfer takes from size and speed, with MB, MiB and Mbit and a comparison of connections. |
+| [**Cooking converter**](https://tools.rrstudio.app/cooking-converter) | Cups and spoons to grams, oven temperatures, recipe scaling and pan size conversion. |
+| [**Paint and tile calculator**](https://tools.rrstudio.app/paint-tile-calculator) | How much paint, how many tiles, wallpaper rolls and skirting boards your job needs. |
+| [**Resistor and Ohm’s law**](https://tools.rrstudio.app/resistor-ohm-calculator) | Colour code both ways, SMD markings, Ohm’s law, voltage divider, E series and LED resistor. |
+| [**Week number**](https://tools.rrstudio.app/week-number) | ISO and US week of a date, dates of a week, yearly list, day of the year and Julian day. |
+| [**Sunrise and sunset**](https://tools.rrstudio.app/sunrise-sunset) | When the sun rises and sets in your city or at any coordinates, with twilight times and a monthly table. |
+| [**Moon phases**](https://tools.rrstudio.app/moon-phase) | The Moon phase on any date, the next four phases and a monthly lunar calendar. |
 
 ### Developers
 
