@@ -3,7 +3,7 @@
 import type { ToolDictionaries } from '../../core/i18n/i18n.service';
 
 const it = {
-  'jwtg.lead': 'Crea e firma un JSON Web Token direttamente nel browser: scegli l\'algoritmo, scrivi header e payload, aggiungi i claim più comuni e copia il token. Per HS256, HS384 e HS512 basta un segreto; per RS256 ed ES256 puoi generare una coppia di chiavi di prova o usare la tua chiave privata.',
+  'jwtg.lead': 'Crea e firma un JSON Web Token: scegli l\'algoritmo, scrivi header e payload e copia il token.',
   'jwtg.warn.title': 'Non inserire segreti o chiavi di produzione.',
   'jwtg.warn.body': 'Nulla lascia il browser e non viene salvato, ma questo strumento serve per prove e sviluppo: usa segreti e chiavi di test. Il link condiviso non contiene mai segreti né chiavi.',
   'jwtg.decoder': 'Devi solo leggere un token?',
@@ -73,7 +73,7 @@ const it = {
 };
 
 const en: typeof it = {
-  'jwtg.lead': 'Create and sign a JSON Web Token right in your browser: pick the algorithm, write the header and payload, add the usual claims and copy the token. HS256, HS384 and HS512 need just a secret; for RS256 and ES256 you can generate a test key pair or use your own private key.',
+  'jwtg.lead': 'Create and sign a JSON Web Token: pick the algorithm, write the header and payload, and copy the token.',
   'jwtg.warn.title': 'Never enter production secrets or keys.',
   'jwtg.warn.body': 'Nothing leaves the browser and nothing is stored, but this tool is for testing and development: use test secrets and keys. The shared link never contains secrets or keys.',
   'jwtg.decoder': 'Only need to read a token?',

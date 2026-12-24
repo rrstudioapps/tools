@@ -284,6 +284,24 @@ select option {
   flex: 1 0 auto;
   align-content: end;
 }
+// «Scegli file» del browser con l'aspetto dei pulsanti del sito
+:where(input[type='file']) {
+  max-width: 100%;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  &::file-selector-button {
+    height: 32px;
+    margin-right: var(--space-3);
+    padding: 0 var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-weight: var(--fw-medium);
+    cursor: pointer;
+  }
+}
 :where(input[type='range']) {
   min-height: 24px;
 }

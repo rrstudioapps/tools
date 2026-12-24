@@ -12,10 +12,6 @@
     <span>{{ i18n.t('jwtg.warn.body') }}</span>
   </div>
 
-  <p class="hint crosslink" data-testid="jwtg-crosslink">
-    {{ i18n.t('jwtg.decoder') }} <a [routerLink]="i18n.link('jwt-decoder')">{{ i18n.t('jwtg.decoder.link') }}</a>
-  </p>
-
   <div class="bar">
     <app-segmented [label]="i18n.t('jwtg.alg')" [options]="algOptions" [value]="alg()" (valueChange)="setAlg($event)" />
   </div>
@@ -75,6 +71,10 @@
       }
     }
   </section>
+
+  <p class="hint crosslink" data-testid="jwtg-crosslink">
+    {{ i18n.t('jwtg.decoder') }} <a [routerLink]="i18n.link('jwt-decoder')">{{ i18n.t('jwtg.decoder.link') }}</a>
+  </p>
 
   <div class="jwtg-layout">
     <div class="field">

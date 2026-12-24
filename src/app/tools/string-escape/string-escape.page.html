@@ -18,7 +18,6 @@
     </div>
   </div>
 
-  <p class="hint format-note" data-testid="esc-note">{{ i18n.t('esc.note.' + format()) }}</p>
   @if (format() === 'sql') {
     <p class="tool-warn" role="note" data-testid="esc-sql-warn">{{ i18n.t('esc.sql.warn') }}</p>
   }
@@ -40,6 +39,7 @@
           data-testid="esc-input"
           (input)="input.set($any($event.target).value)"
         ></textarea>
+        <p class="hint format-note" data-testid="esc-note">{{ i18n.t('esc.note.' + format()) }}</p>
         <p id="esc-counter" class="hint">{{ inputCounter() }}</p>
       </div>
 

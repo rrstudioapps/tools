@@ -3,8 +3,7 @@
 import type { ToolDictionaries } from '../../core/i18n/i18n.service';
 
 const it = {
-  'gcf.lead':
-    'Genera codici fiscali e partite IVA di prova, formalmente validi ma inventati: per ogni codice fiscale nome, cognome, sesso, data e luogo di nascita coerenti con il codice. Scegli quanti generarne, filtra per sesso, data o comune e, se serve, applica l\'omocodia. Con un seme ottieni sempre gli stessi risultati.',
+  'gcf.lead': 'Codici fiscali e partite IVA di prova, formalmente validi ma inventati, con dati anagrafici coerenti.',
   'gcf.warning':
     'Sono codici inventati, da usare solo per test: hanno il formato e le cifre di controllo giusti, ma non appartengono a nessuno. Non usarli per scopi ufficiali, per registrarti a servizi o per fingerti un\'altra persona.',
   'gcf.mode': 'Che cosa generare',
@@ -100,8 +99,7 @@ const it = {
 };
 
 const en: typeof it = {
-  'gcf.lead':
-    'Generate test Italian tax codes (codici fiscali) and VAT numbers (partite IVA): formally valid but made up. For each tax code you get first name, surname, sex, date and place of birth consistent with the code. Choose how many to generate, filter by sex, date or municipality and, if needed, apply homocode substitution (omocodia). With a seed you always get the same results.',
+  'gcf.lead': 'Made-up Italian tax codes and VAT numbers for testing: formally valid, with matching personal details.',
   'gcf.warning':
     'These are made-up codes, for testing only: they have the right format and check digits, but belong to nobody. Do not use them for official purposes, to sign up for services or to pose as another person.',
   'gcf.mode': 'What to generate',

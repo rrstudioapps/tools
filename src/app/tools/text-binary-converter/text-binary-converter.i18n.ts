@@ -3,7 +3,7 @@
 import type { ToolDictionaries } from '../../core/i18n/i18n.service';
 
 const it = {
-  'tbin.lead': 'Trasforma un testo nei suoi byte (UTF-8, UTF-16, Latin-1, Windows-1252, ASCII) mostrati in esadecimale, binario, decimale, ottale o Base64, e fai il percorso inverso. Gli errori di decodifica sono segnalati con la posizione, senza sostituzioni silenziose.',
+  'tbin.lead': 'Trasforma un testo nei suoi byte in esadecimale, binario, decimale, ottale o Base64, e viceversa.',
   'tbin.direction': 'Direzione',
   'tbin.dir.toBytes': 'Testo → byte',
   'tbin.dir.toText': 'Byte → testo',
@@ -95,7 +95,7 @@ const it = {
 };
 
 const en: typeof it = {
-  'tbin.lead': 'Turn text into its bytes (UTF-8, UTF-16, Latin-1, Windows-1252, ASCII) shown as hexadecimal, binary, decimal, octal or Base64, and go the other way round. Decoding errors are reported with their position, with no silent replacement.',
+  'tbin.lead': 'Turn text into its bytes as hexadecimal, binary, decimal, octal or Base64, and back.',
   'tbin.direction': 'Direction',
   'tbin.dir.toBytes': 'Text → bytes',
   'tbin.dir.toText': 'Bytes → text',

@@ -6,14 +6,6 @@
   gap: var(--space-4);
   align-items: start;
 }
-@media (max-width: 900px) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .side {
-    order: -1;
-  }
-}
 .controls,
 .side {
   display: flex;
@@ -21,13 +13,10 @@
   gap: var(--space-4);
   min-width: 0;
 }
-.side {
-  position: sticky;
-  top: var(--space-4);
-}
-@media (max-width: 900px) {
+@media (min-width: 901px) {
   .side {
-    position: static;
+    position: sticky;
+    top: var(--space-4);
   }
 }
 .block {
@@ -229,4 +218,19 @@
   font-size: var(--fs-sm);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  // su telefono: anteprima, comandi, codice
+  .side {
+    display: contents;
+    > :first-child {
+      order: -1;
+    }
+    > :last-child {
+      order: 1;
+    }
+  }
 }

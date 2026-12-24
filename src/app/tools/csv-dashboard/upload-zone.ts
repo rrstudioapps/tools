@@ -57,6 +57,11 @@ import { ACCEPT_ATTR } from './file-parser.service';
         border-color var(--dur) var(--ease),
         background-color var(--dur) var(--ease);
     }
+    @media (max-width: 640px) {
+      .drop {
+        padding: var(--space-5) var(--space-4);
+      }
+    }
     .drop:hover {
       border-color: var(--muted);
     }

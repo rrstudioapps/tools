@@ -3,7 +3,7 @@
 import type { ToolDictionaries } from '../../core/i18n/i18n.service';
 
 const it = {
-  'esc.lead': 'Incolla un testo e ottieni la versione con i caratteri speciali protetti per JSON, JavaScript, Python, regex, shell, SQL, CSV, Java/C# o PHP, oppure fai il percorso inverso. Gli errori nelle sequenze di escape sono segnalati con la posizione.',
+  'esc.lead': 'Proteggi i caratteri speciali di un testo per JSON, JavaScript, regex, shell, SQL e altri formati, o fai il percorso inverso.',
   'esc.format': 'Formato',
   'esc.direction': 'Direzione',
   'esc.dir.escape': 'Escape',
@@ -81,7 +81,7 @@ const it = {
 };
 
 const en: typeof it = {
-  'esc.lead': 'Paste some text and get the version with special characters protected for JSON, JavaScript, Python, regex, shell, SQL, CSV, Java/C# or PHP, or go the other way round. Errors in escape sequences are reported with their position.',
+  'esc.lead': 'Protect the special characters in a text for JSON, JavaScript, regex, shell, SQL and more, or go the other way round.',
   'esc.format': 'Format',
   'esc.direction': 'Direction',
   'esc.dir.escape': 'Escape',
