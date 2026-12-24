@@ -3506,4 +3506,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.geo.title', descriptionKey: 'seo.geo.desc' },
     loadComponent: () => import('./geometry-calculator/geometry-calculator.page').then((m) => m.GeometryCalculatorPage),
   },
+  {
+    id: 'triangle-solver',
+    path: 'triangle-solver',
+    icon: 'ruler',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'triangolo risolutore lati angoli area altezza trigonometria teorema coseno seni erone ipotenusa',
+      en: 'triangle solver sides angles area height trigonometry law of cosines sines heron hypotenuse',
+    },
+    titleKey: 'tool.tri.title',
+    descriptionKey: 'tool.tri.desc',
+    seo: { titleKey: 'seo.tri.title', descriptionKey: 'seo.tri.desc' },
+    loadComponent: () => import('./triangle-solver/triangle-solver.page').then((m) => m.TriangleSolverPage),
+  },
 ];

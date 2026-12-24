@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: risolvi un triangolo da tre elementi, con disegno.',
+        en: 'New tool: solve a triangle from three elements, with a drawing.',
+        toolIds: ['triangle-solver'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: aree, perimetri, volumi e superfici di 20 figure, con formule e calcolo inverso.',
         en: 'New tool: areas, perimeters, volumes and surfaces of 20 shapes, with formulas and reverse calculation.',
         toolIds: ['geometry-calculator'],

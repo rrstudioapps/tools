@@ -1,0 +1,85 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.tri.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('tri.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="panel">
+    <div class="field">
+      <label for="tri-kind">{{ i18n.t('tri.kind') }}</label>
+      <select id="tri-kind" data-testid="tri-kind" (change)="setKind($any($event.target).value)">
+        @for (c of cases; track c) {
+          <option [value]="c" [selected]="kind() === c">{{ i18n.t('tri.kind.' + c) }}</option>
+        }
+      </select>
+    </div>
+    <div class="inputs">
+      @for (f of fields(); track f.i) {
+        <div class="field">
+          <label [for]="'tri-v' + (f.i + 1)">{{ f.label }}</label>
+          <input
+            [id]="'tri-v' + (f.i + 1)"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            maxlength="30"
+            [value]="f.text"
+            [attr.aria-invalid]="f.invalid"
+            [attr.aria-describedby]="errorText() ? 'tri-err' : null"
+            (input)="setValue(f.i, $any($event.target).value)"
+          />
+        </div>
+      }
+    </div>
+    <div>
+      <button type="button" class="btn" data-shortcut="clear" (click)="clear()">{{ i18n.t('tri.clear') }}</button>
+    </div>
+  </div>
+
+  <div class="results" aria-live="polite">
+    @if (errorText()) {
+      <p id="tri-err" class="tool-error" data-testid="tri-error">{{ errorText() }}</p>
+    } @else if (solutions().length === 0) {
+      <p class="hint">{{ i18n.t('tri.empty') }}</p>
+    } @else {
+      @if (solutions().length > 1) {
+        <p data-testid="tri-two">{{ i18n.t('tri.two') }}</p>
+      }
+      @for (s of solutions(); track $index; let n = $index) {
+        <section class="solution" [attr.aria-labelledby]="'tri-sol-' + n" [attr.data-testid]="'tri-sol-' + n">
+          <div class="head">
+            <h2 class="eyebrow" [id]="'tri-sol-' + n">{{ solutions().length > 1 ? i18n.t('tri.solution', { n: n + 1 }) : i18n.t('tri.result') }}</h2>
+            <app-copy-button [shortcut]="n === 0 ? 'copy' : ''" [text]="s.text" />
+          </div>
+          <p class="summary">{{ s.summary }}</p>
+          <div class="body">
+            <svg [attr.viewBox]="viewBox" role="img" [attr.aria-label]="i18n.t('tri.drawing')">
+              <polygon [attr.points]="s.draw.points" />
+              @for (v of s.draw.vertices; track v.name) {
+                <text [attr.x]="v.x" [attr.y]="v.y">{{ v.name }}</text>
+              }
+              @for (v of s.draw.sides; track v.name) {
+                <text class="side" [attr.x]="v.x" [attr.y]="v.y">{{ v.name }}</text>
+              }
+            </svg>
+            <dl>
+              @for (r of s.rows; track r.id) {
+                <div>
+                  <dt>{{ r.label }}</dt>
+                  <dd [attr.data-testid]="'tri-' + n + '-' + r.id">{{ r.value }}</dd>
+                </div>
+              }
+            </dl>
+          </div>
+        </section>
+      }
+    }
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="triangle-solver" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
