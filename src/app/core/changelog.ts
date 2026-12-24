@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo calcolo delle scale: alzata, pedata, sviluppo e disegno in scala a partire dal dislivello.',
+        en: 'New stair calculator: riser, tread, run and a scale drawing from the total height.',
+        toolIds: ['stair-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo calcolo del calcestruzzo: volume, sacchi e dosi per solette, plinti, pilastri, muri e gradinate.',
         en: 'New concrete calculator: volume, bags and mix for slabs, footings, columns, walls and steps.',
         toolIds: ['concrete-calculator'],

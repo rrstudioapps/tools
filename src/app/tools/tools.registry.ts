@@ -5021,4 +5021,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.cnc.title', descriptionKey: 'seo.cnc.desc' },
     loadComponent: () => import('./concrete-calculator/concrete-calculator.page').then((m) => m.ConcreteCalculatorPage),
   },
+  {
+    id: 'stair-calculator',
+    path: 'stair-calculator',
+    icon: 'layers',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'scala gradini alzata pedata sviluppo inclinazione pendenza formula blondel dislivello',
+      en: 'stair staircase steps riser tread run pitch rise blondel formula',
+    },
+    titleKey: 'tool.stc.title',
+    descriptionKey: 'tool.stc.desc',
+    seo: { titleKey: 'seo.stc.title', descriptionKey: 'seo.stc.desc' },
+    loadComponent: () => import('./stair-calculator/stair-calculator.page').then((m) => m.StairCalculatorPage),
+  },
 ];
