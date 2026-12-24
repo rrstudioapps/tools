@@ -1,0 +1,75 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.vec.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('vec.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="vec-layout">
+    <div class="controls">
+      @for (f of fields; track f.id) {
+        <div class="field">
+          <label [for]="'vec-' + f.id">{{ i18n.t(f.optional ? 'vec.field.optional' : 'vec.field', { v: f.name }) }}</label>
+          <input
+            [id]="'vec-' + f.id"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            [placeholder]="i18n.t('vec.field.ph')"
+            [value]="f.value()"
+            [attr.data-testid]="'vec-' + f.id"
+            [attr.aria-invalid]="errorField() === f.name ? 'true' : null"
+            [attr.aria-describedby]="errorField() === f.name ? 'vec-hint vec-error' : 'vec-hint'"
+            (input)="f.value.set($any($event.target).value)"
+          />
+        </div>
+      }
+      <p id="vec-hint" class="hint">{{ i18n.t('vec.hint') }}</p>
+      <div class="actions">
+        <button type="button" class="btn" data-shortcut="clear" data-testid="vec-clear" (click)="clear()">{{ i18n.t('vec.clear') }}</button>
+      </div>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('vec.result')" aria-live="polite">
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('vec.result') }}</h2>
+        @if (rows().length) {
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        }
+      </div>
+      @if (error()) {
+        <p id="vec-error" class="tool-error" data-testid="vec-error">{{ error() }}</p>
+      } @else if (!rows().length) {
+        <p class="hint">{{ i18n.t('vec.empty') }}</p>
+      } @else {
+        <dl class="rows">
+          @for (r of rows(); track r.id) {
+            <div>
+              <dt>{{ r.label }}</dt>
+              <dd [attr.data-testid]="'vec-res-' + r.id">{{ r.value }}</dd>
+            </div>
+          }
+        </dl>
+      }
+    </section>
+  </div>
+
+  @if (plot().length) {
+    <figure class="plot">
+      <svg [attr.viewBox]="'0 0 ' + size + ' ' + size" role="img" [attr.aria-label]="plotLabel()" data-testid="vec-plot">
+        <path class="axis" [attr.d]="'M0 ' + half + 'H' + size + 'M' + half + ' 0V' + size" />
+        @for (p of plot(); track p.name) {
+          <path [attr.class]="'arrow arrow-' + p.kind" [attr.d]="p.path" />
+          <text [attr.x]="p.x" [attr.y]="p.y" text-anchor="middle" dominant-baseline="middle">{{ p.name }}</text>
+        }
+      </svg>
+      <figcaption class="hint">{{ i18n.t('vec.plot.caption') }}</figcaption>
+    </figure>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="vector-calculator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

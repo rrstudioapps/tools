@@ -4106,4 +4106,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.lgc.title', descriptionKey: 'seo.lgc.desc' },
     loadComponent: () => import('./logarithm-calculator/logarithm-calculator.page').then((m) => m.LogarithmCalculatorPage),
   },
+  {
+    id: 'vector-calculator',
+    path: 'vector-calculator',
+    icon: 'expand',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'vettori vettore prodotto scalare vettoriale misto modulo angolo proiezione versore 2d 3d',
+      en: 'vectors vector dot cross triple product magnitude angle projection unit 2d 3d',
+    },
+    titleKey: 'tool.vec.title',
+    descriptionKey: 'tool.vec.desc',
+    seo: { titleKey: 'seo.vec.title', descriptionKey: 'seo.vec.desc' },
+    loadComponent: () => import('./vector-calculator/vector-calculator.page').then((m) => m.VectorCalculatorPage),
+  },
 ];

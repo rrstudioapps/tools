@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuova calcolatrice vettoriale: prodotti, angoli, proiezioni e disegno nel piano.',
+        en: 'New vector calculator: products, angles, projections and a drawing in the plane.',
+        toolIds: ['vector-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: calcolatrice dei logaritmi in qualsiasi base, con proprietà passo per passo, decibel e pH.',
         en: 'New: logarithm calculator for any base, with step-by-step log rules, decibels and pH.',
         toolIds: ['logarithm-calculator'],
