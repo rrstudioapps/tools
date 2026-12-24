@@ -4346,4 +4346,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.tbr.title', descriptionKey: 'seo.tbr.desc' },
     loadComponent: () => import('./tournament-bracket/tournament-bracket.page').then((m) => m.TournamentBracketPage),
   },
+  {
+    id: 'bit-flags',
+    path: 'bit-flags',
+    icon: 'binary',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'bit flag maschera bitmask bitfield and or xor shift scorrimento binario esadecimale permessi registro enum',
+      en: 'bit flags bitmask calculator bitfield bitwise and or xor shift binary hex permissions register enum',
+    },
+    titleKey: 'tool.bfl.title',
+    descriptionKey: 'tool.bfl.desc',
+    seo: { titleKey: 'seo.bfl.title', descriptionKey: 'seo.bfl.desc' },
+    loadComponent: () => import('./bit-flags/bit-flags.page').then((m) => m.BitFlagsPage),
+  },
 ];

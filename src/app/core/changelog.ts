@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: dai un nome ai bit di una maschera, leggi i flag attivi di un valore e copia le costanti per il tuo codice.',
+        en: 'New tool: name the bits of a mask, see which flags a value has set and copy the constants for your code.',
+        toolIds: ['bit-flags'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: tornei a girone con classifica o a eliminazione diretta.',
         en: 'New tool: round-robin or single-elimination tournaments.',
         toolIds: ['tournament-bracket'],

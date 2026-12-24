@@ -1,0 +1,162 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.bfl.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('bfl.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bfl-layout">
+    <div class="col">
+      <div class="row">
+        <div class="field">
+          <label for="bfl-value">{{ i18n.t('bfl.value') }}</label>
+          <input id="bfl-value" type="text" autocomplete="off" spellcheck="false" data-testid="bfl-value" aria-describedby="bfl-value-msg"
+            [attr.aria-invalid]="valueError() ? true : null" [value]="value()" (input)="setValue($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="bfl-width">{{ i18n.t('bfl.width') }}</label>
+          <select id="bfl-width" data-testid="bfl-width" (change)="width.set($any($event.target).value)">
+            @for (w of widths; track w) {
+              <option [value]="w" [selected]="'' + w === width()">{{ i18n.t('bfl.width.n', { n: w }) }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      <div id="bfl-value-msg">
+        @if (valueError()) {
+          <p class="tool-error" data-testid="bfl-value-error">{{ valueError() }}</p>
+        } @else {
+          <p class="hint">{{ i18n.t('bfl.value.hint') }}</p>
+        }
+      </div>
+      <div class="field">
+        <label for="bfl-defs">{{ i18n.t('bfl.defs') }}</label>
+        <textarea id="bfl-defs" rows="8" maxlength="4000" spellcheck="false" data-testid="bfl-defs" aria-describedby="bfl-defs-msg"
+          [attr.aria-invalid]="defsError() ? true : null" [value]="defs()" (input)="defs.set($any($event.target).value)"></textarea>
+        <div id="bfl-defs-msg">
+          @if (defsError()) {
+            <p class="tool-error" data-testid="bfl-defs-error">{{ defsError() }}</p>
+          }
+          <p class="hint">{{ i18n.t('bfl.defs.hint') }}</p>
+        </div>
+      </div>
+      <div>
+        <button type="button" class="btn" data-shortcut="clear" (click)="clear()">{{ i18n.t('bfl.clear') }}</button>
+      </div>
+    </div>
+
+    <section class="box col" [attr.aria-label]="i18n.t('bfl.result')">
+      <h2 class="eyebrow">{{ i18n.t('bfl.result') }}</h2>
+      <dl class="forms" aria-live="polite">
+        @for (f of forms(); track f.id) {
+          <div>
+            <dt>{{ f.label }}</dt>
+            <dd [attr.data-testid]="'bfl-' + f.id">{{ f.text }}</dd>
+            <app-copy-button [text]="f.text" />
+          </div>
+        }
+      </dl>
+      @if (flags().length) {
+        <fieldset class="flags">
+          <legend>{{ i18n.t('bfl.flags') }}</legend>
+          @for (f of flags(); track f.name) {
+            <label class="check">
+              <input type="checkbox" [attr.data-testid]="'bfl-flag-' + f.name" [checked]="f.state === 'on'" [indeterminate]="f.state === 'partial'"
+                [disabled]="current() === null || f.locked" (change)="toggleNamed(f.mask)" />
+              <span class="name">{{ f.name }}</span>
+              <span class="mask">{{ f.hex }}</span>
+              @if (f.state === 'partial') {
+                <span class="mask">{{ i18n.t('bfl.partial') }}</span>
+              }
+            </label>
+          }
+        </fieldset>
+      }
+      @for (f of fields(); track f.field.name) {
+        <div class="field">
+          <label [for]="'bfl-field-' + f.field.name">{{ i18n.t('bfl.field', { name: f.field.name, from: f.from, to: f.to, max: f.max }) }}</label>
+          <input [id]="'bfl-field-' + f.field.name" type="text" inputmode="numeric" autocomplete="off" [value]="f.value"
+            [disabled]="current() === null" [attr.aria-invalid]="badField() === f.field.name ? true : null"
+            [attr.aria-describedby]="badField() === f.field.name ? 'bfl-field-error' : null" (change)="writeField(f.field, $any($event.target).value)" />
+          @if (badField() === f.field.name) {
+            <p id="bfl-field-error" class="tool-error" aria-live="polite">{{ i18n.t('bfl.err.field', { max: f.max }) }}</p>
+          }
+        </div>
+      }
+      @if (unknown()) {
+        <p class="hint" data-testid="bfl-unknown">{{ i18n.t('bfl.unknown', { mask: unknown() }) }}</p>
+      }
+    </section>
+  </div>
+
+  <section class="section">
+    <h2>{{ i18n.t('bfl.bits') }}</h2>
+    <p class="hint">{{ i18n.t('bfl.bits.hint') }}</p>
+    <div class="bits">
+      @for (b of bits(); track b.bit) {
+        <button type="button" class="bit" [class.on]="b.on" [class.named]="b.named" [attr.aria-pressed]="b.on" [attr.aria-label]="b.label"
+          [title]="b.label" [disabled]="current() === null" (click)="flipBit(b.mask)">
+          <span class="n" aria-hidden="true">{{ b.bit }}</span>
+          <span class="v" aria-hidden="true">{{ b.on ? 1 : 0 }}</span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>{{ i18n.t('bfl.ops') }}</h2>
+    <div class="row">
+      <div class="field">
+        <label for="bfl-op">{{ i18n.t('bfl.op') }}</label>
+        <select id="bfl-op" data-testid="bfl-op" (change)="op.set($any($event.target).value)">
+          @for (o of operations; track o) {
+            <option [value]="o" [selected]="o === op()">{{ i18n.t('bfl.op.' + o) }}</option>
+          }
+        </select>
+      </div>
+      @if (op() !== 'not') {
+        <div class="field">
+          <label for="bfl-operand">{{ i18n.t(shift() ? 'bfl.positions' : 'bfl.operand') }}</label>
+          <input id="bfl-operand" type="text" autocomplete="off" spellcheck="false" data-testid="bfl-operand" [value]="operand()"
+            [attr.aria-invalid]="operandError() ? true : null" [attr.aria-describedby]="operandError() ? 'bfl-operand-error' : null"
+            (input)="operand.set($any($event.target).value)" />
+        </div>
+      }
+    </div>
+    <div aria-live="polite">
+      @if (opResult(); as r) {
+        <p class="out" data-testid="bfl-op-result">{{ r.hex }} = {{ r.dec }}</p>
+        <p class="out">{{ r.bin }}</p>
+        <button type="button" class="btn" data-testid="bfl-use" (click)="useResult()">{{ i18n.t('bfl.use') }}</button>
+      } @else if (operandError()) {
+        <p id="bfl-operand-error" class="tool-error">{{ operandError() }}</p>
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>{{ i18n.t('bfl.code') }}</h2>
+    <div class="row">
+      <div class="field">
+        <label for="bfl-language">{{ i18n.t('bfl.language') }}</label>
+        <select id="bfl-language" data-testid="bfl-language" (change)="language.set($any($event.target).value)">
+          @for (l of languages; track l) {
+            <option [value]="l" [selected]="l === language()">{{ languageNames[l] }}</option>
+          }
+        </select>
+      </div>
+    </div>
+    @if (code()) {
+      <pre data-testid="bfl-code">{{ code() }}</pre>
+      <app-copy-button shortcut="copy" [text]="code()" />
+    } @else {
+      <p class="hint">{{ i18n.t('bfl.code.empty') }}</p>
+    }
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="bit-flags" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
