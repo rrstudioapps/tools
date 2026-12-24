@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: numero della settimana, con le date di ogni settimana e il giorno giuliano.',
+        en: 'New: week number, with the dates of every week and the Julian day.',
+        toolIds: ['week-number'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: calcolatore per resistenze (codice colori, sigle SMD, legge di Ohm, serie e parallelo, LED).',
         en: 'New: resistor calculator (colour code, SMD markings, Ohm’s law, series and parallel, LED).',
         toolIds: ['resistor-ohm-calculator'],

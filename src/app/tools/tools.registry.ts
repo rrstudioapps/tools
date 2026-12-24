@@ -3671,4 +3671,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.roc.title', descriptionKey: 'seo.roc.desc' },
     loadComponent: () => import('./resistor-ohm-calculator/resistor-ohm-calculator.page').then((m) => m.ResistorOhmCalculatorPage),
   },
+  {
+    id: 'week-number',
+    path: 'week-number',
+    icon: 'calendar',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'numero settimana iso 8601 calendario giorno dell anno giuliano julian',
+      en: 'week number iso 8601 calendar day of year julian',
+    },
+    titleKey: 'tool.wkn.title',
+    descriptionKey: 'tool.wkn.desc',
+    seo: { titleKey: 'seo.wkn.title', descriptionKey: 'seo.wkn.desc' },
+    loadComponent: () => import('./week-number/week-number.page').then((m) => m.WeekNumberPage),
+  },
 ];

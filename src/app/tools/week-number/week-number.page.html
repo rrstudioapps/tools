@@ -1,0 +1,101 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.wkn.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('wkn.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="wkn-layout">
+    <div class="controls">
+      <div class="field">
+        <label for="wkn-date">{{ i18n.t('wkn.date') }}</label>
+        <input id="wkn-date" type="date" min="1583-01-01" max="9999-12-31" [value]="date()" data-testid="wkn-date"
+          [attr.aria-invalid]="dateError()" aria-describedby="wkn-date-err" (input)="setDate($any($event.target).value)" />
+        @if (dateError()) {
+          <p class="tool-error" id="wkn-date-err">{{ i18n.t('wkn.err.date') }}</p>
+        }
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" data-testid="wkn-today" (click)="setToday()">{{ i18n.t('wkn.today') }}</button>
+      </div>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('wkn.result')" aria-live="polite">
+      @let d = info();
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('wkn.result') }}</h2>
+        @if (d) {
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        }
+      </div>
+      @if (d) {
+        <p class="hint">{{ d.date }}</p>
+        <p class="big" data-testid="wkn-week">{{ d.title }}</p>
+        <p class="hint">{{ i18n.t('wkn.isoNote') }}</p>
+        <dl class="rows" data-testid="wkn-rows">
+          @for (r of d.rows; track r.key) {
+            <div>
+              <dt>{{ r.label }}</dt>
+              <dd [attr.data-testid]="'wkn-' + r.key">{{ r.value }}</dd>
+            </div>
+          }
+        </dl>
+      } @else {
+        <p class="hint">{{ i18n.t('wkn.empty') }}</p>
+      }
+    </section>
+  </div>
+
+  <section class="block">
+    <h2>{{ i18n.t('wkn.lookup') }}</h2>
+    <app-segmented [label]="i18n.t('wkn.system')" [options]="systems()" [value]="system()" (valueChange)="setSystem($event)" />
+    <div class="row">
+      <div class="field">
+        <label for="wkn-year">{{ i18n.t('wkn.year') }}</label>
+        <input id="wkn-year" type="text" inputmode="numeric" autocomplete="off" maxlength="4" [value]="year()" data-testid="wkn-year"
+          [attr.aria-invalid]="lookup().state === 'error'" aria-describedby="wkn-range" (input)="year.set($any($event.target).value)" />
+      </div>
+      <div class="field">
+        <label for="wkn-num">{{ i18n.t('wkn.week') }}</label>
+        <input id="wkn-num" type="text" inputmode="numeric" autocomplete="off" maxlength="2" [value]="week()" data-testid="wkn-num"
+          [attr.aria-invalid]="lookup().state === 'error'" aria-describedby="wkn-range" (input)="week.set($any($event.target).value)" />
+      </div>
+    </div>
+    <p id="wkn-range" aria-live="polite" data-testid="wkn-range" [class.tool-error]="lookup().state === 'error'">{{ lookup().text }}</p>
+  </section>
+
+  @if (list().length) {
+    <section class="block">
+      <div class="result-head">
+        <h2>{{ i18n.t('wkn.list', { year: year() }) }}</h2>
+        <app-copy-button [text]="listText()" />
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('wkn.list', { year: year() })">
+        <table data-testid="wkn-list">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('wkn.col.week') }}</th>
+              <th scope="col">{{ i18n.t('wkn.col.from') }}</th>
+              <th scope="col">{{ i18n.t('wkn.col.to') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of list(); track r.week) {
+              <tr [class.chosen]="r.chosen" [attr.aria-current]="r.chosen ? 'true' : null">
+                <th scope="row">{{ r.week }}@if (r.chosen) { <span aria-hidden="true"> ◀</span> }</th>
+                <td>{{ r.from }}</td>
+                <td>{{ r.to }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="week-number" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
