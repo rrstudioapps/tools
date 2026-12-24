@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo generatore di Content-Security-Policy: costruiscila, controlla gli errori e calcola gli hash degli script inline.',
+        en: 'New Content-Security-Policy generator: build it, check for mistakes and hash your inline scripts.',
+        toolIds: ['csp-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo simulatore di daltonismo: guarda immagini e palette come le vede chi è daltonico e scopri i colori che si confondono.',
         en: 'New color blindness simulator: see images and palettes as colour-blind people do and spot confusable colours.',
         toolIds: ['color-blindness-simulator'],

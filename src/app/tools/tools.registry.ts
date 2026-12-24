@@ -3371,4 +3371,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.cbs.title', descriptionKey: 'seo.cbs.desc' },
     loadComponent: () => import('./color-blindness-simulator/color-blindness-simulator.page').then((m) => m.ColorBlindnessSimulatorPage),
   },
+  {
+    id: 'csp-generator',
+    path: 'csp-generator',
+    icon: 'shield',
+    category: 'security',
+    added: '2026-12-24',
+    keywords: {
+      it: 'csp content security policy generatore analizzatore intestazione header meta nginx apache unsafe-inline nonce hash sha256 script inline xss',
+      en: 'csp content security policy generator analyzer evaluator header meta nginx apache unsafe-inline nonce hash sha256 inline script xss',
+    },
+    titleKey: 'tool.cspg.title',
+    descriptionKey: 'tool.cspg.desc',
+    seo: { titleKey: 'seo.cspg.title', descriptionKey: 'seo.cspg.desc' },
+    loadComponent: () => import('./csp-generator/csp-generator.page').then((m) => m.CspGeneratorPage),
+  },
 ];

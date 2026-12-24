@@ -1,0 +1,206 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cspg.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cspg.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('cspg.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  @switch (mode()) {
+    @case ('build') {
+      <div class="layout">
+        <div class="stack">
+          <div>
+            <span class="eyebrow">{{ i18n.t('cspg.presets') }}</span>
+            <div class="actions">
+              @for (p of presets; track p) {
+                <button type="button" class="btn small" [attr.data-testid]="'cspg-preset-' + p" (click)="usePreset(p)">{{ i18n.t('cspg.preset.' + p) }}</button>
+              }
+              <button type="button" class="btn small" data-shortcut="clear" (click)="clearBuilder()">{{ i18n.t('cspg.clear') }}</button>
+            </div>
+          </div>
+          <p class="hint" id="cspg-fields-hint">{{ i18n.t('cspg.fields.hint') }}</p>
+          @for (d of directives(); track d) {
+            <div class="field">
+              <label [for]="'cspg-' + d">{{ d }}</label>
+              <input
+                type="text"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                [id]="'cspg-' + d"
+                [value]="values()[d] ?? ''"
+                [attr.aria-invalid]="built().invalid.includes(d) ? 'true' : null"
+                [attr.aria-describedby]="built().invalid.includes(d) ? 'cspg-err-' + d : 'cspg-fields-hint'"
+                (input)="setValue(d, $any($event.target).value)"
+              />
+              @if (built().invalid.includes(d)) {
+                <p class="tool-error" [id]="'cspg-err-' + d">{{ i18n.t('cspg.err.chars', { d: d }) }}</p>
+              }
+            </div>
+          }
+          <label class="check">
+            <input type="checkbox" [checked]="upgrade()" (change)="upgrade.set($any($event.target).checked)" />
+            {{ i18n.t('cspg.upgrade') }}
+          </label>
+          <label class="check">
+            <input type="checkbox" [checked]="reportOnly()" data-testid="cspg-report-only" (change)="reportOnly.set($any($event.target).checked)" />
+            {{ i18n.t('cspg.reportOnly') }}
+          </label>
+        </div>
+
+        <section class="result" [attr.aria-label]="i18n.t('cspg.result')" aria-live="polite">
+          <div class="result-head">
+            <h2 class="eyebrow">{{ i18n.t('cspg.result') }}</h2>
+            @if (output().text) {
+              <app-copy-button shortcut="copy" [text]="output().text" />
+            }
+          </div>
+          <app-segmented [label]="i18n.t('cspg.format')" [options]="formatOptions()" [(value)]="format" />
+          @if (output().unsupported) {
+            <p class="tool-error" data-testid="cspg-unsupported">{{ i18n.t('cspg.meta.noReportOnly') }}</p>
+          } @else if (output().text) {
+            <pre class="code" tabindex="0" data-testid="cspg-output">{{ output().text }}</pre>
+          } @else {
+            <p class="hint">{{ i18n.t('cspg.empty') }}</p>
+          }
+          @if (output().removed.length) {
+            <p class="hint" data-testid="cspg-removed">{{ i18n.t('cspg.meta.removed', { list: output().removed.join(', ') }) }}</p>
+          }
+          @if (built().policy) {
+            <h3 class="eyebrow">{{ i18n.t('cspg.warnings') }}</h3>
+            @if (buildFindings().length) {
+              <ul class="findings" data-testid="cspg-findings">
+                @for (f of buildFindings(); track f.code + f.d + f.v) {
+                  <li [class.high]="f.level === 'high'"><strong>{{ i18n.t('cspg.level.' + f.level) }}</strong> {{ message(f) }}</li>
+                }
+              </ul>
+            } @else {
+              <p data-testid="cspg-clean">{{ i18n.t('cspg.clean') }}</p>
+            }
+          }
+        </section>
+      </div>
+    }
+    @case ('analyze') {
+      <div class="stack">
+        <div class="field">
+          <label for="cspg-input">{{ i18n.t('cspg.input') }}</label>
+          <textarea
+            id="cspg-input"
+            rows="7"
+            spellcheck="false"
+            maxlength="20000"
+            data-testid="cspg-input"
+            [placeholder]="i18n.t('cspg.input.ph')"
+            [value]="input()"
+            (input)="input.set($any($event.target).value)"
+          ></textarea>
+        </div>
+        <section class="result" [attr.aria-label]="i18n.t('cspg.analysis')" aria-live="polite">
+          <div class="result-head">
+            <h2 class="eyebrow">{{ i18n.t('cspg.analysis') }}</h2>
+            @if (analyzeFindings().length) {
+              <app-copy-button shortcut="copy" [text]="report()" />
+            }
+          </div>
+          @if (extracted(); as e) {
+            <p class="hint" data-testid="cspg-source">{{ i18n.t('cspg.source.' + e.source) }}</p>
+            @if (e.multiple) {
+              <p class="hint">{{ i18n.t('cspg.multiple') }}</p>
+            }
+            @if (analyzeFindings().length) {
+              <ul class="findings" data-testid="cspg-analysis">
+                @for (f of analyzeFindings(); track f.code + f.d + f.v) {
+                  <li [class.high]="f.level === 'high'"><strong>{{ i18n.t('cspg.level.' + f.level) }}</strong> {{ message(f) }}</li>
+                }
+              </ul>
+            } @else {
+              <p>{{ i18n.t('cspg.clean') }}</p>
+            }
+            @if (parsedRows().length) {
+              <h3 class="eyebrow">{{ i18n.t('cspg.directives') }}</h3>
+              <dl class="rows">
+                @for (r of parsedRows(); track r.name) {
+                  <div>
+                    <dt>{{ r.name }}</dt>
+                    <dd>{{ r.value }}</dd>
+                  </div>
+                }
+              </dl>
+              @if (dropped()) {
+                <p class="hint">{{ i18n.t('cspg.open.dropped', { list: dropped() }) }}</p>
+              }
+              <div class="actions">
+                <button type="button" class="btn" data-testid="cspg-open" (click)="openInBuilder()">{{ i18n.t('cspg.open') }}</button>
+              </div>
+            }
+          } @else {
+            <p class="hint">{{ i18n.t('cspg.input.empty') }}</p>
+          }
+        </section>
+      </div>
+    }
+    @case ('hash') {
+      <div class="stack">
+        <div class="field">
+          <label for="cspg-code">{{ i18n.t('cspg.code') }}</label>
+          <textarea
+            id="cspg-code"
+            rows="8"
+            spellcheck="false"
+            data-testid="cspg-code"
+            aria-describedby="cspg-code-hint"
+            [attr.aria-invalid]="hashError() ? 'true' : null"
+            [value]="code()"
+            (input)="setCode($any($event.target).value)"
+          ></textarea>
+          <p class="hint" id="cspg-code-hint">{{ i18n.t('cspg.code.hint') }}</p>
+        </div>
+        <div class="field narrow">
+          <label for="cspg-algo">{{ i18n.t('cspg.algorithm') }}</label>
+          <select id="cspg-algo" (change)="setAlgorithm($any($event.target).value)">
+            @for (a of algorithms; track a) {
+              <option [value]="a" [selected]="a === algorithm()">{{ a }}</option>
+            }
+          </select>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn primary" data-shortcut="run" data-testid="cspg-hash" (click)="computeHashes()">{{ i18n.t('cspg.hash.run') }}</button>
+        </div>
+        <section class="result" [attr.aria-label]="i18n.t('cspg.hash.result')" aria-live="polite">
+          <h2 class="eyebrow">{{ i18n.t('cspg.hash.result') }}</h2>
+          @if (hashError()) {
+            <p class="tool-error" data-testid="cspg-hash-error">{{ hashError() }}</p>
+          } @else if (!hashes().length) {
+            <p class="hint">{{ i18n.t('cspg.hash.empty') }}</p>
+          }
+          <ul class="hashes">
+            @for (h of hashes(); track $index) {
+              <li>
+                <p class="hint">&lt;{{ h.kind }}&gt; {{ h.preview }}</p>
+                <code data-testid="cspg-hash-value">{{ h.source }}</code>
+                <div class="actions">
+                  <app-copy-button [text]="h.source" />
+                  <button type="button" class="btn small" data-testid="cspg-add" (click)="add(h)">{{ i18n.t('cspg.hash.add', { d: h.kind + '-src' }) }}</button>
+                </div>
+              </li>
+            }
+          </ul>
+          @if (added()) {
+            <p data-testid="cspg-added">{{ added() }}</p>
+          }
+        </section>
+      </div>
+    }
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="csp-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
