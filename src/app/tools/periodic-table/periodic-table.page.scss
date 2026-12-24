@@ -1,0 +1,114 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+}
+.found {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.hint {
+  margin: var(--space-2) 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+// la tavola scorre dentro il suo riquadro, la pagina no
+.scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 3px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(42px, 1fr));
+  grid-template-rows: repeat(7, auto) 12px repeat(2, auto);
+  gap: 3px;
+}
+// il blocco f sta nelle righe 9 e 10 dei dati: la riga 8 è lo spazio di separazione
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 46px;
+  padding: 2px;
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  &.block-s,
+  &.block-d {
+    background: var(--surface-2);
+  }
+  &.block-d,
+  &.block-f {
+    border-style: dashed;
+  }
+  &.dim {
+    opacity: 0.3;
+  }
+  &.on {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    opacity: 1;
+  }
+  .z {
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+  .sym {
+    font-weight: var(--fw-medium);
+  }
+}
+.detail {
+  margin: var(--space-4) 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    h2 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+  }
+  .big {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: var(--fw-medium);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-3);
+    margin: var(--space-3) 0 0;
+  }
+  dt {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}

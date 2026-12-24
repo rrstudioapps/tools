@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuova tavola periodica: 118 elementi con ricerca, filtri e scheda di ogni elemento.',
+        en: 'New periodic table: 118 elements with search, filters and a card for each element.',
+        toolIds: ['periodic-table'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuova sillabazione italiana: sillabe, conteggio, trattini morbidi e a capo automatico.',
         en: 'New Italian hyphenation tool: syllables, counting, soft hyphens and line wrapping.',
         toolIds: ['italian-hyphenation'],

@@ -5141,4 +5141,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.ihy.title', descriptionKey: 'seo.ihy.desc' },
     loadComponent: () => import('./italian-hyphenation/italian-hyphenation.page').then((m) => m.ItalianHyphenationPage),
   },
+  {
+    id: 'periodic-table',
+    path: 'periodic-table',
+    icon: 'table',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'tavola periodica elementi chimici massa atomica configurazione elettronica elettronegatività simbolo numero atomico chimica',
+      en: 'periodic table chemical elements atomic weight electron configuration electronegativity symbol atomic number chemistry',
+    },
+    titleKey: 'tool.ptb.title',
+    descriptionKey: 'tool.ptb.desc',
+    seo: { titleKey: 'seo.ptb.title', descriptionKey: 'seo.ptb.desc' },
+    loadComponent: () => import('./periodic-table/periodic-table.page').then((m) => m.PeriodicTablePage),
+  },
 ];
