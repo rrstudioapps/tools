@@ -1,0 +1,179 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.kbn.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('kbn.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="top">
+    <div class="field">
+      <label for="kbn-title">{{ i18n.t('kbn.title') }}</label>
+      <input
+        id="kbn-title"
+        type="text"
+        autocomplete="off"
+        data-testid="kbn-title"
+        [attr.maxlength]="limits.title"
+        [placeholder]="i18n.t('kbn.title.ph')"
+        [value]="board().title"
+        (input)="setBoardTitle($any($event.target).value)"
+      />
+    </div>
+    <div class="field">
+      <label for="kbn-search">{{ i18n.t('kbn.search') }}</label>
+      <input id="kbn-search" type="search" autocomplete="off" data-testid="kbn-search" [value]="query()" (input)="query.set($any($event.target).value)" />
+    </div>
+  </div>
+
+  <app-file-drop [hint]="i18n.t('kbn.drop')" accept=".json,application/json" (fileSelected)="open($event)">
+    <div class="actions">
+      <button type="button" class="btn primary" data-testid="kbn-save" data-shortcut="download" (click)="save()">{{ i18n.t('kbn.save') }}</button>
+      <button type="button" class="btn small" data-testid="kbn-csv" (click)="downloadCsv()">{{ i18n.t('kbn.csv') }}</button>
+      <button type="button" class="btn small" (click)="downloadMarkdown()">{{ i18n.t('kbn.md') }}</button>
+      <button type="button" class="btn small" data-testid="kbn-new" data-shortcut="clear" (click)="newBoard()">{{ i18n.t('kbn.new') }}</button>
+      <button type="button" class="btn small" data-testid="kbn-example" (click)="example()">{{ i18n.t('kbn.example.load') }}</button>
+    </div>
+  </app-file-drop>
+
+  @if (fileError()) {
+    <p class="tool-error" role="alert" data-testid="kbn-error">{{ i18n.t('kbn.err.file') }}</p>
+  }
+  <p class="hint" data-testid="kbn-state">{{ i18n.t(dirty() ? 'kbn.state.dirty' : 'kbn.state.clean') }}</p>
+  @if (query().trim()) {
+    <p class="hint" aria-live="polite" data-testid="kbn-found">{{ i18n.t('kbn.found', { n: found() }) }}</p>
+  }
+  @if (total() >= limits.cards) {
+    <p class="tool-error" role="alert">{{ i18n.t('kbn.full') }}</p>
+  }
+  <p class="visually-hidden" aria-live="polite" data-testid="kbn-message">{{ message() }}</p>
+
+  <div class="board">
+    @for (c of columns(); track c.column.id; let ci = $index, firstColumn = $first, lastColumn = $last) {
+      <section
+        class="column"
+        data-testid="kbn-column"
+        [class.over]="c.over"
+        [attr.aria-labelledby]="'kbn-h' + c.column.id"
+        (dragover)="dragOver($event)"
+        (drop)="drop($event, c.column.id, null)"
+      >
+        <h2 [id]="'kbn-h' + c.column.id">{{ c.name }}</h2>
+        <p class="count" [attr.data-testid]="'kbn-count-' + ci">
+          @if (c.column.limit) {
+            {{ i18n.t('kbn.count.limit', { n: c.column.cards.length, limit: c.column.limit }) }}
+          } @else {
+            {{ i18n.t('kbn.count', { n: c.column.cards.length }) }}
+          }
+          @if (c.over) {
+            <strong>&ngsp;— {{ i18n.t('kbn.over') }}</strong>
+          }
+        </p>
+
+        <ul>
+          @for (item of c.cards; track item.card.id) {
+            <li
+              class="card"
+              data-testid="kbn-card"
+              [attr.data-card]="item.card.id"
+              [attr.draggable]="editing() !== item.card.id"
+              (dragstart)="dragStart($event, item.card.id)"
+              (dragend)="dragEnd()"
+              (drop)="drop($event, c.column.id, item.card.id)"
+            >
+              <p class="title">{{ item.card.title }}</p>
+              @if (item.card.labels.length) {
+                <p class="labels">
+                  @for (label of item.card.labels; track $index) {
+                    <span>{{ label }}</span>
+                  }
+                </p>
+              }
+              @if (item.due) {
+                <p class="due" [class.overdue]="item.overdue">{{ item.due }}</p>
+              }
+              @if (item.card.notes && editing() !== item.card.id) {
+                <p class="notes">{{ item.card.notes }}</p>
+              }
+              <div class="controls">
+                <button type="button" class="btn small" data-move="up" [disabled]="item.index === 0" (click)="moveStep(c.column, item.card, -1)">
+                  {{ i18n.t('kbn.card.up') }} <span class="visually-hidden">{{ i18n.t('kbn.of', { name: item.card.title }) }}</span>
+                </button>
+                <button type="button" class="btn small" data-move="down" [disabled]="item.index === c.column.cards.length - 1" (click)="moveStep(c.column, item.card, 1)">
+                  {{ i18n.t('kbn.card.down') }} <span class="visually-hidden">{{ i18n.t('kbn.of', { name: item.card.title }) }}</span>
+                </button>
+                <label class="move">
+                  <span class="visually-hidden">{{ i18n.t('kbn.card.moveTo') }} {{ i18n.t('kbn.of', { name: item.card.title }) }}</span>
+                  <select data-move="column" (change)="moveToColumn(item.card, $any($event.target).value)">
+                    @for (o of columns(); track o.column.id) {
+                      <option [value]="o.column.id" [selected]="o.column.id === c.column.id">{{ o.name }}</option>
+                    }
+                  </select>
+                </label>
+                <button type="button" class="btn small" data-testid="kbn-edit" [attr.aria-expanded]="editing() === item.card.id" (click)="toggleEdit(item.card.id)">
+                  {{ i18n.t(editing() === item.card.id ? 'kbn.card.close' : 'kbn.card.edit') }}
+                  <span class="visually-hidden">{{ i18n.t('kbn.of', { name: item.card.title }) }}</span>
+                </button>
+              </div>
+              @if (editing() === item.card.id) {
+                <div class="editor">
+                  <div class="field">
+                    <label for="kbn-c-title">{{ i18n.t('kbn.card.title') }}</label>
+                    <input #cardTitle id="kbn-c-title" type="text" [attr.maxlength]="limits.title" [value]="item.card.title" (change)="setTitle(item.card, cardTitle)" />
+                  </div>
+                  <div class="field">
+                    <label for="kbn-c-notes">{{ i18n.t('kbn.card.notes') }}</label>
+                    <textarea id="kbn-c-notes" rows="3" [attr.maxlength]="limits.notes" [value]="item.card.notes" (input)="setNotes(item.card.id, $any($event.target).value)"></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="kbn-c-labels">{{ i18n.t('kbn.card.labels') }}</label>
+                    <input #cardLabels id="kbn-c-labels" type="text" [value]="item.card.labels.join(', ')" (change)="setLabels(item.card.id, cardLabels)" />
+                  </div>
+                  <div class="field">
+                    <label for="kbn-c-due">{{ i18n.t('kbn.card.due') }}</label>
+                    <input id="kbn-c-due" type="date" [value]="item.card.due" (change)="setDue(item.card.id, $any($event.target).value)" />
+                  </div>
+                  <button type="button" class="btn small" (click)="deleteCard(item.card)">{{ i18n.t('kbn.card.delete') }}</button>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+
+        <form class="add" (submit)="addCard($event, c.column.id, newCard)">
+          <label class="visually-hidden" [for]="'kbn-new-' + c.column.id">{{ i18n.t('kbn.card.new', { name: c.name }) }}</label>
+          <input #newCard type="text" autocomplete="off" [id]="'kbn-new-' + c.column.id" [attr.data-testid]="'kbn-add-' + ci" [attr.maxlength]="limits.title" [placeholder]="i18n.t('kbn.card.new', { name: c.name })" />
+          <button type="submit" class="btn small">{{ i18n.t('kbn.card.add') }}</button>
+        </form>
+
+        <details>
+          <summary>{{ i18n.t('kbn.col.options', { name: c.name }) }}</summary>
+          <div class="editor">
+            <div class="field">
+              <label [for]="'kbn-name-' + c.column.id">{{ i18n.t('kbn.col.name') }}</label>
+              <input type="text" [id]="'kbn-name-' + c.column.id" [attr.maxlength]="limits.name" [value]="c.column.name" [placeholder]="c.name" (change)="renameColumn(c.column.id, $any($event.target).value)" />
+            </div>
+            <div class="field">
+              <label [for]="'kbn-limit-' + c.column.id">{{ i18n.t('kbn.col.limit') }}</label>
+              <input #limit type="number" min="0" inputmode="numeric" [id]="'kbn-limit-' + c.column.id" [attr.max]="limits.wip" [value]="c.column.limit" (change)="setLimit(c.column.id, limit)" />
+            </div>
+            <div class="controls">
+              <button type="button" class="btn small" [disabled]="firstColumn" (click)="shiftColumn(c.column.id, -1)">{{ i18n.t('kbn.col.left') }}</button>
+              <button type="button" class="btn small" [disabled]="lastColumn" (click)="shiftColumn(c.column.id, 1)">{{ i18n.t('kbn.col.right') }}</button>
+              <button type="button" class="btn small" (click)="removeColumn(c.column)">{{ i18n.t('kbn.col.remove') }}</button>
+            </div>
+          </div>
+        </details>
+      </section>
+    }
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn small" data-testid="kbn-add-column" [disabled]="board().columns.length >= limits.columns" (click)="addColumn()">{{ i18n.t('kbn.col.add') }}</button>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="kanban-board" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

@@ -5396,4 +5396,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.mmp.title', descriptionKey: 'seo.mmp.desc' },
     loadComponent: () => import('./mind-map-maker/mind-map-maker.page').then((m) => m.MindMapMakerPage),
   },
+  {
+    id: 'kanban-board',
+    path: 'kanban-board',
+    icon: 'columns',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'kanban bacheca colonne schede attività cose da fare progetto wip lavagna',
+      en: 'kanban board columns cards tasks to-do project wip',
+    },
+    titleKey: 'tool.kbn.title',
+    descriptionKey: 'tool.kbn.desc',
+    seo: { titleKey: 'seo.kbn.title', descriptionKey: 'seo.kbn.desc' },
+    loadComponent: () => import('./kanban-board/kanban-board.page').then((m) => m.KanbanBoardPage),
+  },
 ];

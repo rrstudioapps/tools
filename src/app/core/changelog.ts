@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Bacheca kanban: organizza le cose da fare in colonne e salvale in un file tuo.',
+        en: 'Kanban board: organise your to-dos in columns and save them to your own file.',
+        toolIds: ['kanban-board'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Mappa mentale: scrivi un elenco e diventa una mappa da richiudere e scaricare.',
         en: 'Mind map maker: write a list and get a map you can fold and download.',
         toolIds: ['mind-map-maker'],
