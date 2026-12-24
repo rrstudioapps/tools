@@ -5051,4 +5051,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.tkv.title', descriptionKey: 'seo.tkv.desc' },
     loadComponent: () => import('./tank-volume/tank-volume.page').then((m) => m.TankVolumePage),
   },
+  {
+    id: 'speed-distance-time',
+    path: 'speed-distance-time',
+    icon: 'clock',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'velocità distanza tempo media viaggio tappe soste ora di arrivo km/h m/s mph nodi passo',
+      en: 'speed distance time average trip stages stops arrival eta km/h m/s mph knots pace',
+    },
+    titleKey: 'tool.sdt.title',
+    descriptionKey: 'tool.sdt.desc',
+    seo: { titleKey: 'seo.sdt.title', descriptionKey: 'seo.sdt.desc' },
+    loadComponent: () => import('./speed-distance-time/speed-distance-time.page').then((m) => m.SpeedDistanceTimePage),
+  },
 ];

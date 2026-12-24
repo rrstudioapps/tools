@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo calcolo di velocità, distanza e tempo, anche per viaggi a tappe con soste e ora di arrivo.',
+        en: 'New speed, distance and time calculator, including trips in stages with stops and arrival time.',
+        toolIds: ['speed-distance-time'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo calcolo del volume di serbatoi e piscine, anche a riempimento parziale, con il tempo per riempirli.',
         en: 'New tank and pool volume calculator, including partial levels and filling time.',
         toolIds: ['tank-volume'],

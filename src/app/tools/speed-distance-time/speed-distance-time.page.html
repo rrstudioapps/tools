@@ -1,0 +1,141 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.sdt.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('sdt.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('sdt.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  <section class="panel" [attr.aria-label]="i18n.t('sdt.data')">
+    <div class="grid">
+      @if (needsDistance()) {
+        <div class="field">
+          <label for="sdt-distance">{{ i18n.t('sdt.f.distance') }}</label>
+          <input id="sdt-distance" type="text" inputmode="decimal" autocomplete="off" [value]="text().distance"
+            [attr.aria-invalid]="invalid().distance" [attr.aria-describedby]="invalid().distance ? 'sdt-err' : null"
+            (input)="setText('distance', $any($event.target).value)" />
+        </div>
+      }
+      <div class="field">
+        <label for="sdt-distance-unit">{{ i18n.t('sdt.distanceUnit') }}</label>
+        <select id="sdt-distance-unit" (change)="setDistanceUnit($any($event.target).value)">
+          @for (u of distanceUnits; track u) {
+            <option [value]="u" [selected]="u === distanceUnit()">{{ i18n.t('sdt.unit.' + u) }}</option>
+          }
+        </select>
+      </div>
+      @if (needsSpeed()) {
+        <div class="field">
+          <label for="sdt-speed">{{ i18n.t('sdt.f.speed') }}</label>
+          <input id="sdt-speed" type="text" autocomplete="off" [value]="text().speed"
+            [attr.aria-invalid]="invalid().speed" [attr.aria-describedby]="invalid().speed ? 'sdt-err' : null"
+            (input)="setText('speed', $any($event.target).value)" />
+        </div>
+      }
+      <div class="field">
+        <label for="sdt-speed-unit">{{ i18n.t('sdt.speedUnit') }}</label>
+        <select id="sdt-speed-unit" (change)="setSpeedUnit($any($event.target).value)">
+          @for (u of speedUnits; track u) {
+            <option [value]="u" [selected]="u === speedUnit()">{{ i18n.t('sdt.unit.' + u) }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    @if (needsTime()) {
+      <fieldset>
+        <legend class="eyebrow">{{ i18n.t('sdt.f.time') }}</legend>
+        <div class="time">
+          <div class="field">
+            <label for="sdt-hours">{{ i18n.t('sdt.f.hours') }}</label>
+            <input id="sdt-hours" type="text" inputmode="decimal" autocomplete="off" [value]="text().hours"
+              [attr.aria-invalid]="invalid().time" [attr.aria-describedby]="invalid().time ? 'sdt-err' : null"
+              (input)="setText('hours', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="sdt-minutes">{{ i18n.t('sdt.f.minutes') }}</label>
+            <input id="sdt-minutes" type="text" inputmode="decimal" autocomplete="off" [value]="text().minutes"
+              [attr.aria-invalid]="invalid().time" [attr.aria-describedby]="invalid().time ? 'sdt-err' : null"
+              (input)="setText('minutes', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="sdt-seconds">{{ i18n.t('sdt.f.seconds') }}</label>
+            <input id="sdt-seconds" type="text" inputmode="decimal" autocomplete="off" [value]="text().seconds"
+              [attr.aria-invalid]="invalid().time" [attr.aria-describedby]="invalid().time ? 'sdt-err' : null"
+              (input)="setText('seconds', $any($event.target).value)" />
+          </div>
+        </div>
+      </fieldset>
+    }
+
+    @if (mode() === 'stages') {
+      <fieldset>
+        <legend class="eyebrow">{{ i18n.t('sdt.stages') }}</legend>
+        @for (s of stages(); track s.id; let i = $index) {
+          <div class="stage" role="group" [attr.aria-label]="i18n.t('sdt.stage', { n: i + 1 })">
+            <div class="field">
+              <label [for]="'sdt-d-' + s.id">{{ i18n.t('sdt.f.distance') }}</label>
+              <input [id]="'sdt-d-' + s.id" type="text" inputmode="decimal" [value]="s.distance"
+                [attr.aria-invalid]="stageBad(s, 'distance')" [attr.aria-describedby]="stageBad(s, 'distance') ? 'sdt-err' : null"
+                (input)="setStage(s.id, { distance: $any($event.target).value })" />
+            </div>
+            <div class="field">
+              <label [for]="'sdt-v-' + s.id">{{ i18n.t('sdt.f.speed') }}</label>
+              <input [id]="'sdt-v-' + s.id" type="text" [value]="s.speed"
+                [attr.aria-invalid]="stageBad(s, 'speed')" [attr.aria-describedby]="stageBad(s, 'speed') ? 'sdt-err' : null"
+                (input)="setStage(s.id, { speed: $any($event.target).value })" />
+            </div>
+            <div class="field">
+              <label [for]="'sdt-s-' + s.id">{{ i18n.t('sdt.f.stop') }}</label>
+              <input [id]="'sdt-s-' + s.id" type="text" inputmode="decimal" [value]="s.stop"
+                [attr.aria-invalid]="stageBad(s, 'stop')" [attr.aria-describedby]="stageBad(s, 'stop') ? 'sdt-err' : null"
+                (input)="setStage(s.id, { stop: $any($event.target).value })" />
+            </div>
+            <button type="button" class="btn small" (click)="removeStage(s.id)">
+              {{ i18n.t('sdt.remove') }}<span class="visually-hidden">&ngsp;{{ i18n.t('sdt.stage', { n: i + 1 }) }}</span>
+            </button>
+          </div>
+        }
+        <button type="button" class="btn small" data-testid="sdt-add" [disabled]="stages().length >= maxStages" (click)="addStage()">
+          {{ i18n.t('sdt.add') }}
+        </button>
+      </fieldset>
+    }
+
+    @if (usesDeparture()) {
+      <div class="field departure">
+        <label for="sdt-departure">{{ i18n.t('sdt.f.departure') }}</label>
+        <input id="sdt-departure" type="time" [value]="text().departure" (input)="setText('departure', $any($event.target).value)" />
+      </div>
+    }
+
+    <div aria-live="polite">
+      @if (error()) {
+        <p id="sdt-err" class="tool-error" data-testid="sdt-error">{{ i18n.t(error()) }}</p>
+      } @else {
+        <dl class="results">
+          @for (r of rows(); track r.key) {
+            <div>
+              <dt>{{ i18n.t(r.key) }}</dt>
+              <dd [attr.data-testid]="r.key.replaceAll('.', '-')">{{ r.value }}</dd>
+            </div>
+          }
+        </dl>
+      }
+    </div>
+    @if (!error()) {
+      <app-copy-button shortcut="copy" [text]="copyText()" [label]="i18n.t('sdt.copy')" />
+    }
+  </section>
+
+  <p class="hint">{{ i18n.t('sdt.pace') }} <a [routerLink]="i18n.link('pace-calculator')">{{ i18n.t('sdt.pace.link') }}</a>.</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="speed-distance-time" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
