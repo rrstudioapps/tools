@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: estrai i fotogrammi da una GIF animata, con i tempi, in PNG, ZIP o su un foglio unico.',
+        en: 'New tool: extract the frames of an animated GIF, with timings, as PNG, ZIP or a single sheet.',
+        toolIds: ['gif-frame-extractor'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: generatore di sprite sheet con CSS e JSON, disposizione compatta o a griglia e versione @2x.',
         en: 'New tool: sprite sheet generator with CSS and JSON, packed or grid layout and @2x version.',
         toolIds: ['sprite-sheet-generator'],

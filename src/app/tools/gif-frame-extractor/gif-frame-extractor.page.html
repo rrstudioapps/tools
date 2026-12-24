@@ -1,0 +1,100 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.gfe.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('gfe.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('gfe.drop')" accept="image/gif,.gif" (fileSelected)="onFile($event)">
+    <div role="status" aria-live="polite">
+      @if (loading()) {
+        <p class="tool-ok">{{ i18n.t('gfe.loading') }}</p>
+      }
+    </div>
+    @if (error()) {
+      <p class="tool-error" role="alert" data-testid="gfe-error">{{ error() }}</p>
+    }
+
+    @if (gif()) {
+      <div class="result" aria-live="polite">
+        <p class="summary" data-testid="gfe-info">{{ info() }}</p>
+        @if (warning()) {
+          <p class="tool-error" data-testid="gfe-warning">{{ warning() }}</p>
+        }
+        @if (shortDelay()) {
+          <p class="hint">{{ i18n.t('gfe.shortDelay') }}</p>
+        }
+      </div>
+
+      <section class="settings" [attr.aria-label]="i18n.t('gfe.settings')">
+        <div class="fields">
+          <label class="field" for="gfe-step">
+            <span>{{ i18n.t('gfe.step') }}</span>
+            <input id="gfe-step" type="number" inputmode="numeric" [min]="limits.step.min" [max]="limits.step.max" data-testid="gfe-step" [value]="step() || ''"
+              [attr.aria-invalid]="!!stepError()" aria-describedby="gfe-step-err" (input)="setNumber('step', $any($event.target).value)" />
+          </label>
+          <label class="field" for="gfe-cols">
+            <span>{{ i18n.t('gfe.cols') }}</span>
+            <input id="gfe-cols" type="number" inputmode="numeric" [min]="limits.cols.min" [max]="limits.cols.max" data-testid="gfe-cols" [value]="cols() || ''"
+              [attr.aria-invalid]="!!sheetError()" aria-describedby="gfe-sheet-err" (input)="setNumber('cols', $any($event.target).value)" />
+          </label>
+          <label class="field" for="gfe-gap">
+            <span>{{ i18n.t('gfe.gap') }}</span>
+            <input id="gfe-gap" type="number" inputmode="numeric" [min]="limits.gap.min" [max]="limits.gap.max" data-testid="gfe-gap" [value]="gap()"
+              [attr.aria-invalid]="!!sheetError()" aria-describedby="gfe-sheet-err" (input)="setNumber('gap', $any($event.target).value)" />
+          </label>
+        </div>
+        <div id="gfe-step-err">
+          @if (stepError()) {
+            <p class="tool-error" role="alert">{{ stepError() }}</p>
+          }
+        </div>
+        <div id="gfe-sheet-err">
+          @if (sheetError()) {
+            <p class="tool-error" role="alert" data-testid="gfe-sheet-error">{{ sheetError() }}</p>
+          }
+        </div>
+        <div class="row">
+          <span class="hint">{{ i18n.t('gfe.bg') }}</span>
+          <app-segmented [label]="i18n.t('gfe.bg')" [options]="backgrounds()" [(value)]="bg" />
+        </div>
+      </section>
+
+      <div class="row">
+        <button type="button" class="btn primary" data-shortcut="download" data-testid="gfe-zip" [disabled]="working() || pickedCount() === 0" (click)="downloadZip()">
+          <app-icon name="download" /> {{ i18n.t('gfe.zip', { n: pickedCount() }) }}
+        </button>
+        <button type="button" class="btn" data-testid="gfe-sheet" [disabled]="working() || !sheetSize()" (click)="downloadSheet()">{{ i18n.t('gfe.sheet') }}</button>
+        <app-copy-button shortcut="copy" [text]="csv()" [label]="i18n.t('gfe.copyTimes')" />
+        <span class="hint" data-testid="gfe-sheet-size">{{ sheetSize() }}</span>
+      </div>
+      <p class="tool-ok" role="status" aria-live="polite" data-testid="gfe-status">{{ working() ? i18n.t('gfe.working') : status() }}</p>
+
+      <h2 class="eyebrow">{{ i18n.t('gfe.frames') }}</h2>
+      <ol class="frames" data-testid="gfe-frames">
+        @for (f of items(); track f.index) {
+          <li>
+            <div class="thumb">
+              @if (f.thumb) {
+                <img [src]="f.thumb" [alt]="i18n.t('gfe.frame.alt', { n: f.n })" />
+              }
+            </div>
+            <strong>{{ i18n.t('gfe.frame.n', { n: f.n }) }}</strong>
+            <span data-testid="gfe-frame-time">{{ f.time }}</span>
+            <span class="hint">{{ f.meta }}</span>
+            <button type="button" class="btn small" [disabled]="working()" [attr.aria-label]="i18n.t('gfe.frame.save', { n: f.n })" (click)="downloadOne(f.index)">PNG</button>
+          </li>
+        }
+      </ol>
+      @if (more() > 0) {
+        <button type="button" class="btn small" data-testid="gfe-more" (click)="showMore()">{{ i18n.t('gfe.more', { n: more() }) }}</button>
+      }
+    }
+  </app-file-drop>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="gif-frame-extractor" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

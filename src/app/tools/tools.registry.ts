@@ -3836,4 +3836,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.ssg.title', descriptionKey: 'seo.ssg.desc' },
     loadComponent: () => import('./sprite-sheet-generator/sprite-sheet-generator.page').then((m) => m.SpriteSheetGeneratorPage),
   },
+  {
+    id: 'gif-frame-extractor',
+    path: 'gif-frame-extractor',
+    icon: 'layers',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'gif animata fotogrammi frame estrai dividi scomponi png zip foglio sprite durata tempi trasparenza',
+      en: 'animated gif frames extract split explode png zip sheet sprite duration timing transparency',
+    },
+    titleKey: 'tool.gfe.title',
+    descriptionKey: 'tool.gfe.desc',
+    seo: { titleKey: 'seo.gfe.title', descriptionKey: 'seo.gfe.desc' },
+    loadComponent: () => import('./gif-frame-extractor/gif-frame-extractor.page').then((m) => m.GifFrameExtractorPage),
+  },
 ];
