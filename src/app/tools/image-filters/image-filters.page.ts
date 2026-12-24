@@ -15,6 +15,7 @@ import { formatBytes } from '../../shared/text-stats';
 import { FORMAT_MIME, MAX_FILES, MAX_FILE_BYTES, inputMime } from '../image-compressor/image-compressor';
 import { outputNames } from '../image-watermark/image-watermark';
 import { DEFAULT_SETTINGS, FILTER_KEYS, LIMITS, MAX_PIXELS, applyFilters, clampSetting, flattenWhite, isNeutral, type FilterKey, type FilterSettings } from './image-filters';
+import { FilterClient, FilterWorkerError } from './image-filters-client';
 import { IMAGE_FILTERS_DICTIONARIES } from './image-filters.i18n';
 import { SHARE_SCHEMA } from './image-filters.share';
 
@@ -77,6 +78,7 @@ export class ImageFiltersPage {
   protected readonly notice = signal('');
   protected readonly status = signal('');
 
+  private readonly client = new FilterClient();
   private nextId = 1;
   private token = 0;
   private frame = 0;
@@ -96,6 +98,7 @@ export class ImageFiltersPage {
     this.i18n.register(IMAGE_FILTERS_DICTIONARIES);
     inject(DestroyRef).onDestroy(() => {
       this.destroyed = true;
+      this.client.dispose();
       this.token++;
       if (this.frame) cancelAnimationFrame(this.frame);
     });
@@ -220,9 +223,18 @@ export class ImageFiltersPage {
   private async render(file: File, settings: FilterSettings, format: OutFormat, quality: number): Promise<Blob> {
     const original = inputMime(file);
     const mime = format !== 'original' ? FORMAT_MIME[format] : original && SAFE_ORIGINAL.includes(original) ? original : 'image/png';
-    const { canvas, ctx, data } = await readPixels(file, Infinity);
-    applyFilters(data.data, data.width, data.height, settings);
-    if (mime === 'image/jpeg') flattenWhite(data.data);
+    const flatten = mime === 'image/jpeg';
+    let { canvas, ctx, data } = await readPixels(file, Infinity);
+    try {
+      const { width, height } = data;
+      data = new ImageData(await this.client.run(data.data as Uint8ClampedArray<ArrayBuffer>, width, height, settings, flatten), width, height);
+    } catch (e) {
+      if (!(e instanceof FilterWorkerError) || this.destroyed) throw e;
+      // senza worker si rilegge l'immagine (i pixel erano stati ceduti) e si calcola qui
+      ({ canvas, ctx, data } = await readPixels(file, Infinity));
+      applyFilters(data.data, data.width, data.height, settings);
+      if (flatten) flattenWhite(data.data);
+    }
     ctx.putImageData(data, 0, 0);
     const q = mime === 'image/png' ? undefined : quality / 100;
     let blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, mime, q));
