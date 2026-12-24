@@ -77,6 +77,7 @@ export class MoonPhasePage {
           day: c.date.d,
           path: this.path(c.fraction, isWaxing(c.name)),
           percent,
+          phase: name,
           main: c.event !== null,
           label: this.i18n.t('moo.cell', { day: c.date.d, phase: name, percent }),
         };

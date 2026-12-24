@@ -105,11 +105,11 @@
                       [class.main]="c.main"
                       [class.on]="c.date === dateText()"
                       [attr.aria-pressed]="c.date === dateText()"
-                      [attr.aria-label]="c.label"
                       [title]="c.label"
                       (click)="dateText.set(c.date)"
                     >
                       <span>{{ c.day }}</span>
+                      <span class="visually-hidden">{{ c.phase }}</span>
                       <svg class="moon" viewBox="0 0 100 100" aria-hidden="true">
                         <circle cx="50" cy="50" r="48" />
                         <path [attr.d]="c.path" />
