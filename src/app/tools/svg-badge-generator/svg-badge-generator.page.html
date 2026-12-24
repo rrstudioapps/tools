@@ -1,0 +1,167 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.sbg.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('sbg.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('sbg.settings')">
+      <div class="grid">
+        <div class="field">
+          <label for="sbg-label">{{ i18n.t('sbg.label') }}</label>
+          <input id="sbg-label" type="text" autocomplete="off" [attr.maxlength]="maxText" [value]="label()" data-testid="sbg-label" (input)="label.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="sbg-value">{{ i18n.t('sbg.value') }}</label>
+          <input
+            id="sbg-value"
+            type="text"
+            autocomplete="off"
+            [attr.maxlength]="maxText"
+            [value]="value()"
+            [attr.aria-invalid]="hasError('value')"
+            [attr.aria-describedby]="hasError('value') ? 'sbg-errors' : null"
+            data-testid="sbg-value"
+            (input)="value.set($any($event.target).value)"
+          />
+        </div>
+        @for (c of colorFields; track c.id) {
+          <div class="field">
+            <label [for]="c.id">{{ i18n.t(c.label) }}</label>
+            <div class="color">
+              <input
+                type="color"
+                [value]="pickerValue(c.value(), c.fallback)"
+                [attr.aria-label]="i18n.t('sbg.picker', { field: i18n.t(c.label) })"
+                (input)="c.value.set($any($event.target).value)"
+              />
+              <input
+                [id]="c.id"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                maxlength="7"
+                [value]="c.value()"
+                [attr.aria-invalid]="hasError(c.error)"
+                [attr.aria-describedby]="hasError(c.error) ? 'sbg-errors' : null"
+                (input)="c.value.set($any($event.target).value)"
+              />
+            </div>
+          </div>
+        }
+      </div>
+      <div class="field">
+        <span class="eyebrow">{{ i18n.t('sbg.style') }}</span>
+        <app-segmented [label]="i18n.t('sbg.style')" [options]="styles()" [(value)]="style" />
+      </div>
+      <div class="field">
+        <label for="sbg-icon">{{ i18n.t('sbg.icon') }}</label>
+        <textarea
+          id="sbg-icon"
+          rows="2"
+          spellcheck="false"
+          [value]="icon()"
+          [placeholder]="i18n.t('sbg.icon.ph')"
+          [attr.aria-invalid]="hasError('icon')"
+          [attr.aria-describedby]="hasError('icon') ? 'sbg-errors' : 'sbg-icon-hint'"
+          data-testid="sbg-icon"
+          (input)="icon.set($any($event.target).value)"
+        ></textarea>
+        <p id="sbg-icon-hint" class="hint">{{ i18n.t('sbg.icon.hint') }}</p>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="sbg-box">{{ i18n.t('sbg.iconBox') }}</label>
+          <input
+            id="sbg-box"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            [value]="iconBox()"
+            [attr.aria-invalid]="hasError('iconBox')"
+            [attr.aria-describedby]="hasError('iconBox') ? 'sbg-errors' : null"
+            (input)="iconBox.set($any($event.target).value)"
+          />
+        </div>
+        <div class="field">
+          <label for="sbg-src">{{ i18n.t('sbg.src') }}</label>
+          <input
+            id="sbg-src"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="500"
+            [placeholder]="fileName()"
+            [value]="src()"
+            [attr.aria-invalid]="urlError()"
+            [attr.aria-describedby]="urlError() ? 'sbg-url-error' : null"
+            (input)="src.set($any($event.target).value)"
+          />
+        </div>
+        <div class="field">
+          <label for="sbg-link">{{ i18n.t('sbg.link') }}</label>
+          <input
+            id="sbg-link"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="500"
+            placeholder="https://example.com/"
+            [value]="link()"
+            [attr.aria-invalid]="urlError()"
+            [attr.aria-describedby]="urlError() ? 'sbg-url-error' : null"
+            (input)="link.set($any($event.target).value)"
+          />
+        </div>
+      </div>
+      @if (urlError()) {
+        <p id="sbg-url-error" class="tool-error">{{ i18n.t('sbg.err.url') }}</p>
+      }
+      <div class="actions">
+        <button type="button" class="btn" data-shortcut="clear" data-testid="sbg-clear" (click)="clear()">{{ i18n.t('sbg.clear') }}</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-live="polite" [attr.aria-label]="i18n.t('sbg.result')">
+      @if (badge(); as b) {
+        <div class="preview">
+          @if (preview(); as url) {
+            <img [src]="url" [alt]="b.alt" [width]="b.width" [height]="b.height" data-testid="sbg-preview" />
+          }
+        </div>
+        <p class="hint" data-testid="sbg-size">{{ i18n.t('sbg.size', { w: b.width, h: b.height }) }}</p>
+        <p class="hint" data-testid="sbg-contrast">{{ contrastText() }}</p>
+        <div class="actions">
+          <button type="button" class="btn primary" data-shortcut="download" data-testid="sbg-download" (click)="download()">{{ i18n.t('sbg.download') }}</button>
+          <app-copy-button [text]="b.svg" [label]="i18n.t('sbg.copy.svg')" shortcut="copy" />
+        </div>
+        @if (markdown()) {
+          <div class="snippet">
+            <h2 class="eyebrow">Markdown</h2>
+            <pre class="code" tabindex="0" data-testid="sbg-markdown">{{ markdown() }}</pre>
+            <app-copy-button [text]="markdown()" [label]="i18n.t('sbg.copy.md')" />
+          </div>
+          <div class="snippet">
+            <h2 class="eyebrow">HTML</h2>
+            <pre class="code" tabindex="0" data-testid="sbg-html">{{ html() }}</pre>
+            <app-copy-button [text]="html()" [label]="i18n.t('sbg.copy.html')" />
+          </div>
+        }
+      } @else {
+        <div id="sbg-errors" class="tool-error" data-testid="sbg-error">
+          @for (e of errorTexts(); track e) {
+            <p>{{ e }}</p>
+          }
+        </div>
+      }
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="svg-badge-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

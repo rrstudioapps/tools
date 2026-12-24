@@ -4796,4 +4796,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.pjd.title', descriptionKey: 'seo.pjd.desc' },
     loadComponent: () => import('./package-json-diff/package-json-diff.page').then((m) => m.PackageJsonDiffPage),
   },
+  {
+    id: 'svg-badge-generator',
+    path: 'svg-badge-generator',
+    icon: 'award',
+    category: 'web',
+    added: '2026-12-24',
+    keywords: {
+      it: 'badge svg scudetto etichetta valore readme markdown html github versione stato build licenza icona genera crea',
+      en: 'badge svg shield label value readme markdown html github version status build license icon generate create',
+    },
+    titleKey: 'tool.sbg.title',
+    descriptionKey: 'tool.sbg.desc',
+    seo: { titleKey: 'seo.sbg.title', descriptionKey: 'seo.sbg.desc' },
+    loadComponent: () => import('./svg-badge-generator/svg-badge-generator.page').then((m) => m.SvgBadgeGeneratorPage),
+  },
 ];

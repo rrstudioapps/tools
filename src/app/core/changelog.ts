@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: generatore di badge SVG per README e siti, con colori leggibili, tre stili, icona e codice Markdown e HTML.',
+        en: 'New tool: SVG badge generator for READMEs and sites, with readable colours, three styles, an icon and Markdown and HTML code.',
+        toolIds: ['svg-badge-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: confronta due package.json o package-lock e prepara il riepilogo delle dipendenze per la pull request.',
         en: 'New: compare two package.json or lock files and get a dependency summary for your pull request.',
         toolIds: ['package-json-diff'],
