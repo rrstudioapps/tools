@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: Poster su più fogli, per stampare in grande un PDF o un\'immagine e incollare i fogli.',
+        en: 'New: Poster printer, to print a PDF or picture large and glue the sheets together.',
+        toolIds: ['pdf-poster'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento per confrontare due PDF: testo, aspetto e pagine aggiunte o tolte.',
         en: 'New tool to compare two PDFs: text, appearance and added or removed pages.',
         toolIds: ['pdf-compare'],

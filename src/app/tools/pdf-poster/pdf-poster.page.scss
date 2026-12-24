@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.panel {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.fld {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  min-width: 0;
+  input,
+  select {
+    min-width: 0;
+    min-height: 40px;
+    border: 1px solid var(--line-control);
+    color: var(--ink);
+  }
+  input[type='number'] {
+    width: 8rem;
+    max-width: 100%;
+  }
+  input[aria-invalid='true'] {
+    border-color: var(--danger);
+    border-style: dashed;
+  }
+}
+.opts,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.sketch {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  max-height: 560px;
+  background: var(--surface-2);
+  rect {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5px;
+    stroke-dasharray: 6 4;
+    vector-effect: non-scaling-stroke;
+  }
+  text {
+    text-anchor: middle;
+    dominant-baseline: central;
+    font-family: var(--mono);
+    font-weight: 600;
+    fill: var(--ink);
+    stroke: var(--bg);
+    stroke-width: 0.15em;
+    paint-order: stroke;
+  }
+}

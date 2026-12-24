@@ -2816,4 +2816,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.pcm.title', descriptionKey: 'seo.pcm.desc' },
     loadComponent: () => import('./pdf-compare/pdf-compare.page').then((m) => m.PdfComparePage),
   },
+  {
+    id: 'pdf-poster',
+    path: 'pdf-poster',
+    icon: 'expand',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'poster pdf stampare grande piu fogli a4 a3 dividere pagina immagine manifesto striscione piastrelle',
+      en: 'poster pdf print large multiple sheets a4 a3 tile split page image banner',
+    },
+    titleKey: 'tool.ppo.title',
+    descriptionKey: 'tool.ppo.desc',
+    seo: { titleKey: 'seo.ppo.title', descriptionKey: 'seo.ppo.desc' },
+    loadComponent: () => import('./pdf-poster/pdf-poster.page').then((m) => m.PdfPosterPage),
+  },
 ];

@@ -2606,6 +2606,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/pdf-compare"/>
   </url>
   <url>
+    <loc>https://tools.rrstudio.app/pdf-poster</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/pdf-poster"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/pdf-poster"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/pdf-poster"/>
+  </url>
+  <url>
+    <loc>https://tools.rrstudio.app/en/pdf-poster</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/pdf-poster"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/pdf-poster"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/pdf-poster"/>
+  </url>
+  <url>
     <loc>https://tools.rrstudio.app/privacy</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/privacy"/>

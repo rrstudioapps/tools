@@ -1,0 +1,126 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.ppo.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('ppo.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('ppo.drop')" [accept]="accept" (fileSelected)="pick($event)">
+    <div class="tool-status" role="status" aria-live="polite">
+      @if (loading()) {
+        <p class="tool-ok">{{ i18n.t('ppo.loading') }}</p>
+      } @else if (file(); as f) {
+        <p class="tool-ok" data-testid="ppo-info">{{ i18n.t('ppo.info', { name: f.name, pages: f.pages }) }}</p>
+      }
+    </div>
+
+    <section class="panel" [attr.aria-label]="i18n.t('ppo.settings')">
+      <h2 class="eyebrow">{{ i18n.t('ppo.settings') }}</h2>
+      <app-segmented [label]="i18n.t('ppo.mode')" [options]="modes()" [value]="options().mode" (valueChange)="patch({ mode: $event })" />
+      <div class="opts">
+        @if (file(); as f) {
+          @if (f.pages > 1) {
+            <label class="fld" for="ppo-page">
+              <span>{{ i18n.t('ppo.page', { max: f.pages }) }}</span>
+              <input id="ppo-page" type="number" inputmode="numeric" min="1" [max]="f.pages" [value]="f.page" data-testid="ppo-page" (change)="setPage($any($event.target))" />
+            </label>
+          }
+        }
+        @if (options().mode === 'sheets') {
+          <label class="fld" for="ppo-cols">
+            <span>{{ i18n.t('ppo.cols') }}</span>
+            <input id="ppo-cols" type="number" inputmode="numeric" min="1" [max]="maxSide" [value]="shown(options().cols)" [attr.aria-invalid]="planError() === 'grid'" [attr.aria-describedby]="planError() === 'grid' ? 'ppo-plan-err' : null" data-testid="ppo-cols" (input)="setNumber('cols', $any($event.target).value)" />
+          </label>
+          <label class="fld" for="ppo-rows">
+            <span>{{ i18n.t('ppo.rows') }}</span>
+            <input id="ppo-rows" type="number" inputmode="numeric" min="1" [max]="maxSide" [value]="shown(options().rows)" [attr.aria-invalid]="planError() === 'grid'" [attr.aria-describedby]="planError() === 'grid' ? 'ppo-plan-err' : null" data-testid="ppo-rows" (input)="setNumber('rows', $any($event.target).value)" />
+          </label>
+        } @else {
+          <label class="fld" for="ppo-scale">
+            <span>{{ i18n.t('ppo.scale') }}</span>
+            <input id="ppo-scale" type="number" inputmode="decimal" [min]="limits.scale.min" [max]="limits.scale.max" step="10" [value]="shown(options().scale)" [attr.aria-invalid]="planError() === 'scale'" [attr.aria-describedby]="planError() === 'scale' ? 'ppo-plan-err' : null" data-testid="ppo-scale" (input)="setNumber('scale', $any($event.target).value)" />
+          </label>
+        }
+        <label class="fld" for="ppo-paper">
+          <span>{{ i18n.t('ppo.paper') }}</span>
+          <select id="ppo-paper" data-testid="ppo-paper" (change)="patch({ paper: $any($event.target).value })">
+            @for (p of papers; track p) {
+              <option [value]="p" [selected]="options().paper === p">{{ p }}</option>
+            }
+          </select>
+        </label>
+        <label class="fld" for="ppo-margin">
+          <span>{{ i18n.t('ppo.margin') }}</span>
+          <input id="ppo-margin" type="number" inputmode="decimal" [min]="limits.marginMm.min" [max]="limits.marginMm.max" [value]="shown(options().marginMm)" [attr.aria-invalid]="planError() === 'margin'" [attr.aria-describedby]="planError() === 'margin' ? 'ppo-plan-err' : null" data-testid="ppo-margin" (input)="setNumber('marginMm', $any($event.target).value)" />
+        </label>
+        <label class="fld" for="ppo-overlap">
+          <span>{{ i18n.t('ppo.overlap') }}</span>
+          <input id="ppo-overlap" type="number" inputmode="decimal" [min]="limits.overlapMm.min" [max]="limits.overlapMm.max" [value]="shown(options().overlapMm)" [attr.aria-invalid]="planError() === 'overlap'" [attr.aria-describedby]="planError() === 'overlap' ? 'ppo-plan-err' : null" data-testid="ppo-overlap" (input)="setNumber('overlapMm', $any($event.target).value)" />
+        </label>
+      </div>
+      <div class="fld">
+        <span>{{ i18n.t('ppo.orientation') }}</span>
+        <app-segmented [label]="i18n.t('ppo.orientation')" [options]="orientations()" [value]="options().orientation" (valueChange)="patch({ orientation: $event })" />
+      </div>
+      <label class="check"><input type="checkbox" data-testid="ppo-marks" [checked]="options().marks" (change)="patch({ marks: $any($event.target).checked })" /> {{ i18n.t('ppo.marks') }}</label>
+      <label class="check"><input type="checkbox" data-testid="ppo-labels" [checked]="options().labels" (change)="patch({ labels: $any($event.target).checked })" /> {{ i18n.t('ppo.labels') }}</label>
+      @if (marksOff() || labelsOff()) {
+        <p class="hint">{{ i18n.t('ppo.smallMargin') }}</p>
+      }
+    </section>
+
+    <div class="tool-status" role="status" aria-live="polite">
+      @if (error()) {
+        <p class="tool-error" role="alert" data-testid="ppo-error">{{ error() }}</p>
+      }
+      @if (planErrorText()) {
+        <p id="ppo-plan-err" class="tool-error" data-testid="ppo-plan-error">{{ planErrorText() }}</p>
+      }
+      @if (summary()) {
+        <p class="tool-ok" data-testid="ppo-summary">{{ summary() }}</p>
+      }
+    </div>
+
+    @if (plan(); as p) {
+      @if (sketch(); as s) {
+        <section class="panel" [attr.aria-label]="i18n.t('ppo.preview')">
+          <h2 class="eyebrow">{{ i18n.t('ppo.preview') }}</h2>
+          <svg class="sketch" role="img" [attr.viewBox]="s.viewBox" [attr.aria-label]="i18n.t('ppo.preview.alt', { sheets: p.tiles.length, cols: p.cols, rows: p.rows })" data-testid="ppo-preview">
+            @if (file()?.thumb) {
+              <image [attr.href]="file()?.thumb" [attr.x]="s.poster.x" [attr.y]="s.poster.y" [attr.width]="s.poster.width" [attr.height]="s.poster.height" preserveAspectRatio="none" />
+            }
+            @for (t of s.tiles; track t.n) {
+              <rect data-testid="ppo-tile" [attr.x]="t.x" [attr.y]="t.y" [attr.width]="t.w" [attr.height]="t.h" />
+              <text [attr.x]="t.x + t.w / 2" [attr.y]="t.y + t.h / 2" [attr.font-size]="s.font">{{ t.n }}</text>
+            }
+          </svg>
+          @if (p.blank > 0) {
+            <p class="hint">{{ i18n.t('ppo.blank', { n: p.blank }) }}</p>
+          }
+          @if (dpi() > 0) {
+            <p class="hint" data-testid="ppo-dpi">{{ i18n.t(dpi() < 100 ? 'ppo.dpi.low' : 'ppo.dpi', { dpi: dpi() }) }}</p>
+          }
+          <p class="hint">{{ i18n.t('ppo.print') }}</p>
+        </section>
+      }
+    }
+
+    @if (file()) {
+      <div class="row">
+        <button type="button" class="btn primary" data-shortcut="download" data-testid="ppo-go" [disabled]="busy() || loading() || !plan()" (click)="download()"><app-icon name="download" /> {{ i18n.t('ppo.download') }}</button>
+        <button type="button" class="btn" data-shortcut="clear" data-testid="ppo-clear" (click)="clear()">{{ i18n.t('ppo.clear') }}</button>
+      </div>
+    }
+    <div class="tool-status" role="status" aria-live="polite">
+      @if (done()) {
+        <p class="tool-ok" data-testid="ppo-done">{{ done() }}</p>
+      }
+    </div>
+  </app-file-drop>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="pdf-poster" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
