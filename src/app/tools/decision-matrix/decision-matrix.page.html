@@ -1,0 +1,165 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.dcm.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('dcm.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <section class="block">
+    <h2>{{ i18n.t('dcm.options') }}</h2>
+    <div class="grid">
+      @for (o of matrix().options; track $index; let i = $index) {
+        <div class="field">
+          <label [for]="'dcm-opt-' + i">{{ i18n.t('dcm.option.n', { n: i + 1 }) }}</label>
+          <div class="with-button">
+            <input [id]="'dcm-opt-' + i" type="text" autocomplete="off" [attr.maxlength]="limits.name" [value]="o" (input)="setOption(i, $event)" />
+            <button type="button" class="btn small" [disabled]="matrix().options.length <= limits.options[0]" (click)="removeOption(i)">
+              {{ i18n.t('dcm.remove') }}<span class="visually-hidden">&ngsp;{{ optionNames()[i] }}</span>
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+    <div class="actions">
+      <button type="button" class="btn small" data-testid="dcm-add-option" [disabled]="matrix().options.length >= limits.options[1]" (click)="addOption()">{{ i18n.t('dcm.option.add') }}</button>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>{{ i18n.t('dcm.criteria') }}</h2>
+    <p class="hint">{{ i18n.t('dcm.criteria.hint') }}</p>
+    @for (c of matrix().criteria; track $index; let j = $index) {
+      <fieldset>
+        <legend>{{ criterionNames()[j] }}</legend>
+        <div class="criterion">
+          <div class="field">
+            <label [for]="'dcm-crit-' + j">{{ i18n.t('dcm.criterion.name') }}</label>
+            <input [id]="'dcm-crit-' + j" type="text" autocomplete="off" [attr.maxlength]="limits.name" [value]="c.name" (input)="setCriterion(j, 'name', $event)" />
+          </div>
+          <div class="field">
+            <label [for]="'dcm-w-' + j">{{ i18n.t('dcm.weight') }}</label>
+            <input
+              [id]="'dcm-w-' + j" type="text" inputmode="decimal" autocomplete="off" maxlength="10" [value]="c.weight" (input)="setCriterion(j, 'weight', $event)"
+              [attr.aria-invalid]="problem()?.kind === 'weight' && problem()?.criterion === j ? true : null"
+              [attr.aria-describedby]="problem()?.kind === 'weight' && problem()?.criterion === j ? 'dcm-err' : null"
+            />
+          </div>
+        </div>
+        <label class="check">
+          <input type="checkbox" [id]="'dcm-low-' + j" [checked]="c.lower" (change)="setLower(j, $event)" />
+          {{ i18n.t('dcm.lower') }}
+        </label>
+        <div class="grid scores">
+          @for (o of matrix().options; track $index; let i = $index) {
+            <div class="field">
+              <label [for]="'dcm-s-' + j + '-' + i">{{ i18n.t('dcm.score', { option: optionNames()[i] }) }}</label>
+              <input
+                [id]="'dcm-s-' + j + '-' + i" type="text" inputmode="decimal" autocomplete="off" maxlength="10" [value]="matrix().scores[j][i]" (input)="setScore(j, i, $event)"
+                [attr.aria-invalid]="problem()?.criterion === j && problem()?.option === i ? true : null"
+                [attr.aria-describedby]="problem()?.criterion === j && problem()?.option === i ? 'dcm-err' : null"
+              />
+            </div>
+          }
+        </div>
+        <div class="actions">
+          <button type="button" class="btn small" [disabled]="matrix().criteria.length <= limits.criteria[0]" (click)="removeCriterion(j)">
+            {{ i18n.t('dcm.criterion.remove') }}<span class="visually-hidden">&ngsp;{{ criterionNames()[j] }}</span>
+          </button>
+        </div>
+      </fieldset>
+    }
+    <div class="actions">
+      <button type="button" class="btn small" data-testid="dcm-add-criterion" [disabled]="matrix().criteria.length >= limits.criteria[1]" (click)="addCriterion()">{{ i18n.t('dcm.criterion.add') }}</button>
+      <button type="button" class="btn small" data-shortcut="clear" (click)="clear()">{{ i18n.t('dcm.clear') }}</button>
+      <label class="btn small file">
+        {{ i18n.t('dcm.open') }}
+        <input class="visually-hidden" type="file" accept=".json,application/json" (change)="openFile($event)" />
+      </label>
+    </div>
+    @if (fileError()) {
+      <p class="tool-error" role="alert">{{ i18n.t('dcm.err.file') }}</p>
+    }
+    @if (problem(); as p) {
+      <p id="dcm-err" class="tool-error" role="alert" data-testid="dcm-error">{{ p.text }}</p>
+    }
+  </section>
+
+  <section class="block" [attr.aria-label]="i18n.t('dcm.result')">
+    <div class="head">
+      <h2>{{ i18n.t('dcm.result') }}</h2>
+      @if (result(); as r) {
+        <app-copy-button shortcut="copy" [text]="r.text" />
+      }
+    </div>
+    <div aria-live="polite">
+      @if (pending()) {
+        <p class="hint">{{ pending() }}</p>
+      }
+      @if (result(); as r) {
+        <p class="headline" data-testid="dcm-headline">{{ r.headline }}</p>
+      }
+    </div>
+    @if (result(); as r) {
+      <ol class="ranking">
+        @for (x of r.rows; track x.option) {
+          <li>
+            <span>{{ x.rank }}. {{ x.name }}: <strong>{{ x.total }}</strong></span>
+            <span class="bar" aria-hidden="true">
+              @for (w of x.widths; track $index) {
+                <span [style.width.%]="w"></span>
+              }
+            </span>
+          </li>
+        }
+      </ol>
+      <h3>{{ i18n.t('dcm.parts') }}</h3>
+      <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('dcm.parts')">
+        <table data-testid="dcm-parts">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('dcm.option') }}</th>
+              @for (c of criterionNames(); track $index) {
+                <th scope="col">{{ c }}</th>
+              }
+              <th scope="col">{{ i18n.t('dcm.total') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (x of r.rows; track x.option) {
+              <tr>
+                <th scope="row">{{ x.name }}</th>
+                @for (p of x.parts; track $index) {
+                  <td>{{ p }}</td>
+                }
+                <td><strong>{{ x.total }}</strong></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <h3>{{ i18n.t('dcm.sens') }}</h3>
+      @if (r.tie) {
+        <p class="hint">{{ i18n.t('dcm.sens.tie') }}</p>
+      } @else {
+        <p class="hint">{{ i18n.t('dcm.sens.hint') }}</p>
+        <ul class="sens" data-testid="dcm-sens">
+          @for (s of r.sensitivity; track $index) {
+            <li>{{ s }}</li>
+          }
+        </ul>
+      }
+      <div class="actions">
+        <button type="button" class="btn" data-testid="dcm-csv" (click)="downloadCsv()">{{ i18n.t('dcm.csv') }}</button>
+        <button type="button" class="btn" data-testid="dcm-json" (click)="downloadJson()">{{ i18n.t('dcm.json') }}</button>
+      </div>
+    }
+  </section>
+
+  <p class="hint">{{ i18n.t('dcm.priority') }}&ngsp;<a [routerLink]="i18n.link('priority-matrix')">{{ i18n.t('dcm.priority.link') }}</a></p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="decision-matrix" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

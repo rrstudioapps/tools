@@ -5336,4 +5336,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.sst.title', descriptionKey: 'seo.sst.desc' },
     loadComponent: () => import('./secret-santa/secret-santa.page').then((m) => m.SecretSantaPage),
   },
+  {
+    id: 'decision-matrix',
+    path: 'decision-matrix',
+    icon: 'check',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'matrice decisionale pesata scelta criteri pesi voti classifica confronto pugh sensibilità',
+      en: 'weighted decision matrix choice criteria weights scores ranking comparison pugh sensitivity',
+    },
+    titleKey: 'tool.dcm.title',
+    descriptionKey: 'tool.dcm.desc',
+    seo: { titleKey: 'seo.dcm.title', descriptionKey: 'seo.dcm.desc' },
+    loadComponent: () => import('./decision-matrix/decision-matrix.page').then((m) => m.DecisionMatrixPage),
+  },
 ];

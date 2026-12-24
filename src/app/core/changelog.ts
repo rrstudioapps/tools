@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuova matrice decisionale pesata con analisi di sensibilità.',
+        en: 'New weighted decision matrix with sensitivity analysis.',
+        toolIds: ['decision-matrix'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo sorteggio per lo scambio dei regali, con esclusioni e un link a testa.',
         en: 'New Secret Santa draw, with exclusions and one link per person.',
         toolIds: ['secret-santa'],
