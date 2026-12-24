@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo simulatore di daltonismo: guarda immagini e palette come le vede chi è daltonico e scopri i colori che si confondono.',
+        en: 'New color blindness simulator: see images and palettes as colour-blind people do and spot confusable colours.',
+        toolIds: ['color-blindness-simulator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo generatore di forme CSS: angoli asimmetrici, blob, onde SVG e ritagli clip-path.',
         en: 'New CSS shape generator: asymmetric corners, blobs, SVG waves and clip-path cut-outs.',
         toolIds: ['css-shape-generator'],

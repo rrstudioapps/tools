@@ -1,0 +1,140 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.controls,
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.result {
+  margin-top: var(--space-5);
+  h2,
+  h3 {
+    margin: 0;
+  }
+  p {
+    margin: 0;
+  }
+}
+.result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  textarea {
+    width: 100%;
+    padding: var(--space-3);
+    border: 1px solid var(--line-control);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--mono);
+    resize: vertical;
+  }
+  p {
+    margin: 0;
+  }
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.grid,
+.pairs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.grid li {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+@media (max-width: 860px) {
+  .grid li {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--line);
+  }
+}
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: var(--fs-xs);
+  overflow-wrap: anywhere;
+}
+.swatch {
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.name {
+  color: var(--muted);
+}
+.mono {
+  font-family: var(--mono);
+}
+.pairs li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+.chip {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.views {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  figure {
+    margin: 0;
+    min-width: 0;
+  }
+  figcaption {
+    margin-bottom: var(--space-2);
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+}
+@media (max-width: 860px) {
+  .views {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

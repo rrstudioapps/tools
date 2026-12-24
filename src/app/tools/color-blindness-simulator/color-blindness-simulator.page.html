@@ -1,0 +1,126 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cbs.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cbs.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="controls">
+    <app-segmented [label]="i18n.t('cbs.mode')" [options]="modes()" [(value)]="mode" />
+
+    @if (mode() === 'palette') {
+      <div class="field">
+        <label for="cbs-colors">{{ i18n.t('cbs.colors') }}</label>
+        <textarea
+          id="cbs-colors"
+          rows="6"
+          spellcheck="false"
+          maxlength="2000"
+          data-testid="cbs-colors"
+          [value]="colors()"
+          [placeholder]="i18n.t('cbs.colors.ph')"
+          aria-describedby="cbs-colors-hint cbs-colors-error"
+          [attr.aria-invalid]="paletteError() ? 'true' : null"
+          (input)="colors.set($any($event.target).value)"
+        ></textarea>
+        <p id="cbs-colors-hint" class="hint">{{ i18n.t('cbs.colors.hint') }}</p>
+        <div id="cbs-colors-error" role="status">
+          @if (paletteError()) {
+            <p class="tool-error" data-testid="cbs-error">{{ paletteError() }}</p>
+          }
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn small" (click)="setExample()">{{ i18n.t('cbs.example') }}</button>
+        <button type="button" class="btn small" data-shortcut="clear" (click)="colors.set('')">{{ i18n.t('cbs.clear') }}</button>
+      </div>
+    } @else {
+      <app-segmented [label]="i18n.t('cbs.type')" [options]="typeOptions()" [(value)]="type" />
+      <app-file-drop [hint]="i18n.t('cbs.drop')" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,image/avif" (fileSelected)="onFile($event)">
+        <div role="status" aria-live="polite">
+          @if (loading()) {
+            <p class="hint">{{ i18n.t('cbs.loading') }}</p>
+          }
+          @if (error()) {
+            <p class="tool-error" data-testid="cbs-image-error">{{ error() }}</p>
+          }
+        </div>
+      </app-file-drop>
+    }
+  </div>
+
+  @if (mode() === 'palette') {
+    <section class="result" [attr.aria-label]="i18n.t('cbs.result')" aria-live="polite">
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('cbs.result') }}</h2>
+        @if (rows().length) {
+          <app-copy-button shortcut="copy" [text]="report()" />
+        }
+      </div>
+      @if (!rows().length) {
+        <p class="hint">{{ i18n.t('cbs.empty') }}</p>
+      } @else {
+        <ul class="grid" data-testid="cbs-table">
+          @for (r of rows(); track r.hex) {
+            <li>
+              <div class="cell">
+                <span class="swatch" aria-hidden="true" [style.background]="r.hex"></span>
+                <span class="name">{{ i18n.t('cbs.normal') }}</span>
+                <span class="mono">{{ r.hex }}</span>
+              </div>
+              @for (s of r.seen; track s.type) {
+                <div class="cell">
+                  <span class="swatch" aria-hidden="true" [style.background]="s.hex"></span>
+                  <span class="name">{{ i18n.t('cbs.type.' + s.type) }}</span>
+                  <span class="mono">{{ s.hex }}</span>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+
+        <h3 class="eyebrow">{{ i18n.t('cbs.conf') }}</h3>
+        @if (!confusions().length) {
+          <p data-testid="cbs-none">{{ i18n.t('cbs.conf.none') }}</p>
+        } @else {
+          <ul class="pairs" data-testid="cbs-pairs">
+            @for (c of confusions(); track c.type + c.a + c.b) {
+              <li>
+                <span class="chip" aria-hidden="true" [style.background]="c.a"></span>
+                <span class="chip" aria-hidden="true" [style.background]="c.b"></span>
+                <span>{{ i18n.t('cbs.conf.pair', { type: i18n.t('cbs.type.' + c.type), a: c.a, b: c.b, before: num(c.before), after: num(c.after) }) }}</span>
+              </li>
+            }
+          </ul>
+        }
+        <p class="hint">{{ i18n.t('cbs.conf.note') }}</p>
+      }
+    </section>
+  } @else {
+    @if (image(); as img) {
+      <section class="result" [attr.aria-label]="i18n.t('cbs.result')">
+        <div class="views">
+          <figure>
+            <figcaption>{{ i18n.t('cbs.normal') }}</figcaption>
+            <canvas #original role="img" [attr.aria-label]="i18n.t('cbs.image.original', { name: img.name })"></canvas>
+          </figure>
+          <figure>
+            <figcaption>{{ i18n.t('cbs.type.' + type()) }}</figcaption>
+            <canvas #simulated role="img" data-testid="cbs-simulated" [attr.aria-label]="i18n.t('cbs.image.simulated', { name: img.name, type: i18n.t('cbs.type.' + type()) })"></canvas>
+          </figure>
+        </div>
+        <p class="hint" data-testid="cbs-size">{{ i18n.t('cbs.size', { w: img.w, h: img.h }) }}</p>
+        <div class="actions">
+          <button type="button" class="btn primary" data-shortcut="download" data-testid="cbs-download" (click)="download()">{{ i18n.t('cbs.download') }}</button>
+          <button type="button" class="btn small" data-shortcut="clear" (click)="removeImage()">{{ i18n.t('cbs.remove') }}</button>
+        </div>
+      </section>
+    }
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="color-blindness-simulator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

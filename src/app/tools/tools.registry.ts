@@ -3356,4 +3356,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.csh.title', descriptionKey: 'seo.csh.desc' },
     loadComponent: () => import('./css-shape-generator/css-shape-generator.page').then((m) => m.CssShapeGeneratorPage),
   },
+  {
+    id: 'color-blindness-simulator',
+    path: 'color-blindness-simulator',
+    icon: 'eye',
+    category: 'web',
+    added: '2026-12-24',
+    keywords: {
+      it: 'daltonismo daltonico simulatore protanopia deuteranopia tritanopia acromatopsia colori palette immagine accessibilità grafico',
+      en: 'color blindness colour blind simulator protanopia deuteranopia tritanopia achromatopsia palette image accessibility chart',
+    },
+    titleKey: 'tool.cbs.title',
+    descriptionKey: 'tool.cbs.desc',
+    seo: { titleKey: 'seo.cbs.title', descriptionKey: 'seo.cbs.desc' },
+    loadComponent: () => import('./color-blindness-simulator/color-blindness-simulator.page').then((m) => m.ColorBlindnessSimulatorPage),
+  },
 ];
