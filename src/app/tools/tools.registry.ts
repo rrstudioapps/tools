@@ -4496,4 +4496,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.shp.title', descriptionKey: 'seo.shp.desc' },
     loadComponent: () => import('./shift-planner/shift-planner.page').then((m) => m.ShiftPlannerPage),
   },
+  {
+    id: 'weekly-timetable',
+    path: 'weekly-timetable',
+    icon: 'calendar',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'orario scolastico settimanale lezioni materie docente aula scuola stampa a4 png ics calendario',
+      en: 'school timetable weekly schedule class lessons subjects teacher room print a4 png ics calendar',
+    },
+    titleKey: 'tool.wtt.title',
+    descriptionKey: 'tool.wtt.desc',
+    seo: { titleKey: 'seo.wtt.title', descriptionKey: 'seo.wtt.desc' },
+    loadComponent: () => import('./weekly-timetable/weekly-timetable.page').then((m) => m.WeeklyTimetablePage),
+  },
 ];

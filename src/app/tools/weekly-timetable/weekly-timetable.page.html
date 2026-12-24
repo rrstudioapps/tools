@@ -1,0 +1,178 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.wtt.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('wtt.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <section class="panel" [attr.aria-label]="i18n.t('wtt.subjects')">
+    <h2 class="eyebrow">{{ i18n.t('wtt.subjects') }}</h2>
+    <ul class="rows">
+      @for (s of subjects(); track s.id; let i = $index) {
+        <li class="row">
+          <div class="field">
+            <label [for]="'wtt-name-' + i">{{ i18n.t('wtt.subject') }}</label>
+            <input [id]="'wtt-name-' + i" type="text" autocomplete="off" [maxLength]="maxText" [value]="s.name" (input)="editSubject(s.id, 'name', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label [for]="'wtt-teacher-' + i">{{ i18n.t('wtt.teacher') }}</label>
+            <input [id]="'wtt-teacher-' + i" type="text" autocomplete="off" [maxLength]="maxText" [value]="s.teacher" (input)="editSubject(s.id, 'teacher', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label [for]="'wtt-room-' + i">{{ i18n.t('wtt.room') }}</label>
+            <input [id]="'wtt-room-' + i" type="text" autocomplete="off" [maxLength]="maxText" [value]="s.room" (input)="editSubject(s.id, 'room', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label [for]="'wtt-color-' + i">{{ i18n.t('wtt.color') }}</label>
+            <div class="color">
+              <span class="swatch" aria-hidden="true" [style.background]="palette[s.color]"></span>
+              <select [id]="'wtt-color-' + i" (change)="editSubject(s.id, 'color', +$any($event.target).value)">
+                @for (c of colorIndexes; track c) {
+                  <option [value]="c" [selected]="c === s.color">{{ i18n.t('wtt.color.' + c) }}</option>
+                }
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn small" (click)="removeSubject(s.id)">{{ i18n.t('wtt.removeSubject') }}<span class="visually-hidden"> {{ i + 1 }}</span></button>
+        </li>
+      }
+    </ul>
+    <div class="actions">
+      <button type="button" class="btn" data-testid="wtt-add-subject" [disabled]="subjectsFull()" (click)="addSubject()">{{ i18n.t('wtt.addSubject') }}</button>
+    </div>
+
+    <h2 class="eyebrow">{{ i18n.t('wtt.days') }}</h2>
+    <div class="actions">
+      @for (d of allDays; track d) {
+        <label class="check">
+          <input type="checkbox" [checked]="days().includes(d)" [attr.data-testid]="'wtt-day-' + d" (change)="toggleDay(d, $any($event.target).checked)" />
+          {{ i18n.t('wtt.day.' + (d + 1)) }}
+        </label>
+      }
+    </div>
+
+    <h2 class="eyebrow">{{ i18n.t('wtt.slots') }}</h2>
+    <ul class="rows">
+      @for (s of slots(); track s.id; let i = $index) {
+        <li class="row" [class.bad]="invalidSlots().has(i + 1)">
+          <div class="field">
+            <label [for]="'wtt-start-' + i">{{ i18n.t('wtt.start', { n: i + 1 }) }}</label>
+            <input [id]="'wtt-start-' + i" type="time" [value]="s.start" [attr.aria-invalid]="invalidSlots().has(i + 1)" [attr.aria-describedby]="invalidSlots().has(i + 1) ? 'wtt-errors' : null" (input)="editSlot(s.id, 'start', $any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label [for]="'wtt-end-' + i">{{ i18n.t('wtt.end', { n: i + 1 }) }}</label>
+            <input [id]="'wtt-end-' + i" type="time" [value]="s.end" (input)="editSlot(s.id, 'end', $any($event.target).value)" />
+          </div>
+          <label class="check">
+            <input type="checkbox" [checked]="s.isBreak" (change)="editSlot(s.id, 'isBreak', $any($event.target).checked)" />
+            {{ i18n.t('wtt.break') }}
+          </label>
+          @if (s.isBreak) {
+            <div class="field">
+              <label [for]="'wtt-label-' + i">{{ i18n.t('wtt.breakLabel') }}</label>
+              <input [id]="'wtt-label-' + i" type="text" autocomplete="off" [maxLength]="maxText" [value]="s.label" [placeholder]="i18n.t('wtt.break')" (input)="editSlot(s.id, 'label', $any($event.target).value)" />
+            </div>
+          }
+          <button type="button" class="btn small" (click)="removeSlot(s.id)">{{ i18n.t('wtt.removeSlot') }}<span class="visually-hidden"> {{ i + 1 }}</span></button>
+        </li>
+      }
+    </ul>
+    @if (errors().length) {
+      <ul id="wtt-errors" class="tool-error list" data-testid="wtt-errors">
+        @for (e of errors(); track $index) {
+          <li>{{ e.text }}</li>
+        }
+      </ul>
+    }
+    <div class="actions">
+      <button type="button" class="btn" [disabled]="slotsFull()" (click)="addSlot()">{{ i18n.t('wtt.addSlot') }}</button>
+    </div>
+  </section>
+
+  <section class="panel" [attr.aria-label]="i18n.t('wtt.plan')">
+    <h2 class="eyebrow">{{ i18n.t('wtt.plan') }}</h2>
+    <div class="field">
+      <label for="wtt-title">{{ i18n.t('wtt.title') }}</label>
+      <input id="wtt-title" type="text" autocomplete="off" [maxLength]="maxTitle" [value]="title()" [placeholder]="i18n.t('wtt.title.ph')" (input)="title.set($any($event.target).value)" />
+    </div>
+    @if (ready()) {
+      <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('wtt.plan')">
+        <table data-testid="wtt-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('wtt.time') }}</th>
+              @for (d of days(); track d) {
+                <th scope="col">{{ i18n.t('wtt.day.' + (d + 1)) }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of grid(); track r.slot.id; let i = $index) {
+              <tr>
+                <th scope="row">{{ r.slot.start }}-{{ r.slot.end }}</th>
+                @if (r.slot.isBreak) {
+                  <td class="pause" [attr.colspan]="days().length">{{ r.slot.label || i18n.t('wtt.break') }}</td>
+                } @else {
+                  @for (c of r.cells; track c.day) {
+                    <td [style.border-left-color]="c.color" [class.filled]="c.color">
+                      <select [attr.aria-label]="i18n.t('wtt.day.' + (c.day + 1)) + ' ' + r.slot.start" [attr.data-testid]="'wtt-cell-' + i + '-' + c.day" (change)="setCell(r.slot.id, c.day, $any($event.target).value)">
+                        <option value="0" [selected]="!c.subject">-</option>
+                        @for (s of named(); track s.id) {
+                          <option [value]="s.id" [selected]="s.id === c.subject?.id">{{ s.name }}</option>
+                        }
+                      </select>
+                      @if (c.subject; as s) {
+                        <small>{{ s.teacher }}</small>
+                        <small>{{ s.room }}</small>
+                      }
+                    </td>
+                  }
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="hint">{{ i18n.t('wtt.empty') }}</p>
+    }
+    <div class="actions">
+      <button type="button" class="btn primary" data-testid="wtt-pdf" [disabled]="!ready() || busy()" (click)="downloadPdf()">{{ i18n.t('wtt.pdf') }}</button>
+      <button type="button" class="btn" data-testid="wtt-png" [disabled]="!ready()" (click)="downloadPng()">{{ i18n.t('wtt.png') }}</button>
+      <button type="button" class="btn" data-testid="wtt-svg" [disabled]="!ready()" (click)="downloadSvg()">{{ i18n.t('wtt.svg') }}</button>
+      <button type="button" class="btn" data-shortcut="clear" data-testid="wtt-reset" (click)="reset()">{{ i18n.t('wtt.reset') }}</button>
+    </div>
+    <div aria-live="polite">
+      @if (replaced()) {
+        <p class="hint" data-testid="wtt-pdf-warning">{{ i18n.t('wtt.pdf.replaced', { list: replaced() }) }}</p>
+      }
+    </div>
+    <div aria-live="polite">
+      @if (failed()) {
+        <p class="tool-error">{{ i18n.t('wtt.err.export') }}</p>
+      }
+    </div>
+
+    <h3 class="eyebrow">{{ i18n.t('wtt.ics.heading') }}</h3>
+    <div class="grid">
+      <div class="field">
+        <label for="wtt-from">{{ i18n.t('wtt.from') }}</label>
+        <input id="wtt-from" type="date" [value]="from()" (input)="from.set($any($event.target).value)" />
+      </div>
+      <div class="field">
+        <label for="wtt-weeks">{{ i18n.t('wtt.weeks', { max: maxWeeks }) }}</label>
+        <input id="wtt-weeks" type="text" inputmode="numeric" autocomplete="off" maxlength="2" [value]="weeks()" (input)="weeks.set($any($event.target).value)" />
+      </div>
+    </div>
+    <p id="wtt-ics-hint" class="hint">{{ i18n.t('wtt.ics.hint') }}</p>
+    <div class="actions">
+      <button type="button" class="btn" data-testid="wtt-ics" aria-describedby="wtt-ics-hint" [disabled]="!icsReady()" (click)="downloadIcs()">{{ i18n.t('wtt.ics') }}</button>
+    </div>
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="weekly-timetable" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

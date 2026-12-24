@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: componi l\'orario della settimana e stampalo.',
+        en: 'New: build your weekly timetable and print it.',
+        toolIds: ['weekly-timetable'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: organizza i turni di lavoro con rotazione e conteggio delle ore.',
         en: 'New: plan work shifts with rotation and hour totals.',
         toolIds: ['shift-planner'],
