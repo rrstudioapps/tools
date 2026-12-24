@@ -1,0 +1,229 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.fnd.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('fnd.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('fnd.settings')">
+          <div class="field">
+            <label for="fnd-start">{{ i18n.t('fnd.start') }}</label>
+            <input id="fnd-start" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-testid="fnd-start"
+              [value]="input().start" [attr.aria-invalid]="invalid('start')" [attr.aria-describedby]="invalid('start') ? 'fnd-errors' : null" (input)="setText('start', $event)" />
+          </div>
+      <div class="field">
+        <label for="fnd-names">{{ i18n.t('fnd.names') }}</label>
+        <textarea id="fnd-names" rows="2" spellcheck="false" autocapitalize="off" data-testid="fnd-names" [value]="input().names" (input)="setText('names', $event)"></textarea>
+      </div>
+        <div class="grid">
+          <div class="field">
+            <label for="fnd-type">{{ i18n.t('fnd.type') }}</label>
+            <select id="fnd-type" data-testid="fnd-type" (change)="choose('type', $event)">
+              @for (v of choices.type.values; track v) {
+                <option [value]="v" [selected]="input().type === v">{{ label('type', v) }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="fnd-namemode">{{ i18n.t('fnd.nameMode') }}</label>
+            <select id="fnd-namemode" data-testid="fnd-namemode" (change)="choose('nameMode', $event)">
+              @for (v of choices.nameMode.values; track v) {
+                <option [value]="v" [selected]="input().nameMode === v">{{ label('nameMode', v) }}</option>
+              }
+            </select>
+          </div>
+        </div>
+      <label class="check">
+        <input type="checkbox" data-testid="fnd-ignorecase" [checked]="input().ignoreCase" (change)="set('ignoreCase', $any($event.target).checked)" />
+        <span>{{ i18n.t('fnd.ignoreCase') }}</span>
+      </label>
+      <div class="field">
+        <label for="fnd-excludes">{{ i18n.t('fnd.excludes') }}</label>
+        <textarea id="fnd-excludes" rows="2" spellcheck="false" autocapitalize="off" data-testid="fnd-excludes" [value]="input().excludes" (input)="setText('excludes', $event)"></textarea>
+      </div>
+      <app-segmented [label]="i18n.t('fnd.system')" [options]="systems" [value]="input().system" (valueChange)="set('system', $event)" />
+      <fieldset class="group">
+        <legend>{{ i18n.t('fnd.group.size') }}</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="fnd-sizecmp">{{ i18n.t('fnd.compare') }}</label>
+            <select id="fnd-sizecmp" data-testid="fnd-sizecmp" (change)="choose('sizeCmp', $event)">
+              @for (v of choices.sizeCmp.values; track v) {
+                <option [value]="v" [selected]="input().sizeCmp === v">{{ label('sizeCmp', v) }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="fnd-size">{{ i18n.t('fnd.size') }}</label>
+            <input id="fnd-size" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-testid="fnd-size" inputmode="numeric"
+              [value]="input().size" [attr.aria-invalid]="invalid('size')" [attr.aria-describedby]="invalid('size') ? 'fnd-errors' : null" (input)="setText('size', $event)" />
+          </div>
+          <div class="field">
+            <label for="fnd-sizeunit">{{ i18n.t('fnd.unit') }}</label>
+            <select id="fnd-sizeunit" data-testid="fnd-sizeunit" (change)="choose('sizeUnit', $event)">
+              @for (v of choices.sizeUnit.values; track v) {
+                <option [value]="v" [selected]="input().sizeUnit === v">{{ label('sizeUnit', v) }}</option>
+              }
+            </select>
+          </div>
+        </div>
+      <label class="check">
+        <input type="checkbox" data-testid="fnd-exactbytes" [checked]="input().exactBytes" (change)="set('exactBytes', $any($event.target).checked)" />
+        <span>{{ i18n.t('fnd.exactBytes') }}</span>
+      </label>
+      </fieldset>
+      <fieldset class="group">
+        <legend>{{ i18n.t('fnd.group.time') }}</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="fnd-timefield">{{ i18n.t('fnd.timeField') }}</label>
+            <select id="fnd-timefield" data-testid="fnd-timefield" (change)="choose('timeField', $event)">
+              @for (v of choices.timeField.values; track v) {
+                <option [value]="v" [selected]="input().timeField === v">{{ label('timeField', v) }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="fnd-age">{{ i18n.t('fnd.compare') }}</label>
+            <select id="fnd-age" data-testid="fnd-age" (change)="choose('age', $event)">
+              @for (v of choices.age.values; track v) {
+                <option [value]="v" [selected]="input().age === v">{{ label('age', v) }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="fnd-time">{{ i18n.t('fnd.time') }}</label>
+            <input id="fnd-time" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-testid="fnd-time" inputmode="numeric"
+              [value]="input().time" [attr.aria-invalid]="invalid('time')" [attr.aria-describedby]="invalid('time') ? 'fnd-errors' : null" (input)="setText('time', $event)" />
+          </div>
+          <div class="field">
+            <label for="fnd-timeunit">{{ i18n.t('fnd.unit') }}</label>
+            <select id="fnd-timeunit" data-testid="fnd-timeunit" (change)="choose('timeUnit', $event)">
+              @for (v of choices.timeUnit.values; track v) {
+                <option [value]="v" [selected]="input().timeUnit === v">{{ label('timeUnit', v) }}</option>
+              }
+            </select>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset class="group">
+        <legend>{{ i18n.t('fnd.group.more') }}</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="fnd-perm">{{ i18n.t('fnd.perm') }}</label>
+            <input id="fnd-perm" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-testid="fnd-perm" inputmode="numeric" placeholder="644"
+              [value]="input().perm" [attr.aria-invalid]="invalid('perm')" [attr.aria-describedby]="invalid('perm') ? 'fnd-errors' : null" (input)="setText('perm', $event)" />
+          </div>
+          <div class="field">
+            <label for="fnd-permmode">{{ i18n.t('fnd.permMode') }}</label>
+            <select id="fnd-permmode" data-testid="fnd-permmode" (change)="choose('permMode', $event)">
+              @for (v of choices.permMode.values; track v) {
+                <option [value]="v" [selected]="input().permMode === v">{{ label('permMode', v) }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="fnd-user">{{ i18n.t('fnd.user') }}</label>
+            <input id="fnd-user" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-testid="fnd-user"
+              [value]="input().user" [attr.aria-invalid]="invalid('user')" [attr.aria-describedby]="invalid('user') ? 'fnd-errors' : null" (input)="setText('user', $event)" />
+          </div>
+          <div class="field">
+            <label for="fnd-groupname">{{ i18n.t('fnd.groupName') }}</label>
+            <input id="fnd-groupname" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-testid="fnd-groupname"
+              [value]="input().group" [attr.aria-invalid]="invalid('group')" [attr.aria-describedby]="invalid('group') ? 'fnd-errors' : null" (input)="setText('group', $event)" />
+          </div>
+          <div class="field">
+            <label for="fnd-mindepth">{{ i18n.t('fnd.minDepth') }}</label>
+            <input id="fnd-mindepth" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-testid="fnd-mindepth" inputmode="numeric"
+              [value]="input().minDepth" [attr.aria-invalid]="invalid('minDepth')" [attr.aria-describedby]="invalid('minDepth') ? 'fnd-errors' : null" (input)="setText('minDepth', $event)" />
+          </div>
+          <div class="field">
+            <label for="fnd-maxdepth">{{ i18n.t('fnd.maxDepth') }}</label>
+            <input id="fnd-maxdepth" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-testid="fnd-maxdepth" inputmode="numeric"
+              [value]="input().maxDepth" [attr.aria-invalid]="invalid('maxDepth')" [attr.aria-describedby]="invalid('maxDepth') ? 'fnd-errors' : null" (input)="setText('maxDepth', $event)" />
+          </div>
+        </div>
+      <label class="check">
+        <input type="checkbox" data-testid="fnd-empty" [checked]="input().empty" (change)="set('empty', $any($event.target).checked)" />
+        <span>{{ i18n.t('fnd.empty') }}</span>
+      </label>
+      </fieldset>
+        <div class="grid">
+          <div class="field">
+            <label for="fnd-action">{{ i18n.t('fnd.action') }}</label>
+            <select id="fnd-action" data-testid="fnd-action" (change)="choose('action', $event)">
+              @for (v of choices.action.values; track v) {
+                <option [value]="v" [selected]="input().action === v">{{ label('action', v) }}</option>
+              }
+            </select>
+          </div>
+        </div>
+      @if (input().action === 'exec') {
+        <div class="grid">
+          <div class="field">
+            <label for="fnd-command">{{ i18n.t('fnd.command') }}</label>
+            <input id="fnd-command" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-testid="fnd-command" placeholder="chmod 644"
+              [value]="input().command" [attr.aria-invalid]="invalid('command')" [attr.aria-describedby]="invalid('command') ? 'fnd-errors' : null" (input)="setText('command', $event)" />
+          </div>
+          <div class="field">
+            <label for="fnd-execmode">{{ i18n.t('fnd.execMode') }}</label>
+            <select id="fnd-execmode" data-testid="fnd-execmode" (change)="choose('execMode', $event)">
+              @for (v of choices.execMode.values; track v) {
+                <option [value]="v" [selected]="input().execMode === v">{{ label('execMode', v) }}</option>
+              }
+            </select>
+          </div>
+        </div>
+      }
+      <div class="actions">
+        <button type="button" class="btn" data-shortcut="clear" data-testid="fnd-clear" (click)="clear()">{{ i18n.t('fnd.clear') }}</button>
+      </div>
+    </section>
+
+    <section class="panel" [attr.aria-label]="i18n.t('fnd.result')">
+      <div class="out" aria-live="polite">
+        @if (result(); as r) {
+          @for (w of r.warnings; track w) {
+            <p class="warn" [class.danger]="w === 'delete' || w === 'deleteAll' || w === 'rootStart'">{{ i18n.t('fnd.warn.' + w) }}</p>
+          }
+          @if (r.preview; as preview) {
+            <h2 class="eyebrow">{{ i18n.t('fnd.preview') }}</h2>
+            <pre class="code" tabindex="0" data-testid="fnd-preview">{{ preview }}</pre>
+            <app-copy-button shortcut="copy" [text]="preview" [label]="i18n.t('fnd.copyPreview')" />
+            <h2 class="eyebrow">{{ i18n.t('fnd.real') }}</h2>
+            <pre class="code" tabindex="0" data-testid="fnd-command-out">{{ r.command }}</pre>
+            <app-copy-button [text]="r.command" [label]="i18n.t('fnd.copy')" />
+          } @else {
+            <h2 class="eyebrow">{{ i18n.t('fnd.result') }}</h2>
+            <pre class="code" tabindex="0" data-testid="fnd-command-out">{{ r.command }}</pre>
+            <app-copy-button shortcut="copy" [text]="r.command" [label]="i18n.t('fnd.copy')" />
+          }
+          <h2 class="eyebrow">{{ i18n.t('fnd.explain') }}</h2>
+          <dl class="parts">
+            @for (p of r.parts; track $index) {
+              <div>
+                <dt><code>{{ p.token }}</code></dt>
+                <dd>{{ explain(p.key, p.params) }}</dd>
+              </div>
+            }
+          </dl>
+        } @else {
+          <div id="fnd-errors" class="tool-error" data-testid="fnd-error">
+            <ul>
+              @for (e of errors(); track e) {
+                <li>{{ i18n.t('fnd.err.' + e) }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="find-command-builder" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

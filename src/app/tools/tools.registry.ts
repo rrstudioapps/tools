@@ -4631,4 +4631,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.rsy.title', descriptionKey: 'seo.rsy.desc' },
     loadComponent: () => import('./rsync-command-builder/rsync-command-builder.page').then((m) => m.RsyncCommandBuilderPage),
   },
+  {
+    id: 'find-command-builder',
+    path: 'find-command-builder',
+    icon: 'search',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'find cercare file linux macos nome dimensione data permessi prune delete exec comando',
+      en: 'find search files linux macos name size date permissions prune delete exec command',
+    },
+    titleKey: 'tool.fnd.title',
+    descriptionKey: 'tool.fnd.desc',
+    seo: { titleKey: 'seo.fnd.title', descriptionKey: 'seo.fnd.desc' },
+    loadComponent: () => import('./find-command-builder/find-command-builder.page').then((m) => m.FindCommandBuilderPage),
+  },
 ];

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo generatore di comandi find, con esclusioni, avvisi sulle cancellazioni e differenze fra Linux e macOS.',
+        en: 'New find command builder, with exclusions, deletion warnings and Linux/macOS differences.',
+        toolIds: ['find-command-builder'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo generatore di comandi rsync, con la prova senza modifiche e la spiegazione di ogni opzione.',
         en: 'New rsync command builder, with a test run and an explanation of every option.',
         toolIds: ['rsync-command-builder'],
