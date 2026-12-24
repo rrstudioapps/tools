@@ -1,0 +1,180 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.elc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('elc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="field price">
+    <label for="elc-price">{{ i18n.t('elc.price') }}</label>
+    <input
+      id="elc-price"
+      type="text"
+      inputmode="decimal"
+      maxlength="20"
+      autocomplete="off"
+      [value]="priceText()"
+      [attr.aria-invalid]="priceError()"
+      [attr.aria-describedby]="priceError() ? 'elc-price-error' : 'elc-price-hint'"
+      data-testid="elc-price"
+      (input)="priceText.set($any($event.target).value)"
+    />
+    @if (priceError()) {
+      <p id="elc-price-error" class="tool-error" data-testid="elc-price-error">{{ i18n.t('elc.err.price') }}</p>
+    } @else {
+      <p id="elc-price-hint" class="hint">{{ i18n.t('elc.price.hint') }}</p>
+    }
+  </div>
+
+  <h2 class="eyebrow">{{ i18n.t('elc.devices') }}</h2>
+  <ul class="devices">
+    @for (r of rows(); track r.id; let i = $index) {
+      @let err = errors()[i];
+      <li>
+        <fieldset>
+          <legend>{{ i18n.t('elc.device.n', { n: i + 1 }) }}</legend>
+          <div class="grid">
+            <div class="field wide">
+              <label [for]="'elc-name-' + i">{{ i18n.t('elc.name') }}</label>
+              <input [id]="'elc-name-' + i" type="text" autocomplete="off" maxlength="60" [value]="r.name" [attr.data-testid]="'elc-name-' + i" (input)="update(r.id, 'name', $any($event.target).value)" />
+            </div>
+            <div class="field">
+              <label [for]="'elc-watts-' + i">{{ i18n.t('elc.watts') }}</label>
+              <input
+                [id]="'elc-watts-' + i"
+                type="text"
+                inputmode="decimal"
+                maxlength="20"
+                autocomplete="off"
+                [value]="r.watts"
+                [attr.aria-invalid]="err?.field === 'watts'"
+                [attr.aria-describedby]="err?.field === 'watts' ? 'elc-error-' + i : null"
+                [attr.data-testid]="'elc-watts-' + i"
+                (input)="update(r.id, 'watts', $any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label [for]="'elc-hours-' + i">{{ i18n.t('elc.hours') }}</label>
+              <input
+                [id]="'elc-hours-' + i"
+                type="text"
+                inputmode="decimal"
+                maxlength="20"
+                autocomplete="off"
+                [value]="r.hours"
+                [attr.aria-invalid]="err?.field === 'hours'"
+                [attr.aria-describedby]="err?.field === 'hours' ? 'elc-error-' + i : null"
+                [attr.data-testid]="'elc-hours-' + i"
+                (input)="update(r.id, 'hours', $any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label [for]="'elc-days-' + i">{{ i18n.t('elc.days') }}</label>
+              <input
+                [id]="'elc-days-' + i"
+                type="text"
+                inputmode="numeric"
+                maxlength="20"
+                autocomplete="off"
+                [value]="r.days"
+                [attr.aria-invalid]="err?.field === 'days'"
+                [attr.aria-describedby]="err?.field === 'days' ? 'elc-error-' + i : null"
+                [attr.data-testid]="'elc-days-' + i"
+                (input)="update(r.id, 'days', $any($event.target).value)"
+              />
+            </div>
+            <div class="field">
+              <label [for]="'elc-quantity-' + i">{{ i18n.t('elc.quantity') }}</label>
+              <input
+                [id]="'elc-quantity-' + i"
+                type="text"
+                inputmode="numeric"
+                maxlength="20"
+                autocomplete="off"
+                [value]="r.quantity"
+                [attr.aria-invalid]="err?.field === 'quantity'"
+                [attr.aria-describedby]="err?.field === 'quantity' ? 'elc-error-' + i : null"
+                [attr.data-testid]="'elc-quantity-' + i"
+                (input)="update(r.id, 'quantity', $any($event.target).value)"
+              />
+            </div>
+            <div class="field wide">
+              <label [for]="'elc-standby-' + i">{{ i18n.t('elc.standby') }}</label>
+              <input
+                [id]="'elc-standby-' + i"
+                type="text"
+                inputmode="decimal"
+                maxlength="20"
+                autocomplete="off"
+                [value]="r.standby"
+                [attr.aria-invalid]="err?.field === 'standby'"
+                [attr.aria-describedby]="err?.field === 'standby' ? 'elc-error-' + i : null"
+                [attr.data-testid]="'elc-standby-' + i"
+                (input)="update(r.id, 'standby', $any($event.target).value)"
+              />
+            </div>
+          </div>
+          @if (err) {
+            <p class="tool-error" [id]="'elc-error-' + i" [attr.data-testid]="'elc-error-' + i">{{ err.text }}</p>
+          }
+          @if (rows().length > 1) {
+            <button type="button" class="btn small" [attr.aria-label]="i18n.t('elc.remove') + ' – ' + nameOf(r, i)" (click)="remove(r.id)">{{ i18n.t('elc.remove') }}</button>
+          }
+        </fieldset>
+      </li>
+    }
+  </ul>
+
+  <div class="actions">
+    <button type="button" class="btn small" data-testid="elc-add" [disabled]="rows().length >= maxRows" (click)="add()">{{ i18n.t('elc.add') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" data-testid="elc-clear" (click)="clear()">{{ i18n.t('elc.clear') }}</button>
+  </div>
+
+  <section class="result" [attr.aria-label]="i18n.t('elc.result')" aria-live="polite">
+    <div class="result-head">
+      <h2 class="eyebrow">{{ i18n.t('elc.result') }}</h2>
+      @if (report()) {
+        <app-copy-button shortcut="copy" [text]="copyText()" />
+      }
+    </div>
+    @if (report(); as rep) {
+      <dl class="totals">
+        @for (t of rep.totals; track t.period) {
+          <div>
+            <dt>{{ t.label }}</dt>
+            @if (t.cost) {
+              <dd class="big" [attr.data-testid]="'elc-cost-' + t.period">{{ t.cost }} €</dd>
+            }
+            <dd [class.big]="!t.cost" [attr.data-testid]="'elc-kwh-' + t.period">{{ t.kwh }} kWh</dd>
+          </div>
+        }
+      </dl>
+      @if (!rep.totals[0].cost) {
+        <p class="hint">{{ i18n.t('elc.noPrice') }}</p>
+      }
+      @if (rep.standby; as s) {
+        <p class="standby" data-testid="elc-standby-total">{{ s.share }} {{ s.cost }}</p>
+      }
+      <h3>{{ i18n.t('elc.byDevice') }}</h3>
+      <ul class="lines">
+        @for (l of rep.lines; track l.id) {
+          <li>
+            <strong>{{ l.name }}</strong>
+            @if (l.cost) {
+              <span>{{ l.cost }}</span>
+            }
+            <span class="muted">{{ l.energy }}</span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="hint">{{ i18n.t('elc.empty') }}</p>
+    }
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="electricity-cost" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

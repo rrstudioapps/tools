@@ -3596,4 +3596,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.psz.title', descriptionKey: 'seo.psz.desc' },
     loadComponent: () => import('./paper-sizes/paper-sizes.page').then((m) => m.PaperSizesPage),
   },
+  {
+    id: 'electricity-cost',
+    path: 'electricity-cost',
+    icon: 'sliders',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'consumo elettrico costo elettrodomestici kwh watt bolletta luce standby corrente',
+      en: 'electricity cost appliance energy consumption kwh watt bill standby power',
+    },
+    titleKey: 'tool.elc.title',
+    descriptionKey: 'tool.elc.desc',
+    seo: { titleKey: 'seo.elc.title', descriptionKey: 'seo.elc.desc' },
+    loadComponent: () => import('./electricity-cost/electricity-cost.page').then((m) => m.ElectricityCostPage),
+  },
 ];

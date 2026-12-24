@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: calcola quanto ti costano gli elettrodomestici, al mese e all\'anno, standby compreso.',
+        en: 'New tool: see what your appliances cost you per month and per year, standby included.',
+        toolIds: ['electricity-cost'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Formati di carta: misure di fogli, buste e foto, confronto in scala e peso di una spedizione.',
         en: 'Paper sizes: sheet, envelope and photo dimensions, to-scale comparison and parcel weight.',
         toolIds: ['paper-sizes'],
