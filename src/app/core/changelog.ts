@@ -53,8 +53,8 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
       },
       {
         kind: 'new-tool',
-        it: 'Nuovo: prepara una VPN WireGuard con chiavi, file per server e dispositivi e codice QR.',
-        en: 'New: set up a WireGuard VPN with keys, files for server and devices and a QR code.',
+        it: 'Nuovo: prepara un collegamento WireGuard con chiavi, file per server e dispositivi e codice QR.',
+        en: 'New: set up a WireGuard tunnel with keys, files for server and devices and a QR code.',
         toolIds: ['wireguard-config'],
       },
       {

@@ -256,6 +256,12 @@ Percentages, units, dates, time zones and number bases.
 | [**Receipts and expense reports**](https://tools.rrstudio.app/receipt-expense-report) | A receipt with the amount in words or an expense report with mileage and advances, as PDF and CSV. |
 | [**Priority matrix**](https://tools.rrstudio.app/priority-matrix) | Eisenhower matrix, impact/effort and RICE score to decide where to start. |
 | [**Org chart maker**](https://tools.rrstudio.app/org-chart) | Draw an org chart from indented text or a table and download it as SVG or PNG. |
+| [**RAID calculator**](https://tools.rrstudio.app/raid-calculator) | Usable space, efficiency and fault tolerance for RAID 0-60 and RAID-Z, with mixed disks too. |
+| [**Uptime and SLA calculator**](https://tools.rrstudio.app/uptime-calculator) | Turn an availability percentage into allowed downtime, combine services and check the error budget. |
+| [**Video bitrate calculator**](https://tools.rrstudio.app/video-bitrate-calculator) | Work out video and audio file size, bitrate or duration, with several tracks, in MB or MiB. |
+| [**NPV and IRR calculator**](https://tools.rrstudio.app/npv-irr-calculator) | NPV, IRR and payback period of an investment, with regular periods or dates. |
+| [**Break-even calculator**](https://tools.rrstudio.app/break-even-calculator) | Break-even units and revenue, target profit and margin of safety, with a chart. |
+| [**Loan comparison**](https://tools.rrstudio.app/loan-comparison) | Two or three loans side by side: instalment, interest, costs and estimated effective annual cost. |
 
 ### Developers
 
@@ -323,6 +329,8 @@ Encode, decode and compute.
 | [**Stack trace reader**](https://tools.rrstudio.app/stack-trace-reader) | Paste a stack trace and find the original error and the lines of your code, apart from libraries. |
 | [**Regex string generator**](https://tools.rrstudio.app/regex-string-generator) | Test strings that match a regular expression, and others that do not, verified in your browser. |
 | [**package.json diff**](https://tools.rrstudio.app/package-json-diff) | See which dependencies changed between two package.json or lock files, with version jumps and Markdown for the PR. |
+| [**DNS zone file viewer**](https://tools.rrstudio.app/dns-zone-viewer) | Open a BIND zone file: records in tables by type, checks on CNAME, MX, trailing dots and SOA, CSV and JSON export. |
+| [**CIDR aggregator**](https://tools.rrstudio.app/subnet-aggregator) | Merge and exclude IPv4 and IPv6 networks, turn ranges into CIDR and check whether an IP is covered. |
 
 ### Web & design
 
@@ -356,6 +364,7 @@ Colors, CSS, SVG and icons.
 | [**Sprite sheet generator**](https://tools.rrstudio.app/sprite-sheet-generator) | Combine several images into one PNG with CSS and JSON: packed or grid layout, margins and @2x version. |
 | [**Font inspector**](https://tools.rrstudio.app/font-inspector) | Open a TTF, OTF, WOFF or WOFF2 font: names, metrics, OpenType features, covered characters, preview and @font-face code. |
 | [**nginx config generator**](https://tools.rrstudio.app/nginx-config-generator) | nginx server block for static sites, SPAs, proxies, PHP or redirects, with HTTPS, caching and headers explained. |
+| [**SVG badge generator**](https://tools.rrstudio.app/svg-badge-generator) | "Label | value" SVG badges for READMEs and sites: readable colours, three styles, optional icon, Markdown and HTML code. |
 
 ### Security
 
@@ -381,6 +390,9 @@ Strong passwords, two-factor codes, encrypted files and photo metadata.
 | [**File type checker**](https://tools.rrstudio.app/file-type-checker) | The real type of a file from its bytes, with warnings about misleading extensions. |
 | [**Image steganography**](https://tools.rrstudio.app/steganography) | Hide a text inside the pixels of a PNG, with an optional password, and read it back. All in your browser. |
 | [**OpenSSL command builder**](https://tools.rrstudio.app/openssl-command-builder) | OpenSSL commands for keys, CSRs, certificates, conversions and server checks, explained and with no plain passwords. |
+| [**SPF, DKIM and DMARC records**](https://tools.rrstudio.app/email-dns-records) | Make and check email DNS records: SPF lookup limit, correctly split DKIM key, DMARC policy and reports. |
+| [**WireGuard config generator**](https://tools.rrstudio.app/wireguard-config) | WireGuard keys and configuration files for server and clients, with a phone QR code and ZIP. |
+| [**Firewall rules generator**](https://tools.rrstudio.app/firewall-rules-generator) | ufw, iptables, ip6tables and nftables rules from the same data, with SSH allowed before enabling. |
 
 ### Italy: tax & banking
 
