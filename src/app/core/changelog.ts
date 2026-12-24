@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: calcolo del grasso corporeo con il metodo US Navy, massa magra e FFMI.',
+        en: 'New: body fat calculator with the US Navy method, lean mass and FFMI.',
+        toolIds: ['body-fat-calculator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: convertitore in notazione scientifica con prefissi SI e cifre significative.',
         en: 'New: scientific notation converter with SI prefixes and significant figures.',
         toolIds: ['scientific-notation'],

@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.bfc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .bfc-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.controls,
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.switches,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+.span {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  input {
+    width: 100%;
+    min-width: 0;
+  }
+  input[aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+}
+.hint,
+.empty,
+.label {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.disclaimer {
+  margin-top: var(--space-4);
+}
+.result {
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.big {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+.kv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  dt {
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+  dd {
+    margin: 0;
+    font-family: var(--mono);
+    text-align: right;
+  }
+}

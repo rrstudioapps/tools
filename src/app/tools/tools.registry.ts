@@ -4211,4 +4211,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.scn.title', descriptionKey: 'seo.scn.desc' },
     loadComponent: () => import('./scientific-notation/scientific-notation.page').then((m) => m.ScientificNotationPage),
   },
+  {
+    id: 'body-fat-calculator',
+    path: 'body-fat-calculator',
+    icon: 'ruler',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'grasso corporeo massa grassa massa magra FFMI US Navy circonferenze rapporto vita fianchi altezza',
+      en: 'body fat percentage lean mass FFMI US Navy tape measure waist to hip height ratio',
+    },
+    titleKey: 'tool.bfc.title',
+    descriptionKey: 'tool.bfc.desc',
+    seo: { titleKey: 'seo.bfc.title', descriptionKey: 'seo.bfc.desc' },
+    loadComponent: () => import('./body-fat-calculator/body-fat-calculator.page').then((m) => m.BodyFatCalculatorPage),
+  },
 ];
