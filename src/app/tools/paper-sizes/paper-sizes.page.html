@@ -1,0 +1,167 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.psz.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('psz.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <div class="controls">
+      <div class="row">
+        <div class="field">
+          <label for="psz-size">{{ i18n.t('psz.size') }}</label>
+          <select id="psz-size" data-testid="psz-size" (change)="setSize($any($event.target).value)">
+            @for (g of groups; track g.id) {
+              <optgroup [label]="i18n.t('psz.group.' + g.id)">
+                @for (s of g.sizes; track s.id) {
+                  <option [value]="s.id" [selected]="s.id === size()">{{ s.name }}</option>
+                }
+              </optgroup>
+            }
+            <option value="custom" [selected]="size() === 'custom'">{{ i18n.t('psz.custom') }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="psz-compare">{{ i18n.t('psz.compare') }}</label>
+          <select id="psz-compare" data-testid="psz-compare" (change)="compare.set($any($event.target).value)">
+            <option value="" [selected]="compare() === ''">{{ i18n.t('psz.compare.none') }}</option>
+            @for (g of groups; track g.id) {
+              <optgroup [label]="i18n.t('psz.group.' + g.id)">
+                @for (s of g.sizes; track s.id) {
+                  <option [value]="s.id" [selected]="s.id === compare()">{{ s.name }}</option>
+                }
+              </optgroup>
+            }
+          </select>
+        </div>
+      </div>
+      @if (size() === 'custom') {
+        <div class="row">
+          <div class="field">
+            <label for="psz-w">{{ i18n.t('psz.customW') }}</label>
+            <input id="psz-w" type="text" inputmode="decimal" autocomplete="off" data-testid="psz-w" [value]="customW()"
+              [attr.aria-invalid]="current() === null" [attr.aria-describedby]="current() === null ? 'psz-error' : null" (input)="customW.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="psz-h">{{ i18n.t('psz.customH') }}</label>
+            <input id="psz-h" type="text" inputmode="decimal" autocomplete="off" data-testid="psz-h" [value]="customH()"
+              [attr.aria-invalid]="current() === null" [attr.aria-describedby]="current() === null ? 'psz-error' : null" (input)="customH.set($any($event.target).value)" />
+          </div>
+        </div>
+      }
+      <div class="row">
+        <div class="field">
+          <label for="psz-dpi">{{ i18n.t('psz.dpi') }}</label>
+          <input id="psz-dpi" type="text" inputmode="decimal" autocomplete="off" data-testid="psz-dpi" [value]="dpi()"
+            [attr.aria-invalid]="dpiValue() === null" [attr.aria-describedby]="dpiValue() === null ? 'psz-dpi-error' : null" (input)="dpi.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="psz-gsm">{{ i18n.t('psz.gsm') }}</label>
+          <input id="psz-gsm" type="text" inputmode="decimal" autocomplete="off" data-testid="psz-gsm" [value]="gsm()"
+            [attr.aria-invalid]="weightError()" [attr.aria-describedby]="weightError() ? 'psz-weight-error' : null" (input)="gsm.set($any($event.target).value)" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="psz-sheets">{{ i18n.t('psz.sheets') }}</label>
+          <input id="psz-sheets" type="text" inputmode="numeric" autocomplete="off" data-testid="psz-sheets" [value]="sheets()"
+            [attr.aria-invalid]="weightError()" [attr.aria-describedby]="weightError() ? 'psz-weight-error' : null" (input)="sheets.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="psz-extra">{{ i18n.t('psz.extra') }}</label>
+          <input id="psz-extra" type="text" inputmode="decimal" autocomplete="off" data-testid="psz-extra" [value]="extra()"
+            [attr.aria-invalid]="weightError()" [attr.aria-describedby]="weightError() ? 'psz-weight-error' : null" (input)="extra.set($any($event.target).value)" />
+        </div>
+      </div>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('psz.result')" aria-live="polite">
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('psz.result') }}</h2>
+        @if (result()) {
+          <app-copy-button shortcut="copy" [text]="copyText()" />
+        }
+      </div>
+      @if (result(); as r) {
+        <p class="big" data-testid="psz-mm">{{ r.mm }}</p>
+        <p class="line" data-testid="psz-cm">{{ r.cm }}</p>
+        <p class="line" data-testid="psz-in">{{ r.inches }}</p>
+        @if (r.px) {
+          <p class="line" data-testid="psz-px">{{ r.px }}</p>
+        } @else {
+          <p class="tool-error" id="psz-dpi-error" data-testid="psz-dpi-error">{{ i18n.t('psz.err.dpi') }}</p>
+        }
+        @if (r.weight; as w) {
+          <dl>
+            <dt>{{ i18n.t('psz.sheet') }}</dt>
+            <dd data-testid="psz-one">{{ w.one }}</dd>
+            <dt>{{ w.packLabel }}</dt>
+            <dd data-testid="psz-pack">{{ w.pack }}</dd>
+            <dt>{{ i18n.t('psz.total') }}</dt>
+            <dd data-testid="psz-total">{{ w.total }}</dd>
+          </dl>
+        } @else {
+          <p class="tool-error" id="psz-weight-error" data-testid="psz-weight-error">{{ i18n.t('psz.err.weight') }}</p>
+        }
+      } @else {
+        <p class="tool-error" id="psz-error" data-testid="psz-error">{{ i18n.t('psz.err.size') }}</p>
+      }
+    </section>
+  </div>
+
+  @if (chart(); as c) {
+    <section class="block">
+      <h2 class="eyebrow">{{ i18n.t('psz.chart') }}</h2>
+      <svg [attr.viewBox]="viewBox" role="img" [attr.aria-label]="c.label" data-testid="psz-chart">
+        @for (b of c.items; track $index) {
+          <rect x="0" [attr.y]="chartH - b.h" [attr.width]="b.w" [attr.height]="b.h" [class.other]="$index === 1" />
+        }
+      </svg>
+      <ul class="legend">
+        @for (b of c.items; track $index) {
+          <li>{{ b.legend }}</li>
+        }
+      </ul>
+    </section>
+  }
+
+  <section class="block">
+    <h2 class="eyebrow">{{ i18n.t('psz.table') }}</h2>
+    <div class="field family">
+      <label for="psz-group">{{ i18n.t('psz.table.group') }}</label>
+      <select id="psz-group" data-testid="psz-group" (change)="group.set($any($event.target).value)">
+        @for (g of groups; track g.id) {
+          <option [value]="g.id" [selected]="g.id === group()">{{ i18n.t('psz.group.' + g.id) }}</option>
+        }
+      </select>
+    </div>
+    <div class="scroll">
+      <table data-testid="psz-table">
+        <thead>
+          <tr>
+            <th scope="col">{{ i18n.t('psz.col.name') }}</th>
+            <th scope="col">{{ i18n.t('psz.col.mm') }}</th>
+            <th scope="col">{{ i18n.t('psz.col.in') }}</th>
+            <th scope="col">{{ i18n.t('psz.col.px') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track row.id) {
+            <tr>
+              <th scope="row">{{ row.name }}</th>
+              <td>{{ row.mm }}</td>
+              <td>{{ row.inches }}</td>
+              <td>{{ row.px }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="paper-sizes" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

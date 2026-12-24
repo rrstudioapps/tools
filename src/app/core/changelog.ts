@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Formati di carta: misure di fogli, buste e foto, confronto in scala e peso di una spedizione.',
+        en: 'Paper sizes: sheet, envelope and photo dimensions, to-scale comparison and parcel weight.',
+        toolIds: ['paper-sizes'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Dimensioni di stampa: scopri quanto può venire grande una foto e quanti pixel servono per un formato.',
         en: 'Print size: find out how large a photo can be printed and how many pixels a format needs.',
         toolIds: ['print-size-dpi'],

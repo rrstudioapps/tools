@@ -3581,4 +3581,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.dpi.title', descriptionKey: 'seo.dpi.desc' },
     loadComponent: () => import('./print-size-dpi/print-size-dpi.page').then((m) => m.PrintSizeDpiPage),
   },
+  {
+    id: 'paper-sizes',
+    path: 'paper-sizes',
+    icon: 'file',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'formati carta a4 a3 b5 c4 letter buste dl foto millimetri pixel grammatura peso foglio spedizione',
+      en: 'paper sizes a4 a3 b5 c4 letter envelopes dl photo millimetres pixels gsm sheet weight shipping',
+    },
+    titleKey: 'tool.psz.title',
+    descriptionKey: 'tool.psz.desc',
+    seo: { titleKey: 'seo.psz.title', descriptionKey: 'seo.psz.desc' },
+    loadComponent: () => import('./paper-sizes/paper-sizes.page').then((m) => m.PaperSizesPage),
+  },
 ];
