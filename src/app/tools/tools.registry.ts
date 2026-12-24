@@ -3701,4 +3701,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.snr.title', descriptionKey: 'seo.snr.desc' },
     loadComponent: () => import('./sunrise-sunset/sunrise-sunset.page').then((m) => m.SunriseSunsetPage),
   },
+  {
+    id: 'moon-phase',
+    path: 'moon-phase',
+    icon: 'moon',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'fase lunare luna piena nuova primo ultimo quarto calendario lunare crescente calante',
+      en: 'moon phase full new first last quarter lunar calendar waxing waning',
+    },
+    titleKey: 'tool.moo.title',
+    descriptionKey: 'tool.moo.desc',
+    seo: { titleKey: 'seo.moo.title', descriptionKey: 'seo.moo.desc' },
+    loadComponent: () => import('./moon-phase/moon-phase.page').then((m) => m.MoonPhasePage),
+  },
 ];

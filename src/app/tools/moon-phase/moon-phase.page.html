@@ -1,0 +1,137 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.moo.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('moo.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <section class="panel" [attr.aria-label]="i18n.t('moo.inputs')">
+    <div class="grid">
+      <div class="field">
+        <label for="moo-date">{{ i18n.t('moo.date') }}</label>
+        <input
+          id="moo-date"
+          type="date"
+          min="1900-01-01"
+          max="2100-12-31"
+          [value]="dateText()"
+          [attr.aria-invalid]="dateError()"
+          [attr.aria-describedby]="dateError() ? 'moo-error' : null"
+          data-testid="moo-date"
+          (input)="dateText.set($any($event.target).value)"
+        />
+      </div>
+      <div class="field">
+        <label for="moo-time">{{ i18n.t('moo.time') }}</label>
+        <input id="moo-time" type="time" [value]="timeText()" data-testid="moo-time" (input)="timeText.set($any($event.target).value)" />
+      </div>
+    </div>
+    <label class="check">
+      <input type="checkbox" [checked]="south()" data-testid="moo-south" (change)="south.set($any($event.target).checked)" />
+      {{ i18n.t('moo.south') }}
+    </label>
+    <div class="actions">
+      <button type="button" class="btn small" data-testid="moo-now" data-shortcut="clear" (click)="setNow()">{{ i18n.t('moo.now') }}</button>
+    </div>
+    <p class="hint">{{ i18n.t('moo.zoneHint', { zone: zone() }) }}</p>
+    @if (dateError()) {
+      <p class="tool-error" id="moo-error" data-testid="moo-error">{{ i18n.t('moo.err.date') }}</p>
+    }
+  </section>
+
+  <div class="results" aria-live="polite">
+    @if (now(); as n) {
+      <div class="today">
+        <svg class="moon big" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="48" />
+          <path [attr.d]="n.path" />
+        </svg>
+        <dl>
+          <div>
+            <dt class="eyebrow">{{ i18n.t('moo.phase') }}</dt>
+            <dd class="name" data-testid="moo-phase">{{ n.name }}</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">{{ i18n.t('moo.illumination') }}</dt>
+            <dd data-testid="moo-illumination">{{ n.percent }}</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">{{ i18n.t('moo.age') }}</dt>
+            <dd data-testid="moo-age">{{ n.age }}</dd>
+          </div>
+        </dl>
+      </div>
+      <h2>{{ i18n.t('moo.next') }}</h2>
+      <ul class="next" data-testid="moo-next">
+        @for (e of upcoming(); track e.type) {
+          <li>
+            <svg class="moon" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="48" />
+              <path [attr.d]="e.path" />
+            </svg>
+            <span><strong>{{ e.name }}</strong> <span class="when">{{ e.when }}</span></span>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  @if (weeks().length) {
+    <section class="month">
+      <h2>{{ i18n.t('moo.month', { month: monthLabel() }) }}</h2>
+      <div class="actions">
+        <button type="button" class="btn small" data-testid="moo-prev" (click)="shiftMonth(-1)">{{ i18n.t('moo.prev') }}</button>
+        <button type="button" class="btn small" data-testid="moo-following" (click)="shiftMonth(1)">{{ i18n.t('moo.following') }}</button>
+      </div>
+      <table data-testid="moo-calendar">
+        <thead>
+          <tr>
+            @for (w of weekdays(); track w.long) {
+              <th scope="col" [attr.abbr]="w.long">{{ w.short }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (week of weeks(); track $index) {
+            <tr>
+              @for (c of week; track $index) {
+                <td>
+                  @if (c) {
+                    <button
+                      type="button"
+                      class="day"
+                      [class.main]="c.main"
+                      [class.on]="c.date === dateText()"
+                      [attr.aria-pressed]="c.date === dateText()"
+                      [attr.aria-label]="c.label"
+                      [title]="c.label"
+                      (click)="dateText.set(c.date)"
+                    >
+                      <span>{{ c.day }}</span>
+                      <svg class="moon" viewBox="0 0 100 100" aria-hidden="true">
+                        <circle cx="50" cy="50" r="48" />
+                        <path [attr.d]="c.path" />
+                      </svg>
+                      <span class="pct">{{ c.percent }}</span>
+                    </button>
+                  }
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+      <ul class="events" data-testid="moo-events">
+        @for (e of monthEvents(); track e.when) {
+          <li><strong>{{ e.name }}</strong>: {{ e.when }}</li>
+        }
+      </ul>
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="moon-phase" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

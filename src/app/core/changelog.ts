@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Fasi lunari: la Luna in una data qualsiasi, le prossime fasi e il calendario del mese.',
+        en: 'Moon phases: the Moon on any date, the next phases and a monthly calendar.',
+        toolIds: ['moon-phase'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Alba e tramonto: orari del sole, crepuscoli e durata del giorno per città, coordinate o la tua posizione.',
         en: 'Sunrise and sunset: sun times, twilight and day length for a city, coordinates or your location.',
         toolIds: ['sunrise-sunset'],

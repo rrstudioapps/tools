@@ -1,0 +1,174 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  input {
+    width: 100%;
+    min-width: 0;
+    border-color: var(--line-control);
+  }
+  input[type='time'] {
+    height: var(--control-h);
+    padding: 0 12px;
+    border: 1px solid var(--line-control);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
+    color-scheme: light dark;
+    font: inherit;
+  }
+  input[aria-invalid='true'] {
+    border-style: dashed;
+    border-color: var(--danger);
+  }
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.hint,
+.tool-error {
+  margin: 0;
+}
+.hint {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.results,
+.month {
+  margin: var(--space-5) 0;
+}
+h2 {
+  font-size: 1.2rem;
+}
+// colori del disegno, uguali nei due temi: la parte illuminata dev'essere sempre più chiara dell'ombra
+.moon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  circle {
+    fill: #3a3a38;
+    stroke: var(--line-control);
+    stroke-width: 3;
+  }
+  path {
+    fill: #efe7c4;
+  }
+}
+.big {
+  width: 140px;
+  height: 140px;
+}
+.today {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+  dl {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: 0;
+    min-width: 0;
+  }
+  dd {
+    margin: 0;
+    font-size: 1.2rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .name {
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+}
+.next,
+.events {
+  list-style: none;
+  padding: 0;
+}
+.next li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+.when {
+  display: inline-block;
+  color: var(--ink-2);
+}
+.events {
+  font-size: var(--fs-sm);
+}
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-top: var(--space-3);
+}
+th {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  padding-bottom: var(--space-2);
+}
+td {
+  padding: 1px;
+  vertical-align: top;
+}
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-1) 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.day.main {
+  border: 2px solid var(--ink);
+  font-weight: 700;
+}
+.day.on {
+  background: var(--surface-2);
+  outline: 2px solid var(--ink);
+}
+.pct {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+@media (max-width: 480px) {
+  .pct {
+    display: none;
+  }
+}
