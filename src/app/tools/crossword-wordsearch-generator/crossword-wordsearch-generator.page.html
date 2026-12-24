@@ -1,0 +1,171 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cws.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cws.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('cws.kind')" [options]="kinds()" [(value)]="kind" />
+  </div>
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('cws.input')">
+      <div class="field">
+        <label for="cws-words">{{ i18n.t('cws.words') }}</label>
+        <textarea
+          id="cws-words"
+          rows="10"
+          spellcheck="false"
+          [attr.maxlength]="maxText"
+          [placeholder]="i18n.t('cws.words.placeholder')"
+          [value]="text()"
+          [attr.aria-invalid]="issues().length > 0"
+          [attr.aria-describedby]="issues().length ? 'cws-issues' : 'cws-words-hint'"
+          data-testid="cws-words"
+          (input)="text.set($any($event.target).value)"
+        ></textarea>
+        <p class="hint" id="cws-words-hint">{{ i18n.t(kind() === 'cross' ? 'cws.words.hintCross' : 'cws.words.hintSearch') }}</p>
+      </div>
+      @if (issues().length) {
+        <div class="tool-error" id="cws-issues" data-testid="cws-issues">
+          <ul>
+            @for (issue of issues(); track issue) {
+              <li>{{ issue }}</li>
+            }
+          </ul>
+          @if (moreIssues()) {
+            <p class="hint">{{ i18n.t('cws.issue.more', { n: moreIssues() }) }}</p>
+          }
+        </div>
+      }
+      <div class="field">
+        <label for="cws-title">{{ i18n.t('cws.titleField') }}</label>
+        <input id="cws-title" type="text" autocomplete="off" [attr.maxlength]="maxTitle" [value]="title()" data-testid="cws-title" (input)="title.set($any($event.target).value)" />
+      </div>
+      <div class="grid">
+        @if (kind() === 'search') {
+          <div class="field">
+            <label for="cws-difficulty">{{ i18n.t('cws.difficulty') }}</label>
+            <select id="cws-difficulty" data-testid="cws-difficulty" (change)="setDifficulty($any($event.target).value)">
+              @for (d of difficulties; track d) {
+                <option [value]="d" [selected]="difficulty() === d">{{ i18n.t('cws.difficulty.' + d) }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="cws-size">{{ i18n.t('cws.size') }}</label>
+            <select id="cws-size" data-testid="cws-size" (change)="size.set(+$any($event.target).value)">
+              <option value="0" [selected]="size() === 0">{{ i18n.t('cws.size.auto') }}</option>
+              @for (n of sizes; track n) {
+                <option [value]="n" [selected]="size() === n">{{ n }} × {{ n }}</option>
+              }
+            </select>
+          </div>
+        }
+        <div class="field">
+          <label for="cws-seed">{{ i18n.t('cws.seed') }}</label>
+          <input
+            id="cws-seed"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            maxlength="6"
+            [value]="seedText()"
+            [attr.aria-invalid]="seed() === null"
+            [attr.aria-describedby]="seed() === null ? 'cws-seed-error' : null"
+            data-testid="cws-seed"
+            (input)="seedText.set($any($event.target).value)"
+          />
+        </div>
+        <div class="field">
+          <label for="cws-format">{{ i18n.t('cws.format') }}</label>
+          <select id="cws-format" (change)="setFormat($any($event.target).value)">
+            <option value="a4" [selected]="format() === 'a4'">A4</option>
+            <option value="letter" [selected]="format() === 'letter'">Letter</option>
+          </select>
+        </div>
+      </div>
+      @if (seed() === null) {
+        <p class="tool-error" id="cws-seed-error">{{ i18n.t('cws.err.seed') }}</p>
+      }
+      <label class="check">
+        <input type="checkbox" [checked]="solution()" (change)="solution.set($any($event.target).checked)" />
+        {{ i18n.t('cws.pdfSolution') }}
+      </label>
+      <div class="actions">
+        <button type="button" class="btn" data-shortcut="run" data-testid="cws-new" (click)="newSeed()">{{ i18n.t('cws.new') }}</button>
+        <button type="button" class="btn" data-testid="cws-example" (click)="example()">{{ i18n.t('cws.useExample') }}</button>
+        <button type="button" class="btn" data-shortcut="clear" (click)="clear()">{{ i18n.t('cws.clear') }}</button>
+      </div>
+    </section>
+
+    <section class="panel out" [attr.aria-label]="i18n.t('cws.output')">
+      @if (puzzle(); as p) {
+        <p class="summary" aria-live="polite" data-testid="cws-summary">{{ i18n.t('cws.summary', { n: p.placed, w: p.width, h: p.height }) }}</p>
+        @if (unplaced()) {
+          <p class="tool-error" data-testid="cws-unplaced">{{ i18n.t('cws.unplaced', { words: unplaced() }) }}</p>
+        }
+        <svg class="sheet" [attr.viewBox]="'-2 -2 ' + (p.width * cell + 4) + ' ' + (p.height * cell + 4)" role="img" [attr.aria-label]="i18n.t('cws.preview', { w: p.width, h: p.height })">
+          @for (c of p.cells; track c.x + ',' + c.y) {
+            @if (kind() === 'cross') {
+              <svg:rect class="box" [attr.x]="c.x * cell" [attr.y]="c.y * cell" [attr.width]="cell" [attr.height]="cell" />
+              @if (c.number) {
+                <svg:text class="num" [attr.x]="c.x * cell + 2" [attr.y]="c.y * cell + 9">{{ c.number }}</svg:text>
+              }
+            } @else if (showSolution() && c.used) {
+              <svg:rect class="mark" [attr.x]="c.x * cell" [attr.y]="c.y * cell" [attr.width]="cell" [attr.height]="cell" />
+            }
+            @if (kind() === 'search' || showSolution()) {
+              <svg:text class="letter" [class.dim]="showSolution() && !c.used" [attr.x]="c.x * cell + cell / 2" [attr.y]="c.y * cell + cell * 0.72">{{ c.letter }}</svg:text>
+            }
+          }
+        </svg>
+        <label class="check">
+          <input type="checkbox" [checked]="showSolution()" data-testid="cws-show-solution" (change)="showSolution.set($any($event.target).checked)" />
+          {{ i18n.t('cws.showSolution') }}
+        </label>
+        @if (kind() === 'search') {
+          <h2 class="eyebrow">{{ i18n.t('cws.toFind') }}</h2>
+          <ul class="words" data-testid="cws-list">
+            @for (w of wordList(); track w) {
+              <li>{{ w }}</li>
+            }
+          </ul>
+        } @else {
+          @if (missingClues()) {
+            <p class="hint">{{ i18n.t('cws.missingClues', { n: missingClues() }) }}</p>
+          }
+          @for (group of clueGroups(); track group.dir) {
+            <h2 class="eyebrow">{{ group.heading }}</h2>
+            <ul class="clues" [attr.data-testid]="'cws-' + group.dir">
+              @for (clue of group.items; track clue.number) {
+                <li>
+                  <strong>{{ clue.number }}.</strong> {{ clue.text }}
+                  @if (showSolution()) {
+                    <span class="answer">→ {{ clue.word }}</span>
+                  }
+                </li>
+              }
+            </ul>
+          }
+        }
+        <div class="actions">
+          <button type="button" class="btn primary" data-shortcut="download" data-testid="cws-pdf" [disabled]="busy()" (click)="download()">{{ i18n.t('cws.download') }}</button>
+          <app-copy-button shortcut="copy" [text]="asText()" [label]="i18n.t('cws.copy')" />
+        </div>
+        @if (failed()) {
+          <p class="tool-error" role="alert">{{ i18n.t('cws.err.pdf') }}</p>
+        }
+      } @else {
+        <p class="hint" aria-live="polite">{{ i18n.t('cws.empty') }}</p>
+      }
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="crossword-wordsearch-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

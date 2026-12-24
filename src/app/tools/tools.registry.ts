@@ -4286,4 +4286,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.spr.title', descriptionKey: 'seo.spr.desc' },
     loadComponent: () => import('./speed-reader/speed-reader.page').then((m) => m.SpeedReaderPage),
   },
+  {
+    id: 'crossword-wordsearch-generator',
+    path: 'crossword-wordsearch-generator',
+    icon: 'search',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'crucipuzzle cruciverba parole crociate intrecciate enigmistica giochi stampare pdf scuola',
+      en: 'word search crossword puzzle maker generator printable pdf classroom',
+    },
+    titleKey: 'tool.cws.title',
+    descriptionKey: 'tool.cws.desc',
+    seo: { titleKey: 'seo.cws.title', descriptionKey: 'seo.cws.desc' },
+    loadComponent: () => import('./crossword-wordsearch-generator/crossword-wordsearch-generator.page').then((m) => m.CrosswordWordsearchGeneratorPage),
+  },
 ];

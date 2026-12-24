@@ -1,0 +1,127 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.bar {
+  margin-bottom: var(--space-4);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--space-3);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-width: 0;
+  }
+  textarea {
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    resize: vertical;
+  }
+  input[aria-invalid='true'],
+  textarea[aria-invalid='true'] {
+    border-style: dashed;
+    border-color: var(--danger);
+  }
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.hint,
+.summary {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.tool-error {
+  border-color: var(--danger);
+  ul {
+    margin: 0;
+    padding-left: var(--space-5);
+  }
+}
+.sheet {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+}
+.box {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.mark {
+  fill: var(--surface-2);
+  stroke: var(--line-control);
+}
+.letter {
+  fill: var(--ink);
+  font-family: var(--mono);
+  font-size: 18px;
+  text-anchor: middle;
+  &.dim {
+    fill: var(--muted);
+  }
+}
+.num {
+  fill: var(--ink);
+  font-size: 8px;
+}
+.words,
+.clues {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+.words {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--space-1) var(--space-3);
+}
+.clues li {
+  margin-bottom: var(--space-1);
+}
+.answer {
+  font-family: var(--mono);
+  color: var(--muted);
+}
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

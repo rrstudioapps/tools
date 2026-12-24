@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: crea crucipuzzle e cruciverba con le tue parole e stampali in PDF, con la soluzione.',
+        en: 'New tool: make word searches and crosswords from your own words and print them as PDFs, with answers.',
+        toolIds: ['crossword-wordsearch-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: lettura veloce una parola alla volta, con velocità regolabile.',
         en: 'New tool: speed reader that shows one word at a time, at an adjustable speed.',
         toolIds: ['speed-reader'],
