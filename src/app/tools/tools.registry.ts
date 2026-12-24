@@ -4766,4 +4766,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.pof.title', descriptionKey: 'seo.pof.desc' },
     loadComponent: () => import('./po-file-viewer/po-file-viewer.page').then((m) => m.PoFileViewerPage),
   },
+  {
+    id: 'regex-string-generator',
+    path: 'regex-string-generator',
+    icon: 'regex',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'regex espressione regolare genera stringhe prova test esempi corrispondono',
+      en: 'regex regular expression generate strings test data examples match',
+    },
+    titleKey: 'tool.rgs.title',
+    descriptionKey: 'tool.rgs.desc',
+    seo: { titleKey: 'seo.rgs.title', descriptionKey: 'seo.rgs.desc' },
+    loadComponent: () => import('./regex-string-generator/regex-string-generator.page').then((m) => m.RegexStringGeneratorPage),
+  },
 ];

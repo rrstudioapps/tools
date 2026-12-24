@@ -1,0 +1,123 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.rgs.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('rgs.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="field">
+    <label for="rgs-pattern">{{ i18n.t('rgs.pattern') }}</label>
+    <input
+      id="rgs-pattern"
+      type="text"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      [maxLength]="maxPattern"
+      [placeholder]="i18n.t('rgs.pattern.ph')"
+      [value]="pattern()"
+      [attr.aria-invalid]="error() ? 'true' : null"
+      [attr.aria-describedby]="error() ? 'rgs-err' : 'rgs-hint'"
+      data-testid="rgs-pattern"
+      (input)="setPattern($any($event.target).value)"
+      (keydown.enter)="generate()"
+    />
+    <p id="rgs-hint" class="hint">{{ i18n.t('rgs.pattern.hint') }}</p>
+  </div>
+
+  <fieldset class="opts">
+    <legend class="eyebrow">{{ i18n.t('rgs.options') }}</legend>
+    <div class="checks">
+      @for (f of flagNames; track f) {
+        <label class="check">
+          <input type="checkbox" [checked]="flags()[f]" (change)="setFlag(f, $any($event.target).checked)" />
+          {{ i18n.t('rgs.flag.' + f) }}
+        </label>
+      }
+      <label class="check">
+        <input type="checkbox" [checked]="full()" data-testid="rgs-full" (change)="setFull($any($event.target).checked)" />
+        {{ i18n.t('rgs.full') }}
+      </label>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label for="rgs-count">{{ i18n.t('rgs.count') }}</label>
+        <input #countIn id="rgs-count" type="number" inputmode="numeric" min="1" max="100" [value]="count()" (change)="setNumber('count', countIn.value, countIn)" />
+      </div>
+      <div class="field">
+        <label for="rgs-extra">{{ i18n.t('rgs.extra') }}</label>
+        <input #extraIn id="rgs-extra" type="number" inputmode="numeric" min="0" max="50" [value]="extra()" (change)="setNumber('extra', extraIn.value, extraIn)" />
+      </div>
+      <div class="field">
+        <label for="rgs-seed">{{ i18n.t('rgs.seed') }}</label>
+        <input id="rgs-seed" type="text" autocomplete="off" spellcheck="false" maxlength="40" [placeholder]="i18n.t('rgs.seed.ph')" [value]="seed()" data-testid="rgs-seed" (input)="setSeed($any($event.target).value)" />
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="actions">
+    <button type="button" class="btn primary" data-shortcut="run" data-testid="rgs-run" [disabled]="!pattern() || busy()" (click)="generate()">{{ i18n.t('rgs.run') }}</button>
+    <button type="button" class="btn" data-shortcut="clear" (click)="clear()">{{ i18n.t('rgs.clear') }}</button>
+  </div>
+  @if (error()) {
+    <p id="rgs-err" class="tool-error" role="alert" data-testid="rgs-error">{{ error() }}</p>
+  }
+
+  <div aria-live="polite" [attr.aria-busy]="busy()">
+    @if (busy()) {
+      <p class="hint">{{ i18n.t('rgs.busy') }}</p>
+    }
+    @if (results(); as r) {
+      <div class="cols">
+        <section>
+          <div class="head">
+            <h2 class="eyebrow">{{ i18n.t('rgs.match') }}</h2>
+            <app-copy-button shortcut="copy" [text]="matchText()" [label]="i18n.t('rgs.copy.match')" [disabled]="!r.match.length" />
+          </div>
+          @if (r.match.length) {
+            <ol data-testid="rgs-match">
+              @for (row of matchRows(); track $index) {
+                <li><code>{{ row.shown }}</code>&ngsp;<span class="len">{{ row.length }}</span></li>
+              }
+            </ol>
+          } @else if (!r.timedOut) {
+            <p data-testid="rgs-nomatch">{{ i18n.t('rgs.match.none') }}</p>
+          }
+        </section>
+        <section>
+          <div class="head">
+            <h2 class="eyebrow">{{ i18n.t('rgs.miss') }}</h2>
+            <app-copy-button [text]="missText()" [label]="i18n.t('rgs.copy.miss')" [disabled]="!r.miss.length" />
+          </div>
+          @if (r.miss.length) {
+            <ol data-testid="rgs-miss">
+              @for (row of missRows(); track $index) {
+                <li><code>{{ row.shown }}</code>&ngsp;<span class="len">{{ row.why }}</span></li>
+              }
+            </ol>
+          } @else if (!r.timedOut) {
+            <p>{{ i18n.t('rgs.miss.none') }}</p>
+          }
+        </section>
+      </div>
+      <div class="meta">
+        <p class="hint">
+          {{ i18n.t('rgs.seed.used') }}&ngsp;<code data-testid="rgs-used-seed">{{ r.seed }}</code>
+        </p>
+        @if (seed() !== r.seed) {
+          <button type="button" class="btn small" data-testid="rgs-use-seed" (click)="useSeed(r.seed)">{{ i18n.t('rgs.seed.use') }}</button>
+        }
+        <app-copy-button [text]="json()" [label]="i18n.t('rgs.copy.json')" />
+      </div>
+      @if (r.discarded) {
+        <p class="hint">{{ i18n.t('rgs.discarded', { n: r.discarded }) }}</p>
+      }
+    }
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="regex-string-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

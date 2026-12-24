@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: da un\'espressione regolare ottieni stringhe di prova valide e non valide.',
+        en: 'New: get matching and non-matching test strings from a regular expression.',
+        toolIds: ['regex-string-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: apri e correggi i file di traduzione .po, con controllo dei segnaposto ed esportazione CSV.',
         en: 'New: open and fix .po translation files, with placeholder checks and CSV export.',
         toolIds: ['po-file-viewer'],
