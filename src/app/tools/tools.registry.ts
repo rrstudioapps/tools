@@ -3821,4 +3821,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.idt.title', descriptionKey: 'seo.idt.desc' },
     loadComponent: () => import('./image-dither/image-dither.page').then((m) => m.ImageDitherPage),
   },
+  {
+    id: 'sprite-sheet-generator',
+    path: 'sprite-sheet-generator',
+    icon: 'layers',
+    category: 'web',
+    added: '2026-12-24',
+    keywords: {
+      it: 'sprite sheet css sprite atlante texture immagini unite png json retina @2x icone gioco animazione',
+      en: 'sprite sheet css sprite texture atlas combine images png json retina @2x icons game animation',
+    },
+    titleKey: 'tool.ssg.title',
+    descriptionKey: 'tool.ssg.desc',
+    seo: { titleKey: 'seo.ssg.title', descriptionKey: 'seo.ssg.desc' },
+    loadComponent: () => import('./sprite-sheet-generator/sprite-sheet-generator.page').then((m) => m.SpriteSheetGeneratorPage),
+  },
 ];

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: generatore di sprite sheet con CSS e JSON, disposizione compatta o a griglia e versione @2x.',
+        en: 'New tool: sprite sheet generator with CSS and JSON, packed or grid layout and @2x version.',
+        toolIds: ['sprite-sheet-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: dithering delle immagini con Floyd-Steinberg, Atkinson e Bayer, tavolozze Game Boy, bianco e nero o web e effetto pixel art.',
         en: 'New tool: image dithering with Floyd-Steinberg, Atkinson and Bayer, Game Boy, black and white or web palettes and a pixel art effect.',
         toolIds: ['image-dither'],

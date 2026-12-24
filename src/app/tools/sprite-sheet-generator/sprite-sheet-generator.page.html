@@ -1,0 +1,122 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.ssg.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('ssg.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('ssg.drop')" [accept]="accept" [multiple]="true" (filesSelected)="onFiles($event)">
+    <div role="status" aria-live="polite">
+      @if (error()) {
+        <p class="tool-error" data-testid="ssg-error">{{ error() }}</p>
+      }
+      @if (tooBig()) {
+        <p class="tool-error" data-testid="ssg-too-big">{{ i18n.t('ssg.err.sheet') }}</p>
+      }
+      @if (loading()) {
+        <p class="hint">{{ i18n.t('ssg.loading') }}</p>
+      }
+    </div>
+
+    <div class="workspace">
+      <section class="stage" [attr.aria-label]="i18n.t('ssg.preview')">
+        @if (ready()) {
+          <p class="hint" aria-live="polite" data-testid="ssg-size">{{ sizeText() }}</p>
+          <canvas #preview role="img" data-testid="ssg-preview" [attr.aria-label]="i18n.t('ssg.preview.alt')"></canvas>
+        } @else {
+          <p class="hint">{{ i18n.t('ssg.empty') }}</p>
+        }
+        @if (items().length > 0) {
+          <ul class="files" [attr.aria-label]="i18n.t('ssg.files')">
+            @for (item of items(); track item.id) {
+              <li>
+                <span>{{ item.name }} <span class="hint">{{ item.width }} × {{ item.height }}</span></span>
+                <button type="button" class="btn small" [attr.aria-label]="i18n.t('ssg.remove.name', { name: item.name })" [disabled]="working()" (click)="remove(item)">
+                  {{ i18n.t('ssg.remove') }}
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+
+      <section class="panel" [attr.aria-label]="i18n.t('ssg.settings')">
+        <h2 class="eyebrow">{{ i18n.t('ssg.layout') }}</h2>
+        <app-segmented [label]="i18n.t('ssg.layout')" [options]="layouts()" [value]="settings().layout" (valueChange)="patch({ layout: $event })" />
+        @if (settings().layout === 'grid') {
+          <div class="field">
+            <label for="ssg-columns">{{ i18n.t('ssg.columns') }}</label>
+            <input id="ssg-columns" type="number" inputmode="numeric" [min]="limits.columns.min" [max]="limits.columns.max" [value]="settings().columns" (change)="setNumber('columns', $any($event.target))" />
+          </div>
+        }
+        <div class="pair">
+          <div class="field">
+            <label for="ssg-padding">{{ i18n.t('ssg.padding') }}</label>
+            <input id="ssg-padding" type="number" inputmode="numeric" [min]="limits.padding.min" [max]="limits.padding.max" [value]="settings().padding" (change)="setNumber('padding', $any($event.target))" />
+          </div>
+          <div class="field">
+            <label for="ssg-margin">{{ i18n.t('ssg.margin') }}</label>
+            <input id="ssg-margin" type="number" inputmode="numeric" [min]="limits.margin.min" [max]="limits.margin.max" [value]="settings().margin" (change)="setNumber('margin', $any($event.target))" />
+          </div>
+        </div>
+        <label class="check">
+          <input id="ssg-retina" type="checkbox" [checked]="settings().retina" (change)="patch({ retina: $any($event.target).checked })" />
+          {{ i18n.t('ssg.retina') }}
+        </label>
+        <div class="field">
+          <label for="ssg-prefix">{{ i18n.t('ssg.prefix') }}</label>
+          <input
+            id="ssg-prefix"
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            [maxLength]="prefixMax"
+            [value]="prefixText()"
+            [attr.aria-invalid]="prefixInvalid()"
+            [attr.aria-describedby]="prefixInvalid() ? 'ssg-prefix-error' : null"
+            (input)="setPrefix($any($event.target).value)"
+          />
+          @if (prefixInvalid()) {
+            <p class="tool-error" id="ssg-prefix-error">{{ i18n.t('ssg.err.prefix', { prefix: settings().prefix }) }}</p>
+          }
+        </div>
+
+        <div class="row">
+          <button data-shortcut="download" type="button" class="btn primary" data-testid="ssg-download" [disabled]="working() || !ready()" (click)="download()">
+            <app-icon name="download" /> {{ i18n.t('ssg.download') }}
+          </button>
+          <button data-shortcut="clear" type="button" class="btn small" [disabled]="working() || (items().length === 0 && !loading())" (click)="clear()">
+            <app-icon name="trash" /> {{ i18n.t('ssg.clear') }}
+          </button>
+        </div>
+        <p class="hint" role="status" aria-live="polite" data-testid="ssg-status">{{ status() }}</p>
+      </section>
+    </div>
+
+    @if (ready()) {
+      <section class="code">
+        <div class="head">
+          <h2 class="eyebrow">CSS</h2>
+          <app-copy-button shortcut="copy" [text]="css()" [label]="i18n.t('ssg.copyCss')" />
+        </div>
+        <pre tabindex="0" data-testid="ssg-css">{{ css() }}</pre>
+        <div class="head">
+          <h2 class="eyebrow">JSON</h2>
+          <app-copy-button [text]="json()" [label]="i18n.t('ssg.copyJson')" />
+        </div>
+        <pre tabindex="0" data-testid="ssg-json">{{ json() }}</pre>
+        <div class="head">
+          <h2 class="eyebrow">HTML</h2>
+          <app-copy-button [text]="html()" [label]="i18n.t('ssg.copyHtml')" />
+        </div>
+        <pre tabindex="0" data-testid="ssg-html">{{ html() }}</pre>
+      </section>
+    }
+  </app-file-drop>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="sprite-sheet-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
