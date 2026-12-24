@@ -1,0 +1,98 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.i2a.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('i2a.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('i2a.drop')" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" (filesSelected)="onFiles($event)">
+    <div class="opts">
+      <label class="field" for="i2a-cols">
+        <span>{{ i18n.t('i2a.cols') }}</span>
+        <input id="i2a-cols" type="number" inputmode="numeric" data-testid="i2a-cols" [min]="minCols" [max]="maxCols" [value]="cols()" (change)="setCols($any($event.target).value, $any($event.target))" />
+      </label>
+      <label class="field" for="i2a-set">
+        <span>{{ i18n.t('i2a.set') }}</span>
+        <select id="i2a-set" data-testid="i2a-set" (change)="set.set($any($event.target).value)">
+          @for (s of sets; track s) {
+            <option [value]="s" [selected]="set() === s">{{ i18n.t('i2a.set.' + s) }}</option>
+          }
+        </select>
+      </label>
+      @if (set() === 'custom') {
+        <label class="field" for="i2a-custom">
+          <span>{{ i18n.t('i2a.custom') }}</span>
+          <input
+            id="i2a-custom"
+            type="text"
+            class="mono"
+            spellcheck="false"
+            autocomplete="off"
+            data-testid="i2a-custom"
+            [attr.maxlength]="maxCustom"
+            [attr.aria-invalid]="!ramp()"
+            [attr.aria-describedby]="ramp() ? null : 'i2a-custom-err'"
+            [value]="custom()"
+            (input)="custom.set($any($event.target).value)"
+          />
+        </label>
+      }
+      <label class="field" for="i2a-brightness">
+        <span>{{ i18n.t('i2a.brightness', { n: brightness() }) }}</span>
+        <input id="i2a-brightness" type="range" min="-100" max="100" [value]="brightness()" (input)="brightness.set(+$any($event.target).value)" />
+      </label>
+      <label class="field" for="i2a-contrast">
+        <span>{{ i18n.t('i2a.contrast', { n: contrast() }) }}</span>
+        <input id="i2a-contrast" type="range" min="-100" max="100" [value]="contrast()" (input)="contrast.set(+$any($event.target).value)" />
+      </label>
+    </div>
+    <div class="row">
+      <label class="check"><input type="checkbox" data-testid="i2a-color" [checked]="color()" (change)="color.set($any($event.target).checked)" /> {{ i18n.t('i2a.color') }}</label>
+      <label class="check"><input type="checkbox" data-testid="i2a-invert" [checked]="invert()" (change)="invert.set($any($event.target).checked)" /> {{ i18n.t('i2a.invert') }}</label>
+    </div>
+    @if (!ramp()) {
+      <p class="tool-error" id="i2a-custom-err" role="alert">{{ i18n.t('i2a.err.custom') }}</p>
+    }
+    <div class="tool-status" role="status" aria-live="polite">
+      @if (loading()) {
+        <p class="tool-ok">{{ i18n.t('i2a.loading') }}</p>
+      }
+    </div>
+    @if (error()) {
+      <p class="tool-error" role="alert" data-testid="i2a-error">{{ error() }}</p>
+    }
+
+    @if (source(); as src) {
+      <p class="tool-ok" data-testid="i2a-source">{{ i18n.t('i2a.source', { name: fileName(), w: src.width, h: src.height }) }}</p>
+    }
+  </app-file-drop>
+
+  @if (art(); as a) {
+    <section class="result" [attr.aria-label]="i18n.t('i2a.result')">
+      <p class="tool-ok" role="status" aria-live="polite" data-testid="i2a-size">{{ i18n.t('i2a.size', { cols: a.cols, rows: a.rows }) }}</p>
+      <div class="row">
+        <app-copy-button shortcut="copy" [text]="text()" [label]="i18n.t('i2a.copy')" />
+        <button type="button" class="btn small" data-testid="i2a-txt" (click)="downloadText()"><app-icon name="download" /> {{ i18n.t('i2a.txt') }}</button>
+        <button type="button" class="btn small" data-testid="i2a-html" (click)="downloadHtml()"><app-icon name="download" /> {{ i18n.t('i2a.html') }}</button>
+        <button type="button" class="btn small" data-testid="i2a-png" (click)="downloadPng()"><app-icon name="download" /> {{ i18n.t('i2a.png') }}</button>
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="i2a-clear" (click)="clear()">{{ i18n.t('i2a.clear') }}</button>
+      </div>
+      <p class="tool-ok" role="status" aria-live="polite" data-testid="i2a-status">{{ status() }}</p>
+      @if (color()) {
+        <div class="frame" tabindex="0" role="region" [class.dark]="invert()" [attr.aria-label]="i18n.t('i2a.preview')">
+          <canvas #preview class="art" role="img" data-testid="i2a-canvas" [attr.aria-label]="i18n.t('i2a.previewColor')"></canvas>
+        </div>
+      } @else {
+        <div class="frame" tabindex="0" role="region" [class.dark]="invert()" [attr.aria-label]="i18n.t('i2a.preview')">
+          <pre role="img" [attr.aria-label]="i18n.t('i2a.previewText')" data-testid="i2a-output" [style.--cols]="a.cols">{{ text() }}</pre>
+        </div>
+      }
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="image-to-ascii" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

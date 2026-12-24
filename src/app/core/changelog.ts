@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: trasforma una foto in un disegno fatto di caratteri, anche a colori.',
+        en: 'New tool: turn a photo into a picture made of characters, in colour too.',
+        toolIds: ['image-to-ascii'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: scrivi sopra una foto, anche in stile meme, con contorno e riquadro.',
         en: 'New tool: write on a photo, meme style included, with outline and background box.',
         toolIds: ['image-add-text'],

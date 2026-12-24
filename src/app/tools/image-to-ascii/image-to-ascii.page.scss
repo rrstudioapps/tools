@@ -1,0 +1,67 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+input[type='range'] {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--ink);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+// Il risultato ha i colori del file esportato (chiaro o scuro), non quelli del tema
+.frame {
+  container-type: inline-size;
+  min-width: 0;
+  max-height: 70vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: #111;
+  &.dark {
+    background: #111;
+    color: #eee;
+  }
+}
+pre {
+  margin: 0;
+  width: max-content;
+  margin-inline: auto;
+  font-family: var(--mono);
+  // un carattere monospazio è largo circa 0,6 em: la riga intera sta nel riquadro, fino a un minimo leggibile
+  font-size: clamp(3px, calc(100cqw / var(--cols, 100) / 0.62), 14px);
+  line-height: 1.2;
+}
+.art {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+@media (max-width: 640px) {
+  .btn {
+    min-height: 40px;
+  }
+}

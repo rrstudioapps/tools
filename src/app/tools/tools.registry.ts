@@ -3791,4 +3791,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.iat.title', descriptionKey: 'seo.iat.desc' },
     loadComponent: () => import('./image-add-text/image-add-text.page').then((m) => m.ImageAddTextPage),
   },
+  {
+    id: 'image-to-ascii',
+    path: 'image-to-ascii',
+    icon: 'terminal',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'immagine in ascii art foto in caratteri convertire disegno testo terminale blocchi colori',
+      en: 'image to ascii art photo to text characters converter terminal blocks colour',
+    },
+    titleKey: 'tool.i2a.title',
+    descriptionKey: 'tool.i2a.desc',
+    seo: { titleKey: 'seo.i2a.title', descriptionKey: 'seo.i2a.desc' },
+    loadComponent: () => import('./image-to-ascii/image-to-ascii.page').then((m) => m.ImageToAsciiPage),
+  },
 ];
