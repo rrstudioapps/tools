@@ -3041,4 +3041,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.jpa.title', descriptionKey: 'seo.jpa.desc' },
     loadComponent: () => import('./json-patch-apply/json-patch-apply.page').then((m) => m.JsonPatchApplyPage),
   },
+  {
+    id: 'json-flatten',
+    path: 'json-flatten',
+    icon: 'layers',
+    category: 'data',
+    added: '2026-12-24',
+    keywords: {
+      it: 'json appiattisci flatten unflatten annidato percorsi chiavi punto',
+      en: 'json flatten unflatten nested paths dot notation keys',
+    },
+    titleKey: 'tool.jfl.title',
+    descriptionKey: 'tool.jfl.desc',
+    seo: { titleKey: 'seo.jfl.title', descriptionKey: 'seo.jfl.desc' },
+    loadComponent: () => import('./json-flatten/json-flatten.page').then((m) => m.JsonFlattenPage),
+  },
 ];

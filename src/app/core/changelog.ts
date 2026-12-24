@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: appiattisci un JSON annidato in percorsi e ricostruiscilo.',
+        en: 'New tool: flatten nested JSON into paths and rebuild it.',
+        toolIds: ['json-flatten'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: applica o genera JSON Patch e Merge Patch fra due documenti.',
         en: 'New tool: apply or generate JSON Patch and Merge Patch between two documents.',
         toolIds: ['json-patch-apply'],

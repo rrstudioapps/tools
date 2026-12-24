@@ -1,0 +1,82 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.jfl.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('jfl.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('jfl.direction')" [options]="directions()" [value]="direction()" (valueChange)="setDirection($event)" />
+    <app-segmented [label]="i18n.t('jfl.arrays')" [options]="styles()" [(value)]="arrays" />
+    <div class="separator">
+      <label for="jfl-separator">{{ i18n.t('jfl.separator') }}</label>
+      <select id="jfl-separator" data-testid="jfl-separator" (change)="separator.set($any($event.target).value)">
+        @for (s of separators; track s) {
+          <option [value]="s" [selected]="s === separator()">{{ s }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="controls">
+      <div class="field">
+        <label for="jfl-input">{{ i18n.t('jfl.input.' + direction()) }}</label>
+        <textarea
+          id="jfl-input"
+          rows="14"
+          spellcheck="false"
+          autocomplete="off"
+          data-testid="jfl-input"
+          [value]="text()"
+          [attr.aria-invalid]="result().state === 'error' ? 'true' : null"
+          [attr.aria-describedby]="result().state === 'error' ? 'jfl-error' : null"
+          (input)="text.set($any($event.target).value)"
+        ></textarea>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" data-testid="jfl-example" (click)="loadExample()">{{ i18n.t('jfl.example') }}</button>
+        <button type="button" class="btn" data-shortcut="clear" (click)="text.set('')">{{ i18n.t('jfl.clear') }}</button>
+      </div>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('jfl.result')" aria-live="polite">
+      @let r = result();
+      <div class="result-head">
+        <h2 class="eyebrow">{{ i18n.t('jfl.result') }}</h2>
+        @if (r.state === 'ok') {
+          <div class="head-actions">
+            <app-copy-button shortcut="copy" [text]="r.output" />
+            <button type="button" class="btn small" data-shortcut="download" (click)="download(r.output)">{{ i18n.t('jfl.download') }}</button>
+          </div>
+        }
+      </div>
+      @switch (r.state) {
+        @case ('empty') {
+          <p class="hint">{{ i18n.t('jfl.empty') }}</p>
+        }
+        @case ('error') {
+          <p id="jfl-error" class="tool-error" data-testid="jfl-error">{{ r.text }}</p>
+        }
+        @case ('ok') {
+          @if (r.count !== null) {
+            <p class="hint" data-testid="jfl-count">{{ i18n.t('jfl.count', { n: r.count }) }}</p>
+          }
+          @if (r.unsafeNumber) {
+            <p class="tool-error">{{ i18n.t('jfl.warn.number') }}</p>
+          }
+          <pre tabindex="0" data-testid="jfl-output">{{ r.output }}</pre>
+          <div class="actions">
+            <button type="button" class="btn small" data-testid="jfl-reverse" (click)="reverse(r.output)">{{ i18n.t('jfl.reverse') }}</button>
+          </div>
+        }
+      }
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="json-flatten" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
