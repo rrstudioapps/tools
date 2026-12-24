@@ -1,0 +1,87 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.jpa.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('jpa.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('jpa.kind')" [options]="kinds()" [value]="kind()" (valueChange)="setKind($event)" />
+    <app-segmented [label]="i18n.t('jpa.action')" [options]="actions()" [(value)]="action" />
+  </div>
+
+  <div class="inputs">
+    <div class="field">
+      <label for="jpa-doc">{{ i18n.t('jpa.doc') }}</label>
+      <textarea
+        id="jpa-doc"
+        rows="12"
+        spellcheck="false"
+        autocomplete="off"
+        data-testid="jpa-doc"
+        [value]="doc()"
+        [attr.aria-invalid]="errorField() === 'doc' ? 'true' : null"
+        [attr.aria-describedby]="errorField() === 'doc' ? 'jpa-error' : null"
+        (input)="doc.set($any($event.target).value)"
+      ></textarea>
+    </div>
+    <div class="field">
+      <label for="jpa-second">{{ secondLabel() }}</label>
+      <textarea
+        id="jpa-second"
+        rows="12"
+        spellcheck="false"
+        autocomplete="off"
+        data-testid="jpa-second"
+        [value]="second()"
+        [attr.aria-invalid]="errorField() === 'second' ? 'true' : null"
+        [attr.aria-describedby]="errorField() === 'second' ? 'jpa-error' : null"
+        (input)="setSecond($any($event.target).value)"
+      ></textarea>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn" data-testid="jpa-example" (click)="loadExample()">{{ i18n.t('jpa.example') }}</button>
+    <button type="button" class="btn" data-shortcut="clear" (click)="clear()">{{ i18n.t('jpa.clear') }}</button>
+  </div>
+
+  <section class="result" [attr.aria-label]="i18n.t(action() === 'apply' ? 'jpa.result.doc' : 'jpa.result.patch')" aria-live="polite">
+    @let r = result();
+    <div class="result-head">
+      <h2 class="eyebrow">{{ i18n.t(action() === 'apply' ? 'jpa.result.doc' : 'jpa.result.patch') }}</h2>
+      @if (r.state === 'ok') {
+        <div class="head-actions">
+          <app-copy-button shortcut="copy" [text]="r.output" />
+          <button type="button" class="btn small" data-shortcut="download" (click)="download(r.output)">{{ i18n.t('jpa.download') }}</button>
+        </div>
+      }
+    </div>
+    @switch (r.state) {
+      @case ('empty') {
+        <p class="hint">{{ i18n.t('jpa.empty') }}</p>
+      }
+      @case ('error') {
+        <p id="jpa-error" class="tool-error" data-testid="jpa-error">{{ r.text }}</p>
+      }
+      @case ('ok') {
+        @if (r.ops !== null) {
+          <p class="hint" data-testid="jpa-ops">{{ i18n.t('jpa.ops', { n: r.ops }) }}</p>
+        }
+        @if (r.unsafeNumber) {
+          <p class="tool-error">{{ i18n.t('jpa.warn.number') }}</p>
+        }
+        @if (r.inexact) {
+          <p class="tool-error" data-testid="jpa-inexact">{{ i18n.t('jpa.warn.inexact') }}</p>
+        }
+        <pre tabindex="0" data-testid="jpa-output">{{ r.output }}</pre>
+      }
+    }
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="json-patch-apply" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: applica o genera JSON Patch e Merge Patch fra due documenti.',
+        en: 'New tool: apply or generate JSON Patch and Merge Patch between two documents.',
+        toolIds: ['json-patch-apply'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: apri diff e patch git, guardali affiancati e applica le modifiche a un testo.',
         en: 'New: open diffs and git patches, read them side by side and apply the changes to a text.',
         toolIds: ['diff-viewer'],

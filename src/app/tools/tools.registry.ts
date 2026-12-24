@@ -3026,4 +3026,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.dfv.title', descriptionKey: 'seo.dfv.desc' },
     loadComponent: () => import('./diff-viewer/diff-viewer.page').then((m) => m.DiffViewerPage),
   },
+  {
+    id: 'json-patch-apply',
+    path: 'json-patch-apply',
+    icon: 'pencil',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'json patch merge patch rfc 6902 7386 applica genera differenza pointer',
+      en: 'json patch merge patch rfc 6902 7386 apply generate diff pointer',
+    },
+    titleKey: 'tool.jpa.title',
+    descriptionKey: 'tool.jpa.desc',
+    seo: { titleKey: 'seo.jpa.title', descriptionKey: 'seo.jpa.desc' },
+    loadComponent: () => import('./json-patch-apply/json-patch-apply.page').then((m) => m.JsonPatchApplyPage),
+  },
 ];
