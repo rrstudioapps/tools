@@ -42,7 +42,7 @@ const RESTANO_CARTELLE = new Set(['', 'en', 'condividi', 'en/share']);
 
 const CSP =
   "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; " +
-  "font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; " +
+  "font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; " +
   "frame-ancestors 'none'; form-action 'none'";
 
 const SITE = join(OUT, 'site');
