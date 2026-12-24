@@ -1,0 +1,116 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.input,
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  margin-block: var(--space-4);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  .field {
+    flex: 1 1 200px;
+    max-width: 360px;
+  }
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-width: 0;
+  }
+  textarea {
+    padding: 9px 12px;
+    border: 1px solid var(--line-control);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: var(--fs-sm);
+    resize: vertical;
+  }
+  [aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+}
+p {
+  margin: 0;
+}
+.hint {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.issues {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 320px;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-sm);
+    overflow-wrap: anywhere;
+  }
+  .error {
+    border-color: var(--danger);
+  }
+  .warn {
+    border-style: dashed;
+    border-color: var(--ink);
+  }
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  h2 {
+    margin: 0;
+  }
+}
+.scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+table {
+  width: 100%;
+  min-width: 320px;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  th,
+  td {
+    padding: var(--space-2);
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  td:first-child,
+  td:last-child {
+    overflow-wrap: anywhere;
+  }
+  tr:last-child td {
+    border-bottom: 0;
+  }
+}

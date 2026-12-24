@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: lettore di file di zona DNS, con record in tabella, controlli sugli errori comuni ed esportazione CSV e JSON.',
+        en: 'New tool: DNS zone file viewer, with records in tables, checks for common mistakes and CSV and JSON export.',
+        toolIds: ['dns-zone-viewer'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: genera e controlla i record SPF, DKIM e DMARC per la posta del tuo dominio.',
         en: 'New tool: make and check the SPF, DKIM and DMARC records for your domain\'s email.',
         toolIds: ['email-dns-records'],

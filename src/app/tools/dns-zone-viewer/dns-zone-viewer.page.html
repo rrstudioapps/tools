@@ -1,0 +1,113 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.dzv.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('dzv.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <section class="input">
+    <app-file-drop [hint]="i18n.t('dzv.drop')" (fileSelected)="open($event)">
+      <div class="field">
+        <label for="dzv-text">{{ i18n.t('dzv.text') }}</label>
+        <textarea
+          id="dzv-text"
+          rows="10"
+          spellcheck="false"
+          wrap="off"
+          [placeholder]="i18n.t('dzv.text.ph')"
+          [value]="text()"
+          [attr.aria-invalid]="errors() > 0"
+          [attr.aria-describedby]="errors() > 0 ? 'dzv-summary' : null"
+          data-testid="dzv-text"
+          (input)="setText($any($event.target).value)"
+        ></textarea>
+      </div>
+    </app-file-drop>
+    @if (fileError()) {
+      <p class="tool-error" role="alert">{{ i18n.t('dzv.err.file') }}</p>
+    }
+    <div class="row">
+      <div class="field">
+        <label for="dzv-origin">{{ i18n.t('dzv.origin') }}</label>
+        <input id="dzv-origin" type="text" autocomplete="off" spellcheck="false" maxlength="255" placeholder="example.com." [value]="origin()" (input)="origin.set($any($event.target).value)" />
+      </div>
+      <button type="button" class="btn" data-testid="dzv-sample" (click)="loadSample()">{{ i18n.t('dzv.sample') }}</button>
+      <button type="button" class="btn" data-shortcut="clear" data-testid="dzv-clear" (click)="clear()">{{ i18n.t('dzv.clear') }}</button>
+    </div>
+  </section>
+
+  <section class="result" aria-live="polite" [attr.aria-label]="i18n.t('dzv.result')">
+    @if (zone(); as z) {
+      <p id="dzv-summary" class="summary" data-testid="dzv-summary">{{ i18n.t('dzv.summary', { records: z.records.length, errors: errors(), warnings: warnings() }) }}</p>
+      @if (z.issues.length) {
+        <ul class="issues" data-testid="dzv-issues">
+          @for (i of z.issues; track $index) {
+            <li [class]="i.level"><strong>{{ i18n.t('dzv.level.' + i.level) }}.</strong>&ngsp;{{ issueText(i) }}</li>
+          }
+        </ul>
+      }
+      @if (z.records.length) {
+        <div class="row">
+          <div class="field">
+            <label for="dzv-type">{{ i18n.t('dzv.type') }}</label>
+            <select id="dzv-type" (change)="type.set($any($event.target).value)">
+              <option value="" [selected]="type() === ''">{{ i18n.t('dzv.type.all') }}</option>
+              @for (t of types(); track t.type) {
+                <option [value]="t.type" [selected]="type() === t.type">{{ t.type }} ({{ t.n }})</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="dzv-search">{{ i18n.t('dzv.search') }}</label>
+            <input id="dzv-search" type="search" autocomplete="off" [value]="search()" (input)="search.set($any($event.target).value)" />
+          </div>
+        </div>
+        <div class="row">
+          <app-copy-button [text]="csv()" [label]="i18n.t('dzv.copy')" shortcut="copy" />
+          <button type="button" class="btn small" data-testid="dzv-csv" (click)="download('csv')">{{ i18n.t('dzv.csv') }}</button>
+          <button type="button" class="btn small" data-testid="dzv-json" (click)="download('json')">{{ i18n.t('dzv.json') }}</button>
+        </div>
+        @if (shown() > maxRows) {
+          <p class="hint">{{ i18n.t('dzv.truncated', { n: maxRows, total: shown() }) }}</p>
+        }
+        @for (g of groups(); track g.type) {
+          <div class="group">
+            <h2 class="eyebrow">{{ g.type }} ({{ g.records.length }})</h2>
+            <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('dzv.table', { type: g.type })">
+              <table [attr.data-testid]="'dzv-table-' + g.type">
+                <thead>
+                  <tr>
+                    <th scope="col">{{ i18n.t('dzv.name') }}</th>
+                    <th scope="col">TTL</th>
+                    <th scope="col">{{ i18n.t('dzv.class') }}</th>
+                    <th scope="col">{{ i18n.t('dzv.data') }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (r of g.records; track $index) {
+                    <tr>
+                      <td>{{ r.name }}</td>
+                      <td>{{ r.ttl ?? '—' }}</td>
+                      <td>{{ r.class }}</td>
+                      <td>{{ r.data }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        } @empty {
+          <p class="hint">{{ i18n.t('dzv.noMatch') }}</p>
+        }
+      }
+    } @else {
+      <p class="hint">{{ i18n.t('dzv.empty') }}</p>
+    }
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="dns-zone-viewer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

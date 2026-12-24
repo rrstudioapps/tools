@@ -4826,4 +4826,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.edr.title', descriptionKey: 'seo.edr.desc' },
     loadComponent: () => import('./email-dns-records/email-dns-records.page').then((m) => m.EmailDnsRecordsPage),
   },
+  {
+    id: 'dns-zone-viewer',
+    path: 'dns-zone-viewer',
+    icon: 'globe',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'dns zona bind file record cname mx ns soa txt aaaa rfc 1035 controllo valida csv json server dominio',
+      en: 'dns zone bind file record cname mx ns soa txt aaaa rfc 1035 check validate csv json server domain',
+    },
+    titleKey: 'tool.dzv.title',
+    descriptionKey: 'tool.dzv.desc',
+    seo: { titleKey: 'seo.dzv.title', descriptionKey: 'seo.dzv.desc' },
+    loadComponent: () => import('./dns-zone-viewer/dns-zone-viewer.page').then((m) => m.DnsZoneViewerPage),
+  },
 ];
