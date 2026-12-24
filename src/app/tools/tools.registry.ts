@@ -3911,4 +3911,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.mtn.title', descriptionKey: 'seo.mtn.desc' },
     loadComponent: () => import('./metronome/metronome.page').then((m) => m.MetronomePage),
   },
+  {
+    id: 'tone-generator',
+    path: 'tone-generator',
+    icon: 'speaker',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'generatore toni frequenza hertz sinusoide onda quadra triangolare dente di sega sweep spazzata rumore bianco rosa marrone wav audio altoparlanti nota',
+      en: 'tone generator frequency hertz sine square triangle sawtooth wave sweep white pink brown noise wav audio speakers note',
+    },
+    titleKey: 'tool.tng.title',
+    descriptionKey: 'tool.tng.desc',
+    seo: { titleKey: 'seo.tng.title', descriptionKey: 'seo.tng.desc' },
+    loadComponent: () => import('./tone-generator/tone-generator.page').then((m) => m.ToneGeneratorPage),
+  },
 ];

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: generatore di toni, spazzate di frequenza e rumore bianco, rosa o marrone, con file WAV.',
+        en: 'New tool: generator for tones, frequency sweeps and white, pink or brown noise, with WAV export.',
+        toolIds: ['tone-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: metronomo con accenti, suddivisioni e tap tempo.',
         en: 'New tool: metronome with accents, subdivisions and tap tempo.',
         toolIds: ['metronome'],

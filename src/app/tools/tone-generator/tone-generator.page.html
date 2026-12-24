@@ -1,0 +1,172 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.tng.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('tng.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="panel">
+    <app-segmented [label]="i18n.t('tng.mode')" [options]="modes()" [value]="mode()" (valueChange)="setMode($event)" />
+
+    @switch (mode()) {
+      @case ('tone') {
+        <div class="field">
+          <label for="tng-freq">{{ i18n.t('tng.freq') }}</label>
+          <input
+            id="tng-freq"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            [value]="freqText()"
+            [attr.aria-invalid]="freqError()"
+            [attr.aria-describedby]="freqError() ? 'tng-freq-err' : 'tng-note'"
+            data-testid="tng-freq"
+            (input)="setFreq($any($event.target).value)"
+          />
+          <input
+            type="range"
+            min="0"
+            max="1000"
+            [value]="slider()"
+            [attr.aria-label]="i18n.t('tng.freq.slider')"
+            [attr.aria-valuetext]="hzLabel()"
+            (input)="onSlider(+$any($event.target).value)"
+          />
+          @if (freqError()) {
+            <p id="tng-freq-err" class="tool-error" data-testid="tng-error">{{ i18n.t('tng.err.freq', { min: limits.min, max: limits.max }) }}</p>
+          }
+          <p id="tng-note" class="hint" aria-live="polite" data-testid="tng-note">{{ note() }}</p>
+        </div>
+      }
+      @case ('sweep') {
+        <div class="grid">
+          <div class="field">
+            <label for="tng-from">{{ i18n.t('tng.from') }}</label>
+            <input
+              id="tng-from"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              [value]="fromText()"
+              [attr.aria-invalid]="fromError()"
+              [attr.aria-describedby]="fromError() ? 'tng-from-err' : null"
+              (input)="fromText.set($any($event.target).value)"
+            />
+            @if (fromError()) {
+              <p id="tng-from-err" class="tool-error">{{ i18n.t('tng.err.freq', { min: limits.min, max: limits.max }) }}</p>
+            }
+          </div>
+          <div class="field">
+            <label for="tng-to">{{ i18n.t('tng.to') }}</label>
+            <input
+              id="tng-to"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              [value]="toText()"
+              [attr.aria-invalid]="toError()"
+              [attr.aria-describedby]="toError() ? 'tng-to-err' : null"
+              (input)="toText.set($any($event.target).value)"
+            />
+            @if (toError()) {
+              <p id="tng-to-err" class="tool-error">{{ i18n.t('tng.err.freq', { min: limits.min, max: limits.max }) }}</p>
+            }
+          </div>
+          <div class="field">
+            <label for="tng-sweep">{{ i18n.t('tng.seconds') }}</label>
+            <input
+              id="tng-sweep"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              [value]="sweepText()"
+              [attr.aria-invalid]="sweepError()"
+              [attr.aria-describedby]="sweepError() ? 'tng-sweep-err' : null"
+              (input)="sweepText.set($any($event.target).value)"
+            />
+            @if (sweepError()) {
+              <p id="tng-sweep-err" class="tool-error">{{ i18n.t('tng.err.seconds', { min: limits.smin, max: limits.smax }) }}</p>
+            }
+          </div>
+          <div class="field">
+            <label for="tng-curve">{{ i18n.t('tng.curve') }}</label>
+            <select id="tng-curve" (change)="curve.set($any($event.target).value)">
+              <option value="log" [selected]="curve() === 'log'">{{ i18n.t('tng.curve.log') }}</option>
+              <option value="linear" [selected]="curve() === 'linear'">{{ i18n.t('tng.curve.linear') }}</option>
+            </select>
+          </div>
+        </div>
+      }
+      @case ('noise') {
+        <div class="field">
+          <label for="tng-noise">{{ i18n.t('tng.noise') }}</label>
+          <select id="tng-noise" data-testid="tng-noise" (change)="setNoise($any($event.target).value)">
+            @for (n of noises; track n) {
+              <option [value]="n" [selected]="noise() === n">{{ i18n.t('tng.noise.' + n) }}</option>
+            }
+          </select>
+        </div>
+      }
+    }
+
+    <div class="grid">
+      @if (mode() !== 'noise') {
+        <div class="field">
+          <label for="tng-wave">{{ i18n.t('tng.wave') }}</label>
+          <select id="tng-wave" data-testid="tng-wave" (change)="setWave($any($event.target).value)">
+            @for (w of waveforms; track w) {
+              <option [value]="w" [selected]="wave() === w">{{ i18n.t('tng.wave.' + w) }}</option>
+            }
+          </select>
+        </div>
+      }
+      <div class="field">
+        <label for="tng-volume">{{ i18n.t('tng.volume', { n: volume() }) }}</label>
+        <input id="tng-volume" type="range" min="0" max="100" [value]="volume()" aria-describedby="tng-warning" (input)="setVolume(+$any($event.target).value)" />
+      </div>
+    </div>
+    <p id="tng-warning" class="hint">{{ i18n.t('tng.warning') }}</p>
+
+    <div class="buttons">
+      <button type="button" class="btn primary" data-shortcut="run" data-testid="tng-toggle" [disabled]="!playing() && !canPlay()" (click)="toggle()">
+        {{ playing() ? i18n.t('tng.stop') : i18n.t('tng.play') }}
+      </button>
+    </div>
+    @if (audioError()) {
+      <p class="tool-error" role="alert">{{ i18n.t('tng.err.audio') }}</p>
+    }
+
+    <h2 class="eyebrow">{{ i18n.t('tng.file') }}</h2>
+    @if (mode() !== 'sweep') {
+      <div class="field">
+        <label for="tng-length">{{ i18n.t('tng.seconds') }}</label>
+        <input
+          id="tng-length"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          [value]="lengthText()"
+          [attr.aria-invalid]="lengthError()"
+          [attr.aria-describedby]="lengthError() ? 'tng-length-err' : 'tng-file-hint'"
+          data-testid="tng-length"
+          (input)="lengthText.set($any($event.target).value)"
+        />
+        @if (lengthError()) {
+          <p id="tng-length-err" class="tool-error">{{ i18n.t('tng.err.seconds', { min: limits.smin, max: limits.smax }) }}</p>
+        }
+      </div>
+    }
+    <p id="tng-file-hint" class="hint">{{ i18n.t('tng.file.hint') }}</p>
+    <div class="buttons">
+      <button type="button" class="btn" data-shortcut="download" data-testid="tng-download" [disabled]="!canSave()" (click)="download()">
+        {{ i18n.t('tng.download') }}
+      </button>
+    </div>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="tone-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
