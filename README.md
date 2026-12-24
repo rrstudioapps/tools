@@ -73,6 +73,8 @@ Write, compare, sort and clean up text.
 | [**Anagrams and palindromes**](https://tools.rrstudio.app/anagram-palindrome) | Check anagrams, palindromes, pangrams and isograms, count letters and shuffle them with a seed. |
 | [**Speed reader**](https://tools.rrstudio.app/speed-reader) | Read a text one word at a time at your chosen speed, with a fixation point and pauses on punctuation. |
 | [**Word search and crossword maker**](https://tools.rrstudio.app/crossword-wordsearch-generator) | Make word searches and crosswords from your own words and download a printable PDF with answers. |
+| [**CV builder**](https://tools.rrstudio.app/cv-builder) | Write your CV, pick a clean layout and download the PDF. Your data stays on your device. |
+| [**Meeting minutes**](https://tools.rrstudio.app/meeting-minutes) | Attendees, agenda, decisions and action items in minutes you can copy, print or save as PDF. |
 
 ### Data
 
@@ -111,6 +113,8 @@ Tables and structured formats.
 | [**Flatten JSON**](https://tools.rrstudio.app/json-flatten) | Turn nested JSON into paths such as a.b[0] and rebuild it without losses. |
 | [**GPX, KML and GeoJSON converter**](https://tools.rrstudio.app/geo-converter) | Converts tracks and points between GPX, KML, GeoJSON and CSV, and coordinates between decimal degrees, DMS and UTM. |
 | [**GPX track analyzer**](https://tools.rrstudio.app/gpx-analyzer) | Distance, elevation gain, speed, profile and splits of a GPX track; thin it out and cut off start and finish. |
+| [**Pivot table**](https://tools.rrstudio.app/pivot-table) | Cross rows, columns and values of a CSV with sum, average, count, filter and totals. |
+| [**Chart maker**](https://tools.rrstudio.app/chart-maker) | Turn a table into a bar, line, area or pie chart to download as SVG or PNG. |
 
 ### Images, PDF & codes
 
@@ -244,6 +248,12 @@ Percentages, units, dates, time zones and number bases.
 | [**Bingo and tombola cards**](https://tools.rrstudio.app/bingo-card-generator) | Tombola, 75-ball bingo or custom word bingo cards, ready to print as a PDF. |
 | [**Sudoku**](https://tools.rrstudio.app/sudoku-generator) | Generate sudokus with a unique solution, play them, solve your own and print them as PDF. |
 | [**Tournament bracket maker**](https://tools.rrstudio.app/tournament-bracket) | Round-robin schedule with standings or single-elimination bracket, with CSV and printing. |
+| [**Gantt chart**](https://tools.rrstudio.app/gantt-chart) | Tasks with durations, dependencies and milestones: download the chart as SVG, PNG or PDF and the data as CSV. |
+| [**Shift planner**](https://tools.rrstudio.app/shift-planner) | Weekly or monthly shifts with rotation, hours per person, rest and overlap warnings, PDF and CSV. |
+| [**Weekly timetable**](https://tools.rrstudio.app/weekly-timetable) | Colour-coded school or weekly timetable with teacher and room: A4 printout, PNG or ICS calendar. |
+| [**Receipts and expense reports**](https://tools.rrstudio.app/receipt-expense-report) | A receipt with the amount in words or an expense report with mileage and advances, as PDF and CSV. |
+| [**Priority matrix**](https://tools.rrstudio.app/priority-matrix) | Eisenhower matrix, impact/effort and RICE score to decide where to start. |
+| [**Org chart maker**](https://tools.rrstudio.app/org-chart) | Draw an org chart from indented text or a table and download it as SVG or PNG. |
 
 ### Developers
 
@@ -301,6 +311,8 @@ Encode, decode and compute.
 | [**Snowflake ID decoder**](https://tools.rrstudio.app/snowflake-id-decoder) | Read the creation date and parts of Snowflake IDs (Discord, X, Instagram), UUID v1, v6 and v7, ULIDs and ObjectIds. |
 | [**MAC address tool**](https://tools.rrstudio.app/mac-address-tool) | MAC address formats, unicast and local bits, EUI-64, IPv6 link-local and a local address generator. |
 | [**GraphQL formatter**](https://tools.rrstudio.app/graphql-formatter) | Format or minify GraphQL queries and schemas, with line and column of syntax errors. |
+| [**OpenAPI viewer**](https://tools.rrstudio.app/openapi-viewer) | Browse an OpenAPI or Swagger file: endpoints, schemas, examples and curl commands. |
+| [**Dockerfile generator**](https://tools.rrstudio.app/dockerfile-generator) | Dockerfile and .dockerignore for Node, Python, Go, Java, PHP, .NET and static sites. |
 
 ### Web & design
 
