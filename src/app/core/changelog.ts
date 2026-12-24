@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento per le successioni: riconosce la regola e calcola termine n e somma.',
+        en: 'New sequence tool: it finds the rule and computes the nth term and the sum.',
+        toolIds: ['number-sequence'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuova calcolatrice vettoriale: prodotti, angoli, proiezioni e disegno nel piano.',
         en: 'New vector calculator: products, angles, projections and a drawing in the plane.',
         toolIds: ['vector-calculator'],

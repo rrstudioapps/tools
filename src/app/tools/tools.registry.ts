@@ -4121,4 +4121,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.vec.title', descriptionKey: 'seo.vec.desc' },
     loadComponent: () => import('./vector-calculator/vector-calculator.page').then((m) => m.VectorCalculatorPage),
   },
+  {
+    id: 'number-sequence',
+    path: 'number-sequence',
+    icon: 'sortLines',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'successione successioni progressione aritmetica geometrica fibonacci quadrati primi triangolari termine somma',
+      en: 'sequence series progression arithmetic geometric fibonacci squares primes triangular nth term sum',
+    },
+    titleKey: 'tool.nsq.title',
+    descriptionKey: 'tool.nsq.desc',
+    seo: { titleKey: 'seo.nsq.title', descriptionKey: 'seo.nsq.desc' },
+    loadComponent: () => import('./number-sequence/number-sequence.page').then((m) => m.NumberSequencePage),
+  },
 ];
