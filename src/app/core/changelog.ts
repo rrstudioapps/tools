@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: decoder SAML per leggere richieste e risposte di accesso unico, con scadenze, attributi e avvisi sulla firma.',
+        en: 'New tool: SAML decoder to read single sign-on requests and responses, with expiry times, attributes and signature warnings.',
+        toolIds: ['saml-decoder'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: calcola CRC e checksum e verifica le cifre di controllo.',
         en: 'New tool: compute CRCs and checksums and verify check digits.',
         toolIds: ['checksum-calculator'],

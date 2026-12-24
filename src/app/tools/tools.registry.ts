@@ -3116,4 +3116,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.cks.title', descriptionKey: 'seo.cks.desc' },
     loadComponent: () => import('./checksum-calculator/checksum-calculator.page').then((m) => m.ChecksumCalculatorPage),
   },
+  {
+    id: 'saml-decoder',
+    path: 'saml-decoder',
+    icon: 'key',
+    category: 'security',
+    added: '2026-12-24',
+    keywords: {
+      it: 'saml decoder samlrequest samlresponse sso asserzione attributi scadenza issuer audience base64 deflate xml identity provider',
+      en: 'saml decoder samlrequest samlresponse sso assertion attributes expiry issuer audience base64 deflate xml identity provider',
+    },
+    titleKey: 'tool.sam.title',
+    descriptionKey: 'tool.sam.desc',
+    seo: { titleKey: 'seo.sam.title', descriptionKey: 'seo.sam.desc' },
+    loadComponent: () => import('./saml-decoder/saml-decoder.page').then((m) => m.SamlDecoderPage),
+  },
 ];
