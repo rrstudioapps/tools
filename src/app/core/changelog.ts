@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: lettore di stack trace, per trovare subito l\'errore originario e le righe del proprio codice.',
+        en: 'New tool: stack trace reader, to quickly find the original error and the lines of your own code.',
+        toolIds: ['stack-trace-reader'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: visualizzatore .proto per leggere schemi Protocol Buffers, trovare errori nei numeri dei campi e preparare il JSON.',
         en: 'New tool: .proto viewer to read Protocol Buffers schemas, find field number mistakes and prepare the JSON.',
         toolIds: ['proto-viewer'],

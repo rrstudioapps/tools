@@ -4736,4 +4736,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.prv.title', descriptionKey: 'seo.prv.desc' },
     loadComponent: () => import('./proto-viewer/proto-viewer.page').then((m) => m.ProtoViewerPage),
   },
+  {
+    id: 'stack-trace-reader',
+    path: 'stack-trace-reader',
+    icon: 'paragraph',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'stack trace traccia errore eccezione debug log java python javascript node dotnet php go panic traceback caused by',
+      en: 'stack trace error exception debug log java python javascript node dotnet php go panic traceback caused by parser',
+    },
+    titleKey: 'tool.str.title',
+    descriptionKey: 'tool.str.desc',
+    seo: { titleKey: 'seo.str.title', descriptionKey: 'seo.str.desc' },
+    loadComponent: () => import('./stack-trace-reader/stack-trace-reader.page').then((m) => m.StackTraceReaderPage),
+  },
 ];

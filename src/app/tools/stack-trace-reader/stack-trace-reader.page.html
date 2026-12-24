@@ -1,0 +1,150 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.str.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('str.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="field">
+    <label for="str-input">{{ i18n.t('str.input') }}</label>
+    <textarea
+      id="str-input"
+      rows="10"
+      spellcheck="false"
+      wrap="off"
+      [placeholder]="i18n.t('str.input.ph')"
+      [value]="source()"
+      data-testid="str-input"
+      (input)="source.set($any($event.target).value)"
+    ></textarea>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn small" data-testid="str-example" (click)="loadExample()">{{ i18n.t('str.example') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" data-testid="str-clear" (click)="clear()">{{ i18n.t('str.clear') }}</button>
+  </div>
+
+  <details class="options">
+    <summary>{{ i18n.t('str.options') }}</summary>
+    <div class="grid">
+      <div class="field">
+        <label for="str-own">{{ i18n.t('str.own') }}</label>
+        <input
+          id="str-own"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="500"
+          [placeholder]="i18n.t('str.own.ph')"
+          [value]="own()"
+          aria-describedby="str-prefix-hint"
+          data-testid="str-own"
+          (input)="own.set($any($event.target).value)"
+        />
+      </div>
+      <div class="field">
+        <label for="str-library">{{ i18n.t('str.library') }}</label>
+        <input
+          id="str-library"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="500"
+          [placeholder]="i18n.t('str.library.ph')"
+          [value]="library()"
+          aria-describedby="str-prefix-hint"
+          data-testid="str-library"
+          (input)="library.set($any($event.target).value)"
+        />
+      </div>
+    </div>
+    <p id="str-prefix-hint" class="hint">{{ i18n.t('str.prefix.hint') }}</p>
+  </details>
+  <label class="check">
+    <input type="checkbox" [checked]="group()" data-testid="str-group" (change)="group.set($any($event.target).checked)" />
+    {{ i18n.t('str.group') }}
+  </label>
+
+  <div aria-live="polite">
+    @if (report(); as r) {
+      <p data-testid="str-lang">{{ i18n.t('str.detected', { lang: langName() }) }}</p>
+      @if (r.truncated) {
+        <p class="hint">{{ i18n.t('str.truncated') }}</p>
+      }
+      @if (root(); as b) {
+        <section class="summary" data-testid="str-root">
+          <h2 class="eyebrow">{{ i18n.t('str.root') }}</h2>
+          <p class="error-name"><strong>{{ title(b) }}</strong></p>
+          @if (b.message) {
+            <p class="message">{{ b.message }}</p>
+          }
+          @if (r.focus; as f) {
+            <p class="hint">{{ i18n.t('str.focus') }}</p>
+            <p><code data-testid="str-focus">{{ place(f) }}</code>@if (f.fn) {&ngsp;<code>{{ f.fn }}</code>}</p>
+          } @else {
+            <p class="hint">{{ i18n.t('str.focus.none') }}</p>
+          }
+        </section>
+      }
+    } @else {
+      <p class="hint" data-testid="str-empty">{{ i18n.t(source().trim() ? 'str.unknown' : 'str.todo') }}</p>
+    }
+  </div>
+
+  @if (report()) {
+    <div class="actions">
+      <app-copy-button shortcut="copy" [text]="cleaned()" [label]="i18n.t('str.clean')" />
+    </div>
+    @for (v of views(); track $index; let i = $index) {
+      <section class="block" data-testid="str-block">
+        <h2>
+          <span class="eyebrow">{{ i18n.t('str.error', { n: i + 1 }) }} · {{ i18n.t('str.rel.' + v.block.relation) }}@if (v.isRoot) { · {{ i18n.t('str.rootBadge') }}}</span>
+          <span class="error-name">{{ title(v.block) }}</span>
+        </h2>
+        @if (v.block.message) {
+          <p class="message">{{ v.block.message }}</p>
+        }
+        @for (g of v.groups; track $index) {
+          @if (g.library && group()) {
+            <details class="libs">
+              <summary>{{ i18n.t('str.lib', { n: g.total }) }}</summary>
+              <ul>
+                @for (x of g.frames; track $index) {
+                  <li class="lib">
+                    <code>{{ x.frame.raw }}</code>
+                    @if (x.times > 1) {
+                      <span class="tag">{{ i18n.t('str.times', { n: x.times }) }}</span>
+                    }
+                  </li>
+                }
+              </ul>
+            </details>
+          } @else {
+            <ul>
+              @for (x of g.frames; track $index) {
+                <li [class.lib]="g.library" [class.mine]="!g.library">
+                  <span class="tag">{{ i18n.t(g.library ? 'str.libTag' : 'str.mine') }}</span>
+                  <code>{{ x.frame.raw }}</code>
+                  @if (x.frame.code) {
+                    <code class="src">{{ x.frame.code }}</code>
+                  }
+                  @if (x.times > 1) {
+                    <span class="tag">{{ i18n.t('str.times', { n: x.times }) }}</span>
+                  }
+                </li>
+              }
+            </ul>
+          }
+        }
+        @if (v.block.omitted) {
+          <p class="hint">{{ i18n.t('str.omitted', { n: v.block.omitted }) }}</p>
+        }
+      </section>
+    }
+  }
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="stack-trace-reader" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
