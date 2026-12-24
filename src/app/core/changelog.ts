@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: disegna un organigramma da un elenco di persone.',
+        en: 'New tool: draw an org chart from a list of people.',
+        toolIds: ['org-chart'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: matrice delle priorità con Eisenhower, impatto/sforzo e punteggio RICE.',
         en: 'New tool: priority matrix with Eisenhower, impact/effort and RICE score.',
         toolIds: ['priority-matrix'],

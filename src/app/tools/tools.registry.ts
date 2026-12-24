@@ -4571,4 +4571,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.prm.title', descriptionKey: 'seo.prm.desc' },
     loadComponent: () => import('./priority-matrix/priority-matrix.page').then((m) => m.PriorityMatrixPage),
   },
+  {
+    id: 'org-chart',
+    path: 'org-chart',
+    icon: 'tree',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'organigramma aziendale gerarchia albero ruoli responsabile team struttura svg png',
+      en: 'org chart organisation hierarchy tree roles manager team structure svg png',
+    },
+    titleKey: 'tool.ogc.title',
+    descriptionKey: 'tool.ogc.desc',
+    seo: { titleKey: 'seo.ogc.title', descriptionKey: 'seo.ogc.desc' },
+    loadComponent: () => import('./org-chart/org-chart.page').then((m) => m.OrgChartPage),
+  },
 ];

@@ -1,0 +1,76 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.ogc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('ogc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-segmented [label]="i18n.t('ogc.mode')" [options]="modes()" [(value)]="mode" />
+
+  <div class="field">
+    <label for="ogc-text">{{ i18n.t('ogc.data.' + mode()) }}</label>
+    <textarea
+      id="ogc-text"
+      data-testid="ogc-text"
+      rows="9"
+      spellcheck="false"
+      [attr.maxlength]="maxText"
+      [placeholder]="i18n.t('ogc.ph.' + mode())"
+      [value]="input()"
+      [attr.aria-invalid]="error() !== ''"
+      [attr.aria-describedby]="error() ? 'ogc-error' : null"
+      (input)="setInput($any($event.target).value)"
+    ></textarea>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn small" data-testid="ogc-example" (click)="example()">{{ i18n.t('ogc.example.load') }}</button>
+    <button type="button" class="btn small" data-shortcut="clear" (click)="clear()">{{ i18n.t('ogc.clear') }}</button>
+    <app-segmented [label]="i18n.t('ogc.orientation')" [options]="orientations()" [(value)]="orientation" />
+    <label class="check"><input type="checkbox" [checked]="colors()" (change)="colors.set($any($event.target).checked)" /> {{ i18n.t('ogc.colors') }}</label>
+  </div>
+
+  @if (error()) {
+    <p class="tool-error" id="ogc-error" role="alert" data-testid="ogc-error">{{ error() }}</p>
+  }
+
+  <section class="result" aria-live="polite" [attr.aria-label]="i18n.t('ogc.result')">
+    @if (warnings().length) {
+      <ul class="warnings" data-testid="ogc-warnings">
+        @for (w of warnings(); track $index) {
+          <li>{{ w }}</li>
+        }
+      </ul>
+    }
+    @if (drawing(); as d) {
+      <p class="hint" data-testid="ogc-count">{{ i18n.t('ogc.count', { n: list().length }) }}</p>
+      <label class="check"><input type="checkbox" [checked]="fit()" (change)="fit.set($any($event.target).checked)" /> {{ i18n.t('ogc.fit') }}</label>
+      <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('ogc.result')">
+        <img data-testid="ogc-preview" [class.fit]="fit()" [src]="d.src" [width]="d.width" [height]="d.height" [alt]="i18n.t('ogc.alt')" />
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" (click)="downloadSvg()">{{ i18n.t('ogc.download.svg') }}</button>
+        <button type="button" class="btn" (click)="downloadPng()">{{ i18n.t('ogc.download.png') }}</button>
+      </div>
+      @if (pngFailed()) {
+        <p class="tool-error" role="alert">{{ i18n.t('ogc.err.png') }}</p>
+      }
+      <details>
+        <summary>{{ i18n.t('ogc.list') }}</summary>
+        <ul data-testid="ogc-list">
+          @for (p of list(); track $index) {
+            <li>{{ p.line }}</li>
+          }
+        </ul>
+      </details>
+    } @else if (!error()) {
+      <p class="hint">{{ i18n.t('ogc.empty') }}</p>
+    }
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="org-chart" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
