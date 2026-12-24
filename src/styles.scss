@@ -251,6 +251,34 @@ select option {
   color: var(--ink);
 }
 
+:where(input[type='email'], input[type='url'], input[type='tel'], input[type='time'], input[type='datetime-local'], input[type='month'], input[type='week'], input[type='password']) {
+  height: var(--control-h);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  min-width: 0;
+}
+// Stile di base (specificità zero: ogni strumento può cambiarlo) per ciò che altrimenti avrebbe l'aspetto del browser
+:where(textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  resize: vertical;
+}
+:where(.hint, .empty) {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
