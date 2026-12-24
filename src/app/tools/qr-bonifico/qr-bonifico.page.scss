@@ -20,7 +20,8 @@
   flex-direction: column;
   gap: var(--space-1);
   min-width: 0;
-  > label {
+  > label,
+  > .label {
     font-size: var(--fs-sm);
     color: var(--ink-2);
   }

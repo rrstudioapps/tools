@@ -72,8 +72,10 @@ export class RipartizioneSpeseCondominioPage {
       ? [...shown, this.i18n.t('rsc.err.more', { n: all.length - shown.length })]
       : shown;
   });
+  /** Una tabella ancora vuota non è un errore: l'avviso compare dai primi millesimi scritti. */
   protected readonly sumTexts = computed(() =>
-    this.statement().sums.map((sum, t) => {
+    this.statement().sums.flatMap((sum, t) => {
+      if (sum === 0) return [];
       const value = formatNumber(sum / 1000, this.i18n.lang(), 3);
       const key = sum === FULL_TABLE ? 'rsc.sum.ok' : 'rsc.sum.wrong';
       return {

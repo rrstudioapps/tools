@@ -109,7 +109,10 @@
         />
         <p id="qbo-purpose-hint" class="hint">{{ i18n.t('qbo.purpose.hint') }}</p>
       </div>
-      <app-segmented [label]="i18n.t('qbo.version')" [options]="versions" [(value)]="version" />
+      <div class="field">
+        <span class="label" aria-hidden="true">{{ i18n.t('qbo.version') }}</span>
+        <app-segmented [label]="i18n.t('qbo.version')" [options]="versions" [(value)]="version" />
+      </div>
       <div>
         <button
           type="button"
