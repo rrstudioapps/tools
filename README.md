@@ -60,6 +60,8 @@ Write, compare, sort and clean up text.
 | [**Text to ASCII art**](https://tools.rrstudio.app/ascii-art-text) | Turn text into ASCII art with three block fonts, custom fill, width and alignment. Copy it or download as .txt or PNG. |
 | [**Fancy text generator**](https://tools.rrstudio.app/fancy-text-generator) | Turn text into bold, italic, gothic, circled, upside-down, strikethrough and other Unicode styles you can copy and paste anywhere. |
 | [**Readability score**](https://tools.rrstudio.app/readability-score) | Measure how easy a text is: Gulpease for Italian, Flesch and Flesch-Kincaid for English, reading time, long sentences and frequent words. |
+| [**HTML to Markdown**](https://tools.rrstudio.app/html-to-markdown) | Paste HTML or rich text from the web, Word or Google Docs and get GitHub Flavored Markdown. |
+| [**Subtitle editor**](https://tools.rrstudio.app/subtitle-editor) | Sync, convert and clean SRT, VTT and SBV subtitles and spot cues that are too fast. |
 
 ### Data
 
@@ -144,6 +146,12 @@ Images, PDFs, QR codes and barcodes.
 | [**Split PDF by bookmarks or size**](https://tools.rrstudio.app/pdf-split) | Splits a PDF by bookmarks, by maximum size in MB or at blank pages and downloads the parts as a ZIP file. |
 | [**Letterhead and stamps on PDF**](https://tools.rrstudio.app/pdf-overlay) | Puts a letterhead under a PDF, or a stamp on top, on all pages or just some, with preview. |
 | [**Compare PDF**](https://tools.rrstudio.app/pdf-compare) | Compare two versions of a PDF: changed lines, highlighted pixels and added or removed pages. |
+| [**Poster printer**](https://tools.rrstudio.app/pdf-poster) | Print a PDF or picture large across several sheets to glue together, with overlap and cut marks. |
+| [**GIF maker**](https://tools.rrstudio.app/gif-maker) | Turn your pictures into an animated GIF: order, frame duration, loops and size. |
+| [**Image splitter**](https://tools.rrstudio.app/image-split) | Cut a photo into rows and columns or pixel tiles, including 3×N profile mosaics, and download everything as a ZIP. |
+| [**Image compare**](https://tools.rrstudio.app/image-compare) | Compare two images with a before and after slider, an overlay or highlighted pixel differences. |
+| [**ID photo print sheet**](https://tools.rrstudio.app/photo-print-sheet) | Repeat an ID photo on a 10×15, 13×18 or A4 sheet with cutting guides: 300 dpi JPEG or PDF. |
+| [**Printable paper**](https://tools.rrstudio.app/printable-paper) | Lined, squared, dot, isometric, music, graph and Cornell paper as PDF, with exact measurements. |
 
 ### Calculators
 
@@ -172,6 +180,7 @@ Percentages, units, dates, time zones and number bases.
 | [**Margin and markup calculator**](https://tools.rrstudio.app/margin-markup-calculator) | Given two values from cost, price, margin and markup it works out the others, with a scenario table, maximum discount, break-even point and price with VAT. |
 | [**Invoice, quote and receipt PDF generator**](https://tools.rrstudio.app/invoice-generator) | Fill in the details and download an invoice, quote or receipt as a PDF, with totals computed in whole cents and VAT split by rate. |
 | [**Running pace calculator**](https://tools.rrstudio.app/pace-calculator) | From two of distance, time and pace, work out the third, with speed, a splits table and a time estimate for other distances. |
+| [**Printable calendar**](https://tools.rrstudio.app/printable-calendar) | Monthly or yearly PDF calendar for any year, with week numbers, Italian holidays and your events. |
 
 ### Developers
 
@@ -251,6 +260,7 @@ Strong passwords, two-factor codes, encrypted files and photo metadata.
 | [**Shamir secret sharing**](https://tools.rrstudio.app/shamir-secret-sharing) | Split a secret into N shares (2-255) with threshold K over GF(256), random numbers from `crypto.getRandomValues`; shares in hex or Base64, downloadable as separate files or printable; rebuild by pasting K shares, with clear errors for missing, duplicate or inconsistent shares. |
 | [**Encrypt and decrypt files**](https://tools.rrstudio.app/file-encrypt) | Encrypt files and text with a passphrase: AES-256-GCM, key from PBKDF2-SHA256 (600,000 iterations, random salt), documented `.rrenc` format with an authenticated header, clear error on a wrong passphrase or tampering. Files up to 256 MB, text as Base64. |
 | [**Passphrase generator**](https://tools.rrstudio.app/passphrase-generator) | Diceware-style secret phrases: words picked at random from a list of 1024, with bits of entropy and the estimated time to crack them. |
+| [**Text anonymiser**](https://tools.rrstudio.app/text-anonymizer) | Hides emails, phone numbers, IBANs, tax codes and names behind placeholders, and puts them back when needed. |
 
 ### Italy: tax & banking
 
@@ -274,6 +284,8 @@ Codice fiscale, IBAN, VAT number and electronic invoices.
 | [**Invoice due dates**](https://tools.rrstudio.app/scadenze-fatture) | Due dates from the invoice date with 30/60/90/120 or custom terms, "invoice date" or end of month (D.F.F.M. and end of month + N days), multiple installments with the amount split (rounding on the last one), optional move to the next business day using the computed Italian holidays, informational note on Italian payment-term law (no interest), CSV and `.ics` export. |
 | [**Fake tax code and VAT number generator**](https://tools.rrstudio.app/generatore-codice-fiscale) | Made-up but formally valid Italian tax codes (codice fiscale) and VAT numbers (partita IVA) for tests, 1 to 1000 at a time. Each tax code comes with a made-up first and last name, sex, birth date and birthplace that match the code, with optional filters (sex, exact date or range of years, comune or foreign state from the same list as the tax code tool) and an optional homocodia (digits replaced by letters, level 1 to 7 or random). VAT numbers have a correct check digit, an office code picked from the provincial list or random, and an optional `IT` prefix. Repeatable results with a seed, copy of a single value or of all, CSV and JSON download, "Send to" the validators. |
 | [**Italian holidays and bridge days**](https://tools.rrstudio.app/ponti-e-festivita) | Italian public holidays of the year with the weekday, the best bridge days, leave combinations and working days per month. .ics calendar and print. |
+| [**SEPA transfer QR code**](https://tools.rrstudio.app/qr-bonifico) | A QR code that fills in a SEPA credit transfer with IBAN, amount and reference. |
+| [**Condo expense split**](https://tools.rrstudio.app/ripartizione-spese-condominio) | Split condominium expenses by millesimal shares or equally, with a statement per unit. |
 
 More tools are coming, with the same rule: nothing leaves your browser.
 
