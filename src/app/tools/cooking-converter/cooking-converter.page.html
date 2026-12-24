@@ -1,0 +1,262 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cko.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cko.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('cko.mode')" [options]="modes()" [(value)]="mode" />
+  </div>
+
+  @switch (mode()) {
+    @case ('convert') {
+      <section class="panel" [attr.aria-label]="i18n.t('cko.mode.convert')">
+        <div class="grid">
+          <div class="field">
+            <label for="cko-amount">{{ i18n.t('cko.amount') }}</label>
+            <input
+              id="cko-amount"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              data-testid="cko-amount"
+              [value]="amount()"
+              [attr.aria-invalid]="amountValue() === null"
+              [attr.aria-describedby]="amountValue() === null ? 'cko-amount-err' : null"
+              (input)="amount.set($any($event.target).value)"
+            />
+            @if (amountValue() === null) {
+              <p id="cko-amount-err" class="tool-error" data-testid="cko-error">{{ i18n.t('cko.err.amount') }}</p>
+            }
+          </div>
+          <div class="field">
+            <label for="cko-unit">{{ i18n.t('cko.unit') }}</label>
+            <select id="cko-unit" (change)="unit.set($any($event.target).value)">
+              @for (u of units; track u) {
+                <option [value]="u" [selected]="u === unit()">{{ i18n.t('cko.unit.' + u) }}</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="cko-ingredient">{{ i18n.t('cko.ingredient') }}</label>
+            <select id="cko-ingredient" (change)="ingredient.set($any($event.target).value)">
+              @for (id of ingredients; track id) {
+                <option [value]="id" [selected]="id === ingredient()">{{ i18n.t('cko.ing.' + id) }}</option>
+              }
+            </select>
+          </div>
+          @if (ingredient() === 'custom') {
+            <div class="field">
+              <label for="cko-density">{{ i18n.t('cko.density') }}</label>
+              <input
+                id="cko-density"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                [value]="customDensity()"
+                [attr.aria-invalid]="density() === null"
+                [attr.aria-describedby]="density() === null ? 'cko-density-err' : null"
+                (input)="customDensity.set($any($event.target).value)"
+              />
+              @if (density() === null) {
+                <p id="cko-density-err" class="tool-error">{{ i18n.t('cko.err.density') }}</p>
+              }
+            </div>
+          }
+        </div>
+        <app-segmented [label]="i18n.t('cko.std')" [options]="stds()" [(value)]="std" />
+        <div aria-live="polite">
+          @if (rows().length > 0) {
+            <p class="hint">{{ i18n.t('cko.density.used', { d: densityText() }) }}</p>
+            <dl class="results" data-testid="cko-results">
+              @for (r of rows(); track r.unit) {
+                <div>
+                  <dt>{{ i18n.t('cko.unit.' + r.unit) }}</dt>
+                  <dd [attr.data-testid]="'cko-out-' + r.unit">{{ r.value }}</dd>
+                </div>
+              }
+            </dl>
+          }
+        </div>
+        @if (rows().length > 0) {
+          <app-copy-button shortcut="copy" [text]="rowsText()" [label]="i18n.t('cko.copy')" />
+        }
+      </section>
+    }
+    @case ('oven') {
+      <section class="panel" [attr.aria-label]="i18n.t('cko.mode.oven')">
+        <div class="grid">
+          <div class="field">
+            <label for="cko-temp-unit">{{ i18n.t('cko.oven.unit') }}</label>
+            <select id="cko-temp-unit" (change)="tempUnit.set($any($event.target).value)">
+              @for (u of ovenUnits; track u) {
+                <option [value]="u" [selected]="u === tempUnit()">{{ i18n.t('cko.oven.' + u) }}</option>
+              }
+            </select>
+          </div>
+          @if (tempUnit() === 'gas') {
+            <div class="field">
+              <label for="cko-gas">{{ i18n.t('cko.oven.mark') }}</label>
+              <select id="cko-gas" (change)="gas.set(+$any($event.target).value)">
+                @for (m of gasMarks; track m[0]) {
+                  <option [value]="$index" [selected]="$index === gas()">{{ m[0] }}</option>
+                }
+              </select>
+            </div>
+          } @else {
+            <div class="field">
+              <label for="cko-temp">{{ i18n.t('cko.oven.temp') }}</label>
+              <input
+                id="cko-temp"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                [value]="temp()"
+                [attr.aria-invalid]="ovenResult() === null"
+                [attr.aria-describedby]="ovenResult() === null ? 'cko-temp-err' : null"
+                (input)="temp.set($any($event.target).value)"
+              />
+              @if (ovenResult() === null) {
+                <p id="cko-temp-err" class="tool-error">{{ i18n.t('cko.err.temp') }}</p>
+              }
+            </div>
+          }
+        </div>
+        <div aria-live="polite">
+          @if (ovenResult(); as o) {
+            <dl class="results">
+              <div>
+                <dt>{{ i18n.t('cko.oven.c') }}</dt>
+                <dd data-testid="cko-oven-c">{{ o.c }} °C</dd>
+              </div>
+              <div>
+                <dt>{{ i18n.t('cko.oven.fan') }}</dt>
+                <dd data-testid="cko-oven-fan">{{ o.fan }} °C</dd>
+              </div>
+              <div>
+                <dt>{{ i18n.t('cko.oven.f') }}</dt>
+                <dd data-testid="cko-oven-f">{{ o.f }} °F</dd>
+              </div>
+              <div>
+                <dt>{{ i18n.t('cko.oven.gas') }}</dt>
+                <dd data-testid="cko-oven-gas">{{ o.gas ?? '—' }}</dd>
+              </div>
+            </dl>
+          }
+        </div>
+        <p class="hint">{{ i18n.t('cko.oven.note') }}</p>
+      </section>
+    }
+    @case ('recipe') {
+      <section class="panel" [attr.aria-label]="i18n.t('cko.mode.recipe')">
+        <div class="grid">
+          <div class="field">
+            <label for="cko-from">{{ i18n.t('cko.recipe.from') }}</label>
+            <input
+              id="cko-from"
+              type="text"
+              inputmode="decimal"
+              [value]="from()"
+              [attr.aria-invalid]="fromValue() === null"
+              [attr.aria-describedby]="fromValue() === null ? 'cko-serv-err' : null"
+              (input)="from.set($any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label for="cko-to">{{ i18n.t('cko.recipe.to') }}</label>
+            <input
+              id="cko-to"
+              type="text"
+              inputmode="decimal"
+              [value]="to()"
+              [attr.aria-invalid]="toValue() === null"
+              [attr.aria-describedby]="toValue() === null ? 'cko-serv-err' : null"
+              (input)="to.set($any($event.target).value)"
+            />
+          </div>
+        </div>
+        @if (fromValue() === null || toValue() === null) {
+          <p id="cko-serv-err" class="tool-error">{{ i18n.t('cko.err.servings') }}</p>
+        }
+        <div class="field">
+          <label for="cko-recipe">{{ i18n.t('cko.recipe.text') }}</label>
+          <textarea
+            id="cko-recipe"
+            rows="8"
+            [maxLength]="maxRecipe"
+            [placeholder]="i18n.t('cko.recipe.ph')"
+            [value]="recipe()"
+            (input)="recipe.set($any($event.target).value)"
+          ></textarea>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" data-shortcut="clear" [disabled]="!recipe()" (click)="recipe.set('')">{{ i18n.t('cko.clear') }}</button>
+        </div>
+        <div aria-live="polite">
+          @if (scaled(); as s) {
+            <h2 class="eyebrow">{{ i18n.t('cko.recipe.out') }}</h2>
+            <p class="hint">{{ i18n.t('cko.recipe.count', { n: s.count }) }}</p>
+            <pre data-testid="cko-recipe-out">{{ s.text }}</pre>
+          }
+        </div>
+        @if (scaled(); as s) {
+          <app-copy-button shortcut="copy" [text]="s.text" [label]="i18n.t('cko.copy')" />
+        }
+      </section>
+    }
+    @case ('pan') {
+      <section class="panel" [attr.aria-label]="i18n.t('cko.mode.pan')">
+        @for (p of pans(); track p.n) {
+          <fieldset>
+            <legend class="eyebrow">{{ i18n.t('cko.pan.' + p.n) }}</legend>
+            <div class="grid">
+              <div class="field">
+                <label [for]="'cko-shape-' + p.n">{{ i18n.t('cko.pan.shape') }}</label>
+                <select [id]="'cko-shape-' + p.n" (change)="p.shape.set($any($event.target).value)">
+                  @for (s of shapes; track s) {
+                    <option [value]="s" [selected]="s === p.shape()">{{ i18n.t('cko.pan.' + s) }}</option>
+                  }
+                </select>
+              </div>
+              <div class="field">
+                <label [for]="'cko-a-' + p.n">{{ i18n.t('cko.pan.a.' + p.shape()) }}</label>
+                <input
+                  [id]="'cko-a-' + p.n"
+                  type="text"
+                  inputmode="decimal"
+                  [value]="p.a()"
+                  [attr.aria-invalid]="p.area === null"
+                  [attr.aria-describedby]="p.area === null ? 'cko-pan-err' : null"
+                  (input)="p.a.set($any($event.target).value)"
+                />
+              </div>
+              @if (p.shape() === 'rect') {
+                <div class="field">
+                  <label [for]="'cko-b-' + p.n">{{ i18n.t('cko.pan.b') }}</label>
+                  <input [id]="'cko-b-' + p.n" type="text" inputmode="decimal" [value]="p.b()" [attr.aria-invalid]="p.area === null" (input)="p.b.set($any($event.target).value)" />
+                </div>
+              }
+            </div>
+          </fieldset>
+        }
+        <div aria-live="polite">
+          @if (panResult(); as r) {
+            <p class="big" data-testid="cko-pan-factor">{{ i18n.t('cko.pan.factor', { f: r.factor }) }}</p>
+            <p class="hint">{{ i18n.t('cko.pan.areas', { a: r.from, b: r.to }) }}</p>
+          } @else {
+            <p id="cko-pan-err" class="tool-error">{{ i18n.t('cko.err.pan') }}</p>
+          }
+        </div>
+      </section>
+    }
+  }
+
+  <p class="hint">{{ i18n.t('cko.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="cooking-converter" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

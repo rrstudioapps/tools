@@ -3626,4 +3626,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.dlt.title', descriptionKey: 'seo.dlt.desc' },
     loadComponent: () => import('./download-time/download-time.page').then((m) => m.DownloadTimePage),
   },
+  {
+    id: 'cooking-converter',
+    path: 'cooking-converter',
+    icon: 'swap',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'tazze grammi cucchiai cucchiaini ml farina zucchero burro forno ventilato gas fahrenheit ricetta dosi persone teglia',
+      en: 'cups grams tablespoons teaspoons ml flour sugar butter oven fan gas mark fahrenheit recipe scale servings pan',
+    },
+    titleKey: 'tool.cko.title',
+    descriptionKey: 'tool.cko.desc',
+    seo: { titleKey: 'seo.cko.title', descriptionKey: 'seo.cko.desc' },
+    loadComponent: () => import('./cooking-converter/cooking-converter.page').then((m) => m.CookingConverterPage),
+  },
 ];
