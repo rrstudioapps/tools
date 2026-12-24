@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: editor CSV a tabella, con filtri, ordinamento, doppioni, trova e sostituisci e annulla.',
+        en: 'New tool: a table CSV editor with filters, sorting, duplicate removal, find and replace and undo.',
+        toolIds: ['csv-editor'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: Ripara JSON, per correggere un JSON rotto e vedere riga per riga cosa è stato cambiato.',
         en: 'New: JSON repair, to fix broken JSON and see line by line what changed.',
         toolIds: ['json-repair'],

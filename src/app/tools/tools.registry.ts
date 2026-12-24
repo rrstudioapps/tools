@@ -2666,4 +2666,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.jrp.title', descriptionKey: 'seo.jrp.desc' },
     loadComponent: () => import('./json-repair/json-repair.page').then((m) => m.JsonRepairPage),
   },
+  {
+    id: 'csv-editor',
+    path: 'csv-editor',
+    icon: 'table',
+    category: 'data',
+    added: '2026-12-24',
+    keywords: {
+      it: 'csv editor modifica tabella colonne filtri ordina doppioni duplicati trova sostituisci tsv excel pulisci dati',
+      en: 'csv editor edit table columns filter sort duplicates find replace tsv excel clean data',
+    },
+    titleKey: 'tool.cve.title',
+    descriptionKey: 'tool.cve.desc',
+    seo: { titleKey: 'seo.cve.title', descriptionKey: 'seo.cve.desc' },
+    loadComponent: () => import('./csv-editor/csv-editor.page').then((m) => m.CsvEditorPage),
+  },
 ];

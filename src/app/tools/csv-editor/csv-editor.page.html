@@ -1,0 +1,210 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cve.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cve.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('cve.drop')" accept=".csv,.tsv,.txt,text/csv" (fileSelected)="loadFile($event)">
+    <div class="field">
+      <label for="cve-in">{{ i18n.t('cve.input') }}</label>
+      <textarea
+        id="cve-in"
+        rows="4"
+        spellcheck="false"
+        [value]="input()"
+        [attr.aria-invalid]="error() ? true : null"
+        [attr.aria-describedby]="error() ? 'cve-error' : null"
+        data-testid="cve-in"
+        (input)="input.set($any($event.target).value)"
+      ></textarea>
+    </div>
+  </app-file-drop>
+
+  <div class="actions">
+    <button type="button" class="btn primary" data-shortcut="run" data-testid="cve-open" [disabled]="!input().trim()" (click)="openPasted()">{{ i18n.t('cve.open') }}</button>
+    <button type="button" class="btn" data-shortcut="clear" data-testid="cve-clear" (click)="clear()">{{ i18n.t('cve.clear') }}</button>
+    <label class="check">
+      <input type="checkbox" [checked]="headerOn()" data-testid="cve-header" (change)="changeHeader($any($event.target).checked)" />
+      {{ i18n.t('cve.header') }}
+    </label>
+  </div>
+
+  @if (error(); as e) {
+    <p class="tool-error" id="cve-error" role="alert" data-testid="cve-error">{{ i18n.t(e.key, e.params) }}</p>
+  }
+  <p class="hint" aria-live="polite" data-testid="cve-status">{{ status() ? i18n.t(status()!.key, status()!.params) : '' }}</p>
+
+  @if (sheet()) {
+    <div class="actions">
+      <button type="button" class="btn small" data-testid="cve-undo" [disabled]="!canUndo()" (click)="undoStep()">{{ i18n.t('cve.undo') }}</button>
+      <button type="button" class="btn small" data-testid="cve-redo" [disabled]="!canRedo()" (click)="redoStep()">{{ i18n.t('cve.redo') }}</button>
+      <button type="button" class="btn small" data-testid="cve-trim" (click)="trim()">{{ i18n.t('cve.trim') }}</button>
+      <button type="button" class="btn small" data-testid="cve-add-row" (click)="newRow()">{{ i18n.t('cve.addRow') }}</button>
+      <button type="button" class="btn small" data-testid="cve-clear-filters" (click)="clearFilters()">{{ i18n.t('cve.clearFilters') }}</button>
+    </div>
+
+    <details class="box">
+      <summary>{{ i18n.t('cve.columns') }}</summary>
+      <ul class="columns">
+        @for (c of columns(); track c.key; let i = $index, first = $first, last = $last) {
+          <li>
+            <input
+              type="text"
+              autocomplete="off"
+              [value]="c.name"
+              [attr.aria-label]="i18n.t('cve.columnName', { n: i + 1 })"
+              [attr.data-testid]="'cve-name-' + i"
+              (change)="rename(c.key, $any($event.target).value)"
+            />
+            <button type="button" class="btn small" [disabled]="first" [attr.aria-label]="i18n.t('cve.moveLeft', { name: c.name })" [attr.data-testid]="'cve-left-' + i" (click)="move(c.key, -1)">←</button>
+            <button type="button" class="btn small" [disabled]="last" [attr.aria-label]="i18n.t('cve.moveRight', { name: c.name })" (click)="move(c.key, 1)">→</button>
+            <label class="check">
+              <input type="checkbox" [checked]="!c.hidden" [attr.data-testid]="'cve-visible-' + i" (change)="toggle(c.key)" />
+              {{ i18n.t('cve.visible') }}
+            </label>
+            <label class="check">
+              <input type="checkbox" [checked]="!dedupeSkip().has(c.key)" [disabled]="c.hidden" (change)="toggleDedupeColumn(c.key)" />
+              {{ i18n.t('cve.compare') }}
+            </label>
+            <button type="button" class="btn small" [attr.aria-label]="i18n.t('cve.deleteColumn', { name: c.name })" [attr.data-testid]="'cve-delete-column-' + i" (click)="removeColumn(c.key)">
+              {{ i18n.t('cve.delete') }}
+            </button>
+          </li>
+        }
+      </ul>
+      <button type="button" class="btn small" data-testid="cve-dedupe" (click)="removeDuplicates()">{{ i18n.t('cve.dedupe') }}</button>
+    </details>
+
+    <details class="box">
+      <summary>{{ i18n.t('cve.replaceTitle') }}</summary>
+      <div class="grid">
+        <div class="field">
+          <label for="cve-find">{{ i18n.t('cve.find') }}</label>
+          <input id="cve-find" type="text" autocomplete="off" [value]="find()" data-testid="cve-find" (input)="find.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="cve-replacement">{{ i18n.t('cve.replacement') }}</label>
+          <input id="cve-replacement" type="text" autocomplete="off" [value]="replacement()" data-testid="cve-replacement" (input)="replacement.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label for="cve-find-column">{{ i18n.t('cve.where') }}</label>
+          <select id="cve-find-column" [value]="findColumn()" data-testid="cve-find-column" (change)="findColumn.set($any($event.target).value)">
+            <option value="">{{ i18n.t('cve.allColumns') }}</option>
+            @for (c of shown(); track c.key) {
+              <option [value]="c.key" [selected]="findColumn() === '' + c.key">{{ c.name }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <label class="check">
+          <input type="checkbox" [checked]="matchCase()" (change)="matchCase.set($any($event.target).checked)" />
+          {{ i18n.t('cve.matchCase') }}
+        </label>
+        <label class="check">
+          <input type="checkbox" [checked]="wholeCell()" (change)="wholeCell.set($any($event.target).checked)" />
+          {{ i18n.t('cve.wholeCell') }}
+        </label>
+        <button type="button" class="btn small" data-testid="cve-replace" [disabled]="!find()" (click)="replaceAll()">{{ i18n.t('cve.replaceAll') }}</button>
+      </div>
+    </details>
+
+    <p class="hint" aria-live="polite" data-testid="cve-counts">{{ i18n.t('cve.counts', counts()) }}</p>
+
+    <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('cve.table')">
+      <table data-testid="cve-table">
+        <thead>
+          <tr>
+            <th scope="col" class="num">#</th>
+            @for (c of shown(); track c.key; let i = $index) {
+              <th scope="col">
+                <span class="name">{{ c.name }}</span>
+                <span class="sort">
+                  <button type="button" class="btn small" [attr.aria-label]="i18n.t('cve.sortAsc', { name: c.name })" [attr.data-testid]="'cve-asc-' + i" (click)="sort(c.key, 'asc')">↑</button>
+                  <button type="button" class="btn small" [attr.aria-label]="i18n.t('cve.sortDesc', { name: c.name })" [attr.data-testid]="'cve-desc-' + i" (click)="sort(c.key, 'desc')">↓</button>
+                </span>
+                <input
+                  type="search"
+                  autocomplete="off"
+                  [value]="filters()[c.key] || ''"
+                  [placeholder]="i18n.t('cve.filter')"
+                  [attr.aria-label]="i18n.t('cve.filterColumn', { name: c.name })"
+                  [attr.data-testid]="'cve-filter-' + i"
+                  (input)="setFilter(c.key, $any($event.target).value)"
+                />
+              </th>
+            }
+            <th scope="col"><span class="visually-hidden">{{ i18n.t('cve.actions') }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of pageRows(); track row.index) {
+            <tr>
+              <th scope="row" class="num">{{ row.index + 1 }}</th>
+              @for (c of shown(); track c.key; let i = $index) {
+                <td>
+                  <input
+                    type="text"
+                    autocomplete="off"
+                    [value]="row.cells[c.key]"
+                    [attr.aria-label]="i18n.t('cve.cell', { row: row.index + 1, name: c.name })"
+                    [attr.data-testid]="'cve-cell-' + row.index + '-' + i"
+                    [readonly]="row.cells[c.key].includes('\n')"
+                    (change)="edit(row.index, c.key, $any($event.target).value)"
+                  />
+                </td>
+              }
+              <td>
+                <button type="button" class="btn small" [attr.aria-label]="i18n.t('cve.deleteRow', { n: row.index + 1 })" (click)="removeRow(row.index)">×</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn small" [disabled]="currentPage() === 0" (click)="page.set(currentPage() - 1)">{{ i18n.t('cve.prev') }}</button>
+      <span class="hint">{{ i18n.t('cve.page', { page: currentPage() + 1, pages: pages() }) }}</span>
+      <button type="button" class="btn small" [disabled]="currentPage() >= pages() - 1" (click)="page.set(currentPage() + 1)">{{ i18n.t('cve.next') }}</button>
+    </div>
+
+    <section class="box" [attr.aria-label]="i18n.t('cve.export')">
+      <div class="grid">
+        <div class="field">
+          <label for="cve-delimiter">{{ i18n.t('cve.delimiter') }}</label>
+          <select id="cve-delimiter" data-testid="cve-delimiter" (change)="delimiter.set($any($event.target).value)">
+            @for (d of delimiters; track d) {
+              <option [value]="d" [selected]="delimiter() === d">{{ delimiterLabel(d) }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="cve-encoding">{{ i18n.t('cve.encoding') }}</label>
+          <select id="cve-encoding" data-testid="cve-encoding" (change)="bom.set($any($event.target).value === 'bom')">
+            <option value="utf8" [selected]="!bom()">{{ i18n.t('cve.utf8') }}</option>
+            <option value="bom" [selected]="bom()">{{ i18n.t('cve.utf8Bom') }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <label class="check">
+          <input type="checkbox" [checked]="onlyFiltered()" data-testid="cve-only-filtered" (change)="onlyFiltered.set($any($event.target).checked)" />
+          {{ i18n.t('cve.onlyFiltered') }}
+        </label>
+        <label class="check">
+          <input type="checkbox" [checked]="neutralize()" data-testid="cve-neutralize" (change)="neutralize.set($any($event.target).checked)" />
+          {{ i18n.t('cve.neutralize') }}
+        </label>
+      </div>
+      <button type="button" class="btn primary" data-shortcut="download" data-testid="cve-download" [disabled]="shown().length === 0" (click)="download()">{{ i18n.t('cve.download') }}</button>
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="csv-editor" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

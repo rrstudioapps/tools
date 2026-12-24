@@ -1,0 +1,138 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-width: 0;
+  }
+}
+textarea {
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  resize: vertical;
+}
+textarea[aria-invalid='true'] {
+  border-style: dashed;
+  border-color: var(--danger);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  min-width: 0;
+  summary {
+    cursor: pointer;
+    font-weight: var(--fw-medium);
+    min-height: 40px;
+    align-content: center;
+  }
+  > button {
+    align-self: flex-start;
+  }
+}
+details.box > * + * {
+  margin-top: var(--space-3);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-3);
+}
+.columns {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 360px;
+  overflow: auto;
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  input[type='text'] {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+}
+.table-wrap {
+  max-height: 70vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+table {
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  th,
+  td {
+    padding: var(--space-1);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--surface-2);
+  }
+  td input,
+  th input {
+    width: 100%;
+    min-width: 110px;
+  }
+  .num {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-weight: normal;
+    vertical-align: middle;
+  }
+}
+.name {
+  display: block;
+  max-width: 240px;
+  overflow-wrap: anywhere;
+}
+.sort {
+  display: flex;
+  gap: var(--space-1);
+  margin: var(--space-1) 0;
+}
+@media (max-width: 640px) {
+  .btn.small {
+    min-height: 40px;
+    min-width: 40px;
+  }
+}
