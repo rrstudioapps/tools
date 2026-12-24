@@ -22,7 +22,9 @@ export interface Searchable<T> {
 
 const index = <T>(items: readonly T[], text: (t: T) => string): Searchable<T>[] => items.map((item) => ({ item, hay: normalize(text(item)) }));
 
-const statusIndex = index(STATUS_CODES, (s) => `${s.code} ${s.name} ${s.rfc} ${s.meaning.it} ${s.meaning.en} ${s.use.it} ${s.use.en}`);
+/** Codici che mandano il client a un altro indirizzo: chi cerca «redirect» li vuole tutti, anche se la parola non è nel testo. */
+const REDIRECTS: readonly number[] = [301, 302, 303, 307, 308];
+const statusIndex = index(STATUS_CODES, (s) => `${REDIRECTS.includes(s.code) ? 'redirect reindirizzamento ' : ''}${s.code} ${s.name} ${s.rfc} ${s.meaning.it} ${s.meaning.en} ${s.use.it} ${s.use.en}`);
 const mimeIndex = index(MIME_TYPES, (m) => `${m.type} ${m.ext.join(' ')} ${m.desc.it} ${m.desc.en}`);
 const headerIndex = index(HTTP_HEADERS, (h) => `${h.name} ${h.kind} ${h.example} ${h.desc.it} ${h.desc.en}`);
 const methodIndex = index(

@@ -157,6 +157,12 @@ describe('ricerca', () => {
   });
 });
 
+describe('ricerca «redirect»', () => {
+  it('trova tutti i codici di reindirizzamento', () => {
+    for (const q of ['redirect', 'reindirizzamento']) expect(searchStatus(q).map((s) => s.code)).toEqual(expect.arrayContaining([301, 302, 303, 307, 308]));
+  });
+});
+
 describe('correzioni di revisione', () => {
   const cache = (code: number) => statusCacheKey(STATUS_CODES.find((s) => s.code === code)!);
   const method = (name: string) => methodCacheKey(HTTP_METHODS.find((m) => m.name === name)!);
