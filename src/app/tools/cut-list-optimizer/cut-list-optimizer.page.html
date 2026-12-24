@@ -1,0 +1,145 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.cto.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('cto.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="settings no-print">
+    <app-segmented [label]="i18n.t('cto.mode')" [options]="modes()" [value]="mode()" (valueChange)="edit(mode, $event)" />
+    <div class="inputs">
+      <div class="field">
+        <label for="cto-pieces">{{ i18n.t('cto.pieces') }}</label>
+        <textarea
+          id="cto-pieces"
+          rows="7"
+          spellcheck="false"
+          [attr.maxlength]="limits.text"
+          [placeholder]="i18n.t(mode() === 'bar' ? 'cto.pieces.ph.bar' : 'cto.pieces.ph.sheet')"
+          [value]="pieces()"
+          [attr.aria-invalid]="invalid('pieces')"
+          [attr.aria-describedby]="errors().length > 0 ? 'cto-pieces-hint cto-err' : 'cto-pieces-hint'"
+          data-testid="cto-pieces"
+          (input)="edit(pieces, $any($event.target).value)"
+        ></textarea>
+        <p id="cto-pieces-hint" class="hint">{{ i18n.t(mode() === 'bar' ? 'cto.pieces.hint.bar' : 'cto.pieces.hint.sheet') }}</p>
+      </div>
+      <div class="field">
+        <label for="cto-stock">{{ i18n.t('cto.stock') }}</label>
+        <textarea
+          id="cto-stock"
+          rows="3"
+          spellcheck="false"
+          maxlength="600"
+          [placeholder]="i18n.t(mode() === 'bar' ? 'cto.stock.ph.bar' : 'cto.stock.ph.sheet')"
+          [value]="stock()"
+          [attr.aria-describedby]="errors().length > 0 ? 'cto-stock-hint cto-err' : 'cto-stock-hint'"
+          data-testid="cto-stock"
+          [attr.aria-invalid]="invalid('stock')"
+          (input)="edit(stock, $any($event.target).value)"
+        ></textarea>
+        <p id="cto-stock-hint" class="hint">{{ i18n.t('cto.stock.hint') }}</p>
+        <label for="cto-kerf">{{ i18n.t('cto.kerf') }}</label>
+        <input id="cto-kerf" type="text" inputmode="decimal" autocomplete="off" maxlength="10" placeholder="0" [value]="kerf()" [attr.aria-invalid]="invalid('kerf')" [attr.aria-describedby]="invalid('kerf') ? 'cto-err' : null" data-testid="cto-kerf" (input)="edit(kerf, $any($event.target).value)" />
+        @if (mode() === 'sheet') {
+          <label class="check">
+            <input type="checkbox" [checked]="rotate()" data-testid="cto-rotate" (change)="edit(rotate, $any($event.target).checked)" />
+            {{ i18n.t('cto.rotate') }}
+          </label>
+        }
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn primary" data-shortcut="run" data-testid="cto-go" (click)="calculate()">{{ i18n.t('cto.go') }}</button>
+      <button type="button" class="btn" data-shortcut="clear" (click)="clear()">{{ i18n.t('cto.clear') }}</button>
+    </div>
+    @if (errors().length > 0) {
+      <div id="cto-err" class="tool-error" role="alert" data-testid="cto-error">
+        @for (e of errors(); track $index) {
+          <p>{{ e }}</p>
+        }
+      </div>
+    }
+  </div>
+
+  <div aria-live="polite">
+    @let now = view();
+    @if (now) {
+      <p class="summary" data-testid="cto-summary">{{ now.summary }}</p>
+      @if (now.unplaced.length > 0) {
+        <div class="tool-error" data-testid="cto-unplaced">
+          <p>{{ i18n.t('cto.unplaced') }}</p>
+          <ul>
+            @for (u of now.unplaced; track $index) {
+              <li>{{ u }}</li>
+            }
+          </ul>
+        </div>
+      }
+    }
+  </div>
+
+  @if (view(); as v) {
+    @for (s of v.sheets; track $index) {
+      <section class="sheet">
+        <h2>{{ s.title }}</h2>
+        <svg class="plan" [class.bar]="v.bar" [attr.viewBox]="s.viewBox" role="img" [attr.aria-label]="i18n.t('cto.svg.aria', { title: s.title })">
+          <rect class="board" x="0" y="0" [attr.width]="s.width" [attr.height]="s.height" />
+          @for (o of s.offcuts; track $index) {
+            <rect class="offcut" [attr.x]="o.x" [attr.y]="o.y" [attr.width]="o.w" [attr.height]="o.h" />
+          }
+          @for (p of s.shapes; track $index) {
+            <rect class="piece" [attr.x]="p.x" [attr.y]="p.y" [attr.width]="p.w" [attr.height]="p.h" />
+            @for (l of p.lines; track $index) {
+              <text [attr.x]="p.x + p.w / 2" [attr.y]="l.y" [attr.font-size]="s.font">{{ l.text }}</text>
+            }
+          }
+        </svg>
+        <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('cto.table.aria', { title: s.title })">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('cto.col.n') }}</th>
+                <th scope="col">{{ i18n.t('cto.col.piece') }}</th>
+                <th scope="col">{{ i18n.t('cto.col.name') }}</th>
+                <th scope="col">{{ i18n.t(v.bar ? 'cto.col.length' : 'cto.col.size') }}</th>
+                <th scope="col">{{ i18n.t(v.bar ? 'cto.col.from' : 'cto.col.xy') }}</th>
+                @if (!v.bar) {
+                  <th scope="col">{{ i18n.t('cto.col.rotated') }}</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of s.rows; track r.n) {
+                <tr>
+                  <td>{{ r.n }}</td>
+                  <td>{{ r.piece }}</td>
+                  <td>{{ r.label }}</td>
+                  <td>{{ r.size }}</td>
+                  <td>{{ r.position }}</td>
+                  @if (!v.bar) {
+                    <td>{{ i18n.t(r.rotated ? 'cto.yes' : 'cto.no') }}</td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+    <div class="actions no-print">
+      <button type="button" class="btn" data-shortcut="download" data-testid="cto-csv" (click)="downloadCsv()">{{ i18n.t('cto.csv') }}</button>
+    </div>
+  }
+
+  <p class="hint">{{ i18n.t('cto.note') }}</p>
+
+  <div class="tool-foot">
+    @if (view()) {
+      <app-print-button [title]="i18n.t('tool.cto.title')" [params]="printParams()" />
+    }
+    <app-share-link toolId="cut-list-optimizer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

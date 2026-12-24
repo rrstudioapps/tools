@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo ottimizzatore di taglio per pannelli e barre.',
+        en: 'New cut list optimizer for panels and bars.',
+        toolIds: ['cut-list-optimizer'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: segnapunti per giochi e sport, con turni, set, annulla e schermo intero.',
         en: 'New tool: scoreboard for games and sports, with rounds, sets, undo and full screen.',
         toolIds: ['scoreboard'],

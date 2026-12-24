@@ -5291,4 +5291,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.scb.title', descriptionKey: 'seo.scb.desc' },
     loadComponent: () => import('./scoreboard/scoreboard.page').then((m) => m.ScoreboardPage),
   },
+  {
+    id: 'cut-list-optimizer',
+    path: 'cut-list-optimizer',
+    icon: 'ruler',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'taglio ottimizzazione pannelli barre legno sega lama sfrido distinta tagli falegname venatura nesting',
+      en: 'cut list optimizer panel bar lumber plywood saw kerf waste cutting plan woodworking grain nesting',
+    },
+    titleKey: 'tool.cto.title',
+    descriptionKey: 'tool.cto.desc',
+    seo: { titleKey: 'seo.cto.title', descriptionKey: 'seo.cto.desc' },
+    loadComponent: () => import('./cut-list-optimizer/cut-list-optimizer.page').then((m) => m.CutListOptimizerPage),
+  },
 ];
