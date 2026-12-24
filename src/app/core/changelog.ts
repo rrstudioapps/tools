@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: scegli cosa fare con un video e ottieni il comando ffmpeg già pronto e spiegato.',
+        en: 'New: choose what to do with a video and get a ready, explained ffmpeg command.',
+        toolIds: ['ffmpeg-command-builder'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo generatore di comandi tar, con l’equivalente per zip e unzip.',
         en: 'New tar command builder, with the zip and unzip equivalent.',
         toolIds: ['tar-command-builder'],

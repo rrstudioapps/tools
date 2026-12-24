@@ -4661,4 +4661,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.trc.title', descriptionKey: 'seo.trc.desc' },
     loadComponent: () => import('./tar-command-builder/tar-command-builder.page').then((m) => m.TarCommandBuilderPage),
   },
+  {
+    id: 'ffmpeg-command-builder',
+    path: 'ffmpeg-command-builder',
+    icon: 'terminal',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'ffmpeg video audio convertire comprimere tagliare ridimensionare gif unire sottotitoli velocita fotogrammi crf comando',
+      en: 'ffmpeg video audio convert compress cut trim resize gif join subtitles speed frames crf command',
+    },
+    titleKey: 'tool.ffc.title',
+    descriptionKey: 'tool.ffc.desc',
+    seo: { titleKey: 'seo.ffc.title', descriptionKey: 'seo.ffc.desc' },
+    loadComponent: () => import('./ffmpeg-command-builder/ffmpeg-command-builder.page').then((m) => m.FfmpegCommandBuilderPage),
+  },
 ];
