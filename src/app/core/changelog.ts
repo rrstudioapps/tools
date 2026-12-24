@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: generatore di firma email con quattro modelli, anteprima e copia pronta per la posta.',
+        en: 'New tool: email signature generator with four templates, a preview and ready-to-paste copy.',
+        toolIds: ['email-signature-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: calcolatore di specificità CSS per capire quale selettore prevale e perché.',
         en: 'New tool: CSS specificity calculator to see which selector wins and why.',
         toolIds: ['css-specificity'],

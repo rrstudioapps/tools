@@ -3311,4 +3311,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.csy.title', descriptionKey: 'seo.csy.desc' },
     loadComponent: () => import('./css-specificity/css-specificity.page').then((m) => m.CssSpecificityPage),
   },
+  {
+    id: 'email-signature-generator',
+    path: 'email-signature-generator',
+    icon: 'pencil',
+    category: 'web',
+    added: '2026-12-24',
+    keywords: {
+      it: 'firma email posta generatore html gmail outlook apple mail modello aziendale logo biglietto recapiti',
+      en: 'email signature generator html gmail outlook apple mail template company logo business contacts',
+    },
+    titleKey: 'tool.esg.title',
+    descriptionKey: 'tool.esg.desc',
+    seo: { titleKey: 'seo.esg.title', descriptionKey: 'seo.esg.desc' },
+    loadComponent: () => import('./email-signature-generator/email-signature-generator.page').then((m) => m.EmailSignatureGeneratorPage),
+  },
 ];

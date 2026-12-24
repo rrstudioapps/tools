@@ -1,0 +1,113 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.esg.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('esg.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <div class="controls">
+      <div class="fields">
+        @for (f of inputs; track f.key) {
+          <div class="field" [class.wide]="f.key === 'address' || f.key === 'image'">
+            <label [for]="'esg-' + f.key">{{ i18n.t('esg.' + f.key) }}</label>
+            <input
+              [id]="'esg-' + f.key"
+              [type]="f.type"
+              [attr.autocomplete]="f.autocomplete"
+              [maxLength]="f.max"
+              [value]="fields[f.key]()"
+              [attr.data-testid]="'esg-' + f.key"
+              [attr.aria-invalid]="errors().includes($any(f.key))"
+              [attr.aria-describedby]="errors().includes($any(f.key)) ? 'esg-err-' + f.key : f.key === 'image' ? 'esg-image-hint' : null"
+              (input)="set(f.key, $any($event.target).value)"
+            />
+            @if (errors().includes($any(f.key))) {
+              <p class="tool-error" [id]="'esg-err-' + f.key" [attr.data-testid]="'esg-err-' + f.key">{{ i18n.t('esg.err.' + f.key) }}</p>
+            }
+            @if (f.key === 'image') {
+              <p class="hint" id="esg-image-hint">{{ i18n.t('esg.image.hint') }}</p>
+            }
+          </div>
+        }
+        <div class="field wide">
+          <label for="esg-note">{{ i18n.t('esg.note') }}</label>
+          <textarea id="esg-note" rows="3" maxlength="600" data-testid="esg-note" [value]="fields.note()" (input)="set('note', $any($event.target).value)"></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn small" data-testid="esg-example" (click)="example()">{{ i18n.t('esg.example') }}</button>
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="esg-clear" (click)="clear()">{{ i18n.t('esg.clear') }}</button>
+      </div>
+
+      <div class="look">
+        <span class="eyebrow">{{ i18n.t('esg.look') }}</span>
+        <app-segmented [label]="i18n.t('esg.template')" [options]="templates()" [(value)]="template" />
+        <div class="fields">
+          <div class="field">
+            <label for="esg-accent">{{ i18n.t('esg.accent') }}</label>
+            <input id="esg-accent" type="color" [value]="accent()" (input)="accent.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="esg-text">{{ i18n.t('esg.text') }}</label>
+            <input id="esg-text" type="color" [value]="text()" (input)="text.set($any($event.target).value)" />
+          </div>
+          <div class="field wide">
+            <label for="esg-font">{{ i18n.t('esg.font') }}</label>
+            <select id="esg-font" (change)="setFont($any($event.target).value)">
+              @for (f of fontOptions; track f) {
+                <option [value]="f" [selected]="f === font()">{{ i18n.t('esg.font.' + f) }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <div aria-live="polite">
+          @if (lowContrast()) {
+            <p class="hint">{{ i18n.t('esg.contrast') }}</p>
+          }
+        </div>
+      </div>
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('esg.preview')">
+      <h2 class="eyebrow">{{ i18n.t('esg.preview') }}</h2>
+      @if (empty()) {
+        <p class="hint">{{ i18n.t('esg.empty') }}</p>
+      } @else {
+        @if (preview(); as doc) {
+          <iframe class="frame" sandbox="" referrerpolicy="no-referrer" [title]="i18n.t('esg.preview')" [srcdoc]="doc" data-testid="esg-frame"></iframe>
+        }
+        @if (hasImage()) {
+          <p class="hint">{{ i18n.t('esg.image.preview') }}</p>
+        }
+        <div class="actions">
+          <button type="button" class="btn primary" data-shortcut="run" data-testid="esg-copy-rich" (click)="copyRich()">{{ i18n.t('esg.copyRich') }}</button>
+          <app-copy-button shortcut="copy" [text]="html()" [label]="i18n.t('esg.copyHtml')" />
+          <button type="button" class="btn small" data-shortcut="download" data-testid="esg-download" (click)="download()">{{ i18n.t('esg.download') }}</button>
+        </div>
+        <div aria-live="polite">
+          @if (richState() === 'ok') {
+            <p class="hint" data-testid="esg-copied">{{ i18n.t('esg.copied') }}</p>
+          } @else if (richState() === 'fail') {
+            <p class="tool-error">{{ i18n.t('esg.copyFail') }}</p>
+          }
+          @if (tooLong()) {
+            <p class="tool-error">{{ i18n.t('esg.tooLong') }}</p>
+          }
+        </div>
+        <p class="hint">{{ i18n.t('esg.size', { n: size() }) }}</p>
+        <details>
+          <summary>{{ i18n.t('esg.code') }}</summary>
+          <pre data-testid="esg-code" tabindex="0">{{ html() }}</pre>
+        </details>
+      }
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="email-signature-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
