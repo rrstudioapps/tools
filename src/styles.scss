@@ -512,6 +512,10 @@ html .rv.in {
     background: var(--surface);
   }
 }
+// I cursori seguono i colori del sito; :where() lascia vincere le regole dei singoli strumenti
+:where(input[type='range']) {
+  accent-color: var(--ink);
+}
 .check {
   display: inline-flex;
   align-items: center;

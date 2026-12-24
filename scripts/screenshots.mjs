@@ -3860,7 +3860,7 @@ try {
     });
     must(caret === 16, `cursore alla riga ${caret} invece della 16`);
     // "A capo" disattivato: niente a capo nelle righe
-    await page.getByLabel('A capo').uncheck();
+    await page.getByRole('checkbox', { name: 'A capo', exact: true }).uncheck();
     await page.locator('.viewer.nowrap').waitFor({ timeout: 3000 }).catch(() => {});
     must((await page.locator('.viewer.nowrap').count()) === 1, 'l\'opzione "A capo" non agisce');
   });

@@ -43,9 +43,15 @@ const firstSentence = (s) => {
   return (i > 0 ? s.slice(0, i) : s).trim();
 };
 
+// OG_ONLY=id1,id2 disegna solo le immagini di quegli strumenti (senza, tutte)
+const only = process.env.OG_ONLY?.split(',').filter(Boolean);
+const unknown = only?.filter((id) => !tools.some((t) => t.id === id)) ?? [];
+if (unknown.length) throw new Error(`OG_ONLY: strumenti sconosciuti: ${unknown.join(', ')}`);
+
 const jobs = [];
 for (const lang of ['it', 'en']) {
   for (const t of tools) {
+    if (only && !only.includes(t.id)) continue;
     const d = dicts[lang];
     const title = d.get(t.titleKey);
     const desc = d.get(t.descKey);
