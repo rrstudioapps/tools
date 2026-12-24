@@ -3191,4 +3191,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.kci.title', descriptionKey: 'seo.kci.desc' },
     loadComponent: () => import('./keycode-info/keycode-info.page').then((m) => m.KeycodeInfoPage),
   },
+  {
+    id: 'truth-table',
+    path: 'truth-table',
+    icon: 'table',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'tabella di verità logica booleana karnaugh quine mccluskey dnf cnf semplificare',
+      en: 'truth table boolean logic karnaugh quine mccluskey dnf cnf simplify',
+    },
+    titleKey: 'tool.tru.title',
+    descriptionKey: 'tool.tru.desc',
+    seo: { titleKey: 'seo.tru.title', descriptionKey: 'seo.tru.desc' },
+    loadComponent: () => import('./truth-table/truth-table.page').then((m) => m.TruthTablePage),
+  },
 ];

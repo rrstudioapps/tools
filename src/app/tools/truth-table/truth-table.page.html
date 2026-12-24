@@ -1,0 +1,141 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.tru.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('tru.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="field">
+    <label for="tru-expr">{{ i18n.t('tru.expr') }}</label>
+    <input
+      #exprInput
+      id="tru-expr"
+      type="text"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      [maxLength]="maxLength"
+      [placeholder]="i18n.t('tru.expr.ph')"
+      [value]="expr()"
+      [attr.aria-invalid]="error() !== ''"
+      [attr.aria-describedby]="error() ? 'tru-err' : 'tru-hint'"
+      data-testid="tru-expr"
+      (input)="expr.set($any($event.target).value)"
+    />
+    @if (error()) {
+      <p id="tru-err" class="tool-error" data-testid="tru-error">{{ error() }}</p>
+    } @else {
+      <p id="tru-hint" class="hint">{{ i18n.t('tru.expr.hint', { max: maxVars }) }}</p>
+    }
+  </div>
+
+  <div class="ops" role="group" [attr.aria-label]="i18n.t('tru.insert')">
+    @for (o of ops; track o) {
+      <button type="button" class="btn small" [attr.aria-label]="i18n.t('tru.insert.op', { op: o })" (click)="insert(o)">{{ o }}</button>
+    }
+  </div>
+
+  <div class="field">
+    <label for="tru-other">{{ i18n.t('tru.other') }}</label>
+    <input
+      id="tru-other"
+      type="text"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      [maxLength]="maxLength"
+      [placeholder]="i18n.t('tru.other.ph')"
+      [value]="other()"
+      [attr.aria-invalid]="otherError() !== ''"
+      [attr.aria-describedby]="otherError() ? 'tru-err2' : null"
+      data-testid="tru-other"
+      (input)="other.set($any($event.target).value)"
+    />
+    @if (otherError()) {
+      <p id="tru-err2" class="tool-error" data-testid="tru-other-error">{{ otherError() }}</p>
+    }
+  </div>
+
+  <div class="bar">
+    <app-segmented [label]="i18n.t('tru.notation')" [options]="notations()" [(value)]="notation" />
+    <label class="check">
+      <input type="checkbox" [checked]="steps()" data-testid="tru-steps" (change)="steps.set($any($event.target).checked)" />
+      {{ i18n.t('tru.steps') }}
+    </label>
+    <button type="button" class="btn" data-shortcut="clear" data-testid="tru-clear" (click)="clear()">{{ i18n.t('tru.clear') }}</button>
+  </div>
+
+  <div aria-live="polite">
+    @if (summary()) {
+      <p class="summary" data-testid="tru-summary">{{ summary() }}</p>
+    }
+    @if (equivalence(); as eq) {
+      <p class="summary" data-testid="tru-eq">{{ eq.text }}</p>
+      @if (eq.example) {
+        <p class="hint" data-testid="tru-example">{{ eq.example }}</p>
+      }
+    }
+  </div>
+
+  @if (table(); as t) {
+    <section>
+      <div class="head">
+        <h2 class="eyebrow">{{ i18n.t('tru.table') }}</h2>
+        <div class="head-actions">
+          <app-copy-button shortcut="copy" [text]="tsv()" [label]="i18n.t('tru.copy')" />
+          <button type="button" class="btn small" data-shortcut="download" data-testid="tru-csv" (click)="download()">{{ i18n.t('tru.csv') }}</button>
+        </div>
+      </div>
+      <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('tru.table')">
+        <table data-testid="tru-table">
+          <thead>
+            <tr>
+              @for (h of t.header; track $index; let last = $last) {
+                <th scope="col" [class.result]="last">
+                  {{ h }}
+                  @if (last) {
+                    <span class="visually-hidden">({{ i18n.t('tru.result') }})</span>
+                  }
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of t.rows; track $index) {
+              <tr>
+                @for (c of row; track $index; let last = $last) {
+                  <td [class.result]="last">{{ c }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="eyebrow">{{ i18n.t('tru.forms') }}</h2>
+      @if (tooManyForMin()) {
+        <p class="hint">{{ i18n.t('tru.min.limit', { max: minLimit }) }}</p>
+      }
+      @if (approx()) {
+        <p class="hint">{{ i18n.t('tru.min.approx') }}</p>
+      }
+      @for (f of forms(); track f.id) {
+        <div class="form">
+          <div class="head">
+            <h3>{{ i18n.t('tru.form.' + f.id) }}</h3>
+            <app-copy-button [compact]="true" [text]="f.text" [ariaLabel]="i18n.t('tru.form.copy', { name: i18n.t('tru.form.' + f.id) })" />
+          </div>
+          <p class="expr" tabindex="0" [attr.data-testid]="'tru-' + f.id">{{ f.text }}</p>
+        </div>
+      }
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="truth-table" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

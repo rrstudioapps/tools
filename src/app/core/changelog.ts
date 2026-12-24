@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: tabella di verità con forma semplificata e confronto tra due espressioni logiche.',
+        en: 'New tool: truth table with simplified form and comparison of two logic expressions.',
+        toolIds: ['truth-table'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: premi un tasto e scopri i suoi codici, con il codice pronto da copiare.',
         en: 'New tool: press a key and see its codes, with code ready to copy.',
         toolIds: ['keycode-info'],
