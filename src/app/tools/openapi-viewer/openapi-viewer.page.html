@@ -1,0 +1,239 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.oav.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('oav.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('oav.drop')" accept=".json,.yaml,.yml,application/json" (fileSelected)="load($event)">
+    <div class="field">
+      <label for="oav-text">{{ i18n.t('oav.text') }}</label>
+      <textarea
+        id="oav-text"
+        rows="10"
+        spellcheck="false"
+        autocomplete="off"
+        [placeholder]="i18n.t('oav.text.ph')"
+        [value]="text()"
+        [attr.aria-invalid]="!!error()"
+        [attr.aria-describedby]="error() ? 'oav-err' : null"
+        data-testid="oav-text"
+        (input)="setText($any($event.target).value)"
+      ></textarea>
+    </div>
+  </app-file-drop>
+  @if (error()) {
+    <p id="oav-err" class="tool-error" role="alert" data-testid="oav-error">{{ error() }}</p>
+  }
+  <div class="actions">
+    <button type="button" class="btn primary" data-shortcut="run" data-testid="oav-show" [disabled]="!text().trim()" (click)="show()">{{ i18n.t('oav.show') }}</button>
+    <button type="button" class="btn" data-testid="oav-example" (click)="loadExample()">{{ i18n.t('oav.example') }}</button>
+    <button type="button" class="btn" data-shortcut="clear" data-testid="oav-clear" [disabled]="!text() && !spec()" (click)="clear()">{{ i18n.t('oav.clear') }}</button>
+  </div>
+
+  <div aria-live="polite">
+    @if (info(); as doc) {
+      <p class="summary" data-testid="oav-summary">{{ i18n.t('oav.summary', { kind: doc.kind, spec: doc.spec, n: total() }) }}</p>
+    }
+  </div>
+
+  @if (info(); as doc) {
+    <section class="info">
+      <h2>{{ doc.title || i18n.t('oav.untitled') }} <span class="muted">{{ doc.version }}</span></h2>
+      @if (doc.description) {
+        <p class="desc">{{ doc.description }}</p>
+      }
+    </section>
+
+    @if (refs().remote.length) {
+      <div class="warn" data-testid="oav-remote">
+        <p>{{ i18n.t('oav.remote', { n: refs().remote.length }) }}</p>
+        <ul>
+          @for (r of refs().remote.slice(0, 100); track r) {
+            <li><code>{{ r }}</code></li>
+          }
+        </ul>
+      </div>
+    }
+    @if (refs().missing.length) {
+      <div class="warn">
+        <p>{{ i18n.t('oav.missing', { n: refs().missing.length }) }}</p>
+        <ul>
+          @for (r of refs().missing.slice(0, 100); track r) {
+            <li><code>{{ r }}</code></li>
+          }
+        </ul>
+      </div>
+    }
+    @if (truncated()) {
+      <p class="warn">{{ i18n.t('oav.truncated', { n: maxOperations }) }}</p>
+    }
+
+    <div class="filters">
+      <div class="field">
+        <label for="oav-query">{{ i18n.t('oav.search') }}</label>
+        <input id="oav-query" type="search" autocomplete="off" maxlength="200" [value]="query()" data-testid="oav-query" (input)="query.set($any($event.target).value)" />
+      </div>
+      @if (serverList().length > 1) {
+        <div class="field">
+          <label for="oav-server">{{ i18n.t('oav.server') }}</label>
+          <select id="oav-server" (change)="server.set($any($event.target).value)">
+            @for (s of serverList(); track $index) {
+              <option [value]="s" [selected]="server() === s">{{ s }}</option>
+            }
+          </select>
+        </div>
+      }
+    </div>
+    <p class="hint" aria-live="polite" data-testid="oav-found">{{ i18n.t('oav.found', { n: foundCount() }) }}</p>
+
+    @for (g of groups(); track g.tag) {
+      <section class="group">
+        <h3>{{ g.tag || i18n.t('oav.untagged') }}</h3>
+        @if (g.description) {
+          <p class="desc">{{ g.description }}</p>
+        }
+        @for (op of g.operations; track op.key) {
+          <article class="op">
+            <button type="button" class="head" [attr.aria-expanded]="openOps().has(op.key)" data-testid="oav-op" (click)="toggle('ops', op.key)">
+              <span class="method">{{ op.method }}</span>
+              <code [class.deprecated]="op.deprecated">{{ op.path }}</code>
+              <span class="muted">{{ op.summary }}</span>
+              @if (op.webhook) {
+                <span class="badge">webhook</span>
+              }
+              @if (op.deprecated) {
+                <span class="badge">{{ i18n.t('oav.deprecated') }}</span>
+              }
+            </button>
+            @if (details().get(op.key); as d) {
+              <div class="detail" data-testid="oav-detail">
+                @if (op.description) {
+                  <p class="desc">{{ op.description }}</p>
+                }
+                @if (d.raw.params.length) {
+                  <h4>{{ i18n.t('oav.params') }}</h4>
+                  <ul class="rows">
+                    @for (p of d.raw.params; track $index) {
+                      <li>
+                        <code [class.deprecated]="p.deprecated">{{ p.name }}</code>
+                        <span class="badge">{{ p.in }}</span>
+                        <span class="type">{{ p.type }}</span>
+                        @if (p.required) {
+                          <span class="badge">{{ i18n.t('oav.required') }}</span>
+                        }
+                        @if (p.description) {
+                          <span class="desc">{{ p.description }}</span>
+                        }
+                        @if (p.constraints) {
+                          <span class="cons">{{ p.constraints }}</span>
+                        }
+                      </li>
+                    }
+                  </ul>
+                }
+                @if (d.body) {
+                  <h4>{{ i18n.t('oav.body') }} @if (d.body.required) {<span class="badge">{{ i18n.t('oav.required') }}</span>}</h4>
+                  @if (d.body.description) {
+                    <p class="desc">{{ d.body.description }}</p>
+                  }
+                  @for (b of d.body.bodies; track b.mime) {
+                    <ng-container *ngTemplateOutlet="bodyTpl; context: { $implicit: b }" />
+                  }
+                }
+                <h4>{{ i18n.t('oav.responses') }}</h4>
+                @for (r of d.responses; track r.status) {
+                  <div class="response">
+                    <p><strong>{{ r.status }}</strong>&ngsp;<span class="desc">{{ r.description }}</span></p>
+                    @if (r.headers.length) {
+                      <p class="cons">{{ i18n.t('oav.headers') }}: {{ r.headers.join(', ') }}</p>
+                    }
+                    @for (b of r.bodies; track b.mime) {
+                      <ng-container *ngTemplateOutlet="bodyTpl; context: { $implicit: b }" />
+                    }
+                  </div>
+                }
+                <div class="block-head">
+                  <h4>curl</h4>
+                  <app-copy-button [text]="curls().get(op.key) ?? ''" [label]="i18n.t('oav.copy.curl')" />
+                </div>
+                <pre data-testid="oav-curl" tabindex="0">{{ curls().get(op.key) }}</pre>
+              </div>
+            }
+          </article>
+        }
+      </section>
+    } @empty {
+      <p class="hint">{{ i18n.t('oav.noResults') }}</p>
+    }
+    @if (foundCount() > limit()) {
+      <button type="button" class="btn" (click)="more()">{{ i18n.t('oav.more') }}</button>
+    }
+
+    @if (schemas().length) {
+      <section class="group">
+        <h3>{{ i18n.t('oav.schemas') }}</h3>
+        @for (s of schemas().slice(0, 500); track s.ref) {
+          <article class="op">
+            <button type="button" class="head" [attr.aria-expanded]="openSchemas().has(s.ref)" data-testid="oav-schema" (click)="toggle('schemas', s.ref)">
+              <code>{{ s.name }}</code>
+            </button>
+            @if (schemaTables().get(s.ref); as table) {
+              <div class="detail">
+                <ng-container *ngTemplateOutlet="schemaTpl; context: { $implicit: table }" />
+              </div>
+            }
+          </article>
+        }
+      </section>
+    }
+  }
+
+  <ng-template #bodyTpl let-b>
+    <p class="mime"><code>{{ b.mime }}</code></p>
+    @if (b.schema) {
+      <ng-container *ngTemplateOutlet="schemaTpl; context: { $implicit: b.schema }" />
+    }
+    @if (b.example) {
+      <p class="eyebrow">{{ i18n.t('oav.sample') }}</p>
+      <pre tabindex="0">{{ b.example }}</pre>
+    }
+  </ng-template>
+
+  <ng-template #schemaTpl let-table>
+    <ul class="rows">
+      @for (row of table.rows; track $index) {
+        <li [style.padding-left]="indent(row.depth)">
+          @switch (row.kind) {
+            @case ('property') { <code>{{ row.name }}</code> }
+            @case ('variant') { <em>{{ i18n.t('oav.variant', { n: row.name }) }}</em> }
+            @case ('extra') { <em>{{ i18n.t('oav.extra') }}</em> }
+            @case ('items') { <em>{{ i18n.t('oav.items') }}</em> }
+          }
+          <span class="type">{{ row.type }}</span>
+          @if (row.required) {
+            <span class="badge">{{ i18n.t('oav.required') }}</span>
+          }
+          @if (row.note) {
+            <span class="badge">{{ i18n.t('oav.note.' + row.note) }}</span>
+          }
+          @if (row.description) {
+            <span class="desc">{{ row.description }}</span>
+          }
+          @if (row.constraints) {
+            <span class="cons">{{ row.constraints }}</span>
+          }
+        </li>
+      }
+    </ul>
+    @if (table.truncated) {
+      <p class="hint">{{ i18n.t('oav.rows.truncated') }}</p>
+    }
+  </ng-template>
+
+  <div class="tool-foot">
+    <app-share-link toolId="openapi-viewer" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

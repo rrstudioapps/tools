@@ -4586,4 +4586,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.ogc.title', descriptionKey: 'seo.ogc.desc' },
     loadComponent: () => import('./org-chart/org-chart.page').then((m) => m.OrgChartPage),
   },
+  {
+    id: 'openapi-viewer',
+    path: 'openapi-viewer',
+    icon: 'file',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'openapi swagger visualizzatore api rest yaml json endpoint schema curl documentazione',
+      en: 'openapi swagger viewer api rest yaml json endpoint schema curl documentation',
+    },
+    titleKey: 'tool.oav.title',
+    descriptionKey: 'tool.oav.desc',
+    seo: { titleKey: 'seo.oav.title', descriptionKey: 'seo.oav.desc' },
+    loadComponent: () => import('./openapi-viewer/openapi-viewer.page').then((m) => m.OpenapiViewerPage),
+  },
 ];

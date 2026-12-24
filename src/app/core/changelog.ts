@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: sfoglia i file OpenAPI e Swagger con esempi e comandi curl.',
+        en: 'New tool: browse OpenAPI and Swagger files with examples and curl commands.',
+        toolIds: ['openapi-viewer'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: disegna un organigramma da un elenco di persone.',
         en: 'New tool: draw an org chart from a list of people.',
         toolIds: ['org-chart'],
