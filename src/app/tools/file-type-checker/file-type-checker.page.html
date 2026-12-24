@@ -1,0 +1,92 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.ftc.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('ftc.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="stack">
+    <app-file-drop [hint]="i18n.t('ftc.drop')" [multiple]="true" (filesSelected)="onFiles($event)">
+      <div class="field">
+        <label for="ftc-name">{{ i18n.t('ftc.name') }}</label>
+        <input
+          id="ftc-name"
+          type="text"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          data-testid="ftc-name"
+          placeholder="invoice.pdf.exe"
+          [attr.maxlength]="maxName"
+          [value]="name()"
+          (input)="name.set($any($event.target).value)"
+        />
+      </div>
+    </app-file-drop>
+
+    <div aria-live="polite" data-testid="ftc-name-result">
+      @if (nameResult(); as n) {
+        <div class="card">
+          <p class="wrap">
+            {{ i18n.t('ftc.name.real') }} <code>{{ n.ext ? '.' + n.ext : i18n.t('ftc.name.noext') }}</code> ·
+            <code>{{ n.shown }}</code>
+          </p>
+          @if (n.warnings.length) {
+            <ul>
+              @for (w of n.warnings; track w) {
+                <li>{{ w }}</li>
+              }
+            </ul>
+          } @else {
+            <p class="hint">{{ i18n.t('ftc.name.clean') }}</p>
+          }
+        </div>
+      }
+    </div>
+
+    <section class="result" [attr.aria-label]="i18n.t('ftc.results')" aria-live="polite">
+      <div class="line">
+        <h2 class="eyebrow">{{ i18n.t('ftc.results') }}</h2>
+        <div class="actions">
+          @if (rows().length) {
+            <app-copy-button shortcut="copy" [text]="report()" />
+          }
+          <button type="button" class="btn small" data-shortcut="clear" (click)="clear()">{{ i18n.t('ftc.clear') }}</button>
+        </div>
+      </div>
+      @if (busy()) {
+        <p class="hint">{{ i18n.t('ftc.busy') }}</p>
+      }
+      @if (skipped()) {
+        <p class="tool-error">{{ i18n.t('ftc.skipped', { n: skipped(), max: maxFiles }) }}</p>
+      }
+      @for (r of rows(); track $index) {
+        <article class="card" [class.alert]="r.warnings.length || r.verdict === 'mismatch'" data-testid="ftc-row">
+          <h3 class="wrap">{{ r.name }}</h3>
+          <p class="hint">{{ r.size }}</p>
+          @if (r.type) {
+            <p class="type">{{ r.type }}</p>
+            <p class="hint wrap">{{ i18n.t('ftc.exts') }} {{ r.exts }}</p>
+          }
+          <p class="verdict">{{ r.verdictText }}</p>
+          @if (r.warnings.length) {
+            <ul>
+              @for (w of r.warnings; track w) {
+                <li>{{ w }}</li>
+              }
+            </ul>
+          }
+        </article>
+      } @empty {
+        <p class="hint">{{ i18n.t('ftc.empty') }}</p>
+      }
+    </section>
+    <p class="hint">{{ i18n.t('ftc.disclaimer') }}</p>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="file-type-checker" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

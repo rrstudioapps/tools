@@ -1,0 +1,81 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.stack,
+.field,
+.result,
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.stack {
+  gap: var(--space-4);
+}
+.result {
+  gap: var(--space-3);
+}
+.field,
+.card {
+  gap: var(--space-1);
+}
+label {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+input[type='text'] {
+  width: 100%;
+  border-color: var(--line-control);
+  font-family: var(--mono);
+}
+.line,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.card {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  &.alert {
+    border: 2px solid var(--ink);
+    background: var(--surface-2);
+  }
+}
+h3,
+p,
+ul {
+  margin: 0;
+}
+h3 {
+  font-size: 1rem;
+}
+ul {
+  padding-left: var(--space-4);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.wrap,
+.type,
+li,
+code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+code {
+  font-family: var(--mono);
+}
+.hint {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.verdict {
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .btn {
+    min-height: 40px;
+  }
+}

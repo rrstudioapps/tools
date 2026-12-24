@@ -3152,6 +3152,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/sri-hash-generator"/>
   </url>
   <url>
+    <loc>https://tools.rrstudio.app/file-type-checker</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/file-type-checker"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/file-type-checker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/file-type-checker"/>
+  </url>
+  <url>
+    <loc>https://tools.rrstudio.app/en/file-type-checker</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/file-type-checker"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/file-type-checker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/file-type-checker"/>
+  </url>
+  <url>
     <loc>https://tools.rrstudio.app/privacy</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/privacy"/>

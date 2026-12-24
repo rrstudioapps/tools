@@ -3401,4 +3401,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.sri.title', descriptionKey: 'seo.sri.desc' },
     loadComponent: () => import('./sri-hash-generator/sri-hash-generator.page').then((m) => m.SriHashGeneratorPage),
   },
+  {
+    id: 'file-type-checker',
+    path: 'file-type-checker',
+    icon: 'search',
+    category: 'security',
+    added: '2026-12-24',
+    keywords: {
+      it: 'tipo file magic number firma estensione mime riconoscere file sconosciuto doppia estensione virus camuffato',
+      en: 'file type magic number signature extension identify unknown file double extension disguised',
+    },
+    titleKey: 'tool.ftc.title',
+    descriptionKey: 'tool.ftc.desc',
+    seo: { titleKey: 'seo.ftc.title', descriptionKey: 'seo.ftc.desc' },
+    loadComponent: () => import('./file-type-checker/file-type-checker.page').then((m) => m.FileTypeCheckerPage),
+  },
 ];

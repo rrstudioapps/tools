@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: scopri cos\'è davvero un file e se il nome inganna.',
+        en: 'New tool: find out what a file really is and whether its name is misleading.',
+        toolIds: ['file-type-checker'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: genera e verifica l\'attributo integrity per script e fogli di stile.',
         en: 'New tool: generate and verify the integrity attribute for scripts and stylesheets.',
         toolIds: ['sri-hash-generator'],
