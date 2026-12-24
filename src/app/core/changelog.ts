@@ -25,7 +25,7 @@ export interface ChangelogVersion {
 export const CHANGELOG: readonly ChangelogVersion[] = [
   {
     date: '2026-12-24',
-    title: { it: 'Strumenti nuovi per sviluppo, siti web, CSV, JSON, email, PDF, immagini e stampa', en: 'New tools for development, websites, CSV, JSON, email, PDF, images and printing' },
+    title: { it: 'Strumenti nuovi per sviluppo, siti web, matematica, CSV, JSON, email, PDF, immagini e stampa', en: 'New tools for development, websites, maths, CSV, JSON, email, PDF, images and printing' },
     entries: [
       {
         kind: 'new-tool',
@@ -386,6 +386,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
         it: 'Nuovo: validatore JSON Schema, per controllare un documento contro il suo schema e vedere dove sbaglia.',
         en: 'New: JSON Schema validator, to check a document against its schema and see where it fails.',
         toolIds: ['json-schema-validator'],
+      },
+      {
+        kind: 'fix',
+        it: 'Registratore audio, Registratore dello schermo e Taglia e unisci audio: il riascolto nella pagina non partiva, mentre il file scaricato era a posto. Ora funziona.',
+        en: 'Audio recorder, Screen recorder and Trim and merge audio: playback on the page did not start, although the downloaded file was fine. It works now.',
+        toolIds: ['audio-recorder', 'screen-recorder', 'audio-trim-merge'],
       },
     ],
   },

@@ -183,6 +183,14 @@ Percentages, units, dates, time zones and number bases.
 | [**Running pace calculator**](https://tools.rrstudio.app/pace-calculator) | From two of distance, time and pace, work out the third, with speed, a splits table and a time estimate for other distances. |
 | [**Printable calendar**](https://tools.rrstudio.app/printable-calendar) | Monthly or yearly PDF calendar for any year, with week numbers, Italian holidays and your events. |
 | [**Truth table**](https://tools.rrstudio.app/truth-table) | Truth table of a logic expression, minimal form, DNF and CNF and equivalence of two expressions. |
+| [**Matrix calculator**](https://tools.rrstudio.app/matrix-calculator) | Product, determinant, inverse, rank, powers and row reduction of matrices up to 6×6, with exact fractions. |
+| [**Prime factors, GCD and LCM**](https://tools.rrstudio.app/prime-factorization) | Factor a number into primes, check if it is prime, find divisors, GCD, LCM and the primes in a range. |
+| [**Fraction calculator**](https://tools.rrstudio.app/fraction-calculator) | Fraction and mixed number arithmetic, simplification and repeating decimals, with steps. |
+| [**Equation solver**](https://tools.rrstudio.app/equation-solver) | Linear, quadratic and cubic equations and 2×2 and 3×3 systems, with exact solutions and steps. |
+| [**Proportion calculator**](https://tools.rrstudio.app/proportion-calculator) | Proportions, direct, inverse and compound rule of three, and splitting an amount into proportional shares. |
+| [**Area and volume calculator**](https://tools.rrstudio.app/geometry-calculator) | Area, perimeter, volume and surface of 20 shapes and solids, with formulas and reverse calculation. |
+| [**Triangle solver**](https://tools.rrstudio.app/triangle-solver) | From three elements find sides, angles, area and heights of a triangle, with a drawing and both solutions when there are two. |
+| [**Function plotter**](https://tools.rrstudio.app/function-plotter) | Plot up to four functions, find zeros and intersections, build a table and download the graph as SVG or PNG. |
 
 ### Developers
 
@@ -265,6 +273,7 @@ Colors, CSS, SVG and icons.
 | [**Email signature generator**](https://tools.rrstudio.app/email-signature-generator) | Create your HTML email signature with four templates and a preview, and copy it into Gmail or Outlook. |
 | [**CSS easing generator**](https://tools.rrstudio.app/css-easing-generator) | Draw cubic-bezier curves and build springs and bounces with linear(), with preview and ready CSS. |
 | [**CSS shape generator**](https://tools.rrstudio.app/css-shape-generator) | Eight-value border-radius, SVG blobs and waves, clip-path cut-outs: copy the CSS or SVG. |
+| [**Color blindness simulator**](https://tools.rrstudio.app/color-blindness-simulator) | See images and palettes as colour-blind people do and find which colours get confused. |
 
 ### Security
 
@@ -285,6 +294,9 @@ Strong passwords, two-factor codes, encrypted files and photo metadata.
 | [**Text anonymiser**](https://tools.rrstudio.app/text-anonymizer) | Hides emails, phone numbers, IBANs, tax codes and names behind placeholders, and puts them back when needed. |
 | [**SAML decoder**](https://tools.rrstudio.app/saml-decoder) | Decode SAMLRequest and SAMLResponse: formatted XML, issuer, recipient, expiry times and attributes, in your browser. |
 | [**JWK and PEM converter**](https://tools.rrstudio.app/jwk-pem-converter) | Convert JWK or JWKS keys to PEM and back (RSA, EC, Ed25519) and compute the RFC 7638 thumbprint. |
+| [**CSP generator and checker**](https://tools.rrstudio.app/csp-generator) | Build and check a Content-Security-Policy, hash inline scripts and copy it for headers, meta tag, nginx or Apache. |
+| [**SRI hash generator**](https://tools.rrstudio.app/sri-hash-generator) | Integrity attribute and ready-made script or link tags from a file or text, with verification. |
+| [**File type checker**](https://tools.rrstudio.app/file-type-checker) | The real type of a file from its bytes, with warnings about misleading extensions. |
 
 ### Italy: tax & banking
 

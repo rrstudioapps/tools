@@ -46,7 +46,7 @@ describe('filterTools', () => {
     ]);
   });
   it('cerca nelle parole chiave', () => {
-    expect(filterTools(TOOLS, null, 'sha256', texts).map((t) => t.id).sort()).toEqual(['hash-generator', 'hmac-generator']);
+    expect(filterTools(TOOLS, null, 'sha256', texts).map((t) => t.id).sort()).toEqual(['csp-generator', 'hash-generator', 'hmac-generator', 'sri-hash-generator']);
     expect(filterTools(TOOLS, null, 'checksum', texts).map((t) => t.id)).toContain('hash-generator');
   });
   it('cerca nel titolo e nella descrizione, ignorando gli accenti', () => {
