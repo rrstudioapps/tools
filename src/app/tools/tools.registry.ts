@@ -5276,4 +5276,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.mzg.title', descriptionKey: 'seo.mzg.desc' },
     loadComponent: () => import('./maze-generator/maze-generator.page').then((m) => m.MazeGeneratorPage),
   },
+  {
+    id: 'scoreboard',
+    path: 'scoreboard',
+    icon: 'award',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'segnapunti punteggio tabellone carte briscola scopa scala quaranta burraco giochi da tavolo pallavolo ping pong set squadre classifica turni',
+      en: 'scoreboard scorekeeper score counter card games board games volleyball table tennis sets teams ranking rounds',
+    },
+    titleKey: 'tool.scb.title',
+    descriptionKey: 'tool.scb.desc',
+    seo: { titleKey: 'seo.scb.title', descriptionKey: 'seo.scb.desc' },
+    loadComponent: () => import('./scoreboard/scoreboard.page').then((m) => m.ScoreboardPage),
+  },
 ];

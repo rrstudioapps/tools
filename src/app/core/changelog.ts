@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: segnapunti per giochi e sport, con turni, set, annulla e schermo intero.',
+        en: 'New tool: scoreboard for games and sports, with rounds, sets, undo and full screen.',
+        toolIds: ['scoreboard'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: generatore di labirinti rettangolari e circolari da stampare, con soluzione facoltativa e più fogli alla volta.',
         en: 'New tool: rectangular and circular printable maze generator with optional solution and several sheets at once.',
         toolIds: ['maze-generator'],

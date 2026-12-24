@@ -4902,6 +4902,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/maze-generator"/>
   </url>
   <url>
+    <loc>https://tools.rrstudio.app/scoreboard</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/scoreboard"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/scoreboard"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/scoreboard"/>
+  </url>
+  <url>
+    <loc>https://tools.rrstudio.app/en/scoreboard</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/scoreboard"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/scoreboard"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/scoreboard"/>
+  </url>
+  <url>
     <loc>https://tools.rrstudio.app/privacy</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/privacy"/>

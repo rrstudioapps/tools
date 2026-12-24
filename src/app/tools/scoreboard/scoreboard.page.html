@@ -1,0 +1,183 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.scb.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('scb.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="bar">
+    <div class="field">
+      <label for="scb-players">{{ i18n.t('scb.players') }}</label>
+      <select id="scb-players" data-testid="scb-players" [disabled]="events().length > 0" [attr.aria-describedby]="events().length > 0 ? 'scb-locked' : null" (change)="setPlayers(+$any($event.target).value)">
+        @for (n of playerCounts; track n) {
+          <option [value]="n" [selected]="typed().length === n">{{ n }}</option>
+        }
+      </select>
+    </div>
+    <app-segmented [label]="i18n.t('scb.entry')" [options]="entries()" [(value)]="entry" />
+    @if (entry() === 'tap') {
+      <div class="field">
+        <label for="scb-step">{{ i18n.t('scb.step') }}</label>
+        <select id="scb-step" data-testid="scb-step" (change)="step.set(+$any($event.target).value)">
+          @for (s of steps; track s) {
+            <option [value]="s" [selected]="step() === s">{{ s }}</option>
+          }
+        </select>
+      </div>
+    }
+  </div>
+  @if (events().length > 0) {
+    <p id="scb-locked" class="hint">{{ i18n.t('scb.locked') }}</p>
+  }
+
+  <section #board class="board" [class.full]="full()" [attr.aria-label]="i18n.t('scb.board')">
+    <ol class="cards">
+      @for (name of names(); track $index; let i = $index) {
+        <li [class.lead]="leaders().has(i)" [class.win]="champion() === i || setDone() === i">
+          <input
+            type="text"
+            class="player"
+            autocomplete="off"
+            [attr.maxlength]="maxName"
+            [value]="typed()[i]"
+            [placeholder]="name"
+            [attr.aria-label]="i18n.t('scb.name', { n: i + 1 })"
+            [attr.data-testid]="'scb-name-' + i"
+            (input)="rename(i, $any($event.target).value)"
+          />
+          <span class="score" [attr.data-testid]="'scb-score-' + i">{{ state().scores[i] }}</span>
+          <span class="meta">
+            @if (rules().sets > 1) {
+              <span [attr.data-testid]="'scb-sets-' + i">{{ i18n.t('scb.setsWon', { n: state().sets[i] }) }}</span>
+            }
+            @if (champion() === i || setDone() === i) {
+              <strong>{{ i18n.t('scb.winner') }}</strong>
+            } @else if (leaders().has(i)) {
+              <span>{{ i18n.t('scb.leader') }}</span>
+            }
+          </span>
+          @if (entry() === 'tap') {
+            <span class="taps">
+              <button type="button" class="btn" [attr.data-testid]="'scb-sub-' + i" (click)="add(i, -step())">−{{ step() }}<span class="visually-hidden">&ngsp;{{ i18n.t('scb.for', { name }) }}</span></button>
+              <button type="button" class="btn primary" [attr.data-testid]="'scb-add-' + i" [disabled]="frozen()" (click)="add(i, step())">+{{ step() }}<span class="visually-hidden">&ngsp;{{ i18n.t('scb.for', { name }) }}</span></button>
+            </span>
+          }
+        </li>
+      }
+    </ol>
+
+    <p class="announce" role="status" aria-live="polite" data-testid="scb-winner">{{ announcement() }}</p>
+
+    <div class="actions">
+      @if (closable() !== null) {
+        <button type="button" class="btn primary" data-testid="scb-close-set" (click)="closeSet()">{{ i18n.t('scb.set.close', { name: names()[closable()!] }) }}</button>
+      }
+      <button type="button" class="btn" data-testid="scb-undo" [disabled]="events().length === 0" (click)="undo()">{{ i18n.t('scb.undo') }}</button>
+      <button type="button" class="btn" data-shortcut="clear" data-testid="scb-reset" [disabled]="events().length === 0" (click)="reset()">{{ i18n.t('scb.reset') }}</button>
+      @if (canFullscreen()) {
+        <button type="button" class="btn" data-testid="scb-full" (click)="toggleFullscreen()">{{ i18n.t(full() ? 'scb.full.exit' : 'scb.full') }}</button>
+      }
+      <app-copy-button shortcut="copy" [text]="summary()" [label]="i18n.t('scb.copy')" />
+    </div>
+
+    @if (entry() === 'round') {
+      <form class="round" (submit)="addRound($event)">
+        <fieldset>
+          <legend class="eyebrow">{{ i18n.t('scb.round', { n: roundNumber() }) }}</legend>
+          <div class="round-grid">
+            @for (name of names(); track $index; let i = $index) {
+              <div class="field">
+                <label [for]="'scb-round-' + i">{{ i18n.t('scb.round.points', { name }) }}</label>
+                <input
+                  [id]="'scb-round-' + i"
+                  type="text"
+                  autocomplete="off"
+                  [value]="roundTexts()[i]"
+                  [attr.aria-invalid]="roundValues()[i] === null"
+                  [attr.aria-describedby]="roundValues()[i] === null ? 'scb-round-err' : null"
+                  [attr.data-testid]="'scb-round-' + i"
+                  (input)="setRound(i, $any($event.target).value)"
+                />
+              </div>
+            }
+          </div>
+          @if (roundInvalid()) {
+            <p id="scb-round-err" class="tool-error">{{ i18n.t('scb.err.points', { max: maxPoints }) }}</p>
+          }
+          <button type="submit" class="btn primary" data-shortcut="run" data-testid="scb-round-add" [disabled]="roundInvalid() || roundEmpty() || frozen()">{{ i18n.t('scb.round.add') }}</button>
+        </fieldset>
+      </form>
+    }
+  </section>
+
+  <p class="hint">{{ i18n.t('scb.nosave') }}</p>
+
+  <fieldset class="rules">
+    <legend class="eyebrow">{{ i18n.t('scb.rules') }}</legend>
+    <div class="field">
+      <label for="scb-winning">{{ i18n.t('scb.winning') }}</label>
+      <select id="scb-winning" data-testid="scb-winning" (change)="winning.set($any($event.target).value)">
+        <option value="high" [selected]="winning() === 'high'">{{ i18n.t('scb.winning.high') }}</option>
+        <option value="low" [selected]="winning() === 'low'">{{ i18n.t('scb.winning.low') }}</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="scb-target">{{ i18n.t('scb.target') }}</label>
+      <input id="scb-target" type="text" inputmode="numeric" autocomplete="off" data-testid="scb-target" [value]="targetText()" [attr.aria-invalid]="rulesError()" [attr.aria-describedby]="rulesError() ? 'scb-rules-err' : null" (input)="targetText.set($any($event.target).value)" />
+    </div>
+    <div class="field">
+      <label for="scb-sets">{{ i18n.t('scb.setsToWin') }}</label>
+      <input id="scb-sets" type="text" inputmode="numeric" autocomplete="off" data-testid="scb-sets" [value]="setsText()" [attr.aria-invalid]="rulesError()" [attr.aria-describedby]="rulesError() ? 'scb-rules-err' : null" (input)="setsText.set($any($event.target).value)" />
+    </div>
+    @if (winning() === 'high') {
+      <label class="check">
+        <input type="checkbox" data-testid="scb-two" [checked]="twoAhead()" (change)="twoAhead.set($any($event.target).checked)" />
+        {{ i18n.t('scb.twoAhead') }}
+      </label>
+    }
+    @if (rulesError()) {
+      <p id="scb-rules-err" class="tool-error">{{ i18n.t('scb.err.rules') }}</p>
+    }
+  </fieldset>
+
+  @if (events().length > 0) {
+    <section class="history">
+      <h2 class="eyebrow">{{ i18n.t('scb.history') }}</h2>
+      <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('scb.history')">
+        <table data-testid="scb-history">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('scb.history.n') }}</th>
+              @for (name of names(); track $index) {
+                <th scope="col">{{ name }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of history(); track row.n) {
+              <tr>
+                <th scope="row">{{ row.n }}</th>
+                @if (row.set) {
+                  <td [attr.colspan]="typed().length">{{ row.set }}</td>
+                } @else {
+                  @for (v of row.values; track $index) {
+                    <td>{{ v }}</td>
+                  }
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      @if (events().length > historyRows) {
+        <p class="hint">{{ i18n.t('scb.history.more', { n: historyRows }) }}</p>
+      }
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="scoreboard" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

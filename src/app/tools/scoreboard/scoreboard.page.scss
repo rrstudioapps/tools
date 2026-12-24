@@ -1,0 +1,166 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.bar,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2) var(--space-3);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+  input,
+  select {
+    width: 100%;
+    min-width: 0;
+    border-color: var(--line-control);
+  }
+  input[aria-invalid='true'] {
+    border-style: dashed;
+    border-color: var(--danger);
+  }
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  &.full {
+    // contiene i testi per screen reader (position: absolute), che altrimenti allargano la pagina
+    position: relative;
+    overflow: auto;
+    padding: var(--space-4);
+    background: var(--bg);
+    color: var(--ink);
+    .score {
+      font-size: clamp(3rem, 14vmin, 9rem);
+    }
+  }
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    &.lead {
+      border-color: var(--ink);
+    }
+    &.win {
+      border-color: var(--ink);
+      border-width: 3px;
+    }
+  }
+}
+.player {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+  border-color: var(--line-control);
+}
+.score {
+  font-family: var(--mono);
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 1.4em;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+.taps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  .btn {
+    flex: 1;
+    min-height: 44px;
+    justify-content: center;
+  }
+}
+.announce {
+  margin: 0;
+  font-weight: var(--fw-medium);
+  overflow-wrap: anywhere;
+  &:empty {
+    display: none;
+  }
+}
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.round fieldset {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.round-grid,
+.rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-3);
+  align-items: end;
+}
+.round-grid {
+  width: 100%;
+}
+.rules .tool-error {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.history .table-wrap {
+  max-height: 20rem;
+  // contiene i testi per screen reader (position: absolute), che altrimenti allargano la pagina
+  position: relative;
+  overflow: auto;
+}
+.history table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  th,
+  td {
+    padding: var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+    white-space: nowrap;
+  }
+}
