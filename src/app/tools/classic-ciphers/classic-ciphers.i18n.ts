@@ -45,6 +45,7 @@ const it = {
   'guide.classic-ciphers.a.3': 'Con ROT13, Cesare, Atbash e Vigenère cambiano solo le lettere dalla A alla Z (anche minuscole): accenti, cifre e segni restano com\'erano. ROT47 invece ruota anche cifre e punteggiatura ASCII.',
   'guide.classic-ciphers.q.4': 'Il testo viene inviato a un server?',
   'guide.classic-ciphers.a.4': 'No: tutto avviene nel tuo browser.',
+  'guide.classic-ciphers.privacy': 'Il testo e la chiave restano nel tuo browser e non vengono inviati.',
 };
 
 const en: typeof it = {
@@ -90,6 +91,7 @@ const en: typeof it = {
   'guide.classic-ciphers.a.3': 'With ROT13, Caesar, Atbash and Vigenère only the letters A to Z (lower case too) change: accents, digits and symbols stay as they were. ROT47 instead also rotates digits and ASCII punctuation.',
   'guide.classic-ciphers.q.4': 'Is my text sent to a server?',
   'guide.classic-ciphers.a.4': 'No: everything runs in your browser.',
+  'guide.classic-ciphers.privacy': 'The text and the key stay in your browser and are not sent.',
 };
 
 export const CIPHERS_DICTIONARIES: ToolDictionaries = { it, en };

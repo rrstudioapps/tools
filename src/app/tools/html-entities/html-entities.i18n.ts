@@ -60,6 +60,18 @@ const it = {
   'ent.info.priv.title': 'Dove vanno i dati',
   'ent.info.priv.desc':
     'Tutto avviene in questa pagina: il testo non viene salvato, messo nell\'indirizzo o inviato. La decodifica HTML non usa il DOM, quindi nessuno script o immagine viene mai caricato.',
+  'guide.html-entities.step.1': 'Scegli se codificare o decodificare e il tipo: HTML, stringa JavaScript, JSON o componente URL.',
+  'guide.html-entities.step.2': 'Incolla il testo e decidi se proteggere solo i caratteri speciali o anche accenti ed emoji.',
+  'guide.html-entities.step.3': 'Controlla gli avvisi sulle entità sconosciute e copia il risultato.',
+  'guide.html-entities.q.1': 'Quali caratteri vanno sempre codificati in HTML?',
+  'guide.html-entities.a.1': '< e & nel testo, e le virgolette dentro gli attributi. In questo modo un testo scritto da altri non può diventare codice della pagina.',
+  'guide.html-entities.q.2': 'Devo codificare anche le lettere accentate?',
+  'guide.html-entities.a.2': 'No, se la pagina è in UTF-8 come quasi tutte oggi. Serve solo con sistemi vecchi, per esempio alcuni modelli di email, che rovinano i caratteri non ASCII.',
+  'guide.html-entities.q.3': 'Basta codificare per evitare l\'XSS?',
+  'guide.html-entities.a.3': 'Dipende da dove va il testo: dentro uno script, un attributo o un indirizzo servono regole diverse. Meglio affidarsi al motore di template, che applica quella giusta, e usare questo strumento per controllare un singolo caso.',
+  'guide.html-entities.q.4': 'Che cos\'è &nbsp;?',
+  'guide.html-entities.a.4': 'Uno spazio che non va a capo: tiene unite due parole, per esempio un numero e la sua unità di misura. Sembra uno spazio normale, ma nelle ricerche e nei confronti risulta diverso.',
+  'guide.html-entities.privacy': 'Il testo resta nel tuo browser; la decodifica non esegue mai il codice incollato.',
 };
 
 const en: typeof it = {
@@ -120,6 +132,18 @@ const en: typeof it = {
   'ent.info.priv.title': 'Where your data goes',
   'ent.info.priv.desc':
     'Everything happens on this page: the text is not stored, put in the address or sent. HTML decoding does not use the DOM, so no script or image is ever loaded.',
+  'guide.html-entities.step.1': 'Choose whether to encode or decode, and the type: HTML, JavaScript string, JSON or URL component.',
+  'guide.html-entities.step.2': 'Paste the text and decide whether to protect only special characters or accents and emoji too.',
+  'guide.html-entities.step.3': 'Check the warnings about unknown entities and copy the result.',
+  'guide.html-entities.q.1': 'Which characters must always be encoded in HTML?',
+  'guide.html-entities.a.1': '< and & in text, and quotes inside attributes. That way text written by others cannot become page code.',
+  'guide.html-entities.q.2': 'Do I need to encode accented letters too?',
+  'guide.html-entities.a.2': 'No, if the page is UTF-8, as almost all are today. It is only needed with old systems, such as some email templates, that break non-ASCII characters.',
+  'guide.html-entities.q.3': 'Is encoding enough to prevent XSS?',
+  'guide.html-entities.a.3': 'It depends on where the text goes: inside a script, an attribute or an address different rules apply. It is best to rely on your template engine, which applies the right one, and use this tool to check a single case.',
+  'guide.html-entities.q.4': 'What is &nbsp;?',
+  'guide.html-entities.a.4': 'A space that does not wrap: it keeps two words together, for example a number and its unit. It looks like a normal space, but searches and comparisons treat it as different.',
+  'guide.html-entities.privacy': 'The text stays in your browser; decoding never runs the pasted code.',
 };
 
 export const ENTITIES_DICTIONARIES: ToolDictionaries = { it, en };

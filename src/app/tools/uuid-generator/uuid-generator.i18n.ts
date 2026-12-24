@@ -65,6 +65,18 @@ const it = {
   'uuid.info.priv.title': 'Dove vanno i dati',
   'uuid.info.priv.desc':
     'Tutto avviene in questa pagina: nulla viene salvato, messo nell\'indirizzo o inviato. Gli identificativi spariscono quando ricarichi.',
+  'guide.uuid-generator.step.1': 'Scegli il tipo (UUID v4, UUID v7 o ULID) e quanti generarne, fino a 1000.',
+  'guide.uuid-generator.step.2': 'Regola maiuscole, trattini e parentesi, poi copia l\'elenco.',
+  'guide.uuid-generator.step.3': 'Per controllare un identificativo incollalo nel validatore in fondo: leggi versione e, se c\'è, la data.',
+  'guide.uuid-generator.q.1': 'Meglio v4 o v7?',
+  'guide.uuid-generator.a.1': 'v4 è del tutto casuale e va bene in generale. v7 comincia con la data di creazione, quindi come chiave di database si ordina nel tempo e rende gli indici più efficienti. In compenso rivela quando è stato creato.',
+  'guide.uuid-generator.q.2': 'Due UUID possono essere uguali?',
+  'guide.uuid-generator.a.2': 'In pratica no: un v4 ha 122 bit casuali. Per avere una probabilità su due di trovarne due uguali bisognerebbe generarne circa 2,7 miliardi di miliardi.',
+  'guide.uuid-generator.q.3': 'Che differenza c\'è tra UUID e ULID?',
+  'guide.uuid-generator.a.3': 'Entrambi occupano 128 bit. L\'ULID si scrive in 26 caratteri senza trattini, è più comodo da leggere e si ordina per data; l\'UUID è lo standard accettato da database e librerie.',
+  'guide.uuid-generator.q.4': 'Posso usarli come codici segreti?',
+  'guide.uuid-generator.a.4': 'Meglio di no. Servono a identificare, non a proteggere: finiscono facilmente in indirizzi e registri. Per un token di accesso usa un generatore di password o chiavi.',
+  'guide.uuid-generator.privacy': 'Gli identificativi nascono nel tuo browser e spariscono quando ricarichi la pagina.',
 };
 
 const en: typeof it = {
@@ -130,6 +142,18 @@ const en: typeof it = {
   'uuid.info.priv.title': 'Where the data goes',
   'uuid.info.priv.desc':
     'Everything happens on this page: nothing is saved, put in the address or sent. The identifiers disappear when you reload.',
+  'guide.uuid-generator.step.1': 'Choose the type (UUID v4, UUID v7 or ULID) and how many to generate, up to 1000.',
+  'guide.uuid-generator.step.2': 'Set upper case, hyphens and braces, then copy the list.',
+  'guide.uuid-generator.step.3': 'To check an identifier, paste it into the validator at the bottom: you read its version and, if present, its date.',
+  'guide.uuid-generator.q.1': 'Is v4 or v7 better?',
+  'guide.uuid-generator.a.1': 'v4 is fully random and fine in general. v7 starts with the creation date, so as a database key it sorts by time and makes indexes more efficient. In exchange it reveals when it was created.',
+  'guide.uuid-generator.q.2': 'Can two UUIDs be the same?',
+  'guide.uuid-generator.a.2': 'In practice no: a v4 has 122 random bits. To have a one in two chance of finding two equal ones you would need to generate about 2.7 billion billion of them.',
+  'guide.uuid-generator.q.3': 'What is the difference between UUID and ULID?',
+  'guide.uuid-generator.a.3': 'Both take 128 bits. A ULID is written in 26 characters without hyphens, is easier to read and sorts by date; the UUID is the standard accepted by databases and libraries.',
+  'guide.uuid-generator.q.4': 'Can I use them as secret codes?',
+  'guide.uuid-generator.a.4': 'Better not. They identify things, they do not protect them, and they easily end up in addresses and logs. For an access token use a password or key generator.',
+  'guide.uuid-generator.privacy': 'Identifiers are created in your browser and disappear when you reload the page.',
 };
 
 export const UUID_DICTIONARIES: ToolDictionaries = { it, en };

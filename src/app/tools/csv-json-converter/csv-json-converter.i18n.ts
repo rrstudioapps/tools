@@ -58,6 +58,18 @@ const it = {
   'cj.clear': 'Cancella',
   'cj.sample.csv':
     'nome;città;note;importo;attivo\n"Zoë Müller";Perugia;"Prima riga\nseconda riga";12,50;true\n"Rossi, Mario";Roma;"Dice ""ciao"", poi esce";1200;false\nÀlex;Cagliari;;-3;true',
+  'guide.csv-json-converter.step.1': 'Incolla una tabella o apri un file CSV, TSV, JSON o Excel (massimo 25 MB).',
+  'guide.csv-json-converter.step.2': 'Scegli il formato di arrivo e le opzioni: separatore, intestazione, numeri e booleani, oggetti annidati.',
+  'guide.csv-json-converter.step.3': 'Controlla l\'anteprima, poi copia o scarica il risultato, anche in .xlsx.',
+  'guide.csv-json-converter.q.1': 'Perché Excel mostra tutto in una sola colonna?',
+  'guide.csv-json-converter.a.1': 'Con le impostazioni italiane Excel si aspetta il punto e virgola come separatore. Scegli «Punto e virgola» nel CSV in uscita, oppure scarica direttamente il file .xlsx.',
+  'guide.csv-json-converter.q.2': 'Perché gli accenti si vedono male in Excel?',
+  'guide.csv-json-converter.a.2': 'Excel spesso non capisce da solo che il CSV è in UTF-8. Attiva «BOM UTF-8»: aggiunge all\'inizio del file un segno invisibile che glielo dice.',
+  'guide.csv-json-converter.q.3': 'Che fine fanno gli oggetti annidati?',
+  'guide.csv-json-converter.a.3': 'Una tabella non ha livelli, quindi puoi appiattirli: {"indirizzo":{"città":"Roma"}} diventa la colonna indirizzo.città. Nel verso opposto i nomi con il punto possono ricostruire l\'oggetto.',
+  'guide.csv-json-converter.q.4': 'A cosa serve neutralizzare le formule?',
+  'guide.csv-json-converter.a.4': 'Una cella che comincia con =, +, - o @ può essere eseguita da Excel come formula. Se i dati arrivano da altri, l\'opzione mette un apice davanti e la cella resta un semplice testo.',
+  'guide.csv-json-converter.privacy': 'La conversione avviene nel tuo browser: la tabella non viene inviata.',
 };
 
 const en: typeof it = {
@@ -116,6 +128,18 @@ const en: typeof it = {
   'cj.clear': 'Clear',
   'cj.sample.csv':
     'name;city;notes;amount;active\n"Zoë Müller";Perugia;"First line\nsecond line";12,50;true\n"Rossi, Mario";Roma;"Says ""hello"", then leaves";1200;false\nÀlex;Cagliari;;-3;true',
+  'guide.csv-json-converter.step.1': 'Paste a table or open a CSV, TSV, JSON or Excel file (up to 25 MB).',
+  'guide.csv-json-converter.step.2': 'Choose the output format and the options: separator, header, numbers and booleans, nested objects.',
+  'guide.csv-json-converter.step.3': 'Check the preview, then copy or download the result, also as .xlsx.',
+  'guide.csv-json-converter.q.1': 'Why does Excel show everything in one column?',
+  'guide.csv-json-converter.a.1': 'In many European locales Excel expects a semicolon as the separator. Choose the semicolon for the output CSV, or download the .xlsx file directly.',
+  'guide.csv-json-converter.q.2': 'Why are accented letters garbled in Excel?',
+  'guide.csv-json-converter.a.2': 'Excel often does not notice that a CSV is UTF-8. Turn on the UTF-8 BOM option: it adds an invisible mark at the start of the file that says so.',
+  'guide.csv-json-converter.q.3': 'What happens to nested objects?',
+  'guide.csv-json-converter.a.3': 'A table has no levels, so you can flatten them: {"address":{"city":"Rome"}} becomes the column address.city. In the other direction, dotted names can rebuild the object.',
+  'guide.csv-json-converter.q.4': 'What does neutralizing formulas do?',
+  'guide.csv-json-converter.a.4': 'A cell that starts with =, +, - or @ can be run by Excel as a formula. If the data comes from someone else, the option puts an apostrophe in front so the cell stays plain text.',
+  'guide.csv-json-converter.privacy': 'The conversion happens in your browser: the table is not sent anywhere.',
 };
 
 export const CJ_DICTIONARIES: ToolDictionaries = { it, en };

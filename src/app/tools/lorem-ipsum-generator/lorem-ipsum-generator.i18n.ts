@@ -34,6 +34,18 @@ const it = {
   'lorem.info.priv.title': 'Dove vanno i dati',
   'lorem.info.priv.desc':
     'Tutto avviene in questa pagina: nulla viene salvato, messo nell\'indirizzo o inviato. Il testo sparisce quando ricarichi.',
+  'guide.lorem-ipsum-generator.step.1': 'Scegli se vuoi paragrafi, frasi o parole, e quanti.',
+  'guide.lorem-ipsum-generator.step.2': 'Decidi se iniziare con «Lorem ipsum dolor sit amet» e se avere i tag <p>.',
+  'guide.lorem-ipsum-generator.step.3': 'Genera e copia; scrivi un seme se vuoi ritrovare lo stesso testo.',
+  'guide.lorem-ipsum-generator.q.1': 'Che cosa significa Lorem ipsum?',
+  'guide.lorem-ipsum-generator.a.1': 'Niente di preciso: sono parole latine rimescolate da un\'opera di Cicerone del 45 a.C. Si usa perché ha un aspetto simile a un testo vero senza distrarre chi guarda l\'impaginazione.',
+  'guide.lorem-ipsum-generator.q.2': 'Quando è meglio non usarlo?',
+  'guide.lorem-ipsum-generator.a.2': 'Quando il contenuto decide il disegno: pulsanti, titoli, moduli e messaggi di errore vanno provati con testi veri, perché lunghezza e tono cambiano tutto.',
+  'guide.lorem-ipsum-generator.q.3': 'A cosa serve il seme?',
+  'guide.lorem-ipsum-generator.a.3': 'A riottenere esattamente lo stesso testo, per esempio per confrontare due versioni di una pagina o per una prova automatica che deve dare sempre lo stesso risultato.',
+  'guide.lorem-ipsum-generator.q.4': 'Come evito di pubblicarlo per sbaglio?',
+  'guide.lorem-ipsum-generator.a.4': 'Prima di andare online cerca «lorem» e «ipsum» in tutto il sito, comprese le descrizioni per i motori di ricerca e i testi alternativi delle immagini.',
+  'guide.lorem-ipsum-generator.privacy': 'Il testo viene generato nel tuo browser, senza richieste di rete.',
 };
 
 const en: typeof it = {
@@ -68,6 +80,18 @@ const en: typeof it = {
   'lorem.info.priv.title': 'Where your data goes',
   'lorem.info.priv.desc':
     'Everything happens on this page: nothing is stored, put in the address or sent. The text disappears when you reload.',
+  'guide.lorem-ipsum-generator.step.1': 'Choose paragraphs, sentences or words, and how many.',
+  'guide.lorem-ipsum-generator.step.2': 'Decide whether to start with "Lorem ipsum dolor sit amet" and whether to include <p> tags.',
+  'guide.lorem-ipsum-generator.step.3': 'Generate and copy; enter a seed if you want to get the same text again.',
+  'guide.lorem-ipsum-generator.q.1': 'What does Lorem ipsum mean?',
+  'guide.lorem-ipsum-generator.a.1': 'Nothing precise: it is scrambled Latin from a work by Cicero of 45 BC. It is used because it looks like real text without distracting whoever is judging the layout.',
+  'guide.lorem-ipsum-generator.q.2': 'When is it better not to use it?',
+  'guide.lorem-ipsum-generator.a.2': 'When the content drives the design: buttons, headings, forms and error messages should be tried with real text, because length and tone change everything.',
+  'guide.lorem-ipsum-generator.q.3': 'What is the seed for?',
+  'guide.lorem-ipsum-generator.a.3': 'To get exactly the same text again, for example to compare two versions of a page or for an automated test that must always give the same result.',
+  'guide.lorem-ipsum-generator.q.4': 'How do I avoid publishing it by mistake?',
+  'guide.lorem-ipsum-generator.a.4': 'Before going live search the whole site for "lorem" and "ipsum", including search descriptions and image alternative texts.',
+  'guide.lorem-ipsum-generator.privacy': 'The text is generated in your browser, with no network requests.',
 };
 
 export const LOREM_DICTIONARIES: ToolDictionaries = { it, en };

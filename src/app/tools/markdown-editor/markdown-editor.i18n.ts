@@ -139,6 +139,18 @@ const it = {
   'md.link.ph': 'https://',
   'md.text.ph': 'testo',
   'md.sample.text': SAMPLE_IT,
+  'guide.markdown-editor.step.1': 'Scrivi in Markdown a sinistra, o apri un file .md: l\'anteprima si aggiorna mentre scrivi.',
+  'guide.markdown-editor.step.2': 'Usa la barra per titoli, elenchi, tabelle, citazioni e codice, se non ricordi la sintassi.',
+  'guide.markdown-editor.step.3': 'Esporta in .md o in HTML, oppure stampa e scegli «Salva come PDF».',
+  'guide.markdown-editor.q.1': 'Come si fa una tabella?',
+  'guide.markdown-editor.a.1': 'Separa le colonne con il carattere | e metti sotto l\'intestazione una riga di trattini, per esempio | --- | --- |. Il pulsante della tabella inserisce uno schema già pronto da riempire.',
+  'guide.markdown-editor.q.2': 'La bozza viene salvata?',
+  'guide.markdown-editor.a.2': 'Sì, ma solo in questo browser e su questo dispositivo: non arriva a nessun server. «Cancella bozza» la elimina. In una finestra anonima, o se cancelli i dati del sito, si perde: esporta il file se ci tieni.',
+  'guide.markdown-editor.q.3': 'Perché le immagini esterne non si vedono?',
+  'guide.markdown-editor.a.3': 'Per non fare richieste ad altri siti mentre scrivi: al loro posto compare l\'indirizzo. Nel file esportato il collegamento all\'immagine resta com\'è e funziona dove il Markdown verrà pubblicato.',
+  'guide.markdown-editor.q.4': 'Posso scrivere HTML dentro il testo?',
+  'guide.markdown-editor.a.4': 'L\'anteprima non esegue l\'HTML per sicurezza, quindi script e contenuti incorporati non funzionano. Molti siti che accettano Markdown fanno lo stesso: conviene restare sulla sintassi normale.',
+  'guide.markdown-editor.privacy': 'Il testo resta nel tuo browser: la bozza è salvata solo sul tuo dispositivo e non viene mai inviata.',
 } as const;
 
 const en: Record<keyof typeof it, string> = {
@@ -178,6 +190,18 @@ const en: Record<keyof typeof it, string> = {
   'md.link.ph': 'https://',
   'md.text.ph': 'text',
   'md.sample.text': SAMPLE_EN,
+  'guide.markdown-editor.step.1': 'Write Markdown on the left, or open an .md file: the preview updates as you type.',
+  'guide.markdown-editor.step.2': 'Use the toolbar for headings, lists, tables, quotes and code if you do not remember the syntax.',
+  'guide.markdown-editor.step.3': 'Export to .md or HTML, or print and choose "Save as PDF".',
+  'guide.markdown-editor.q.1': 'How do I make a table?',
+  'guide.markdown-editor.a.1': 'Separate the columns with the | character and put a row of dashes under the header, for example | --- | --- |. The table button inserts a ready-made layout to fill in.',
+  'guide.markdown-editor.q.2': 'Is my draft saved?',
+  'guide.markdown-editor.a.2': 'Yes, but only in this browser and on this device: it never reaches a server. You can delete it with the button for clearing the draft. In a private window, or if you clear site data, it is lost: export the file if it matters.',
+  'guide.markdown-editor.q.3': 'Why are external images not shown?',
+  'guide.markdown-editor.a.3': 'So that no requests go to other sites while you write: the address appears in their place. In the exported file the image link is kept and works wherever the Markdown is published.',
+  'guide.markdown-editor.q.4': 'Can I write HTML inside the text?',
+  'guide.markdown-editor.a.4': 'The preview does not run HTML, for safety, so scripts and embeds do not work. Many sites that accept Markdown do the same, so it is best to stick to the standard syntax.',
+  'guide.markdown-editor.privacy': 'The text stays in your browser: the draft is saved only on your device and is never sent.',
 };
 
 export const MD_DICTIONARIES: ToolDictionaries = { it, en };

@@ -77,6 +77,18 @@ const it = {
   'cron.info.priv.title': 'Dove vanno i dati',
   'cron.info.priv.desc':
     'Tutto avviene in questa pagina: l\'espressione non viene salvata, messa nell\'indirizzo o inviata. Il calcolo usa solo il fuso del tuo browser.',
+  'guide.cron-expression.step.1': 'Scrivi l\'espressione, oppure parti da un esempio e modificala campo per campo.',
+  'guide.cron-expression.step.2': 'Leggi la spiegazione in parole e controlla gli eventuali errori.',
+  'guide.cron-expression.step.3': 'Verifica le prossime esecuzioni, nel tuo fuso o in UTC, e copia l\'espressione.',
+  'guide.cron-expression.q.1': 'In che ordine vanno i cinque campi?',
+  'guide.cron-expression.a.1': 'Minuto, ora, giorno del mese, mese, giorno della settimana. Per esempio 30 9 * * 1 vuol dire ogni lunedì alle 9:30. Con sei campi il primo sono i secondi, che il cron di Linux non prevede.',
+  'guide.cron-expression.q.2': 'Perché il lavoro parte a un\'ora diversa?',
+  'guide.cron-expression.a.2': 'Quasi sempre per il fuso: molti server e servizi cloud lavorano in UTC. In più, con l\'ora legale un lavoro tra le 2 e le 3 può saltare o ripetersi: programmalo in un altro orario.',
+  'guide.cron-expression.q.3': 'Come faccio «ogni 15 minuti»?',
+  'guide.cron-expression.a.3': 'Con */15 * * * *. Il passo riparte da zero a ogni ora, quindi */25 scatta ai minuti 0, 25 e 50 e non ogni 25 minuti esatti.',
+  'guide.cron-expression.q.4': 'Come programmo l\'ultimo giorno del mese?',
+  'guide.cron-expression.a.4': 'Il cron standard non ha un simbolo per farlo; la L esiste solo in Quartz e simili. Si può lanciare nei giorni 28-31 e controllare nello script se domani è il primo.',
+  'guide.cron-expression.privacy': 'L\'espressione viene calcolata nel tuo browser e non viene inviata.',
 };
 
 const en: typeof it = {
@@ -154,6 +166,18 @@ const en: typeof it = {
   'cron.info.priv.title': 'Where your data goes',
   'cron.info.priv.desc':
     'Everything happens on this page: the expression is not stored, put in the address or sent. The calculation only uses your browser\'s time zone.',
+  'guide.cron-expression.step.1': 'Type the expression, or start from an example and edit it field by field.',
+  'guide.cron-expression.step.2': 'Read the explanation in words and check for errors.',
+  'guide.cron-expression.step.3': 'Check the next runs, in your time zone or in UTC, and copy the expression.',
+  'guide.cron-expression.q.1': 'What is the order of the five fields?',
+  'guide.cron-expression.a.1': 'Minute, hour, day of month, month, day of week. For example 30 9 * * 1 means every Monday at 9:30. With six fields the first one is seconds, which Linux cron does not support.',
+  'guide.cron-expression.q.2': 'Why does the job run at a different time?',
+  'guide.cron-expression.a.2': 'Almost always because of the time zone: many servers and cloud services work in UTC. Also, with daylight saving a job between 2 and 3 may be skipped or repeated: schedule it at another time.',
+  'guide.cron-expression.q.3': 'How do I do "every 15 minutes"?',
+  'guide.cron-expression.a.3': 'With */15 * * * *. The step restarts from zero every hour, so */25 runs at minutes 0, 25 and 50 and not exactly every 25 minutes.',
+  'guide.cron-expression.q.4': 'How do I schedule the last day of the month?',
+  'guide.cron-expression.a.4': 'Standard cron has no symbol for it; L exists only in Quartz and similar. You can run on days 28-31 and check in the script whether tomorrow is the first.',
+  'guide.cron-expression.privacy': 'The expression is computed in your browser and is not sent.',
 };
 
 export const CRON_DICTIONARIES: ToolDictionaries = { it, en };

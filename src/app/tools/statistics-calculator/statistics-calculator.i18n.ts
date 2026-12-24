@@ -64,6 +64,7 @@ const it = {
   'guide.statistics-calculator.a.4': 'Vengono ignorate e segnalate sotto il campo, con il loro numero.',
   'guide.statistics-calculator.q.5': 'I dati vengono inviati a un server?',
   'guide.statistics-calculator.a.5': 'No: i calcoli avvengono nel tuo browser. Se usi il pulsante di condivisione, i dati finiscono nell\'indirizzo del link, dopo il simbolo #.',
+  'guide.statistics-calculator.privacy': 'I numeri vengono elaborati nel tuo browser e non vengono inviati.',
 };
 
 const en: typeof it = {
@@ -128,6 +129,7 @@ const en: typeof it = {
   'guide.statistics-calculator.a.4': 'They are ignored and reported under the field, with their count.',
   'guide.statistics-calculator.q.5': 'Is my data sent to a server?',
   'guide.statistics-calculator.a.5': 'No: calculations run in your browser. If you use the share button, the data ends up in the link address, after the # symbol.',
+  'guide.statistics-calculator.privacy': 'The numbers are processed in your browser and are not sent.',
 };
 
 export const STATS_DICTIONARIES: ToolDictionaries = { it, en };

@@ -83,6 +83,7 @@ const it = {
   'guide.htpasswd-generator.a.5': 'Nella sezione «Verifica una riga» incolla la riga utente:hash e la password da provare. Si leggono bcrypt, APR1-MD5 e {SHA}.',
   'guide.htpasswd-generator.q.6': 'Le password vengono inviate a un server?',
   'guide.htpasswd-generator.a.6': 'No: gli hash si calcolano nel tuo browser e nulla viene salvato o inviato.',
+  'guide.htpasswd-generator.privacy': 'Utenti e password restano nel tuo browser e non vengono inviati.',
 };
 
 const en: typeof it = {
@@ -166,6 +167,7 @@ const en: typeof it = {
   'guide.htpasswd-generator.a.5': 'In the «Check a line» section paste the user:hash line and the password to test. bcrypt, APR1-MD5 and {SHA} are supported.',
   'guide.htpasswd-generator.q.6': 'Are the passwords sent to a server?',
   'guide.htpasswd-generator.a.6': 'No: the hashes are computed in your browser and nothing is stored or sent.',
+  'guide.htpasswd-generator.privacy': 'Users and passwords stay in your browser and are not sent.',
 };
 
 export const HT_DICTIONARIES: ToolDictionaries = { it, en };

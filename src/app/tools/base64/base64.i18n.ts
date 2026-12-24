@@ -30,6 +30,18 @@ const it = {
   'b64.err.dataurl': 'Il data URL non è valido.',
   'b64.err.toolarge': 'Il file è troppo grande (massimo 25 MB).',
   'b64.err.read': 'Impossibile leggere il file.',
+  'guide.base64.step.1': 'Scegli se codificare o decodificare.',
+  'guide.base64.step.2': 'Scrivi o incolla il testo, oppure trascina un file (massimo 25 MB) per averne il Base64.',
+  'guide.base64.step.3': 'Copia il risultato; se decodifichi un\'immagine ne vedi l\'anteprima.',
+  'guide.base64.q.1': 'Base64 è una forma di cifratura?',
+  'guide.base64.a.1': 'No. È solo un modo di scrivere dati qualsiasi usando lettere, cifre e pochi simboli: chiunque può decodificarlo in un istante. Non usarlo per nascondere password o dati riservati.',
+  'guide.base64.q.2': 'Perché il risultato è più lungo dell\'originale?',
+  'guide.base64.a.2': 'Ogni 3 byte diventano 4 caratteri, quindi il testo cresce di circa un terzo. Per questo conviene incorporare in Base64 solo file piccoli, come le icone.',
+  'guide.base64.q.3': 'Che cos\'è la variante URL-safe?',
+  'guide.base64.a.3': 'Usa - e _ al posto di + e /, che in un indirizzo web hanno un significato proprio, e spesso toglie gli = finali. È quella usata nei JWT. In decodifica qui vanno bene entrambe.',
+  'guide.base64.q.4': 'Che cos\'è un data URL?',
+  'guide.base64.a.4': 'È un file scritto dentro un indirizzo, per esempio data:image/png;base64,… Si può incollare nel src di un\'immagine o in un CSS al posto di un file separato.',
+  'guide.base64.privacy': 'Testo e file restano nel tuo browser e non vengono inviati.',
 };
 
 const en: typeof it = {
@@ -59,6 +71,18 @@ const en: typeof it = {
   'b64.err.dataurl': 'The data URL is not valid.',
   'b64.err.toolarge': 'The file is too large (25 MB max).',
   'b64.err.read': 'Could not read the file.',
+  'guide.base64.step.1': 'Choose whether to encode or decode.',
+  'guide.base64.step.2': 'Type or paste the text, or drop a file (up to 25 MB) to get its Base64.',
+  'guide.base64.step.3': 'Copy the result; if you decode an image you see its preview.',
+  'guide.base64.q.1': 'Is Base64 a form of encryption?',
+  'guide.base64.a.1': 'No. It is only a way to write any data using letters, digits and a few symbols: anyone can decode it instantly. Do not use it to hide passwords or confidential data.',
+  'guide.base64.q.2': 'Why is the result longer than the original?',
+  'guide.base64.a.2': 'Every 3 bytes become 4 characters, so the text grows by about a third. That is why only small files, such as icons, are worth embedding as Base64.',
+  'guide.base64.q.3': 'What is the URL-safe variant?',
+  'guide.base64.a.3': 'It uses - and _ instead of + and /, which have their own meaning in a web address, and often drops the trailing =. It is the one used in JWTs. Decoding here accepts both.',
+  'guide.base64.q.4': 'What is a data URL?',
+  'guide.base64.a.4': 'It is a file written inside an address, for example data:image/png;base64,… You can paste it into an image src or into CSS instead of a separate file.',
+  'guide.base64.privacy': 'Text and files stay in your browser and are not sent anywhere.',
 };
 
 export const BASE64_DICTIONARIES: ToolDictionaries = { it, en };

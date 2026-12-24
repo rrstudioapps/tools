@@ -36,6 +36,18 @@ const it = {
   'ssh.info.priv.title': 'Privacy',
   'ssh.info.priv.desc':
     'Le chiavi sono create nel tuo browser con WebCrypto e non vengono mai inviate, salvate né messe in un link. Chiudendo la pagina spariscono: scaricale se ti servono.',
+  'guide.ssh-key-generator.step.1': 'Scegli Ed25519, oppure RSA se il server è vecchio, e aggiungi un commento per riconoscere la chiave.',
+  'guide.ssh-key-generator.step.2': 'Genera la coppia e salva la chiave privata in ~/.ssh con permessi 600.',
+  'guide.ssh-key-generator.step.3': 'Copia la riga pubblica in ~/.ssh/authorized_keys sul server, o nelle impostazioni di GitHub o GitLab.',
+  'guide.ssh-key-generator.q.1': 'Quale delle due chiavi va sul server?',
+  'guide.ssh-key-generator.a.1': 'Solo la pubblica, quella su una riga che comincia con ssh-ed25519 o ssh-rsa. La privata resta sul tuo computer: chi la ha può entrare al posto tuo.',
+  'guide.ssh-key-generator.q.2': 'Come aggiungo una passphrase?',
+  'guide.ssh-key-generator.a.2': 'Qui la chiave privata esce non cifrata. Dopo averla salvata esegui ssh-keygen -p -f ~/.ssh/id_ed25519 e scegli la passphrase: il file viene protetto senza cambiare la chiave pubblica.',
+  'guide.ssh-key-generator.q.3': 'Perché ssh dice che i permessi sono troppo aperti?',
+  'guide.ssh-key-generator.a.3': 'Il file della chiave privata deve essere leggibile solo da te: esegui chmod 600 sul file e chmod 700 sulla cartella .ssh. Altrimenti ssh si rifiuta di usarla.',
+  'guide.ssh-key-generator.q.4': 'È sicuro generare una chiave nel browser?',
+  'guide.ssh-key-generator.a.4': 'La chiave nasce sul tuo dispositivo con WebCrypto e non viene inviata. Per server importanti resta preferibile ssh-keygen sulla macchina che userà la chiave, così la privata non passa mai dalla cartella dei download.',
+  'guide.ssh-key-generator.privacy': 'Le chiavi vengono create nel tuo browser e spariscono quando chiudi la pagina.',
 };
 
 const en: typeof it = {
@@ -72,6 +84,18 @@ const en: typeof it = {
   'ssh.info.priv.title': 'Privacy',
   'ssh.info.priv.desc':
     'Keys are created in your browser with WebCrypto and are never sent, stored or put in a link. They disappear when you close the page: download them if you need them.',
+  'guide.ssh-key-generator.step.1': 'Choose Ed25519, or RSA if the server is old, and add a comment to recognize the key.',
+  'guide.ssh-key-generator.step.2': 'Generate the pair and save the private key in ~/.ssh with permissions 600.',
+  'guide.ssh-key-generator.step.3': 'Copy the public line to ~/.ssh/authorized_keys on the server, or to your GitHub or GitLab settings.',
+  'guide.ssh-key-generator.q.1': 'Which of the two keys goes on the server?',
+  'guide.ssh-key-generator.a.1': 'Only the public one, the single line starting with ssh-ed25519 or ssh-rsa. The private key stays on your computer: whoever has it can log in as you.',
+  'guide.ssh-key-generator.q.2': 'How do I add a passphrase?',
+  'guide.ssh-key-generator.a.2': 'The private key comes out unencrypted here. After saving it, run ssh-keygen -p -f ~/.ssh/id_ed25519 and choose the passphrase: the file is protected without changing the public key.',
+  'guide.ssh-key-generator.q.3': 'Why does ssh say the permissions are too open?',
+  'guide.ssh-key-generator.a.3': 'The private key file must be readable only by you: run chmod 600 on the file and chmod 700 on the .ssh folder. Otherwise ssh refuses to use it.',
+  'guide.ssh-key-generator.q.4': 'Is it safe to generate a key in the browser?',
+  'guide.ssh-key-generator.a.4': 'The key is created on your device with WebCrypto and is not sent. For important servers ssh-keygen on the machine that will use the key is still preferable, so the private key never passes through the downloads folder.',
+  'guide.ssh-key-generator.privacy': 'Keys are created in your browser and disappear when you close the page.',
 };
 
 export const SSH_DICTIONARIES: ToolDictionaries = { it, en };

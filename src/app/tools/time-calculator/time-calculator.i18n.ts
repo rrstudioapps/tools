@@ -84,6 +84,7 @@ const it = {
   'guide.time-calculator.a.4': 'No: è la parte di ore oltre la soglia che imposti (per esempio 40 ore a settimana o 8 al giorno), con l\'eventuale maggiorazione. I contratti collettivi possono avere soglie e regole diverse.',
   'guide.time-calculator.q.5': 'I dati vengono inviati a un server?',
   'guide.time-calculator.a.5': 'No: il calcolo avviene nel tuo browser.',
+  'guide.time-calculator.privacy': 'Gli orari vengono elaborati nel tuo browser e non vengono inviati.',
 };
 
 const en: typeof it = {
@@ -168,6 +169,7 @@ const en: typeof it = {
   'guide.time-calculator.a.4': 'No: it is the part of the hours over the threshold you set (for example 40 hours a week or 8 a day), with the premium if any. Collective agreements may have different thresholds and rules.',
   'guide.time-calculator.q.5': 'Is my data sent to a server?',
   'guide.time-calculator.a.5': 'No: the calculation happens in your browser.',
+  'guide.time-calculator.privacy': 'Times are processed in your browser and are not sent.',
 };
 
 export const TIME_DICTIONARIES: ToolDictionaries = { it, en };

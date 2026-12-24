@@ -49,6 +49,18 @@ const it = {
   'icv.info.priv.title': 'Dove vanno i dati',
   'icv.info.priv.desc':
     'Le immagini restano in questa pagina: non vengono caricate. Il link di condivisione contiene solo le opzioni (formato, qualità, ridimensionamento), mai le immagini.',
+  'guide.image-converter.step.1': 'Trascina una o più immagini.',
+  'guide.image-converter.step.2': 'Scegli il formato, la qualità e se ridurre le dimensioni.',
+  'guide.image-converter.step.3': 'Scarica un file alla volta o tutti insieme in uno ZIP.',
+  'guide.image-converter.q.1': 'Quale formato scelgo?',
+  'guide.image-converter.a.1': 'JPG per mandare foto a chiunque, PNG per schermate, loghi e trasparenze, WebP per i siti web. AVIF pesa ancora meno, ma alcuni programmi più vecchi non lo aprono.',
+  'guide.image-converter.q.2': 'Convertire un JPG in PNG migliora la qualità?',
+  'guide.image-converter.a.2': 'No, i dettagli persi non tornano: ottieni solo un file più pesante. Ha senso se devi modificarlo e salvarlo più volte senza perdere altro.',
+  'guide.image-converter.q.3': 'Perché il file convertito è più grande?',
+  'guide.image-converter.a.3': 'Il formato di partenza era più efficiente o la qualità scelta è troppo alta. Per le foto prova WebP o JPG con qualità intorno a 80.',
+  'guide.image-converter.q.4': 'Perché lo sfondo trasparente è diventato pieno?',
+  'guide.image-converter.a.4': 'Il JPG non ha trasparenza, quindi le zone vuote prendono il colore scelto. Usa PNG o WebP se vuoi conservarla.',
+  'guide.image-converter.privacy': 'Le immagini vengono convertite nel tuo browser e non vengono caricate.',
 };
 
 const en: typeof it = {
@@ -98,6 +110,18 @@ const en: typeof it = {
   'icv.info.priv.title': 'Where the data goes',
   'icv.info.priv.desc':
     'Images stay on this page: they are never uploaded. The share link holds only the options (format, quality, resize), never the images.',
+  'guide.image-converter.step.1': 'Drop one or more images.',
+  'guide.image-converter.step.2': 'Choose the format, the quality and whether to reduce the size.',
+  'guide.image-converter.step.3': 'Download one file at a time or all together in a ZIP.',
+  'guide.image-converter.q.1': 'Which format should I choose?',
+  'guide.image-converter.a.1': 'JPG to send photos to anyone, PNG for screenshots, logos and transparency, WebP for websites. AVIF is even lighter, but some older programs cannot open it.',
+  'guide.image-converter.q.2': 'Does converting a JPG to PNG improve quality?',
+  'guide.image-converter.a.2': 'No, lost details do not come back: you only get a heavier file. It makes sense if you must edit and save it several times without losing more.',
+  'guide.image-converter.q.3': 'Why is the converted file larger?',
+  'guide.image-converter.a.3': 'The source format was more efficient, or the chosen quality is too high. For photos try WebP or JPG with a quality around 80.',
+  'guide.image-converter.q.4': 'Why did the transparent background become solid?',
+  'guide.image-converter.a.4': 'JPG has no transparency, so empty areas take the chosen color. Use PNG or WebP if you want to keep it.',
+  'guide.image-converter.privacy': 'Images are converted in your browser and are not uploaded.',
 };
 
 export const IMAGE_CONVERTER_DICTIONARIES: ToolDictionaries = { it, en };

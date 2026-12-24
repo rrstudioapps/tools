@@ -111,6 +111,7 @@ const it = {
   'guide.subnet-calculator.a.4': 'Secondo la RFC 5952: lettere minuscole, senza zeri iniziali nei gruppi e con :: al posto della sequenza più lunga di gruppi a zero (almeno due, a parità la prima). Lo strumento mostra sia la forma estesa sia quella compressa.',
   'guide.subnet-calculator.q.5': 'Gli indirizzi vengono inviati a un server?',
   'guide.subnet-calculator.a.5': 'No: il calcolo avviene nel tuo browser.',
+  'guide.subnet-calculator.privacy': 'Gli indirizzi vengono elaborati nel tuo browser e non vengono inviati.',
 };
 
 const en: typeof it = {
@@ -222,6 +223,7 @@ const en: typeof it = {
   'guide.subnet-calculator.a.4': 'According to RFC 5952: lowercase letters, no leading zeros in groups and :: in place of the longest run of zero groups (at least two, the first one on a tie). The tool shows both the expanded and the compressed form.',
   'guide.subnet-calculator.q.5': 'Are the addresses sent to a server?',
   'guide.subnet-calculator.a.5': 'No: everything is computed in your browser.',
+  'guide.subnet-calculator.privacy': 'Addresses are processed in your browser and are not sent.',
 };
 
 export const SUBNET_DICTIONARIES: ToolDictionaries = { it, en };

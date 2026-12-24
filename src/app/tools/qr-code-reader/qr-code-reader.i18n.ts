@@ -94,6 +94,18 @@ const it = {
   'qrr.info.priv.title': 'Privacy',
   'qrr.info.priv.desc':
     'Immagini e video vengono analizzati nel browser con la libreria zxing-cpp (in WebAssembly, servita da questo sito); non vengono caricati né salvati. La fotocamera si attiva solo su tua richiesta.',
+  'guide.qr-code-reader.step.1': 'Trascina o incolla un\'immagine con il codice, oppure attiva la fotocamera.',
+  'guide.qr-code-reader.step.2': 'Leggi il contenuto, riconosciuto come indirizzo, rete Wi-Fi, contatto o altro.',
+  'guide.qr-code-reader.step.3': 'Controlla gli avvisi prima di aprire un link, poi copialo o aprilo.',
+  'guide.qr-code-reader.q.1': 'È pericoloso leggere un codice QR?',
+  'guide.qr-code-reader.a.1': 'Leggerlo qui no: il contenuto viene mostrato come testo e niente si apre da solo. Il rischio è nel sito a cui porta: diffida dei QR su adesivi incollati sopra altri, per esempio su parchimetri e colonnine.',
+  'guide.qr-code-reader.q.2': 'Perché non riesce a leggere la mia immagine?',
+  'guide.qr-code-reader.a.2': 'Il codice deve essere nitido, dritto e con un po\' di bordo chiaro intorno. Ritaglia l\'immagine vicino al codice, evita i riflessi e, se è una schermata, usa l\'originale e non una foto dello schermo.',
+  'guide.qr-code-reader.q.3': 'Come leggo un codice che è già sul mio telefono?',
+  'guide.qr-code-reader.a.3': 'Fai una schermata e aprila qui: non serve un secondo telefono.',
+  'guide.qr-code-reader.q.4': 'Posso vedere la password di una rete Wi-Fi?',
+  'guide.qr-code-reader.a.4': 'Sì, un QR per il Wi-Fi contiene nome della rete e password in chiaro. Per lo stesso motivo non pubblicare la foto del QR di casa.',
+  'guide.qr-code-reader.privacy': 'Immagini e video della fotocamera vengono analizzati sul tuo dispositivo e non vengono registrati né inviati.',
 };
 
 const en: typeof it = {
@@ -188,6 +200,18 @@ const en: typeof it = {
   'qrr.info.priv.title': 'Privacy',
   'qrr.info.priv.desc':
     'Images and video are analysed in the browser with the zxing-cpp library (WebAssembly, served by this site); they are neither uploaded nor stored. The camera turns on only when you ask.',
+  'guide.qr-code-reader.step.1': 'Drop or paste an image with the code, or turn on the camera.',
+  'guide.qr-code-reader.step.2': 'Read the content, recognized as an address, Wi-Fi network, contact or other.',
+  'guide.qr-code-reader.step.3': 'Check the warnings before opening a link, then copy it or open it.',
+  'guide.qr-code-reader.q.1': 'Is it dangerous to read a QR code?',
+  'guide.qr-code-reader.a.1': 'Reading it here is not: the content is shown as text and nothing opens by itself. The risk is the site it leads to: be wary of QR codes on stickers placed over others, for example on parking meters and charging points.',
+  'guide.qr-code-reader.q.2': 'Why can it not read my image?',
+  'guide.qr-code-reader.a.2': 'The code must be sharp, straight and with some light margin around it. Crop the image close to the code, avoid reflections and, if it is a screenshot, use the original rather than a photo of the screen.',
+  'guide.qr-code-reader.q.3': 'How do I read a code that is already on my phone?',
+  'guide.qr-code-reader.a.3': 'Take a screenshot and open it here: you do not need a second phone.',
+  'guide.qr-code-reader.q.4': 'Can I see the password of a Wi-Fi network?',
+  'guide.qr-code-reader.a.4': 'Yes, a Wi-Fi QR code holds the network name and password in clear text. For the same reason, do not publish a photo of the one at home.',
+  'guide.qr-code-reader.privacy': 'Images and camera video are analyzed on your device and are not recorded or sent.',
 };
 
 export const QRR_DICTIONARIES: ToolDictionaries = { it, en };

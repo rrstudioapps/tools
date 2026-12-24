@@ -101,6 +101,18 @@ const it = {
   'meta.info.checks.desc': 'Le lunghezze sono indicazioni di massima (circa 60 caratteri per il titolo, 160 per la description) e non regole imposte dai motori di ricerca.',
   'meta.info.priv.title': 'Dove vanno i dati',
   'meta.info.priv.desc': 'L\'HTML viene letto nel tuo browser senza eseguire script né caricare immagini o link. Nulla viene inviato o salvato; nel link di condivisione finiscono solo i campi.',
+  'guide.meta-tag-preview.step.1': 'Incolla l\'HTML della pagina, oppure compila i campi a mano.',
+  'guide.meta-tag-preview.step.2': 'Guarda le anteprime e correggi gli errori segnalati.',
+  'guide.meta-tag-preview.step.3': 'Copia lo snippet e incollalo nell\'<head> della pagina.',
+  'guide.meta-tag-preview.q.1': 'Perché il link condiviso mostra ancora i dati vecchi?',
+  'guide.meta-tag-preview.a.1': 'I social conservano una copia. Facebook e LinkedIn offrono uno strumento per farla rileggere (Sharing Debugger e Post Inspector); nelle chat a volte basta aggiungere ?v=2 all\'indirizzo.',
+  'guide.meta-tag-preview.q.2': 'Quale misura per l\'immagine di anteprima?',
+  'guide.meta-tag-preview.a.2': '1200×630 pixel, sotto qualche megabyte, in JPG o PNG. In og:image scrivi l\'indirizzo completo, con https://, e tieni il testo importante lontano dai bordi.',
+  'guide.meta-tag-preview.q.3': 'Google usa sempre la mia descrizione?',
+  'guide.meta-tag-preview.a.3': 'No, può scegliere una frase della pagina se risponde meglio alla ricerca. Scriverla resta utile: riassumi in una o due frasi che cosa si trova nella pagina.',
+  'guide.meta-tag-preview.q.4': 'Servono sia i tag Open Graph sia quelli di X?',
+  'guide.meta-tag-preview.a.4': 'Quasi tutti leggono gli Open Graph, e anche X li usa se mancano i suoi. Di suo basta twitter:card, per avere l\'immagine grande.',
+  'guide.meta-tag-preview.privacy': 'L\'HTML incollato viene letto nel tuo browser: nessuna immagine o pagina viene scaricata.',
 };
 
 const en: typeof it = {
@@ -202,6 +214,18 @@ const en: typeof it = {
   'meta.info.checks.desc': 'Lengths are rough guidelines (about 60 characters for the title, 160 for the description), not rules set by search engines.',
   'meta.info.priv.title': 'Where the data goes',
   'meta.info.priv.desc': 'The HTML is read in your browser without running scripts or loading images or links. Nothing is sent or stored; only the fields go into the share link.',
+  'guide.meta-tag-preview.step.1': 'Paste the page HTML, or fill in the fields by hand.',
+  'guide.meta-tag-preview.step.2': 'Look at the previews and fix the reported errors.',
+  'guide.meta-tag-preview.step.3': 'Copy the snippet and paste it into the page <head>.',
+  'guide.meta-tag-preview.q.1': 'Why does the shared link still show the old data?',
+  'guide.meta-tag-preview.a.1': 'Social networks keep a copy. Facebook and LinkedIn offer a tool to have it read again (Sharing Debugger and Post Inspector); in chats adding ?v=2 to the address is sometimes enough.',
+  'guide.meta-tag-preview.q.2': 'What size should the preview image be?',
+  'guide.meta-tag-preview.a.2': '1200×630 pixels, under a few megabytes, as JPG or PNG. In og:image write the full address, with https://, and keep important text away from the edges.',
+  'guide.meta-tag-preview.q.3': 'Does Google always use my description?',
+  'guide.meta-tag-preview.a.3': 'No, it may pick a sentence from the page if it answers the search better. It is still worth writing: summarize in one or two sentences what the page offers.',
+  'guide.meta-tag-preview.q.4': 'Do I need both Open Graph and X tags?',
+  'guide.meta-tag-preview.a.4': 'Almost everyone reads Open Graph, and X uses it too when its own tags are missing. Of its own, twitter:card is enough, to get the large image.',
+  'guide.meta-tag-preview.privacy': 'The pasted HTML is read in your browser: no image or page is downloaded.',
 };
 
 export const META_DICTIONARIES: ToolDictionaries = { it, en };

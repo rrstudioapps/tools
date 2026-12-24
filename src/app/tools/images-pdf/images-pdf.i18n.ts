@@ -29,6 +29,18 @@ const guideIt = {
     'Fino a 100 immagini per volta e 50 MB per immagine. I file in più o non supportati vengono saltati e lo strumento te lo segnala.',
   'guide.images-to-pdf.privacy':
     'Né le immagini né i PDF vengono caricati da nessuna parte: l\'elaborazione avviene nel tuo browser, quindi puoi usare anche documenti scansionati e riservati.',
+  'guide.pdf-to-images.step.1': 'Verifica che in «Modalità» sia selezionato «PDF → immagini» e carica il documento.',
+  'guide.pdf-to-images.step.2': 'Scegli le pagine, il formato e la risoluzione.',
+  'guide.pdf-to-images.step.3': 'Avvia la conversione e scarica le immagini, una alla volta o tutte insieme.',
+  'guide.pdf-to-images.q.1': 'Quale risoluzione scelgo?',
+  'guide.pdf-to-images.a.1': '150 dpi bastano per lo schermo e per i messaggi, 300 dpi servono per la stampa. Raddoppiare i dpi quadruplica i pixel, e quindi peso e memoria usata.',
+  'guide.pdf-to-images.q.2': 'Meglio PNG o JPG?',
+  'guide.pdf-to-images.a.2': 'PNG per pagine di testo, tabelle e disegni: i bordi restano netti. JPG per pagine piene di foto: pesa molto meno, con una perdita che di solito non si nota.',
+  'guide.pdf-to-images.q.3': 'Il testo nelle immagini si può ancora selezionare?',
+  'guide.pdf-to-images.a.3': 'No, ogni pagina diventa una fotografia. Se ti serve il contenuto usa lo strumento che estrae il testo dal PDF, e tieni sempre il documento originale.',
+  'guide.pdf-to-images.q.4': 'Posso estrarre solo le foto contenute nel PDF?',
+  'guide.pdf-to-images.a.4': 'Qui si convertono pagine intere, con testo e margini. Per recuperare una singola foto converti la pagina ad alta risoluzione e poi ritagliala.',
+  'guide.pdf-to-images.privacy': 'Il PDF e le immagini restano nel tuo browser e non vengono caricati da nessuna parte.',
 };
 
 /** Guida "come si usa" e domande frequenti (En): vedi shared/tool-guide.ts. */
@@ -58,6 +70,18 @@ const guideEn = {
     'Up to 100 images at a time and 50 MB per image. Extra or unsupported files are skipped and the tool tells you.',
   'guide.images-to-pdf.privacy':
     'Neither images nor PDFs are uploaded anywhere: processing happens in your browser, so you can use scanned and confidential documents.',
+  'guide.pdf-to-images.step.1': 'Make sure "Mode" is set to "PDF → images" and load the document.',
+  'guide.pdf-to-images.step.2': 'Choose the pages, the format and the resolution.',
+  'guide.pdf-to-images.step.3': 'Start the conversion and download the images, one at a time or all together.',
+  'guide.pdf-to-images.q.1': 'Which resolution should I choose?',
+  'guide.pdf-to-images.a.1': '150 dpi is enough for screens and messages, 300 dpi is for printing. Doubling the dpi means four times the pixels, and therefore more weight and memory.',
+  'guide.pdf-to-images.q.2': 'PNG or JPG?',
+  'guide.pdf-to-images.a.2': 'PNG for pages of text, tables and drawings: edges stay sharp. JPG for pages full of photos: it is much lighter, with a loss you usually do not notice.',
+  'guide.pdf-to-images.q.3': 'Can the text in the images still be selected?',
+  'guide.pdf-to-images.a.3': 'No, each page becomes a picture. If you need the content, use the tool that extracts text from the PDF, and always keep the original document.',
+  'guide.pdf-to-images.q.4': 'Can I extract only the photos inside the PDF?',
+  'guide.pdf-to-images.a.4': 'This converts whole pages, with text and margins. To get a single photo, convert the page at a high resolution and then crop it.',
+  'guide.pdf-to-images.privacy': 'The PDF and the images stay in your browser and are not uploaded anywhere.',
 };
 
 const it = {

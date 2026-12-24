@@ -46,6 +46,18 @@ const it = {
   'tts.info.voices.title': 'Poche voci?',
   'tts.info.voices.desc':
     'Le voci disponibili dipendono dal sistema operativo e dal browser: su Windows, macOS, Android e iOS se ne aggiungono dalle impostazioni di lingua o accessibilità. Su Linux serve speech-dispatcher.',
+  'guide.text-to-speech.step.1': 'Scrivi o incolla il testo da ascoltare.',
+  'guide.text-to-speech.step.2': 'Scegli una voce installata sul dispositivo e regola velocità, tono e volume.',
+  'guide.text-to-speech.step.3': 'Avvia la lettura: la frase in corso viene evidenziata e puoi fermarla o metterla in pausa.',
+  'guide.text-to-speech.q.1': 'Perché vedo poche voci?',
+  'guide.text-to-speech.a.1': 'Compaiono solo quelle installate sul tuo dispositivo. Puoi aggiungerne dalle impostazioni di lingua o accessibilità di Windows, macOS, Android e iOS, poi riapri la pagina.',
+  'guide.text-to-speech.q.2': 'Posso scaricare l\'audio in MP3?',
+  'guide.text-to-speech.a.2': 'No, i browser non permettono di salvare la voce di sistema. Se ti serve un file puoi registrare l\'audio del computer con un programma apposito.',
+  'guide.text-to-speech.q.3': 'Perché il telefono smette di leggere a schermo spento?',
+  'guide.text-to-speech.a.3': 'Molti telefoni sospendono le pagine web quando lo schermo si spegne o passi a un\'altra app. Tieni lo schermo acceso durante la lettura.',
+  'guide.text-to-speech.q.4': 'A cosa serve ascoltare un proprio testo?',
+  'guide.text-to-speech.a.4': 'A trovare errori che leggendo sfuggono: parole ripetute, frasi troppo lunghe, articoli mancanti. Una velocità un po\' più bassa del normale aiuta.',
+  'guide.text-to-speech.privacy': 'Vengono usate solo voci locali: il testo non viene inviato a servizi esterni.',
 };
 
 const en: typeof it = {
@@ -92,6 +104,18 @@ const en: typeof it = {
   'tts.info.voices.title': 'Few voices?',
   'tts.info.voices.desc':
     'Available voices depend on the operating system and browser: on Windows, macOS, Android and iOS more can be added from the language or accessibility settings. On Linux speech-dispatcher is needed.',
+  'guide.text-to-speech.step.1': 'Type or paste the text you want to hear.',
+  'guide.text-to-speech.step.2': 'Choose a voice installed on your device and set speed, pitch and volume.',
+  'guide.text-to-speech.step.3': 'Start reading: the current sentence is highlighted and you can stop or pause it.',
+  'guide.text-to-speech.q.1': 'Why do I see only a few voices?',
+  'guide.text-to-speech.a.1': 'Only those installed on your device appear. You can add more in the language or accessibility settings of Windows, macOS, Android and iOS, then reopen the page.',
+  'guide.text-to-speech.q.2': 'Can I download the audio as MP3?',
+  'guide.text-to-speech.a.2': 'No, browsers do not allow saving the system voice. If you need a file you can record the computer audio with a dedicated program.',
+  'guide.text-to-speech.q.3': 'Why does the phone stop reading with the screen off?',
+  'guide.text-to-speech.a.3': 'Many phones suspend web pages when the screen turns off or you switch app. Keep the screen on while listening.',
+  'guide.text-to-speech.q.4': 'Why listen to your own text?',
+  'guide.text-to-speech.a.4': 'To find mistakes you miss when reading: repeated words, sentences that are too long, missing articles. A slightly slower speed than normal helps.',
+  'guide.text-to-speech.privacy': 'Only local voices are used: the text is not sent to external services.',
 };
 
 export const TTS_DICTIONARIES: ToolDictionaries = { it, en };

@@ -67,6 +67,7 @@ const it = {
   'guide.css-clamp-calculator.a.4': 'Incolla le variabili nel :root e usale come font-size: var(--step-0) per il testo base, var(--step-3) per i titoli. Il passo 0 è la dimensione che hai scelto, i passi negativi sono più piccoli.',
   'guide.css-clamp-calculator.q.5': 'I valori vengono inviati a un server?',
   'guide.css-clamp-calculator.a.5': 'No: il calcolo avviene nel tuo browser.',
+  'guide.css-clamp-calculator.privacy': 'Il calcolo avviene nel tuo browser e nulla viene inviato.',
 };
 
 const en: typeof it = {
@@ -134,6 +135,7 @@ const en: typeof it = {
   'guide.css-clamp-calculator.a.4': 'Paste the variables in :root and use them as font-size: var(--step-0) for body text, var(--step-3) for headings. Step 0 is the size you chose, negative steps are smaller.',
   'guide.css-clamp-calculator.q.5': 'Are the values sent to a server?',
   'guide.css-clamp-calculator.a.5': 'No: the calculation happens in your browser.',
+  'guide.css-clamp-calculator.privacy': 'The calculation happens in your browser and nothing is sent.',
 };
 
 export const CLAMP_DICTIONARIES: ToolDictionaries = { it, en };

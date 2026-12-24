@@ -55,6 +55,18 @@ const it = {
     'Si riconoscono utm_*, fbclid, gclid, msclkid, mc_cid, _ga e simili dal nome. Togliendoli di solito la pagina resta uguale, ma un sito potrebbe usare lo stesso nome per altro: controlla prima di condividere.',
   'urlp.info.priv.title': 'Dove vanno i dati',
   'urlp.info.priv.desc': 'L\'URL viene letto dal tuo browser e non viene aperto né inviato a nessuno. Il link di condivisione lo mette nell\'indirizzo, dopo il #.',
+  'guide.url-parser.step.1': 'Incolla l\'indirizzo completo.',
+  'guide.url-parser.step.2': 'Leggi le singole parti e modifica, aggiungi o togli i parametri.',
+  'guide.url-parser.step.3': 'Togli i parametri di tracciamento con un clic e copia l\'indirizzo pulito.',
+  'guide.url-parser.q.1': 'Come riconosco un indirizzo falso?',
+  'guide.url-parser.a.1': 'Guarda il dominio, cioè la parte subito prima della prima barra: in banca.it.accesso-sicuro.com il sito è accesso-sicuro.com. Fai attenzione anche a ciò che precede una @ e ai nomi che cominciano con xn--.',
+  'guide.url-parser.q.2': 'Che cosa sono utm_source e fbclid?',
+  'guide.url-parser.a.2': 'Etichette aggiunte da newsletter, pubblicità e social per sapere da dove arrivi. La pagina funziona anche senza, e togliendole il link è più corto e dice meno di te.',
+  'guide.url-parser.q.3': 'A cosa serve la parte dopo il #?',
+  'guide.url-parser.a.3': 'Indica un punto della pagina o uno stato dell\'app. Il browser non la invia al server, quindi non compare nei suoi registri.',
+  'guide.url-parser.q.4': 'Maiuscole e minuscole contano?',
+  'guide.url-parser.a.4': 'Nel dominio no, nel percorso e nei parametri di solito sì: /Pagina e /pagina possono essere due indirizzi diversi.',
+  'guide.url-parser.privacy': 'L\'indirizzo viene letto nel tuo browser: non viene aperto né inviato.',
 };
 
 const en: typeof it = {
@@ -110,6 +122,18 @@ const en: typeof it = {
     'utm_*, fbclid, gclid, msclkid, mc_cid, _ga and similar are recognised by name. Removing them usually leaves the page unchanged, but a site could use the same name for something else: check before sharing.',
   'urlp.info.priv.title': 'Where the data goes',
   'urlp.info.priv.desc': 'The URL is read by your browser and is never opened or sent anywhere. The share link puts it in the address, after the #.',
+  'guide.url-parser.step.1': 'Paste the full address.',
+  'guide.url-parser.step.2': 'Read its parts and edit, add or remove the parameters.',
+  'guide.url-parser.step.3': 'Remove tracking parameters with one click and copy the clean address.',
+  'guide.url-parser.q.1': 'How do I spot a fake address?',
+  'guide.url-parser.a.1': 'Look at the domain, the part right before the first slash: in bank.com.secure-login.net the site is secure-login.net. Also watch out for anything before an @ and for names starting with xn--.',
+  'guide.url-parser.q.2': 'What are utm_source and fbclid?',
+  'guide.url-parser.a.2': 'Labels added by newsletters, ads and social networks to know where you come from. The page works without them, and removing them makes the link shorter and less revealing.',
+  'guide.url-parser.q.3': 'What is the part after the # for?',
+  'guide.url-parser.a.3': 'It points to a place in the page or to a state of the app. The browser does not send it to the server, so it does not appear in its logs.',
+  'guide.url-parser.q.4': 'Do upper and lower case matter?',
+  'guide.url-parser.a.4': 'Not in the domain, but in the path and parameters usually yes: /Page and /page can be two different addresses.',
+  'guide.url-parser.privacy': 'The address is read in your browser: it is not opened or sent.',
 };
 
 export const URL_PARSER_DICTIONARIES: ToolDictionaries = { it, en };

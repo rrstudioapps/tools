@@ -40,6 +40,18 @@ const it = {
   'pct.reverse.mode': 'Che cosa è successo al valore',
   'pct.reverse.resultSub': 'Prima dello sconto del {b}% valeva {r}',
   'pct.reverse.resultAdd': 'Prima dell\'aumento del {b}% valeva {r}',
+  'guide.percentage-calculator.step.1': 'Scegli il calcolo che ti serve tra i cinque della pagina.',
+  'guide.percentage-calculator.step.2': 'Scrivi i due valori: il risultato si aggiorna subito.',
+  'guide.percentage-calculator.step.3': 'Copia il risultato.',
+  'guide.percentage-calculator.q.1': 'Come calcolo il prezzo prima dello sconto?',
+  'guide.percentage-calculator.a.1': 'Usa la percentuale inversa. Se 80 € è il prezzo dopo il 20% di sconto, il prezzo pieno è 80 diviso 0,80, cioè 100 €. Aggiungere il 20% a 80 darebbe 96, che è sbagliato.',
+  'guide.percentage-calculator.q.2': 'Perché +10% e poi -10% non torna al valore di partenza?',
+  'guide.percentage-calculator.a.2': 'Perché la seconda percentuale si applica a un numero diverso: 100 diventa 110, e il 10% di 110 è 11, quindi si arriva a 99.',
+  'guide.percentage-calculator.q.3': 'Due sconti si sommano?',
+  'guide.percentage-calculator.a.3': 'No, si applicano uno dopo l\'altro. Un 20% seguito da un altro 10% fa pagare il 72% del prezzo, cioè uno sconto del 28% e non del 30%.',
+  'guide.percentage-calculator.q.4': 'Che differenza c\'è tra percentuale e punti percentuali?',
+  'guide.percentage-calculator.a.4': 'Se un tasso passa dal 2% al 3% è salito di un punto percentuale, ma del 50% rispetto a prima. Confondere le due cose fa sembrare una variazione molto più grande o più piccola.',
+  'guide.percentage-calculator.privacy': 'I calcoli avvengono nel tuo browser e nulla viene inviato.',
 };
 
 const en: typeof it = {
@@ -80,6 +92,18 @@ const en: typeof it = {
   'pct.reverse.mode': 'What happened to the value',
   'pct.reverse.resultSub': 'Before the {b}% discount it was {r}',
   'pct.reverse.resultAdd': 'Before the {b}% markup it was {r}',
+  'guide.percentage-calculator.step.1': 'Choose the calculation you need among the five on the page.',
+  'guide.percentage-calculator.step.2': 'Type the two values: the result updates right away.',
+  'guide.percentage-calculator.step.3': 'Copy the result.',
+  'guide.percentage-calculator.q.1': 'How do I find the price before the discount?',
+  'guide.percentage-calculator.a.1': 'Use the reverse percentage. If €80 is the price after 20% off, the full price is 80 divided by 0.80, which is €100. Adding 20% to 80 would give 96, which is wrong.',
+  'guide.percentage-calculator.q.2': 'Why does +10% then -10% not return to the start?',
+  'guide.percentage-calculator.a.2': 'Because the second percentage applies to a different number: 100 becomes 110, and 10% of 110 is 11, so you end at 99.',
+  'guide.percentage-calculator.q.3': 'Do two discounts add up?',
+  'guide.percentage-calculator.a.3': 'No, they apply one after the other. 20% followed by another 10% means paying 72% of the price, so a discount of 28% and not 30%.',
+  'guide.percentage-calculator.q.4': 'What is the difference between percent and percentage points?',
+  'guide.percentage-calculator.a.4': 'If a rate goes from 2% to 3% it rose by one percentage point, but by 50% compared with before. Mixing them up makes a change look much bigger or smaller.',
+  'guide.percentage-calculator.privacy': 'Calculations happen in your browser and nothing is sent.',
 };
 
 export const PCT_DICTIONARIES: ToolDictionaries = { it, en };

@@ -53,6 +53,7 @@ const it = {
   'guide.docker-run-to-compose.a.4': 'Sì, uno per riga o separati da ; o &&: ogni comando diventa un servizio, e il nome viene da --name o dall\'immagine. I comandi che non sono docker run vengono saltati con un avviso.',
   'guide.docker-run-to-compose.q.5': 'I miei comandi vengono inviati a un server?',
   'guide.docker-run-to-compose.a.5': 'No: la conversione avviene nel tuo browser.',
+  'guide.docker-run-to-compose.privacy': 'Il comando viene convertito nel tuo browser: non viene eseguito né inviato.',
 };
 
 const en: typeof it = {
@@ -106,6 +107,7 @@ const en: typeof it = {
   'guide.docker-run-to-compose.a.4': 'Yes, one per line or separated by ; or &&: each command becomes a service, named after --name or the image. Commands that are not docker run are skipped with a warning.',
   'guide.docker-run-to-compose.q.5': 'Are my commands sent to a server?',
   'guide.docker-run-to-compose.a.5': 'No: the conversion happens in your browser.',
+  'guide.docker-run-to-compose.privacy': 'The command is converted in your browser: it is not run or sent.',
 };
 
 export const DOCKER_DICTIONARIES: ToolDictionaries = { it, en };

@@ -42,6 +42,18 @@ const it = {
   'uc.note.time': 'Mese e anno sono medi (anno gregoriano di 365,2425 giorni).',
   'uc.note.volume': 'Cucchiaini, tazze, pinte e galloni US sono le misure statunitensi; il gallone UK è quello imperiale.',
   ...unitNames('it'),
+  'guide.unit-converter.step.1': 'Scegli la categoria: lunghezza, massa, temperatura, area, volume e altre.',
+  'guide.unit-converter.step.2': 'Scrivi il valore e scegli le unità, cercandole per nome o simbolo.',
+  'guide.unit-converter.step.3': 'Leggi il risultato e, sotto, lo stesso valore in tutte le altre unità.',
+  'guide.unit-converter.q.1': 'Perché un disco da 1 TB risulta più piccolo sul computer?',
+  'guide.unit-converter.a.1': 'I produttori usano 1 TB = 1000 GB, mentre Windows divide per 1024 e scrive comunque GB. Lo stesso disco da 1 TB viene quindi mostrato come circa 931 GB: non manca nulla.',
+  'guide.unit-converter.q.2': 'Una tazza americana quanto è?',
+  'guide.unit-converter.a.2': 'Circa 237 ml, e un cucchiaio circa 15 ml. Per farina e zucchero il peso dipende dall\'ingrediente: per le ricette c\'è lo strumento di conversione da cucina.',
+  'guide.unit-converter.q.3': 'Mbps e MB/s sono la stessa cosa?',
+  'guide.unit-converter.a.3': 'No: un byte sono 8 bit, quindi una linea da 100 Mbps scarica al massimo 12,5 MB al secondo.',
+  'guide.unit-converter.q.4': 'Quanto è preciso il risultato?',
+  'guide.unit-converter.a.4': 'I fattori sono quelli ufficiali e molti sono esatti, per esempio 1 pollice = 2,54 cm. Mesi e anni sono invece valori medi, perché la loro durata cambia.',
+  'guide.unit-converter.privacy': 'La conversione avviene nel tuo browser e nulla viene inviato.',
 };
 
 const en: typeof it = {
@@ -79,6 +91,18 @@ const en: typeof it = {
   'uc.note.time': 'Month and year are averages (Gregorian year of 365.2425 days).',
   'uc.note.volume': 'Teaspoons, cups, pints and gallons marked US are US customary measures; the UK gallon is the imperial one.',
   ...unitNames('en'),
+  'guide.unit-converter.step.1': 'Choose the category: length, mass, temperature, area, volume and more.',
+  'guide.unit-converter.step.2': 'Type the value and choose the units, searching by name or symbol.',
+  'guide.unit-converter.step.3': 'Read the result and, below it, the same value in all the other units.',
+  'guide.unit-converter.q.1': 'Why does a 1 TB drive look smaller on the computer?',
+  'guide.unit-converter.a.1': 'Manufacturers use 1 TB = 1000 GB, while Windows divides by 1024 and still writes GB. The same 1 TB drive is therefore shown as about 931 GB: nothing is missing.',
+  'guide.unit-converter.q.2': 'How big is a US cup?',
+  'guide.unit-converter.a.2': 'About 237 ml, and a tablespoon about 15 ml. For flour and sugar the weight depends on the ingredient: for recipes there is the cooking converter.',
+  'guide.unit-converter.q.3': 'Are Mbps and MB/s the same?',
+  'guide.unit-converter.a.3': 'No: a byte is 8 bits, so a 100 Mbps line downloads at most 12.5 MB per second.',
+  'guide.unit-converter.q.4': 'How accurate is the result?',
+  'guide.unit-converter.a.4': 'The factors are the official ones and many are exact, such as 1 inch = 2.54 cm. Months and years are averages instead, because their length varies.',
+  'guide.unit-converter.privacy': 'The conversion happens in your browser and nothing is sent.',
 };
 
 export const UC_DICTIONARIES: ToolDictionaries = { it, en };

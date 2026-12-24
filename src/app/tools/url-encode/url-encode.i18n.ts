@@ -35,6 +35,18 @@ const it = {
   'url.parts.copyKey': 'Copia la chiave {name}',
   'url.parts.copyValue': 'Copia il valore di {name}',
   'url.parts.copyPart': 'Copia: {name}',
+  'guide.url-encode.step.1': 'Scegli se codificare o decodificare, e se hai un indirizzo intero o un solo parametro.',
+  'guide.url-encode.step.2': 'Scrivi o incolla il testo: il risultato si aggiorna mentre scrivi.',
+  'guide.url-encode.step.3': 'Con un indirizzo completo controlla sotto le sue parti e i singoli parametri, poi copia ciò che serve.',
+  'guide.url-encode.q.1': 'Che differenza c\'è fra codificare un indirizzo e un componente?',
+  'guide.url-encode.a.1': 'In un indirizzo intero i caratteri : / ? & = devono restare, perché ne separano le parti. In un singolo valore vanno invece codificati: se un parametro contiene &, senza %26 verrebbe letto come l\'inizio di un altro parametro.',
+  'guide.url-encode.q.2': 'Lo spazio diventa %20 o +?',
+  'guide.url-encode.a.2': '%20 è sempre valido. Il + indica uno spazio solo nella query, secondo la vecchia convenzione dei moduli HTML: nel percorso di un indirizzo è un più vero e proprio.',
+  'guide.url-encode.q.3': 'Perché vedo %25 nell\'indirizzo?',
+  'guide.url-encode.a.3': '%25 è il segno di percentuale codificato. Se trovi %2520 al posto di %20, il testo è stato codificato due volte: decodificalo una volta e riparti da lì.',
+  'guide.url-encode.q.4': 'Perché una lettera accentata diventa due codici?',
+  'guide.url-encode.a.4': 'Perché si codificano i byte UTF-8, non le lettere: «è» occupa due byte e diventa %C3%A8, un\'emoji quattro.',
+  'guide.url-encode.privacy': 'Il testo resta nel tuo browser: l\'indirizzo non viene aperto né inviato.',
 };
 
 const en: typeof it = {
@@ -69,6 +81,18 @@ const en: typeof it = {
   'url.parts.copyKey': 'Copy key {name}',
   'url.parts.copyValue': 'Copy value of {name}',
   'url.parts.copyPart': 'Copy: {name}',
+  'guide.url-encode.step.1': 'Choose whether to encode or decode, and whether you have a whole address or a single parameter.',
+  'guide.url-encode.step.2': 'Type or paste the text: the result updates as you type.',
+  'guide.url-encode.step.3': 'With a full address, check its parts and parameters below, then copy what you need.',
+  'guide.url-encode.q.1': 'What is the difference between encoding an address and a component?',
+  'guide.url-encode.a.1': 'In a whole address the characters : / ? & = must stay, because they separate its parts. In a single value they must be encoded: if a parameter contains &, without %26 it would be read as the start of another parameter.',
+  'guide.url-encode.q.2': 'Does a space become %20 or +?',
+  'guide.url-encode.a.2': '%20 is always valid. A + means a space only in the query, by the old HTML form convention: in the path of an address it is an actual plus sign.',
+  'guide.url-encode.q.3': 'Why do I see %25 in the address?',
+  'guide.url-encode.a.3': '%25 is the encoded percent sign. If you find %2520 instead of %20, the text was encoded twice: decode it once and start from there.',
+  'guide.url-encode.q.4': 'Why does an accented letter become two codes?',
+  'guide.url-encode.a.4': 'Because the UTF-8 bytes are encoded, not the letters: "è" takes two bytes and becomes %C3%A8, an emoji takes four.',
+  'guide.url-encode.privacy': 'The text stays in your browser: the address is not opened or sent.',
 };
 
 export const URL_ENCODE_DICTIONARIES: ToolDictionaries = { it, en };

@@ -83,6 +83,18 @@ const it = {
     'Su una cartella la lettura permette di elencarne il contenuto, la scrittura di creare e cancellare file, l\'esecuzione di entrarci. Senza x non si entra, anche se si può leggere.',
   'chmod.info.priv.title': 'Dove vanno i dati',
   'chmod.info.priv.desc': 'Il calcolo è solo in questa pagina: niente viene salvato o inviato, e non serve nessun file.',
+  'guide.chmod-calculator.step.1': 'Spunta i permessi per proprietario, gruppo e altri, oppure scrivi un valore come 755.',
+  'guide.chmod-calculator.step.2': 'Leggi la forma ottale, quella simbolica e la spiegazione.',
+  'guide.chmod-calculator.step.3': 'Copia il comando chmod.',
+  'guide.chmod-calculator.q.1': 'Quali permessi uso per un sito web?',
+  'guide.chmod-calculator.a.1': 'Di solito 755 per le cartelle e 644 per i file: il proprietario può modificare, il server web può leggere. I file con password o chiavi vanno a 600 o 640.',
+  'guide.chmod-calculator.q.2': 'Perché evitare 777?',
+  'guide.chmod-calculator.a.2': 'Permette a qualunque utente o programma del server di modificare i file. Se qualcosa funziona solo con 777, il problema è quasi sempre il proprietario sbagliato: si risolve con chown.',
+  'guide.chmod-calculator.q.3': 'Che cosa significa la x su una cartella?',
+  'guide.chmod-calculator.a.3': 'Il permesso di entrarci e di raggiungere i file che contiene. Con r ma senza x si vedono i nomi ma non si possono aprire: per questo le cartelle hanno quasi sempre 755 e non 644.',
+  'guide.chmod-calculator.q.4': 'Come cambio i permessi di tutte le sottocartelle?',
+  'guide.chmod-calculator.a.4': 'Con chmod -R u=rwX,go=rX cartella. La X maiuscola dà l\'esecuzione solo alle cartelle e ai file che l\'avevano già, mentre un -R 755 renderebbe eseguibili anche i documenti.',
+  'guide.chmod-calculator.privacy': 'Il calcolo avviene nel tuo browser: nessun comando viene eseguito.',
 };
 
 const en: typeof it = {
@@ -166,6 +178,18 @@ const en: typeof it = {
     'On a directory, read lets you list its contents, write lets you create and delete files, execute lets you enter it. Without x you cannot enter, even if you can read.',
   'chmod.info.priv.title': 'Where the data goes',
   'chmod.info.priv.desc': 'The calculation happens only on this page: nothing is saved or sent, and no file is needed.',
+  'guide.chmod-calculator.step.1': 'Tick the permissions for owner, group and others, or type a value such as 755.',
+  'guide.chmod-calculator.step.2': 'Read the octal form, the symbolic one and the explanation.',
+  'guide.chmod-calculator.step.3': 'Copy the chmod command.',
+  'guide.chmod-calculator.q.1': 'Which permissions do I use for a website?',
+  'guide.chmod-calculator.a.1': 'Usually 755 for folders and 644 for files: the owner can edit, the web server can read. Files with passwords or keys go to 600 or 640.',
+  'guide.chmod-calculator.q.2': 'Why avoid 777?',
+  'guide.chmod-calculator.a.2': 'It lets any user or program on the server change the files. If something works only with 777, the problem is almost always the wrong owner: fix it with chown.',
+  'guide.chmod-calculator.q.3': 'What does x mean on a folder?',
+  'guide.chmod-calculator.a.3': 'Permission to enter it and reach the files inside. With r but no x you see the names but cannot open them: that is why folders almost always have 755 and not 644.',
+  'guide.chmod-calculator.q.4': 'How do I change the permissions of all subfolders?',
+  'guide.chmod-calculator.a.4': 'With chmod -R u=rwX,go=rX folder. The capital X gives execution only to folders and to files that already had it, while -R 755 would make documents executable too.',
+  'guide.chmod-calculator.privacy': 'The calculation happens in your browser: no command is run.',
 };
 
 export const CHMOD_DICTIONARIES: ToolDictionaries = { it, en };

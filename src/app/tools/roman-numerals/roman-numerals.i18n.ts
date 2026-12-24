@@ -43,6 +43,7 @@ const it = {
   'guide.roman-numerals.a.3': 'No, i romani non avevano un simbolo per lo zero: l\'intervallo parte da 1.',
   'guide.roman-numerals.q.4': 'I dati vengono inviati a un server?',
   'guide.roman-numerals.a.4': 'No: la conversione avviene nel tuo browser.',
+  'guide.roman-numerals.privacy': 'La conversione avviene nel tuo browser e nulla viene inviato.',
 };
 
 const en: typeof it = {
@@ -86,6 +87,7 @@ const en: typeof it = {
   'guide.roman-numerals.a.3': 'No, the Romans had no symbol for zero: the range starts at 1.',
   'guide.roman-numerals.q.4': 'Is my data sent to a server?',
   'guide.roman-numerals.a.4': 'No: the conversion runs in your browser.',
+  'guide.roman-numerals.privacy': 'The conversion happens in your browser and nothing is sent.',
 };
 
 export const ROMAN_DICTIONARIES: ToolDictionaries = { it, en };

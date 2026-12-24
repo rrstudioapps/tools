@@ -70,6 +70,18 @@ const it = {
     'Ogni stop è un colore a una certa posizione, da 0 a 100%. Due stop nella stessa posizione fanno un passaggio netto, senza sfumatura. Con l\'opacità sotto 1 il colore diventa rgba().',
   'cssg.info.priv.title': 'Dove vanno i dati',
   'cssg.info.priv.desc': 'Tutto avviene in questa pagina: nulla viene salvato o inviato.',
+  'guide.css-generator.step.1': 'Scegli se creare un gradiente o un\'ombra.',
+  'guide.css-generator.step.2': 'Regola colori, posizioni e angolo: l\'anteprima cambia subito.',
+  'guide.css-generator.step.3': 'Copia il codice CSS e incollalo nella tua regola.',
+  'guide.css-generator.q.1': 'Perché al centro del gradiente i colori sembrano grigi?',
+  'guide.css-generator.a.1': 'Due colori opposti passano per tonalità spente. Aggiungi uno stop intermedio più vivo, oppure scegli colori più vicini tra loro.',
+  'guide.css-generator.q.2': 'Come faccio un passaggio netto tra due colori?',
+  'guide.css-generator.a.2': 'Metti due stop nella stessa posizione: lì il colore cambia di colpo. È il modo per disegnare strisce senza usare immagini.',
+  'guide.css-generator.q.3': 'Come ottengo un\'ombra naturale?',
+  'guide.css-generator.a.3': 'Usa più ombre leggere sovrapposte, spostate verso il basso e con opacità bassa, invece di una sola scura. La sfocatura dovrebbe crescere insieme allo spostamento.',
+  'guide.css-generator.q.4': 'Posso animare un gradiente?',
+  'guide.css-generator.a.4': 'Non direttamente con le transizioni comuni. Di solito si anima la posizione dello sfondo o l\'opacità di un elemento sovrapposto, che è anche più leggero.',
+  'guide.css-generator.privacy': 'Tutto avviene nel tuo browser e nulla viene inviato.',
 };
 
 const en: typeof it = {
@@ -138,6 +150,18 @@ const en: typeof it = {
     'Each stop is a color at a position from 0 to 100%. Two stops at the same position make a hard edge with no blending. With opacity below 1 the color becomes rgba().',
   'cssg.info.priv.title': 'Where the data goes',
   'cssg.info.priv.desc': 'Everything happens on this page: nothing is saved or sent.',
+  'guide.css-generator.step.1': 'Choose whether to create a gradient or a shadow.',
+  'guide.css-generator.step.2': 'Set colors, positions and angle: the preview changes right away.',
+  'guide.css-generator.step.3': 'Copy the CSS code and paste it into your rule.',
+  'guide.css-generator.q.1': 'Why do the colors look gray in the middle of the gradient?',
+  'guide.css-generator.a.1': 'Two opposite colors pass through dull shades. Add a more vivid stop in between, or choose colors closer to each other.',
+  'guide.css-generator.q.2': 'How do I make a sharp change between two colors?',
+  'guide.css-generator.a.2': 'Put two stops at the same position: the color changes abruptly there. It is how you draw stripes without images.',
+  'guide.css-generator.q.3': 'How do I get a natural shadow?',
+  'guide.css-generator.a.3': 'Use several light layered shadows, moved downwards and with low opacity, instead of a single dark one. The blur should grow together with the offset.',
+  'guide.css-generator.q.4': 'Can I animate a gradient?',
+  'guide.css-generator.a.4': 'Not directly with ordinary transitions. People usually animate the background position or the opacity of an overlaid element, which is also lighter.',
+  'guide.css-generator.privacy': 'Everything happens in your browser and nothing is sent.',
 };
 
 export const CSSG_DICTIONARIES: ToolDictionaries = { it, en };

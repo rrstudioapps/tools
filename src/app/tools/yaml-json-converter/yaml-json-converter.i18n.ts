@@ -44,6 +44,18 @@ const it = {
   'yj.info.priv.title': 'Dove vanno i dati',
   'yj.info.priv.desc':
     'Tutto avviene in questa pagina: il testo non viene salvato, messo nell\'indirizzo o inviato. Sparisce quando ricarichi.',
+  'guide.yaml-json-converter.step.1': 'Scegli il formato di partenza e quello di arrivo tra YAML, JSON e TOML.',
+  'guide.yaml-json-converter.step.2': 'Incolla il testo o trascina un file (massimo 5 MB).',
+  'guide.yaml-json-converter.step.3': 'Correggi gli eventuali errori, indicati con riga e colonna, poi copia o scarica il risultato.',
+  'guide.yaml-json-converter.q.1': 'I commenti si conservano?',
+  'guide.yaml-json-converter.a.1': 'No. JSON non li prevede e la conversione passa dai dati, non dal testo: tieni il file originale se contiene commenti importanti.',
+  'guide.yaml-json-converter.q.2': 'Perché il mio YAML dà errore?',
+  'guide.yaml-json-converter.a.2': 'Quasi sempre per l\'indentazione: YAML vuole spazi, mai tabulazioni, e lo stesso rientro per gli elementi dello stesso livello. Controlla anche i testi che contengono i due punti: vanno tra virgolette.',
+  'guide.yaml-json-converter.q.3': 'Perché «no» o «01» cambiano significato?',
+  'guide.yaml-json-converter.a.3': 'In alcune versioni di YAML no vuol dire falso, e i numeri con lo zero davanti possono perderlo. Metti tra virgolette codici postali, versioni e sigle di paese, così restano testo.',
+  'guide.yaml-json-converter.q.4': 'Che cosa non si può convertire in TOML?',
+  'guide.yaml-json-converter.a.4': 'TOML vuole un oggetto alla radice e non ha il valore null. Se il documento è un elenco o contiene null, l\'errore ti dice in quale punto intervenire.',
+  'guide.yaml-json-converter.privacy': 'Il testo resta nel tuo browser. Attenzione comunque a password e chiavi nei file di configurazione, se condividi il risultato.',
 };
 
 const en: typeof it = {
@@ -88,6 +100,18 @@ const en: typeof it = {
   'yj.info.priv.title': 'Where your data goes',
   'yj.info.priv.desc':
     'Everything happens on this page: the text is not stored, put in the address or sent. It disappears when you reload.',
+  'guide.yaml-json-converter.step.1': 'Choose the input and output formats among YAML, JSON and TOML.',
+  'guide.yaml-json-converter.step.2': 'Paste the text or drop a file (up to 5 MB).',
+  'guide.yaml-json-converter.step.3': 'Fix any errors, shown with line and column, then copy or download the result.',
+  'guide.yaml-json-converter.q.1': 'Are comments kept?',
+  'guide.yaml-json-converter.a.1': 'No. JSON does not have them and the conversion goes through the data, not the text: keep the original file if it holds important comments.',
+  'guide.yaml-json-converter.q.2': 'Why does my YAML give an error?',
+  'guide.yaml-json-converter.a.2': 'Almost always because of indentation: YAML wants spaces, never tabs, and the same indent for items at the same level. Also check texts containing a colon: they need quotes.',
+  'guide.yaml-json-converter.q.3': 'Why do "no" or "01" change meaning?',
+  'guide.yaml-json-converter.a.3': 'In some YAML versions no means false, and numbers with a leading zero may lose it. Put postal codes, versions and country codes in quotes so they stay text.',
+  'guide.yaml-json-converter.q.4': 'What cannot be converted to TOML?',
+  'guide.yaml-json-converter.a.4': 'TOML needs an object at the root and has no null value. If the document is a list or contains null, the error tells you where to act.',
+  'guide.yaml-json-converter.privacy': 'The text stays in your browser. Still, watch out for passwords and keys in configuration files if you share the result.',
 };
 
 export const YAML_JSON_DICTIONARIES: ToolDictionaries = { it, en };

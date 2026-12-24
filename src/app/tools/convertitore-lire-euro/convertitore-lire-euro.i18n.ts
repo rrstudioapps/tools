@@ -55,6 +55,7 @@ const it = {
   'guide.convertitore-lire-euro.a.4': 'No: converte solo con il cambio fisso. Il potere d\'acquisto di una somma di un certo anno si calcola con gli indici ISTAT, che cambiano ogni mese e non sono inclusi.',
   'guide.convertitore-lire-euro.q.5': 'I dati vengono inviati a un server?',
   'guide.convertitore-lire-euro.a.5': 'No: il calcolo avviene nel tuo browser.',
+  'guide.convertitore-lire-euro.privacy': 'Il calcolo avviene nel tuo browser e nulla viene inviato.',
 };
 
 const en: typeof it = {
@@ -110,6 +111,7 @@ const en: typeof it = {
   'guide.convertitore-lire-euro.a.4': 'No: it only converts at the fixed rate. The purchasing power of a sum from a given year is calculated with ISTAT indices, which change every month and are not included.',
   'guide.convertitore-lire-euro.q.5': 'Is my data sent to a server?',
   'guide.convertitore-lire-euro.a.5': 'No: the calculation happens in your browser.',
+  'guide.convertitore-lire-euro.privacy': 'The calculation happens in your browser and nothing is sent.',
 };
 
 export const LIRE_DICTIONARIES: ToolDictionaries = { it, en };

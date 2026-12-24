@@ -70,6 +70,7 @@ const it = {
   'guide.curl-converter.a.4': 'No: il comando viene solo analizzato nel tuo browser e non parte nessuna richiesta verso l\'indirizzo.',
   'guide.curl-converter.q.5': 'Posso condividere il risultato?',
   'guide.curl-converter.a.5': 'Sì, con il link di condivisione: il comando finisce nella parte dell\'indirizzo dopo il #, che non arriva al server. Attenzione però a token, password e cookie contenuti nel comando.',
+  'guide.curl-converter.privacy': 'Il comando viene letto nel tuo browser: non viene eseguito né inviato.',
 };
 
 const en: typeof it = {
@@ -140,6 +141,7 @@ const en: typeof it = {
   'guide.curl-converter.a.4': 'No: the command is only parsed in your browser and no request is sent to the address.',
   'guide.curl-converter.q.5': 'Can I share the result?',
   'guide.curl-converter.a.5': 'Yes, with the share link: the command goes in the part of the address after the #, which never reaches the server. Watch out for tokens, passwords and cookies in the command, though.',
+  'guide.curl-converter.privacy': 'The command is read in your browser: it is not run or sent.',
 };
 
 export const CURL_DICTIONARIES: ToolDictionaries = { it, en };

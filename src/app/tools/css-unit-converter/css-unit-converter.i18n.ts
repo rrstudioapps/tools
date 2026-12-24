@@ -59,6 +59,18 @@ const it = {
     'Con rem le misure seguono la dimensione del carattere scelta dal visitatore nel browser: testo e spazi si ingrandiscono insieme, con vantaggio per l\'accessibilità. Il 16 px di base è solo il valore predefinito.',
   'cssu.info.priv.title': 'Dove vanno i dati',
   'cssu.info.priv.desc': 'Il CSS che incolli resta in questa pagina: nulla viene salvato o inviato.',
+  'guide.css-unit-converter.step.1': 'Imposta le basi: carattere radice, carattere del genitore e dimensioni della finestra.',
+  'guide.css-unit-converter.step.2': 'Scrivi un valore e leggilo in tutte le unità.',
+  'guide.css-unit-converter.step.3': 'Per un foglio di stile intero incollalo in fondo e converti tutte le misure insieme.',
+  'guide.css-unit-converter.q.1': 'Che differenza c\'è tra em e rem?',
+  'guide.css-unit-converter.a.1': 'rem parte sempre dal carattere della radice, em da quello dell\'elemento o del genitore. Con em annidati le misure si moltiplicano, per questo rem è più prevedibile.',
+  'guide.css-unit-converter.q.2': 'Conviene convertire tutto in rem?',
+  'guide.css-unit-converter.a.2': 'Testi e spazi sì, perché seguono la dimensione del carattere scelta dal visitatore. Bordi sottili e ombre stanno bene in px.',
+  'guide.css-unit-converter.q.3': 'Perché 100vw crea una barra di scorrimento orizzontale?',
+  'guide.css-unit-converter.a.3': 'vw comprende la larghezza della barra di scorrimento verticale. Per riempire la riga di solito basta width: 100%.',
+  'guide.css-unit-converter.q.4': 'pt e cm vanno usati sul web?',
+  'guide.css-unit-converter.a.4': 'Solo nei fogli di stile per la stampa. A schermo un centimetro CSS non corrisponde quasi mai a un centimetro vero.',
+  'guide.css-unit-converter.privacy': 'Valori e CSS restano nel tuo browser e non vengono inviati.',
 };
 
 const en: typeof it = {
@@ -118,6 +130,18 @@ const en: typeof it = {
     'With rem, sizes follow the font size the visitor chose in the browser: text and spacing scale together, which helps accessibility. The 16 px base is only the default.',
   'cssu.info.priv.title': 'Where the data goes',
   'cssu.info.priv.desc': 'The CSS you paste stays on this page: nothing is saved or sent.',
+  'guide.css-unit-converter.step.1': 'Set the bases: root font size, parent font size and window size.',
+  'guide.css-unit-converter.step.2': 'Type a value and read it in every unit.',
+  'guide.css-unit-converter.step.3': 'For a whole stylesheet paste it at the bottom and convert all the sizes together.',
+  'guide.css-unit-converter.q.1': 'What is the difference between em and rem?',
+  'guide.css-unit-converter.a.1': 'rem always starts from the root font size, em from that of the element or its parent. Nested em values multiply, which is why rem is more predictable.',
+  'guide.css-unit-converter.q.2': 'Should I convert everything to rem?',
+  'guide.css-unit-converter.a.2': 'Text and spacing yes, because they follow the font size chosen by the visitor. Thin borders and shadows are fine in px.',
+  'guide.css-unit-converter.q.3': 'Why does 100vw create a horizontal scroll bar?',
+  'guide.css-unit-converter.a.3': 'vw includes the width of the vertical scroll bar. To fill the row, width: 100% is usually enough.',
+  'guide.css-unit-converter.q.4': 'Should pt and cm be used on the web?',
+  'guide.css-unit-converter.a.4': 'Only in print stylesheets. On screen a CSS centimetre almost never matches a real one.',
+  'guide.css-unit-converter.privacy': 'Values and CSS stay in your browser and are not sent.',
 };
 
 export const CSSU_DICTIONARIES: ToolDictionaries = { it, en };

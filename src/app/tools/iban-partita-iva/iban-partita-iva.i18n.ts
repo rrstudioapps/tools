@@ -112,6 +112,18 @@ const it = {
   'ibv.gcf.link': 'Generatore codice fiscale e partita IVA',
   'ibv.how.body':
     'Per l\'IBAN si porta il paese e le cifre di controllo in fondo, si trasformano le lettere in numeri (A=10 … Z=35) e il resto della divisione per 97 deve essere 1 (ISO 13616). La lunghezza e il formato dipendono dal paese (registro IBAN SWIFT); per l\'Italia si controlla anche il CIN su ABI, CAB e numero di conto. Per la partita IVA si usa l\'algoritmo di controllo sull\'undicesima cifra. Nessun servizio esterno viene contattato.',
+  'guide.iban-partita-iva.step.1': 'Incolla un IBAN o una partita IVA: il tipo viene riconosciuto da solo.',
+  'guide.iban-partita-iva.step.2': 'Leggi l\'esito e, se c\'è un errore, quale controllo non è superato.',
+  'guide.iban-partita-iva.step.3': 'Per un IBAN italiano controlla anche CIN, ABI e CAB, cioè banca e filiale.',
+  'guide.iban-partita-iva.q.1': 'Se l\'IBAN è valido il conto esiste?',
+  'guide.iban-partita-iva.a.1': 'Non è detto. Il controllo scopre gli errori di battitura, non dice se il conto è aperto né a chi è intestato. Prima di un bonifico importante chiedi conferma al destinatario per telefono, non rispondendo a un\'email.',
+  'guide.iban-partita-iva.q.2': 'Quanto è lungo un IBAN italiano?',
+  'guide.iban-partita-iva.a.2': '27 caratteri: IT, due cifre di controllo, una lettera (il CIN), 5 cifre di ABI, 5 di CAB e 12 caratteri per il conto. Gli altri paesi hanno lunghezze diverse.',
+  'guide.iban-partita-iva.q.3': 'Come verifico se una partita IVA è attiva?',
+  'guide.iban-partita-iva.a.3': 'Qui si controlla solo il formato. Per sapere se è attiva e a chi appartiene c\'è il servizio gratuito dell\'Agenzia delle Entrate; per le operazioni con altri paesi UE c\'è il VIES della Commissione europea.',
+  'guide.iban-partita-iva.q.4': 'Una partita IVA può essere uguale al codice fiscale?',
+  'guide.iban-partita-iva.a.4': 'Per le società di solito sì: il codice fiscale è un numero di 11 cifre come la partita IVA. Una persona invece ha il codice fiscale di 16 caratteri, diverso dalla sua partita IVA.',
+  'guide.iban-partita-iva.privacy': 'Il numero viene controllato nel tuo browser e non viene inviato né salvato.',
 };
 
 const en: typeof it = {
@@ -224,6 +236,18 @@ const en: typeof it = {
   'ibv.gcf.link': 'Fake tax code and VAT number generator (in Italian)',
   'ibv.how.body':
     'For the IBAN, the country and check digits are moved to the end, letters become numbers (A=10 … Z=35) and the remainder of the division by 97 must be 1 (ISO 13616). Length and format depend on the country (SWIFT IBAN registry); for Italy the CIN is also checked against ABI, CAB and account number. For the VAT number the check algorithm on the eleventh digit is used. No external service is contacted.',
+  'guide.iban-partita-iva.step.1': 'Paste an IBAN or an Italian VAT number: the type is recognized automatically.',
+  'guide.iban-partita-iva.step.2': 'Read the result and, if there is an error, which check failed.',
+  'guide.iban-partita-iva.step.3': 'For an Italian IBAN also check the CIN, ABI and CAB, meaning bank and branch.',
+  'guide.iban-partita-iva.q.1': 'If the IBAN is valid, does the account exist?',
+  'guide.iban-partita-iva.a.1': 'Not necessarily. The check finds typing errors; it does not say whether the account is open or who owns it. Before an important transfer, confirm with the recipient by phone, not by replying to an email.',
+  'guide.iban-partita-iva.q.2': 'How long is an Italian IBAN?',
+  'guide.iban-partita-iva.a.2': '27 characters: IT, two check digits, one letter (the CIN), 5 digits for the ABI, 5 for the CAB and 12 characters for the account. Other countries have different lengths.',
+  'guide.iban-partita-iva.q.3': 'How do I check whether a VAT number is active?',
+  'guide.iban-partita-iva.a.3': 'Only the format is checked here. To know whether it is active and who owns it, use the free service of the Italian Revenue Agency; for trade with other EU countries there is the European Commission\'s VIES.',
+  'guide.iban-partita-iva.q.4': 'Can a VAT number be the same as the Italian tax code?',
+  'guide.iban-partita-iva.a.4': 'For companies usually yes: their tax code is an 11-digit number like the VAT number. A person instead has a 16-character tax code, different from their VAT number.',
+  'guide.iban-partita-iva.privacy': 'The number is checked in your browser and is not sent or saved.',
 };
 
 export const IBV_DICTIONARIES: ToolDictionaries = { it, en };

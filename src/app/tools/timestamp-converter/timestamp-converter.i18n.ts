@@ -67,6 +67,18 @@ const it = {
     'Il fuso orario si applica con le regole di Intl del tuo browser. Quando l\'ora locale non esiste o ricorre due volte, te lo dico e mostro quale istante ho scelto.',
   'ts.info.priv.title': 'Dove vanno i dati',
   'ts.info.priv.desc': 'Tutto avviene in questa pagina: nulla viene salvato, messo nell\'indirizzo o inviato.',
+  'guide.timestamp-converter.step.1': 'Scrivi un timestamp Unix: l\'unità (secondi, millisecondi…) viene riconosciuta da sola.',
+  'guide.timestamp-converter.step.2': 'Scegli il fuso orario e leggi la data in più formati.',
+  'guide.timestamp-converter.step.3': 'Per il verso opposto scrivi una data; per molti valori usa l\'elenco, uno per riga.',
+  'guide.timestamp-converter.q.1': 'Che cos\'è un timestamp Unix?',
+  'guide.timestamp-converter.a.1': 'È il numero di secondi passati dalla mezzanotte UTC del 1° gennaio 1970. Indica un istante preciso, uguale in tutto il mondo: il fuso orario serve solo a mostrarlo.',
+  'guide.timestamp-converter.q.2': 'Perché ottengo una data del 1970 o molto lontana?',
+  'guide.timestamp-converter.a.2': 'Secondi e millisecondi sono stati scambiati. Un valore di oggi ha 10 cifre in secondi e 13 in millisecondi: scegli l\'unità a mano se il riconoscimento non è quello giusto.',
+  'guide.timestamp-converter.q.3': 'Che cos\'è il problema del 2038?',
+  'guide.timestamp-converter.a.3': 'I sistemi che conservano i secondi in 32 bit con segno arrivano al 19 gennaio 2038. Oltre servono 64 bit, che i sistemi moderni usano già.',
+  'guide.timestamp-converter.q.4': 'Come salvo una data in modo che non dia problemi?',
+  'guide.timestamp-converter.a.4': 'Conserva l\'istante in UTC, come timestamp o in ISO 8601 con la Z finale, e convertilo solo quando lo mostri. Per un appuntamento futuro salva anche il fuso, perché le regole dell\'ora legale possono cambiare.',
+  'guide.timestamp-converter.privacy': 'Le conversioni avvengono nel tuo browser e nulla viene inviato.',
 };
 
 const en: typeof it = {
@@ -134,6 +146,18 @@ const en: typeof it = {
     'The time zone is applied with your browser\'s Intl rules. When a local time does not exist or happens twice, you are told and shown which instant was chosen.',
   'ts.info.priv.title': 'Where the data goes',
   'ts.info.priv.desc': 'Everything happens on this page: nothing is saved, put in the address or sent.',
+  'guide.timestamp-converter.step.1': 'Type a Unix timestamp: the unit (seconds, milliseconds…) is recognized automatically.',
+  'guide.timestamp-converter.step.2': 'Choose the time zone and read the date in several formats.',
+  'guide.timestamp-converter.step.3': 'For the other direction type a date; for many values use the list, one per line.',
+  'guide.timestamp-converter.q.1': 'What is a Unix timestamp?',
+  'guide.timestamp-converter.a.1': 'It is the number of seconds since midnight UTC on 1 January 1970. It identifies a precise instant, the same all over the world: the time zone only matters when showing it.',
+  'guide.timestamp-converter.q.2': 'Why do I get a date in 1970 or very far away?',
+  'guide.timestamp-converter.a.2': 'Seconds and milliseconds were swapped. A current value has 10 digits in seconds and 13 in milliseconds: set the unit by hand if the detection is wrong.',
+  'guide.timestamp-converter.q.3': 'What is the year 2038 problem?',
+  'guide.timestamp-converter.a.3': 'Systems that keep seconds in a signed 32-bit number run out on 19 January 2038. Beyond that 64 bits are needed, which modern systems already use.',
+  'guide.timestamp-converter.q.4': 'How do I store a date without trouble?',
+  'guide.timestamp-converter.a.4': 'Keep the instant in UTC, as a timestamp or in ISO 8601 with a final Z, and convert it only when showing it. For a future appointment also store the time zone, because daylight saving rules can change.',
+  'guide.timestamp-converter.privacy': 'Conversions happen in your browser and nothing is sent.',
 };
 
 export const TIMESTAMP_DICTIONARIES: ToolDictionaries = { it, en };

@@ -31,6 +31,18 @@ const it = {
   'tz.empty': 'Scegli una data e un\'ora, oppure premi «Adesso».',
   'tz.copy': 'Copia tutto',
   'tz.offset': 'Scarto dal UTC',
+  'guide.timezone-converter.step.1': 'Scegli data, ora e fuso di partenza, oppure usa l\'ora di adesso.',
+  'guide.timezone-converter.step.2': 'Aggiungi le città o i fusi da confrontare.',
+  'guide.timezone-converter.step.3': 'Leggi l\'ora in ciascuno e controlla se cade il giorno prima o quello dopo.',
+  'guide.timezone-converter.q.1': 'Come fisso una riunione con persone in paesi diversi?',
+  'guide.timezone-converter.a.1': 'Metti la tua ora come partenza, aggiungi le altre città e cerca un orario che resti nella giornata lavorativa di tutti. Nell\'invito scrivi sempre anche il fuso, per esempio «15:00, ora di Roma».',
+  'guide.timezone-converter.q.2': 'Perché la differenza con New York non è sempre di 6 ore?',
+  'guide.timezone-converter.a.2': 'Europa e Stati Uniti cambiano l\'ora in settimane diverse: per qualche settimana a marzo e tra ottobre e novembre la differenza scende a 5 ore. Conta quindi la data, non solo la città.',
+  'guide.timezone-converter.q.3': 'Che differenza c\'è tra UTC, GMT e CET?',
+  'guide.timezone-converter.a.3': 'UTC è il riferimento mondiale e nella pratica coincide con GMT. L\'Italia usa CET, cioè UTC+1, d\'inverno, e CEST, cioè UTC+2, con l\'ora legale.',
+  'guide.timezone-converter.q.4': 'Perché alcuni fusi non sono a ore intere?',
+  'guide.timezone-converter.a.4': 'È una scelta dei singoli paesi: l\'India è a UTC+5:30 e il Nepal a UTC+5:45. Il convertitore ne tiene conto.',
+  'guide.timezone-converter.privacy': 'Gli orari vengono calcolati nel tuo browser e nulla viene inviato.',
 };
 
 const en: typeof it = {
@@ -62,6 +74,18 @@ const en: typeof it = {
   'tz.empty': 'Choose a date and a time, or press "Now".',
   'tz.copy': 'Copy all',
   'tz.offset': 'Offset from UTC',
+  'guide.timezone-converter.step.1': 'Choose the date, time and starting time zone, or use the current time.',
+  'guide.timezone-converter.step.2': 'Add the cities or time zones to compare.',
+  'guide.timezone-converter.step.3': 'Read the time in each one and check whether it falls on the day before or after.',
+  'guide.timezone-converter.q.1': 'How do I plan a meeting with people in different countries?',
+  'guide.timezone-converter.a.1': 'Set your time as the start, add the other cities and look for a time within everyone\'s working day. In the invitation always write the time zone too, for example "3 pm, Rome time".',
+  'guide.timezone-converter.q.2': 'Why is the difference with New York not always 6 hours from Rome?',
+  'guide.timezone-converter.a.2': 'Europe and the United States change clocks in different weeks: for a few weeks in March and between October and November the gap drops to 5 hours. So the date matters, not just the city.',
+  'guide.timezone-converter.q.3': 'What is the difference between UTC, GMT and CET?',
+  'guide.timezone-converter.a.3': 'UTC is the world reference and in practice equals GMT. Italy uses CET, which is UTC+1, in winter, and CEST, UTC+2, in summer.',
+  'guide.timezone-converter.q.4': 'Why are some time zones not whole hours?',
+  'guide.timezone-converter.a.4': 'It is each country\'s choice: India is at UTC+5:30 and Nepal at UTC+5:45. The converter takes this into account.',
+  'guide.timezone-converter.privacy': 'Times are computed in your browser and nothing is sent.',
 };
 
 export const TZ_DICTIONARIES: ToolDictionaries = { it, en };

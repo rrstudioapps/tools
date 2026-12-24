@@ -55,6 +55,18 @@ const it = {
     'Il contrasto è un requisito minimo, non una garanzia di leggibilità: contano anche dimensione, peso del carattere e sfondi non uniformi. Le WCAG 3 (APCA) usano un altro modello, qui non incluso.',
   'cc.info.priv.title': 'Dove vanno i dati',
   'cc.info.priv.desc': 'Tutto avviene in questa pagina: nulla viene salvato, messo nell\'indirizzo o inviato.',
+  'guide.color-contrast-checker.step.1': 'Scegli il colore del testo e quello dello sfondo, con il selettore o scrivendone il codice.',
+  'guide.color-contrast-checker.step.2': 'Leggi il rapporto e l\'esito AA e AAA per testo normale, testo grande ed elementi grafici.',
+  'guide.color-contrast-checker.step.3': 'Se non basta, usa il colore più vicino proposto dallo strumento.',
+  'guide.color-contrast-checker.q.1': 'Quale rapporto devo raggiungere?',
+  'guide.color-contrast-checker.a.1': '4,5:1 per il testo normale e 3:1 per quello grande e per icone, bordi dei campi e pulsanti: è il livello AA, quello richiesto di solito. AAA chiede 7:1 ed è un obiettivo in più, non sempre raggiungibile.',
+  'guide.color-contrast-checker.q.2': 'Il testo grigio chiaro nei campi conta?',
+  'guide.color-contrast-checker.a.2': 'Sì, se spiega che cosa scrivere va letto come il resto. Fanno eccezione i controlli disattivati e i loghi, che le WCAG non obbligano a rispettare.',
+  'guide.color-contrast-checker.q.3': 'E se lo sfondo è una foto o una sfumatura?',
+  'guide.color-contrast-checker.a.3': 'Misura il punto peggiore, cioè dove testo e sfondo sono più simili. Se non raggiunge la soglia aggiungi uno strato scuro o chiaro dietro al testo.',
+  'guide.color-contrast-checker.q.4': 'Il contrasto basta per chi è daltonico?',
+  'guide.color-contrast-checker.a.4': 'Aiuta, perché misura la differenza di luminosità. Ma un\'informazione non deve dipendere solo dal colore: accanto al rosso e al verde metti anche un testo o un\'icona.',
+  'guide.color-contrast-checker.privacy': 'I colori vengono confrontati nel tuo browser e nulla viene inviato.',
 };
 
 const en: typeof it = {
@@ -110,6 +122,18 @@ const en: typeof it = {
     'Contrast is a minimum requirement, not a guarantee of legibility: size, font weight and uneven backgrounds matter too. WCAG 3 (APCA) uses a different model, not included here.',
   'cc.info.priv.title': 'Where the data goes',
   'cc.info.priv.desc': 'Everything happens on this page: nothing is saved, put in the address or sent.',
+  'guide.color-contrast-checker.step.1': 'Choose the text and background colors, with the picker or by typing their code.',
+  'guide.color-contrast-checker.step.2': 'Read the ratio and the AA and AAA results for normal text, large text and graphics.',
+  'guide.color-contrast-checker.step.3': 'If it is not enough, use the closest color suggested by the tool.',
+  'guide.color-contrast-checker.q.1': 'Which ratio must I reach?',
+  'guide.color-contrast-checker.a.1': '4.5:1 for normal text and 3:1 for large text and for icons, field borders and buttons: that is level AA, the one usually required. AAA asks for 7:1 and is an extra goal, not always reachable.',
+  'guide.color-contrast-checker.q.2': 'Does light gray text in fields count?',
+  'guide.color-contrast-checker.a.2': 'Yes, if it explains what to type it must be as readable as the rest. Disabled controls and logos are exceptions that WCAG does not require to comply.',
+  'guide.color-contrast-checker.q.3': 'What if the background is a photo or a gradient?',
+  'guide.color-contrast-checker.a.3': 'Measure the worst point, where text and background are most alike. If it misses the threshold, add a dark or light layer behind the text.',
+  'guide.color-contrast-checker.q.4': 'Is contrast enough for color-blind people?',
+  'guide.color-contrast-checker.a.4': 'It helps, because it measures the difference in brightness. But information must not depend on color alone: next to red and green add a text or an icon.',
+  'guide.color-contrast-checker.privacy': 'Colors are compared in your browser and nothing is sent.',
 };
 
 export const COLOR_CONTRAST_DICTIONARIES: ToolDictionaries = { it, en };

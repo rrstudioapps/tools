@@ -61,6 +61,18 @@ const it = {
     'Lista della spesa\nlatte\npane integrale\nuova (6)\nmele\nbanane\ncaffè in grani',
   'diff.sample.b':
     'Lista della spesa\nlatte di avena\npane integrale\nuova (12)\nmele\nbanane\ncaffè in grani\nbiscotti',
+  'guide.text-diff.step.1': 'Incolla il testo originale e quello modificato, oppure apri due file.',
+  'guide.text-diff.step.2': 'Scegli se ignorare spazi, maiuscole o righe vuote e passa dalla vista affiancata a quella in linea.',
+  'guide.text-diff.step.3': 'Salta da una differenza all\'altra, poi copia o scarica il risultato come patch.',
+  'guide.text-diff.q.1': 'Che cos\'è una patch?',
+  'guide.text-diff.a.1': 'È un file di testo che descrive solo le righe cambiate, nel formato usato da git e dal comando patch. Serve a mandare una modifica senza mandare tutto il file, e chi la riceve può applicarla in automatico.',
+  'guide.text-diff.q.2': 'Perché due righe che sembrano uguali risultano diverse?',
+  'guide.text-diff.a.2': 'Di solito cambiano caratteri che non si vedono: spazi in fondo alla riga, tabulazioni al posto di spazi, virgolette tipografiche o una codifica diversa. Prova «Ignora gli spazi»: se la differenza sparisce, era quello.',
+  'guide.text-diff.q.3': 'Posso confrontare due file Word o PDF?',
+  'guide.text-diff.a.3': 'Non direttamente: qui si confronta testo semplice. Copia il contenuto e incollalo nei due campi, oppure estrai prima il testo dal PDF con lo strumento apposito.',
+  'guide.text-diff.q.4': 'Va bene anche per JSON e XML?',
+  'guide.text-diff.a.4': 'Sì, riga per riga, ma un ordine diverso delle chiavi risulta come differenza. Per confrontare i dati e non il testo ci sono gli strumenti dedicati al confronto di JSON e di XML.',
+  'guide.text-diff.privacy': 'I due testi restano nel tuo browser e non vengono inviati.',
 };
 
 const en: typeof it = {
@@ -122,6 +134,18 @@ const en: typeof it = {
     'Shopping list\nmilk\nwholemeal bread\neggs (6)\napples\nbananas\ncoffee beans',
   'diff.sample.b':
     'Shopping list\noat milk\nwholemeal bread\neggs (12)\napples\nbananas\ncoffee beans\ncookies',
+  'guide.text-diff.step.1': 'Paste the original and the changed text, or open two files.',
+  'guide.text-diff.step.2': 'Choose whether to ignore spaces, case or blank lines, and switch between side-by-side and inline view.',
+  'guide.text-diff.step.3': 'Jump from one difference to the next, then copy or download the result as a patch.',
+  'guide.text-diff.q.1': 'What is a patch?',
+  'guide.text-diff.a.1': 'It is a text file describing only the changed lines, in the format used by git and the patch command. It lets you send a change without sending the whole file, and whoever receives it can apply it automatically.',
+  'guide.text-diff.q.2': 'Why do two lines that look the same show up as different?',
+  'guide.text-diff.a.2': 'Usually the change is in characters you cannot see: trailing spaces, tabs instead of spaces, curly quotes or a different encoding. Try ignoring spaces: if the difference goes away, that was it.',
+  'guide.text-diff.q.3': 'Can I compare two Word or PDF files?',
+  'guide.text-diff.a.3': 'Not directly: this compares plain text. Copy the content and paste it into the two fields, or extract the text from the PDF first with the dedicated tool.',
+  'guide.text-diff.q.4': 'Does it work for JSON and XML too?',
+  'guide.text-diff.a.4': 'Yes, line by line, but keys in a different order show up as a difference. To compare the data rather than the text, use the dedicated JSON and XML comparison tools.',
+  'guide.text-diff.privacy': 'Both texts stay in your browser and are not sent anywhere.',
 };
 
 export const DIFF_DICTIONARIES: ToolDictionaries = { it, en };

@@ -55,6 +55,18 @@ const it = {
   'rx.example.cap': 'CAP italiano',
   'rx.example.cf': 'Codice fiscale',
   'rx.example.iban': 'IBAN italiano',
+  'guide.regex-tester.step.1': 'Scrivi l\'espressione regolare e scegli i flag, per esempio g per trovare tutte le corrispondenze.',
+  'guide.regex-tester.step.2': 'Incolla un testo di prova: le corrispondenze si evidenziano subito, con i gruppi catturati.',
+  'guide.regex-tester.step.3': 'Prova la sostituzione con $1 o $<nome> e copia il pattern o il risultato.',
+  'guide.regex-tester.q.1': 'Perché il pattern trova solo la prima corrispondenza?',
+  'guide.regex-tester.a.1': 'Manca il flag g. Senza, JavaScript si ferma alla prima, sia nella ricerca sia nella sostituzione.',
+  'guide.regex-tester.q.2': 'Funziona anche in Python, PHP o Java?',
+  'guide.regex-tester.a.2': 'Qui vale la sintassi di JavaScript. La parte comune (classi, quantificatori, gruppi) è quasi uguale ovunque, ma cambiano i gruppi con nome, i lookbehind e i flag: in Python, per esempio, un gruppo con nome si scrive (?P<nome>…).',
+  'guide.regex-tester.q.3': 'Perché l\'espressione è stata fermata?',
+  'guide.regex-tester.a.3': 'Alcuni pattern, come (a+)+$, su certi testi provano un numero enorme di combinazioni: si chiama backtracking catastrofico. Un limite di tempo evita che la pagina si blocchi. Riscrivi il pattern evitando quantificatori annidati.',
+  'guide.regex-tester.q.4': 'Come cerco un punto o una parentesi?',
+  'guide.regex-tester.a.4': 'Metti una barra rovesciata davanti: \\. per il punto, \\( per la parentesi. Vale per tutti i caratteri speciali: . * + ? ^ $ ( ) [ ] { } | \\.',
+  'guide.regex-tester.privacy': 'Pattern e testo restano nel tuo browser: l\'espressione viene eseguita sul tuo dispositivo.',
 } as const;
 
 const en: Record<keyof typeof it, string> = {
@@ -110,6 +122,18 @@ const en: Record<keyof typeof it, string> = {
   'rx.example.cap': 'Italian postal code (CAP)',
   'rx.example.cf': 'Italian tax code (codice fiscale)',
   'rx.example.iban': 'Italian IBAN',
+  'guide.regex-tester.step.1': 'Write the regular expression and choose the flags, for example g to find every match.',
+  'guide.regex-tester.step.2': 'Paste a test text: matches are highlighted right away, with the captured groups.',
+  'guide.regex-tester.step.3': 'Try the replacement with $1 or $<name>, and copy the pattern or the result.',
+  'guide.regex-tester.q.1': 'Why does the pattern find only the first match?',
+  'guide.regex-tester.a.1': 'The g flag is missing. Without it JavaScript stops at the first match, both when searching and when replacing.',
+  'guide.regex-tester.q.2': 'Does it work in Python, PHP or Java too?',
+  'guide.regex-tester.a.2': 'The syntax here is JavaScript. The common part (classes, quantifiers, groups) is almost the same everywhere, but named groups, lookbehinds and flags differ: in Python, for example, a named group is written (?P<name>…).',
+  'guide.regex-tester.q.3': 'Why was the expression stopped?',
+  'guide.regex-tester.a.3': 'Some patterns, such as (a+)+$, try a huge number of combinations on certain texts: this is called catastrophic backtracking. A time limit keeps the page from freezing. Rewrite the pattern without nested quantifiers.',
+  'guide.regex-tester.q.4': 'How do I search for a dot or a bracket?',
+  'guide.regex-tester.a.4': 'Put a backslash in front: \\. for the dot, \\( for the bracket. The same goes for every special character: . * + ? ^ $ ( ) [ ] { } | \\.',
+  'guide.regex-tester.privacy': 'The pattern and the text stay in your browser: the expression runs on your device.',
 };
 
 export const RX_DICTIONARIES: ToolDictionaries = { it, en };

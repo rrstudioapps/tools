@@ -85,6 +85,18 @@ const it = {
   'pf.h.immacolata': 'Immacolata Concezione',
   'pf.h.natale': 'Natale',
   'pf.h.santo-stefano': 'Santo Stefano',
+  'guide.ponti-e-festivita.step.1': 'Scegli l\'anno in alto.',
+  'guide.ponti-e-festivita.step.2': 'Guarda le festività, i ponti e quanti giorni di ferie servono per ogni periodo.',
+  'guide.ponti-e-festivita.step.3': 'Scarica il calendario .ics o stampa la pagina per tenerla a portata di mano.',
+  'guide.ponti-e-festivita.q.1': 'Che cosa si intende per ponte?',
+  'guide.ponti-e-festivita.a.1': 'Una festa di martedì o di giovedì: con un solo giorno di ferie, il lunedì prima o il venerdì dopo, si ottengono quattro giorni liberi di fila.',
+  'guide.ponti-e-festivita.q.2': 'Il santo patrono è compreso?',
+  'guide.ponti-e-festivita.a.2': 'No, cambia da comune a comune. Se nel tuo è un giorno festivo aggiungilo tu, sia per i ponti sia per il conteggio dei giorni lavorativi.',
+  'guide.ponti-e-festivita.q.3': 'I conti valgono anche per chi lavora il sabato?',
+  'guide.ponti-e-festivita.a.3': 'No, si considerano lavorativi i giorni da lunedì a venerdì. Con turni o settimana di sei giorni usa lo strumento per il calcolo dei giorni lavorativi, dove puoi scegliere quali contare.',
+  'guide.ponti-e-festivita.q.4': 'Una festa che cade di domenica si recupera?',
+  'guide.ponti-e-festivita.a.4': 'In Italia non viene spostata al lunedì, come accade in altri paesi. Alcuni contratti di lavoro prevedono però un compenso o un permesso: controlla il tuo.',
+  'guide.ponti-e-festivita.privacy': 'Le date vengono calcolate nel tuo browser e nulla viene inviato.',
 };
 
 const en: typeof it = {
@@ -169,6 +181,18 @@ const en: typeof it = {
   'pf.h.immacolata': 'Immacolata Concezione (Immaculate Conception)',
   'pf.h.natale': 'Natale (Christmas)',
   'pf.h.santo-stefano': 'Santo Stefano (St Stephen’s Day)',
+  'guide.ponti-e-festivita.step.1': 'Choose the year at the top.',
+  'guide.ponti-e-festivita.step.2': 'Look at the Italian holidays, the long weekends and how many days off each period takes.',
+  'guide.ponti-e-festivita.step.3': 'Download the .ics calendar or print the page to keep it at hand.',
+  'guide.ponti-e-festivita.q.1': 'What is a "ponte"?',
+  'guide.ponti-e-festivita.a.1': 'Literally a bridge: a holiday on a Tuesday or Thursday, where a single day off, the Monday before or the Friday after, gives four free days in a row.',
+  'guide.ponti-e-festivita.q.2': 'Is the patron saint\'s day included?',
+  'guide.ponti-e-festivita.a.2': 'No, it changes from town to town. If it is a holiday where you are, add it yourself, both for long weekends and for the working day count.',
+  'guide.ponti-e-festivita.q.3': 'Do the figures work for people who work on Saturdays?',
+  'guide.ponti-e-festivita.a.3': 'No, working days are Monday to Friday. With shifts or a six-day week use the working days calculator, where you can choose which days count.',
+  'guide.ponti-e-festivita.q.4': 'Is a holiday that falls on a Sunday moved?',
+  'guide.ponti-e-festivita.a.4': 'In Italy it is not moved to Monday, as happens in other countries. Some work contracts do provide extra pay or time off, though: check yours.',
+  'guide.ponti-e-festivita.privacy': 'Dates are computed in your browser and nothing is sent.',
 };
 
 export const PONTI_E_FESTIVITA_DICTIONARIES: ToolDictionaries = { it, en };

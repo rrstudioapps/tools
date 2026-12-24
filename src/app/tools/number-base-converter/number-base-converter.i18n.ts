@@ -70,6 +70,18 @@ const it = {
   'nb.float.overflow': 'Il numero è troppo grande per questo formato: diventa infinito.',
   'nb.float.underflow': 'Il numero è troppo piccolo per questo formato: diventa zero.',
   'nb.float.fromBits': 'Schema di bit decodificato così com\'è.',
+  'guide.number-base-converter.step.1': 'Scrivi il numero e indica in quale base è scritto.',
+  'guide.number-base-converter.step.2': 'Leggilo in binario, ottale, decimale, esadecimale o in un\'altra base da 2 a 36.',
+  'guide.number-base-converter.step.3': 'Scorri per il complemento a due e per la rappresentazione in virgola mobile.',
+  'guide.number-base-converter.q.1': 'Perché in programmazione si usa l\'esadecimale?',
+  'guide.number-base-converter.a.1': 'Ogni cifra esadecimale corrisponde esattamente a 4 bit, quindi un byte sono sempre due cifre. Si legge molto meglio di una fila di zeri e uno: FF invece di 11111111.',
+  'guide.number-base-converter.q.2': 'Come si scrivono i numeri negativi in binario?',
+  'guide.number-base-converter.a.2': 'Con il complemento a due: si invertono i bit e si aggiunge 1. A 8 bit -1 è 11111111, lo stesso schema del 255 senza segno: è il tipo di dato a decidere come leggerlo.',
+  'guide.number-base-converter.q.3': 'Perché 0,1 + 0,2 non fa 0,3 nei programmi?',
+  'guide.number-base-converter.a.3': '0,1 in binario è periodico, come 1/3 in decimale, e viene arrotondato. La sezione sulla virgola mobile mostra il valore che il computer memorizza davvero.',
+  'guide.number-base-converter.q.4': 'Che cosa significano 0x, 0b e 0o?',
+  'guide.number-base-converter.a.4': 'Sono i prefissi usati da molti linguaggi per dire in quale base è scritto un numero: 0x esadecimale, 0b binario, 0o ottale.',
+  'guide.number-base-converter.privacy': 'Il numero resta nel tuo browser e non viene inviato.',
 };
 
 const en: typeof it = {
@@ -140,6 +152,18 @@ const en: typeof it = {
   'nb.float.overflow': 'The number is too large for this format: it becomes infinity.',
   'nb.float.underflow': 'The number is too small for this format: it becomes zero.',
   'nb.float.fromBits': 'Bit pattern decoded as it is.',
+  'guide.number-base-converter.step.1': 'Type the number and say which base it is written in.',
+  'guide.number-base-converter.step.2': 'Read it in binary, octal, decimal, hexadecimal or another base from 2 to 36.',
+  'guide.number-base-converter.step.3': 'Scroll down for two\'s complement and the floating-point representation.',
+  'guide.number-base-converter.q.1': 'Why is hexadecimal used in programming?',
+  'guide.number-base-converter.a.1': 'Each hexadecimal digit is exactly 4 bits, so a byte is always two digits. It is much easier to read than a row of zeros and ones: FF instead of 11111111.',
+  'guide.number-base-converter.q.2': 'How are negative numbers written in binary?',
+  'guide.number-base-converter.a.2': 'With two\'s complement: invert the bits and add 1. In 8 bits -1 is 11111111, the same pattern as unsigned 255: the data type decides how to read it.',
+  'guide.number-base-converter.q.3': 'Why is 0.1 + 0.2 not 0.3 in programs?',
+  'guide.number-base-converter.a.3': '0.1 is a repeating number in binary, like 1/3 in decimal, and gets rounded. The floating-point section shows the value the computer really stores.',
+  'guide.number-base-converter.q.4': 'What do 0x, 0b and 0o mean?',
+  'guide.number-base-converter.a.4': 'They are the prefixes many languages use to say which base a number is written in: 0x hexadecimal, 0b binary, 0o octal.',
+  'guide.number-base-converter.privacy': 'The number stays in your browser and is not sent.',
 };
 
 export const NB_DICTIONARIES: ToolDictionaries = { it, en };

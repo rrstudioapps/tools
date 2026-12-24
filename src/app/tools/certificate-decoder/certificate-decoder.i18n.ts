@@ -86,6 +86,18 @@ const it = {
     'Non controlla che la catena arrivi a una radice attendibile, né la revoca (CRL, OCSP): legge solo i dati contenuti. Per la CSR verifica invece la firma interna.',
   'cert.info.priv.title': 'Dove vanno i dati',
   'cert.info.priv.desc': 'Il certificato è elaborato in questa pagina: nulla viene caricato o salvato. I certificati sono pubblici, ma in ogni caso restano qui.',
+  'guide.certificate-decoder.step.1': 'Incolla il certificato in PEM o trascina un file .pem, .crt, .cer, .der o .csr.',
+  'guide.certificate-decoder.step.2': 'Controlla nomi coperti (SAN), date di validità ed emittente.',
+  'guide.certificate-decoder.step.3': 'Per una catena verifica che gli elementi siano nell\'ordine giusto, dal sito alla radice.',
+  'guide.certificate-decoder.q.1': 'Come scarico il certificato di un sito?',
+  'guide.certificate-decoder.a.1': 'Dal lucchetto del browser, tra i dettagli del certificato, puoi esportarlo. Da terminale: openssl s_client -connect esempio.it:443 -servername esempio.it e copia il blocco BEGIN CERTIFICATE.',
+  'guide.certificate-decoder.q.2': 'Lo strumento dice se il certificato è affidabile?',
+  'guide.certificate-decoder.a.2': 'No: ne legge il contenuto. Che sia affidabile lo decide il browser, controllando che la catena arrivi a un\'autorità riconosciuta e che non sia stato revocato.',
+  'guide.certificate-decoder.q.3': 'Perché il browser segnala un errore anche se il certificato non è scaduto?',
+  'guide.certificate-decoder.a.3': 'Le cause più comuni sono il nome del sito che manca nei SAN, un certificato intermedio non inviato dal server o l\'orologio del computer sbagliato.',
+  'guide.certificate-decoder.q.4': 'Un certificato contiene la chiave privata?',
+  'guide.certificate-decoder.a.4': 'No, solo quella pubblica: è fatto per essere mostrato a tutti. Se il tuo file contiene BEGIN PRIVATE KEY non condividerlo; se è già successo, richiedi un certificato nuovo.',
+  'guide.certificate-decoder.privacy': 'Il certificato viene letto nel tuo browser e non viene inviato.',
 };
 
 const en: typeof it = {
@@ -172,6 +184,18 @@ const en: typeof it = {
     'It does not check that the chain reaches a trusted root, nor revocation (CRL, OCSP): it only reads the data inside. For a CSR it does verify the internal signature.',
   'cert.info.priv.title': 'Where the data goes',
   'cert.info.priv.desc': 'The certificate is processed on this page: nothing is uploaded or saved. Certificates are public, but they stay here anyway.',
+  'guide.certificate-decoder.step.1': 'Paste the certificate as PEM or drop a .pem, .crt, .cer, .der or .csr file.',
+  'guide.certificate-decoder.step.2': 'Check the covered names (SAN), the validity dates and the issuer.',
+  'guide.certificate-decoder.step.3': 'For a chain, check that the items are in the right order, from the site to the root.',
+  'guide.certificate-decoder.q.1': 'How do I get the certificate of a site?',
+  'guide.certificate-decoder.a.1': 'From the browser padlock, in the certificate details, you can export it. In a terminal: openssl s_client -connect example.com:443 -servername example.com and copy the BEGIN CERTIFICATE block.',
+  'guide.certificate-decoder.q.2': 'Does the tool say whether the certificate is trusted?',
+  'guide.certificate-decoder.a.2': 'No: it reads its content. The browser decides whether it is trusted, checking that the chain reaches a known authority and that it has not been revoked.',
+  'guide.certificate-decoder.q.3': 'Why does the browser show an error if the certificate has not expired?',
+  'guide.certificate-decoder.a.3': 'The usual causes are the site name missing from the SANs, an intermediate certificate not sent by the server, or a wrong computer clock.',
+  'guide.certificate-decoder.q.4': 'Does a certificate contain the private key?',
+  'guide.certificate-decoder.a.4': 'No, only the public one: it is meant to be shown to everybody. If your file contains BEGIN PRIVATE KEY do not share it; if you already did, request a new certificate.',
+  'guide.certificate-decoder.privacy': 'The certificate is read in your browser and is not sent.',
 };
 
 export const CERT_DICTIONARIES: ToolDictionaries = { it, en };

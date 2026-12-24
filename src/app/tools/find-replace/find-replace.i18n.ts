@@ -58,6 +58,18 @@ const it = {
   'fr.info.safe.title': 'Protezione e privacy',
   'fr.info.safe.desc':
     'Le regex vengono eseguite in un Web Worker e fermate dopo {s} secondi, così un pattern catastrofico non blocca la pagina. Il testo non lascia il browser.',
+  'guide.find-replace.step.1': 'Incolla il testo e scrivi che cosa cercare e con che cosa sostituirlo.',
+  'guide.find-replace.step.2': 'Aggiungi altre regole se servono: si applicano in ordine, dall\'alto in basso.',
+  'guide.find-replace.step.3': 'Guarda le corrispondenze evidenziate e copia il risultato.',
+  'guide.find-replace.q.1': 'Come elimino una parola invece di sostituirla?',
+  'guide.find-replace.a.1': 'Lascia vuoto il campo della sostituzione. Se restano spazi doppi, aggiungi una seconda regola che cerca due spazi e ne mette uno.',
+  'guide.find-replace.q.2': 'Come cambio una parola senza toccare quelle che la contengono?',
+  'guide.find-replace.a.2': 'Attiva «Solo parole intere»: cercando «arte» non verranno modificate «parte» o «cartello».',
+  'guide.find-replace.q.3': 'Perché l\'ordine delle regole conta?',
+  'guide.find-replace.a.3': 'Ogni regola lavora sul testo prodotto dalla precedente. Per scambiare A e B servono tre regole: A in un segno provvisorio, B in A, il segno provvisorio in B.',
+  'guide.find-replace.q.4': 'Come unisco le righe andate a capo per sbaglio?',
+  'guide.find-replace.a.4': 'Passa alla modalità regex, cerca \\n e sostituisci con uno spazio. Per tenere i paragrafi, cerca (?<!\\n)\\n(?!\\n), che ignora gli a capo doppi.',
+  'guide.find-replace.privacy': 'Il testo resta nel tuo browser e non viene inviato.',
 };
 
 const en: typeof it = {
@@ -116,6 +128,18 @@ const en: typeof it = {
   'fr.info.safe.title': 'Protection and privacy',
   'fr.info.safe.desc':
     'Regexes run in a Web Worker and are stopped after {s} seconds, so a catastrophic pattern cannot freeze the page. The text never leaves the browser.',
+  'guide.find-replace.step.1': 'Paste the text and type what to find and what to replace it with.',
+  'guide.find-replace.step.2': 'Add more rules if needed: they apply in order, from top to bottom.',
+  'guide.find-replace.step.3': 'Check the highlighted matches and copy the result.',
+  'guide.find-replace.q.1': 'How do I delete a word instead of replacing it?',
+  'guide.find-replace.a.1': 'Leave the replacement field empty. If double spaces remain, add a second rule that finds two spaces and puts one.',
+  'guide.find-replace.q.2': 'How do I change a word without touching the ones that contain it?',
+  'guide.find-replace.a.2': 'Turn on whole words only: searching for "art" will not change "part" or "article".',
+  'guide.find-replace.q.3': 'Why does the order of the rules matter?',
+  'guide.find-replace.a.3': 'Each rule works on the text produced by the previous one. To swap A and B you need three rules: A into a placeholder, B into A, the placeholder into B.',
+  'guide.find-replace.q.4': 'How do I join lines that were broken by mistake?',
+  'guide.find-replace.a.4': 'Switch to regex mode, search for \\n and replace it with a space. To keep paragraphs, search for (?<!\\n)\\n(?!\\n), which ignores double line breaks.',
+  'guide.find-replace.privacy': 'The text stays in your browser and is not sent.',
 };
 
 export const FR_DICTIONARIES: ToolDictionaries = { it, en };

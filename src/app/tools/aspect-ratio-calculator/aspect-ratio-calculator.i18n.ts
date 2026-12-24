@@ -57,6 +57,7 @@ const it = {
   'guide.aspect-ratio-calculator.a.4': 'Aggiungi la proprietà (per esempio aspect-ratio: 16 / 9) a un elemento con larghezza definita: l\'altezza segue il rapporto. Per i browser molto vecchi esiste il ripiego con padding-top in percentuale.',
   'guide.aspect-ratio-calculator.q.5': 'I dati vengono inviati a un server?',
   'guide.aspect-ratio-calculator.a.5': 'No: tutto avviene nel tuo browser.',
+  'guide.aspect-ratio-calculator.privacy': 'Il calcolo avviene nel tuo browser e nulla viene inviato.',
 };
 
 const en: typeof it = {
@@ -114,6 +115,7 @@ const en: typeof it = {
   'guide.aspect-ratio-calculator.a.4': 'Add the property (for example aspect-ratio: 16 / 9) to an element with a defined width: the height follows the ratio. For very old browsers there is the fallback with a percentage padding-top.',
   'guide.aspect-ratio-calculator.q.5': 'Is my data sent to a server?',
   'guide.aspect-ratio-calculator.a.5': 'No: everything runs in your browser.',
+  'guide.aspect-ratio-calculator.privacy': 'The calculation happens in your browser and nothing is sent.',
 };
 
 export const ASPECT_DICTIONARIES: ToolDictionaries = { it, en };

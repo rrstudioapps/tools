@@ -46,6 +46,18 @@ const it = {
   'sss.info.priv.title': 'Privacy',
   'sss.info.priv.desc':
     'Segreto e parti sono calcolati nel tuo browser con numeri casuali di crypto.getRandomValues: non sono inviati, salvati né messi in un link. Chiudendo la pagina spariscono.',
+  'guide.shamir-secret-sharing.step.1': 'Scrivi il segreto e scegli quante parti creare (N) e quante ne servono per ricostruirlo (K).',
+  'guide.shamir-secret-sharing.step.2': 'Dividi il segreto e consegna ogni parte a una persona o in un luogo diverso.',
+  'guide.shamir-secret-sharing.step.3': 'Per ricostruirlo incolla almeno K parti, una per riga.',
+  'guide.shamir-secret-sharing.q.1': 'Quali valori di N e K conviene scegliere?',
+  'guide.shamir-secret-sharing.a.1': '3 su 5 è un buon punto di partenza: puoi perdere due parti senza problemi e nessuno, da solo o in coppia, può leggere il segreto. Con K uguale a N basta perderne una per perdere tutto.',
+  'guide.shamir-secret-sharing.q.2': 'Chi ha una sola parte può scoprire qualcosa?',
+  'guide.shamir-secret-sharing.a.2': 'No. Con meno di K parti ogni segreto possibile resta ugualmente probabile, qualunque sia la potenza di calcolo. Si può però stimare la lunghezza del segreto.',
+  'guide.shamir-secret-sharing.q.3': 'Posso ricostruirlo fra qualche anno con un altro programma?',
+  'guide.shamir-secret-sharing.a.3': 'Il formato delle parti è quello di questo strumento, quindi non contare su altri programmi. Conserva insieme alle parti una nota con il nome dello strumento, e fai una prova di ricostruzione prima di fidarti.',
+  'guide.shamir-secret-sharing.q.4': 'Posso aggiungere una parte in un secondo momento?',
+  'guide.shamir-secret-sharing.a.4': 'No, dividendo di nuovo nascono parti diverse che non si combinano con le vecchie. Se serve una persona in più, ripeti la divisione e fai distruggere le parti precedenti.',
+  'guide.shamir-secret-sharing.privacy': 'Il segreto e le parti restano nel tuo browser e non vengono inviati.',
 };
 
 const en: typeof it = {
@@ -92,6 +104,18 @@ const en: typeof it = {
   'sss.info.priv.title': 'Privacy',
   'sss.info.priv.desc':
     'Secret and shares are computed in your browser with random numbers from crypto.getRandomValues: they are not sent, stored or put in a link. They disappear when you close the page.',
+  'guide.shamir-secret-sharing.step.1': 'Type the secret and choose how many shares to create (N) and how many are needed to rebuild it (K).',
+  'guide.shamir-secret-sharing.step.2': 'Split the secret and give each share to a different person or place.',
+  'guide.shamir-secret-sharing.step.3': 'To rebuild it, paste at least K shares, one per line.',
+  'guide.shamir-secret-sharing.q.1': 'Which values of N and K should I choose?',
+  'guide.shamir-secret-sharing.a.1': '3 of 5 is a good starting point: you can lose two shares without trouble, and nobody, alone or in a pair, can read the secret. With K equal to N, losing one share means losing everything.',
+  'guide.shamir-secret-sharing.q.2': 'Can someone with a single share learn anything?',
+  'guide.shamir-secret-sharing.a.2': 'No. With fewer than K shares every possible secret stays equally likely, whatever the computing power. The length of the secret can be estimated, though.',
+  'guide.shamir-secret-sharing.q.3': 'Can I rebuild it in a few years with another program?',
+  'guide.shamir-secret-sharing.a.3': 'The share format is specific to this tool, so do not count on other programs. Keep a note with the tool name together with the shares, and do a test rebuild before relying on it.',
+  'guide.shamir-secret-sharing.q.4': 'Can I add a share later?',
+  'guide.shamir-secret-sharing.a.4': 'No, splitting again creates different shares that do not combine with the old ones. If you need one more person, repeat the split and have the previous shares destroyed.',
+  'guide.shamir-secret-sharing.privacy': 'The secret and the shares stay in your browser and are not sent.',
 };
 
 export const SHAMIR_DICTIONARIES: ToolDictionaries = { it, en };

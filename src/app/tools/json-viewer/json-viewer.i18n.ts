@@ -75,6 +75,18 @@ const it = {
   'jv.truncated': 'Albero molto grande: aperti i primi {n} nodi.',
   'jv.textBig': 'Testo molto lungo: passa alla vista Albero per analizzarlo.',
   'jv.textTooBig': 'Documento troppo grande per la vista Testo: usa Copia o Scarica .json.',
+  'guide.json-viewer.step.1': 'Incolla un JSON o trascina un file (massimo 50 MB).',
+  'guide.json-viewer.step.2': 'Esplora l\'albero, espandi fino al livello che vuoi e cerca tra chiavi e valori.',
+  'guide.json-viewer.step.3': 'Seleziona un nodo per copiarne il percorso o modificarlo, poi copia o scarica il documento.',
+  'guide.json-viewer.q.1': 'Dove trovo l\'errore se il JSON non è valido?',
+  'guide.json-viewer.a.1': 'Il messaggio indica riga e colonna. Le cause più comuni sono una virgola dopo l\'ultimo elemento, gli apici singoli al posto delle virgolette e i commenti, che il JSON non prevede.',
+  'guide.json-viewer.q.2': 'A cosa serve il percorso di un nodo?',
+  'guide.json-viewer.a.2': 'Dice come raggiungere quel valore dal codice o da una query, per esempio ordini[0].cliente.nome. È utile quando il documento è profondo e non vuoi contare i livelli a mano.',
+  'guide.json-viewer.q.3': 'Posso annullare una modifica?',
+  'guide.json-viewer.a.3': 'Sì, ci sono annulla e ripeti. Le modifiche valgono solo per la copia aperta nella pagina: il file sul tuo dispositivo non cambia finché non scarichi quello nuovo.',
+  'guide.json-viewer.q.4': 'Perché un file grande si apre solo in parte?',
+  'guide.json-viewer.a.4': 'Per non bloccare il browser l\'albero mostra i primi nodi e carica gli altri quando servono. La ricerca lavora comunque sul documento.',
+  'guide.json-viewer.privacy': 'Il documento viene letto e modificato nel tuo browser e non lascia il dispositivo.',
 };
 
 const en: typeof it = {
@@ -150,6 +162,18 @@ const en: typeof it = {
   'jv.truncated': 'Very large tree: the first {n} nodes were opened.',
   'jv.textBig': 'Very long text: switch to the Tree view to parse it.',
   'jv.textTooBig': 'Document too large for the Text view: use Copy or Download .json.',
+  'guide.json-viewer.step.1': 'Paste some JSON or drop a file (up to 50 MB).',
+  'guide.json-viewer.step.2': 'Explore the tree, expand it to the level you want, and search keys and values.',
+  'guide.json-viewer.step.3': 'Select a node to copy its path or edit it, then copy or download the document.',
+  'guide.json-viewer.q.1': 'Where do I find the error if the JSON is invalid?',
+  'guide.json-viewer.a.1': 'The message gives the line and column. The usual causes are a comma after the last item, single quotes instead of double quotes, and comments, which JSON does not allow.',
+  'guide.json-viewer.q.2': 'What is the path of a node for?',
+  'guide.json-viewer.a.2': 'It says how to reach that value from code or from a query, for example orders[0].customer.name. It helps when the document is deep and you do not want to count levels by hand.',
+  'guide.json-viewer.q.3': 'Can I undo an edit?',
+  'guide.json-viewer.a.3': 'Yes, there are undo and redo. Edits only affect the copy open in the page: the file on your device does not change until you download the new one.',
+  'guide.json-viewer.q.4': 'Why does a large file open only in part?',
+  'guide.json-viewer.a.4': 'To keep the browser responsive, the tree shows the first nodes and loads the others when needed. The search still works on the document.',
+  'guide.json-viewer.privacy': 'The document is read and edited in your browser and never leaves your device.',
 };
 
 export const JSON_VIEWER_DICTIONARIES: ToolDictionaries = { it, en };

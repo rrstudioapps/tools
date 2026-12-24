@@ -63,6 +63,18 @@ const it = {
     'Per prudenza il viewBox, il titolo e gli id restano com\'erano: servono a ridimensionare l\'immagine, all\'accessibilità e ai riferimenti da CSS e JavaScript. Puoi toglierli dalle opzioni.',
   'svgo.info.priv.title': 'Dove vanno i dati',
   'svgo.info.priv.desc': 'I file vengono letti ed elaborati in questa pagina: non vengono caricati da nessuna parte.',
+  'guide.svg-optimizer.step.1': 'Trascina uno o più file SVG, oppure incolla il codice.',
+  'guide.svg-optimizer.step.2': 'Regola la precisione e scegli che cosa togliere.',
+  'guide.svg-optimizer.step.3': 'Confronta le due anteprime, poi scarica il singolo file o lo ZIP con tutti.',
+  'guide.svg-optimizer.q.1': 'Perché un SVG esportato è così pesante?',
+  'guide.svg-optimizer.a.1': 'I programmi di disegno aggiungono metadati, livelli nascosti e coordinate con molti decimali. Togliendoli il file spesso si dimezza e l\'aspetto non cambia.',
+  'guide.svg-optimizer.q.2': 'Il disegno è cambiato: che cosa faccio?',
+  'guide.svg-optimizer.a.2': 'Aumenta di uno o due i decimali della precisione: nei disegni piccoli o molto dettagliati tre possono non bastare. Se hai animazioni, lascia stare gli id.',
+  'guide.svg-optimizer.q.3': 'Perché conviene tenere il viewBox?',
+  'guide.svg-optimizer.a.3': 'È ciò che permette all\'immagine di ridimensionarsi con il CSS. Senza, il disegno resta alla misura originale e può venire tagliato.',
+  'guide.svg-optimizer.q.4': 'Un SVG scaricato da internet è sicuro?',
+  'guide.svg-optimizer.a.4': 'Può contenere script. Usato come immagine, con il tag img, il browser non li esegue; incollato direttamente nell\'HTML invece sì. Controlla i file che arrivano da altri.',
+  'guide.svg-optimizer.privacy': 'I file vengono ottimizzati nel tuo browser e non vengono caricati.',
 };
 
 const en: typeof it = {
@@ -126,6 +138,18 @@ const en: typeof it = {
     'To be safe the viewBox, title and ids stay as they were: they are needed to scale the image, for accessibility and for references from CSS and JavaScript. You can remove them in the options.',
   'svgo.info.priv.title': 'Where the data goes',
   'svgo.info.priv.desc': 'Files are read and processed on this page: they are not uploaded anywhere.',
+  'guide.svg-optimizer.step.1': 'Drop one or more SVG files, or paste the code.',
+  'guide.svg-optimizer.step.2': 'Set the precision and choose what to remove.',
+  'guide.svg-optimizer.step.3': 'Compare the two previews, then download the single file or the ZIP with all of them.',
+  'guide.svg-optimizer.q.1': 'Why is an exported SVG so heavy?',
+  'guide.svg-optimizer.a.1': 'Drawing programs add metadata, hidden layers and coordinates with many decimals. Without them the file is often half the size and looks the same.',
+  'guide.svg-optimizer.q.2': 'The drawing changed: what do I do?',
+  'guide.svg-optimizer.a.2': 'Raise the precision by one or two decimals: for small or very detailed drawings three may not be enough. If you have animations, leave the ids alone.',
+  'guide.svg-optimizer.q.3': 'Why keep the viewBox?',
+  'guide.svg-optimizer.a.3': 'It is what lets the image scale with CSS. Without it the drawing stays at its original size and may be cut off.',
+  'guide.svg-optimizer.q.4': 'Is an SVG downloaded from the internet safe?',
+  'guide.svg-optimizer.a.4': 'It can contain scripts. Used as an image, with the img tag, the browser does not run them; pasted directly into HTML, it does. Check files that come from others.',
+  'guide.svg-optimizer.privacy': 'Files are optimized in your browser and are not uploaded.',
 };
 
 export const SVGO_DICTIONARIES: ToolDictionaries = { it, en };

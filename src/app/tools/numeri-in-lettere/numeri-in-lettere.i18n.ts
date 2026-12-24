@@ -42,6 +42,7 @@ const it = {
   'guide.numeri-in-lettere.a.5': 'Fino a 999.999.999.999 (novecentonovantanove miliardi…), con decimali e, in modalità testo normale, anche numeri negativi.',
   'guide.numeri-in-lettere.q.6': 'Il numero viene inviato a un server?',
   'guide.numeri-in-lettere.a.6': 'No: la conversione avviene nel tuo browser e non viene salvato nulla.',
+  'guide.numeri-in-lettere.privacy': 'Il numero viene convertito nel tuo browser e non viene inviato.',
 };
 
 const en: typeof it = {
@@ -84,6 +85,7 @@ const en: typeof it = {
   'guide.numeri-in-lettere.a.5': 'Up to 999,999,999,999 (novecentonovantanove miliardi…), with decimals and, in plain text mode, negative numbers.',
   'guide.numeri-in-lettere.q.6': 'Is the number sent to a server?',
   'guide.numeri-in-lettere.a.6': 'No: the conversion happens in your browser and nothing is stored.',
+  'guide.numeri-in-lettere.privacy': 'The number is converted in your browser and is not sent.',
 };
 
 export const NL_DICTIONARIES: ToolDictionaries = { it, en };

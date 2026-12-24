@@ -84,6 +84,18 @@ const it = {
   'sign.info.legal.desc': 'Una firma grafica non è una firma elettronica avanzata né qualificata: va bene per moduli e documenti informali, non per atti che richiedono una firma certificata.',
   'sign.info.priv.title': 'Dove vanno i dati',
   'sign.info.priv.desc': 'Il PDF e la firma restano nel tuo browser: niente viene caricato, salvato o inviato a un server.',
+  'guide.pdf-sign.step.1': 'Trascina il PDF e crea la firma: disegnala, scrivila o caricala da una foto.',
+  'guide.pdf-sign.step.2': 'Mettila sulla pagina, spostala e ridimensionala; se serve aggiungi la data.',
+  'guide.pdf-sign.step.3': 'Scarica il PDF firmato e rileggilo prima di inviarlo.',
+  'guide.pdf-sign.q.1': 'Questa firma ha valore legale?',
+  'guide.pdf-sign.a.1': 'È l\'immagine della tua firma, non una firma digitale: non prova chi ha firmato né che il documento sia rimasto uguale. Può andare bene se chi riceve l\'accetta; per atti e contratti che richiedono una firma digitale serve un certificatore.',
+  'guide.pdf-sign.q.2': 'Come ottengo una firma pulita da un foglio?',
+  'guide.pdf-sign.a.2': 'Firma con una penna scura su carta bianca, fotografala dall\'alto con buona luce e attiva l\'opzione che rende trasparente lo sfondo chiaro.',
+  'guide.pdf-sign.q.3': 'Posso firmare un PDF protetto da password?',
+  'guide.pdf-sign.a.3': 'No, va prima salvata una copia senza protezione con il programma che conosce la password. Un documento già firmato digitalmente non va modificato: la firma esistente non sarebbe più valida.',
+  'guide.pdf-sign.q.4': 'Chi riceve il file può copiare la mia firma?',
+  'guide.pdf-sign.a.4': 'Sì, come da un documento su carta scansionato. Manda il PDF solo a chi deve averlo e non pubblicarlo.',
+  'guide.pdf-sign.privacy': 'Documento e firma restano nel tuo browser e non vengono inviati né salvati.',
 };
 
 const en: typeof it = {
@@ -168,6 +180,18 @@ const en: typeof it = {
   'sign.info.legal.desc': 'A graphic signature is neither an advanced nor a qualified electronic signature: fine for forms and informal documents, not for deeds that require a certified signature.',
   'sign.info.priv.title': 'Where the data goes',
   'sign.info.priv.desc': 'The PDF and the signature stay in your browser: nothing is uploaded, stored or sent to a server.',
+  'guide.pdf-sign.step.1': 'Drop the PDF and create the signature: draw it, type it or load it from a photo.',
+  'guide.pdf-sign.step.2': 'Place it on the page, move and resize it; add the date if needed.',
+  'guide.pdf-sign.step.3': 'Download the signed PDF and read it again before sending it.',
+  'guide.pdf-sign.q.1': 'Is this signature legally valid?',
+  'guide.pdf-sign.a.1': 'It is the image of your signature, not a digital signature: it does not prove who signed or that the document stayed the same. It may be fine if the recipient accepts it; for deeds and contracts that need a digital signature you need a certification provider.',
+  'guide.pdf-sign.q.2': 'How do I get a clean signature from paper?',
+  'guide.pdf-sign.a.2': 'Sign with a dark pen on white paper, photograph it from above in good light and turn on the option that makes the light background transparent.',
+  'guide.pdf-sign.q.3': 'Can I sign a password-protected PDF?',
+  'guide.pdf-sign.a.3': 'No, first save an unprotected copy with a program that knows the password. A document that is already digitally signed must not be changed: the existing signature would no longer be valid.',
+  'guide.pdf-sign.q.4': 'Can the recipient copy my signature?',
+  'guide.pdf-sign.a.4': 'Yes, as from a scanned paper document. Send the PDF only to those who must have it and do not publish it.',
+  'guide.pdf-sign.privacy': 'The document and the signature stay in your browser and are not sent or saved.',
 };
 
 export const PDF_SIGN_DICTIONARIES: ToolDictionaries = { it, en };

@@ -58,6 +58,7 @@ const it = {
   'guide.morse-code.a.4': 'Il lampeggio è opzionale e, se il sistema chiede meno animazioni (prefers-reduced-motion), non lampeggia: compare solo un indicatore fisso. Lo schermo cambia luminosità solo per un piccolo riquadro, non per tutta la pagina.',
   'guide.morse-code.q.5': 'Il testo viene inviato a un server?',
   'guide.morse-code.a.5': 'No: traduzione e audio avvengono nel tuo browser.',
+  'guide.morse-code.privacy': 'Testo e suoni restano nel tuo browser e nulla viene inviato.',
 };
 
 const en: typeof it = {
@@ -116,6 +117,7 @@ const en: typeof it = {
   'guide.morse-code.a.4': 'The flash is optional and, if your system asks for less motion (prefers-reduced-motion), it does not flash: only a steady indicator appears. Only a small box changes brightness, not the whole page.',
   'guide.morse-code.q.5': 'Is my text sent to a server?',
   'guide.morse-code.a.5': 'No: translation and audio run in your browser.',
+  'guide.morse-code.privacy': 'Text and sounds stay in your browser and nothing is sent.',
 };
 
 export const MORSE_DICTIONARIES: ToolDictionaries = { it, en };

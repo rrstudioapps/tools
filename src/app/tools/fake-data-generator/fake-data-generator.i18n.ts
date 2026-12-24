@@ -73,6 +73,18 @@ const it = {
   'fake.gcf.link': 'Generatore codice fiscale e partita IVA',
   'fake.info.phone.desc':
     'I telefoni hanno prefissi italiani plausibili ma numeri casuali: potrebbero coincidere con un numero vero per caso, quindi non chiamarli. Vie e città vengono da un piccolo elenco incluso e i CAP sono di fantasia. Tutto avviene in questa pagina: niente viene inviato né salvato.',
+  'guide.fake-data-generator.step.1': 'Scegli i campi e il loro ordine.',
+  'guide.fake-data-generator.step.2': 'Indica quante righe servono, fino a 10.000, e un seme se vuoi risultati ripetibili.',
+  'guide.fake-data-generator.step.3': 'Scegli CSV, JSON o SQL e scarica il file.',
+  'guide.fake-data-generator.q.1': 'Perché non usare una copia dei dati veri?',
+  'guide.fake-data-generator.a.1': 'Perché gli ambienti di prova sono meno protetti e i dati personali restano tali anche lì, con gli stessi obblighi del GDPR. Con dati finti il problema non esiste.',
+  'guide.fake-data-generator.q.2': 'Posso usare questi dati per registrarmi a un servizio?',
+  'guide.fake-data-generator.a.2': 'No, servono solo per provare software. Codici fiscali e IBAN hanno il formato giusto ma non appartengono a nessuno, e dichiarare dati falsi può essere un reato.',
+  'guide.fake-data-generator.q.3': 'Le email generate possono arrivare a qualcuno?',
+  'guide.fake-data-generator.a.3': 'Non mandare messaggi agli indirizzi generati: durante le prove disattiva l\'invio delle email o usa un sistema che le intercetta.',
+  'guide.fake-data-generator.q.4': 'Come ottengo le stesse righe la prossima volta?',
+  'guide.fake-data-generator.a.4': 'Annota il seme e usa gli stessi campi e le stesse opzioni. Il link di condivisione conserva le impostazioni e fa la stessa cosa.',
+  'guide.fake-data-generator.privacy': 'I dati vengono generati nel tuo browser e non vengono inviati.',
 };
 
 const en: typeof it = {
@@ -146,6 +158,18 @@ const en: typeof it = {
   'fake.gcf.link': 'Fake tax code and VAT number generator (in Italian)',
   'fake.info.phone.desc':
     'Phone numbers have plausible Italian prefixes but random digits: one might match a real number by chance, so do not call them. Streets and cities come from a small built-in list and ZIP codes are invented. Everything happens on this page: nothing is sent or saved.',
+  'guide.fake-data-generator.step.1': 'Choose the fields and their order.',
+  'guide.fake-data-generator.step.2': 'Set how many rows you need, up to 10,000, and a seed if you want repeatable results.',
+  'guide.fake-data-generator.step.3': 'Choose CSV, JSON or SQL and download the file.',
+  'guide.fake-data-generator.q.1': 'Why not use a copy of the real data?',
+  'guide.fake-data-generator.a.1': 'Because test environments are less protected and personal data is still personal data there, with the same GDPR duties. With fake data the problem does not arise.',
+  'guide.fake-data-generator.q.2': 'Can I use this data to sign up for a service?',
+  'guide.fake-data-generator.a.2': 'No, it is only for testing software. Tax codes and IBANs have the right format but belong to nobody, and giving false details can be a crime.',
+  'guide.fake-data-generator.q.3': 'Can the generated emails reach someone?',
+  'guide.fake-data-generator.a.3': 'Do not send messages to the generated addresses: while testing, turn off email sending or use a system that intercepts it.',
+  'guide.fake-data-generator.q.4': 'How do I get the same rows next time?',
+  'guide.fake-data-generator.a.4': 'Note the seed and use the same fields and options. The share link keeps the settings and does the same thing.',
+  'guide.fake-data-generator.privacy': 'The data is generated in your browser and is not sent.',
 };
 
 export const FAKE_DATA_DICTIONARIES: ToolDictionaries = { it, en };

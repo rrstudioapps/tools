@@ -60,6 +60,18 @@ const it = {
   'ci.info.real.desc': 'Il montante diviso per (1 + inflazione) elevato al numero di anni: quanto varrebbe in euro di oggi, ipotizzando un\'inflazione costante.',
   'ci.info.priv.title': 'Dove vanno i dati',
   'ci.info.priv.desc': 'I numeri restano nel tuo browser. Il link di condivisione contiene solo i valori dei campi, nell\'indirizzo dopo il #.',
+  'guide.compound-interest.step.1': 'Inserisci il capitale iniziale, gli eventuali versamenti periodici, il tasso e la durata.',
+  'guide.compound-interest.step.2': 'Se vuoi aggiungi inflazione e tassazione.',
+  'guide.compound-interest.step.3': 'Guarda il montante, il grafico e la tabella anno per anno.',
+  'guide.compound-interest.q.1': 'Che differenza c\'è tra interesse semplice e composto?',
+  'guide.compound-interest.a.1': 'Con quello semplice gli interessi maturano solo sul capitale iniziale; con quello composto anche sugli interessi già maturati. 1.000 € al 5% per 20 anni diventano 2.000 € nel primo caso e circa 2.653 € nel secondo.',
+  'guide.compound-interest.q.2': 'Che cos\'è la regola del 72?',
+  'guide.compound-interest.a.2': 'Un modo rapido per stimare in quanti anni un capitale raddoppia: dividi 72 per il tasso. Al 4% servono circa 18 anni, al 6% circa 12.',
+  'guide.compound-interest.q.3': 'Quale tasso devo inserire?',
+  'guide.compound-interest.a.3': 'Per un conto vincolato quello del contratto. Per gli investimenti nessuno lo conosce in anticipo: prova un valore prudente e uno più alto, e ricorda di sottrarre i costi annui.',
+  'guide.compound-interest.q.4': 'Perché guardare il valore reale?',
+  'guide.compound-interest.a.4': 'Perché con l\'inflazione gli stessi euro comprano meno. Se il tasso è pari all\'inflazione il montante cresce, ma il potere d\'acquisto resta quello di partenza.',
+  'guide.compound-interest.privacy': 'I numeri restano nel tuo browser. Il calcolo è indicativo e non è un consiglio finanziario.',
 };
 
 const en: typeof it = {
@@ -120,6 +132,18 @@ const en: typeof it = {
   'ci.info.real.desc': 'The balance divided by (1 + inflation) raised to the number of years: what it would be worth in today\'s money, assuming constant inflation.',
   'ci.info.priv.title': 'Where the data goes',
   'ci.info.priv.desc': 'The numbers stay in your browser. The share link only holds the field values, in the address after the #.',
+  'guide.compound-interest.step.1': 'Enter the initial capital, any regular deposits, the rate and the duration.',
+  'guide.compound-interest.step.2': 'Add inflation and tax if you want.',
+  'guide.compound-interest.step.3': 'Look at the final amount, the chart and the year-by-year table.',
+  'guide.compound-interest.q.1': 'What is the difference between simple and compound interest?',
+  'guide.compound-interest.a.1': 'With simple interest only the initial capital earns; with compound interest the interest already earned does too. €1,000 at 5% for 20 years becomes €2,000 in the first case and about €2,653 in the second.',
+  'guide.compound-interest.q.2': 'What is the rule of 72?',
+  'guide.compound-interest.a.2': 'A quick way to estimate how many years it takes to double your capital: divide 72 by the rate. At 4% it takes about 18 years, at 6% about 12.',
+  'guide.compound-interest.q.3': 'Which rate should I enter?',
+  'guide.compound-interest.a.3': 'For a fixed deposit, the one in the contract. For investments nobody knows it in advance: try a cautious value and a higher one, and remember to subtract yearly costs.',
+  'guide.compound-interest.q.4': 'Why look at the real value?',
+  'guide.compound-interest.a.4': 'Because with inflation the same euros buy less. If the rate equals inflation the amount grows, but the purchasing power stays where it started.',
+  'guide.compound-interest.privacy': 'The numbers stay in your browser. The calculation is indicative and is not financial advice.',
 };
 
 export const COMPOUND_DICTIONARIES: ToolDictionaries = { it, en };

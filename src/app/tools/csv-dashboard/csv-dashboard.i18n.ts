@@ -89,6 +89,18 @@ const csvIt = {
   'csv.export.generated': 'Generato il {date}',
   'csv.export.firstRows': 'Prime {n} righe di {total}',
   'csv.export.credit': 'Creato con rrstudio tools',
+  'guide.csv-dashboard.step.1': 'Trascina un file CSV, TSV, TXT o Excel (massimo 50 MB), oppure prova con i dati di esempio.',
+  'guide.csv-dashboard.step.2': 'Controlla le colonne riconosciute e scegli quali usare per numeri, date e categorie.',
+  'guide.csv-dashboard.step.3': 'Filtra e ordina la tabella, cambia colori e grafici, poi esporta la dashboard in HTML, PNG o PDF.',
+  'guide.csv-dashboard.q.1': 'Come deve essere fatto il file?',
+  'guide.csv-dashboard.a.1': 'La prima riga deve contenere i nomi delle colonne e ogni riga sotto un solo dato, senza righe di totale o celle unite. Se il separatore o i numeri sembrano sbagliati, controlla come il file è stato esportato.',
+  'guide.csv-dashboard.q.2': 'Perché non vedo il grafico nel tempo?',
+  'guide.csv-dashboard.a.2': 'Serve almeno una colonna riconosciuta come data. Se le date sono scritte in un formato insolito vengono lette come testo: scegli il tipo della colonna a mano o riscrivile come 2026-03-15.',
+  'guide.csv-dashboard.q.3': 'La dashboard esportata si aggiorna da sola?',
+  'guide.csv-dashboard.a.3': 'No, è una fotografia dei dati al momento dell\'esportazione. L\'HTML è un file autonomo che si apre senza rete: per aggiornarlo ricarica il file nuovo qui ed esporta di nuovo.',
+  'guide.csv-dashboard.q.4': 'Chi riceve l\'HTML vede tutti i dati?',
+  'guide.csv-dashboard.a.4': 'Vede quello che contiene il file esportato, tabella compresa. Se ci sono nomi o importi riservati toglili dal file di partenza prima di condividere, oppure esporta solo l\'immagine.',
+  'guide.csv-dashboard.privacy': 'Il file viene letto nel tuo browser e non lascia mai il dispositivo.',
 };
 
 export type CsvDict = typeof csvIt;
@@ -180,6 +192,18 @@ const csvEn: CsvDict = {
   'csv.export.generated': 'Generated on {date}',
   'csv.export.firstRows': 'First {n} rows of {total}',
   'csv.export.credit': 'Made with rrstudio tools',
+  'guide.csv-dashboard.step.1': 'Drop a CSV, TSV, TXT or Excel file (up to 50 MB), or try the sample data.',
+  'guide.csv-dashboard.step.2': 'Check the detected columns and choose which ones to use for numbers, dates and categories.',
+  'guide.csv-dashboard.step.3': 'Filter and sort the table, change colors and charts, then export the dashboard as HTML, PNG or PDF.',
+  'guide.csv-dashboard.q.1': 'How should the file be laid out?',
+  'guide.csv-dashboard.a.1': 'The first row must hold the column names and each row below a single record, with no total rows or merged cells. If the separator or the numbers look wrong, check how the file was exported.',
+  'guide.csv-dashboard.q.2': 'Why is there no chart over time?',
+  'guide.csv-dashboard.a.2': 'It needs at least one column recognized as a date. Dates written in an unusual format are read as text: set the column type by hand, or rewrite them as 2026-03-15.',
+  'guide.csv-dashboard.q.3': 'Does the exported dashboard update itself?',
+  'guide.csv-dashboard.a.3': 'No, it is a snapshot of the data at export time. The HTML is a standalone file that opens offline: to refresh it, load the new file here and export again.',
+  'guide.csv-dashboard.q.4': 'Can whoever receives the HTML see all the data?',
+  'guide.csv-dashboard.a.4': 'They see whatever the exported file contains, table included. If there are confidential names or amounts, remove them from the source file before sharing, or export just the image.',
+  'guide.csv-dashboard.privacy': 'The file is read in your browser and never leaves your device.',
 };
 
 export const CSV_DICTIONARIES: ToolDictionaries = { it: csvIt, en: csvEn };

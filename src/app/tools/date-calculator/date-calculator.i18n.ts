@@ -96,6 +96,7 @@ const it = {
   'guide.date-calculator.a.5': 'Sì, in tutti i calcoli. Chi è nato il 29 febbraio festeggia il 28 negli anni non bisestili.',
   'guide.date-calculator.q.6': 'Posso escludere weekend e festività?',
   'guide.date-calculator.a.6': 'Qui si contano i giorni di calendario. Per i soli giorni lavorativi, con sabato, domenica e festività italiane esclusi, usa lo strumento «Calcolo giorni lavorativi».',
+  'guide.date-calculator.privacy': 'Le date restano nel tuo browser e non vengono inviate.',
 };
 
 const en: typeof it = {
@@ -192,6 +193,7 @@ const en: typeof it = {
   'guide.date-calculator.a.5': 'Yes, in every calculation. People born on 29 February celebrate on the 28th in non-leap years.',
   'guide.date-calculator.q.6': 'Can I exclude weekends and holidays?',
   'guide.date-calculator.a.6': 'This tool counts calendar days. For working days only, with Saturdays, Sundays and Italian holidays excluded, use the «Working days calculator (Italy)».',
+  'guide.date-calculator.privacy': 'Dates stay in your browser and are not sent.',
 };
 
 export const DC_DICTIONARIES: ToolDictionaries = { it, en };

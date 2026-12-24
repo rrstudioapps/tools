@@ -42,6 +42,18 @@ const it = {
   'slug.info.priv.title': 'Dove vanno i dati',
   'slug.info.priv.desc':
     'Tutto avviene in questa pagina: il testo non viene salvato, messo nell\'indirizzo o inviato. Sparisce quando ricarichi.',
+  'guide.slug-generator.step.1': 'Scrivi il titolo, o un elenco con un titolo per riga.',
+  'guide.slug-generator.step.2': 'Scegli separatore, lunghezza massima e se togliere le parole vuote come «il» e «di».',
+  'guide.slug-generator.step.3': 'Copia lo slug e usalo nell\'indirizzo della pagina.',
+  'guide.slug-generator.q.1': 'Trattino o underscore?',
+  'guide.slug-generator.a.1': 'Il trattino: i motori di ricerca lo leggono come separatore tra parole, mentre con l\'underscore due parole possono essere lette come una sola.',
+  'guide.slug-generator.q.2': 'Quanto deve essere lungo?',
+  'guide.slug-generator.a.2': 'Non c\'è un limite pratico, ma da tre a sei parole si leggono e si condividono meglio. Tieni quelle che descrivono la pagina e togli le altre.',
+  'guide.slug-generator.q.3': 'Posso cambiare lo slug di una pagina già pubblicata?',
+  'guide.slug-generator.a.3': 'Sì, ma i vecchi link smettono di funzionare. Se lo fai imposta un redirect 301 dal vecchio indirizzo al nuovo.',
+  'guide.slug-generator.q.4': 'Che cosa succede con cinese, russo o arabo?',
+  'guide.slug-generator.a.4': 'Le lettere latine con accenti vengono traslitterate, gli altri alfabeti no: lo slug può risultare vuoto. In quel caso scrivi una versione del titolo in lettere latine.',
+  'guide.slug-generator.privacy': 'Il testo resta nel tuo browser e non viene inviato.',
 };
 
 const en: typeof it = {
@@ -84,6 +96,18 @@ const en: typeof it = {
   'slug.info.priv.title': 'Where your data goes',
   'slug.info.priv.desc':
     'Everything happens on this page: the text is not stored, put in the address or sent. It disappears when you reload.',
+  'guide.slug-generator.step.1': 'Type the title, or a list with one title per line.',
+  'guide.slug-generator.step.2': 'Choose the separator, the maximum length and whether to drop stop words such as "the" and "of".',
+  'guide.slug-generator.step.3': 'Copy the slug and use it in the page address.',
+  'guide.slug-generator.q.1': 'Hyphen or underscore?',
+  'guide.slug-generator.a.1': 'The hyphen: search engines read it as a separator between words, while with an underscore two words may be read as one.',
+  'guide.slug-generator.q.2': 'How long should it be?',
+  'guide.slug-generator.a.2': 'There is no practical limit, but three to six words are easier to read and share. Keep the ones that describe the page and drop the rest.',
+  'guide.slug-generator.q.3': 'Can I change the slug of a published page?',
+  'guide.slug-generator.a.3': 'Yes, but the old links stop working. If you do, set up a 301 redirect from the old address to the new one.',
+  'guide.slug-generator.q.4': 'What happens with Chinese, Russian or Arabic?',
+  'guide.slug-generator.a.4': 'Latin letters with accents are transliterated, other alphabets are not: the slug may come out empty. In that case write a version of the title in Latin letters.',
+  'guide.slug-generator.privacy': 'The text stays in your browser and is not sent.',
 };
 
 export const SLUG_DICTIONARIES: ToolDictionaries = { it, en };

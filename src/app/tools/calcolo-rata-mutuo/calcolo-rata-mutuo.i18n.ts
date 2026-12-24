@@ -40,6 +40,18 @@ const it = {
   'mutuo.prev': 'Precedente',
   'mutuo.next': 'Successiva',
   'mutuo.lastNote': 'L\'ultima rata può differire di qualche centesimo per chiudere il debito a zero.',
+  'guide.calcolo-rata-mutuo.step.1': 'Inserisci il capitale, il TAN e la durata.',
+  'guide.calcolo-rata-mutuo.step.2': 'Scegli ogni quanto si paga la rata.',
+  'guide.calcolo-rata-mutuo.step.3': 'Leggi rata, interessi totali e piano di ammortamento, ed esportalo in CSV se ti serve.',
+  'guide.calcolo-rata-mutuo.q.1': 'Che differenza c\'è tra TAN e TAEG?',
+  'guide.calcolo-rata-mutuo.a.1': 'Il TAN è il solo interesse. Il TAEG comprende anche le spese obbligatorie, come istruttoria, perizia e assicurazioni richieste, ed è il numero da usare per confrontare due offerte.',
+  'guide.calcolo-rata-mutuo.q.2': 'Perché all\'inizio pago quasi solo interessi?',
+  'guide.calcolo-rata-mutuo.a.2': 'Con l\'ammortamento alla francese la rata è costante e gli interessi si calcolano sul debito che resta: all\'inizio è alto, poi scende e cresce la parte di capitale. Per questo estinguere in anticipo conviene di più nei primi anni.',
+  'guide.calcolo-rata-mutuo.q.3': 'Vale anche per un tasso variabile?',
+  'guide.calcolo-rata-mutuo.a.3': 'Solo come fotografia al tasso di oggi. Per farti un\'idea del rischio rifai il conto con uno o due punti in più e guarda se la rata resta sostenibile.',
+  'guide.calcolo-rata-mutuo.q.4': 'Durata lunga o corta?',
+  'guide.calcolo-rata-mutuo.a.4': 'Una durata lunga abbassa la rata ma aumenta gli interessi totali, spesso di molto. Prova due durate e confronta la voce degli interessi, non solo la rata.',
+  'guide.calcolo-rata-mutuo.privacy': 'I dati restano nel tuo browser. Il risultato è indicativo: fa fede l\'offerta della banca.',
 };
 
 const en: typeof it = {
@@ -80,6 +92,18 @@ const en: typeof it = {
   'mutuo.prev': 'Previous',
   'mutuo.next': 'Next',
   'mutuo.lastNote': 'The last instalment may differ by a few cents so that the debt closes at zero.',
+  'guide.calcolo-rata-mutuo.step.1': 'Enter the principal, the nominal rate (TAN) and the term.',
+  'guide.calcolo-rata-mutuo.step.2': 'Choose how often the instalment is paid.',
+  'guide.calcolo-rata-mutuo.step.3': 'Read the instalment, the total interest and the amortization schedule, and export it as CSV if you need it.',
+  'guide.calcolo-rata-mutuo.q.1': 'What is the difference between the Italian TAN and TAEG?',
+  'guide.calcolo-rata-mutuo.a.1': 'The TAN is the interest alone. The TAEG, like an APR, also includes mandatory costs such as application, appraisal and required insurance, and it is the number to use when comparing offers.',
+  'guide.calcolo-rata-mutuo.q.2': 'Why do I pay almost only interest at first?',
+  'guide.calcolo-rata-mutuo.a.2': 'With constant instalments, interest is computed on the remaining debt: it is high at the start, then falls while the principal part grows. That is why repaying early pays off most in the first years.',
+  'guide.calcolo-rata-mutuo.q.3': 'Does it work for a variable rate?',
+  'guide.calcolo-rata-mutuo.a.3': 'Only as a snapshot at today\'s rate. To get an idea of the risk, repeat the calculation with one or two extra points and see whether the instalment is still affordable.',
+  'guide.calcolo-rata-mutuo.q.4': 'Long or short term?',
+  'guide.calcolo-rata-mutuo.a.4': 'A long term lowers the instalment but raises the total interest, often by a lot. Try two terms and compare the interest, not just the instalment.',
+  'guide.calcolo-rata-mutuo.privacy': 'Your data stays in your browser. The result is indicative: the bank\'s offer is what counts.',
 };
 
 export const MUTUO_DICTIONARIES: ToolDictionaries = { it, en };

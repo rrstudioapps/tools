@@ -72,6 +72,18 @@ const it = {
     'Le espressioni sono lette e valutate da un interprete scritto per questo strumento (RFC 9535 con le estensioni più usate di Goessner): non si usa mai eval. Non sono supportate le espressioni di script come [(@.length-1)]: usa [-1].',
   'jq.info.priv.title': 'Dove vanno i dati',
   'jq.info.priv.desc': 'Tutto avviene in questa pagina: il JSON non viene inviato né salvato. Il link di condivisione contiene il JSON (fino a 100.000 caratteri) nell\'indirizzo, che non arriva al server.',
+  'guide.json-query.step.1': 'Incolla il JSON.',
+  'guide.json-query.step.2': 'Scrivi un\'espressione che comincia con $, oppure parti da un esempio.',
+  'guide.json-query.step.3': 'Copia i valori o i percorsi trovati, o passa alle schede TypeScript e JSON Schema.',
+  'guide.json-query.q.1': 'Come seleziono un campo in tutti gli elementi di un elenco?',
+  'guide.json-query.a.1': 'Con l\'asterisco: $.ordini[*].totale restituisce il totale di ogni ordine. Con due punti, $..totale, lo cerca a qualsiasi profondità.',
+  'guide.json-query.q.2': 'Come filtro gli elementi?',
+  'guide.json-query.a.2': 'Con ?() tra parentesi quadre: $.ordini[?(@.totale > 100)] tiene solo gli ordini sopra 100. La chiocciola indica l\'elemento in esame.',
+  'guide.json-query.q.3': 'JSONPath e jq sono la stessa cosa?',
+  'guide.json-query.a.3': 'No. JSONPath seleziona parti di un documento e si usa dentro molte librerie e strumenti; jq è un programma da terminale che può anche trasformare i dati. Le espressioni non sono intercambiabili.',
+  'guide.json-query.q.4': 'Posso fidarmi dei tipi TypeScript generati?',
+  'guide.json-query.a.4': 'Come punto di partenza sì. Sono dedotti da un solo esempio: se un campo a volte manca o cambia tipo e nell\'esempio non succede, va corretto a mano.',
+  'guide.json-query.privacy': 'Il JSON resta nel tuo browser e non viene inviato.',
 };
 
 const en: typeof it = {
@@ -144,6 +156,18 @@ const en: typeof it = {
     'Expressions are parsed and evaluated by an interpreter written for this tool (RFC 9535 plus the most common Goessner extensions): eval is never used. Script expressions such as [(@.length-1)] are not supported: use [-1].',
   'jq.info.priv.title': 'Where the data goes',
   'jq.info.priv.desc': 'Everything happens on this page: the JSON is not sent or saved. The share link holds the JSON (up to 100,000 characters) in the address, which never reaches the server.',
+  'guide.json-query.step.1': 'Paste the JSON.',
+  'guide.json-query.step.2': 'Type an expression starting with $, or start from an example.',
+  'guide.json-query.step.3': 'Copy the values or paths found, or switch to the TypeScript and JSON Schema tabs.',
+  'guide.json-query.q.1': 'How do I select a field in every item of a list?',
+  'guide.json-query.a.1': 'With an asterisk: $.orders[*].total returns the total of each order. With two dots, $..total, it is searched at any depth.',
+  'guide.json-query.q.2': 'How do I filter items?',
+  'guide.json-query.a.2': 'With ?() in square brackets: $.orders[?(@.total > 100)] keeps only the orders above 100. The at sign stands for the item being tested.',
+  'guide.json-query.q.3': 'Are JSONPath and jq the same?',
+  'guide.json-query.a.3': 'No. JSONPath selects parts of a document and is used inside many libraries and tools; jq is a terminal program that can also transform the data. Their expressions are not interchangeable.',
+  'guide.json-query.q.4': 'Can I trust the generated TypeScript types?',
+  'guide.json-query.a.4': 'As a starting point, yes. They are inferred from a single example: if a field is sometimes missing or changes type and the example does not show it, fix it by hand.',
+  'guide.json-query.privacy': 'The JSON stays in your browser and is not sent.',
 };
 
 export const JSON_QUERY_DICTIONARIES: ToolDictionaries = { it, en };

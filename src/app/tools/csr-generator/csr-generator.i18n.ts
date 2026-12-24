@@ -65,6 +65,18 @@ const it = {
     'Puoi rileggere la richiesta con openssl req -in richiesta.csr -noout -text -verify. Per il certificato finale la CA ti darà un file da abbinare alla chiave privata.',
   'csr.info.priv.title': 'Privacy',
   'csr.info.priv.desc': 'Le chiavi sono create nel tuo browser con WebCrypto e nulla viene inviato, salvato o messo in un link. Chiudendo la pagina sparisce tutto.',
+  'guide.csr-generator.step.1': 'Compila il soggetto e scrivi nei SAN tutti i nomi del sito, uno per riga.',
+  'guide.csr-generator.step.2': 'Fai creare una chiave nuova (ECDSA P-256 va bene quasi sempre) o incolla la tua.',
+  'guide.csr-generator.step.3': 'Salva la chiave privata in un posto sicuro e invia alla CA solo la CSR.',
+  'guide.csr-generator.q.1': 'Che cos\'è una CSR?',
+  'guide.csr-generator.a.1': 'È la richiesta con cui chiedi un certificato: contiene il nome del sito, la chiave pubblica e una firma che dimostra che possiedi la chiave privata. L\'autorità la controlla e ti restituisce il certificato.',
+  'guide.csr-generator.q.2': 'Che cosa scrivo nei nomi alternativi?',
+  'guide.csr-generator.a.2': 'Tutti gli indirizzi che il certificato deve coprire, compreso quello principale: per esempio esempio.it e www.esempio.it. I browser guardano solo questi e ignorano il nome comune.',
+  'guide.csr-generator.q.3': 'Ho perso la chiave privata: posso recuperarla dalla CSR?',
+  'guide.csr-generator.a.3': 'No, la CSR contiene solo la chiave pubblica. Genera una nuova coppia con una nuova CSR e chiedi all\'autorità di riemettere il certificato.',
+  'guide.csr-generator.q.4': 'Mi serve una CSR per Let\'s Encrypt?',
+  'guide.csr-generator.a.4': 'Di solito no: programmi come certbot o Caddy la creano da soli. Serve quando compri un certificato o quando te lo rilascia l\'autorità interna di un\'azienda.',
+  'guide.csr-generator.privacy': 'La chiave e la richiesta vengono create nel tuo browser e non vengono inviate.',
 };
 
 const en: typeof it = {
@@ -130,6 +142,18 @@ const en: typeof it = {
     'You can read the request back with openssl req -in request.csr -noout -text -verify. For the final certificate the CA gives you a file to pair with the private key.',
   'csr.info.priv.title': 'Privacy',
   'csr.info.priv.desc': 'Keys are created in your browser with WebCrypto and nothing is sent, stored or put in a link. Closing the page clears everything.',
+  'guide.csr-generator.step.1': 'Fill in the subject and write every site name in the SANs, one per line.',
+  'guide.csr-generator.step.2': 'Have a new key created (ECDSA P-256 is almost always fine) or paste your own.',
+  'guide.csr-generator.step.3': 'Save the private key somewhere safe and send only the CSR to the CA.',
+  'guide.csr-generator.q.1': 'What is a CSR?',
+  'guide.csr-generator.a.1': 'It is the request you use to ask for a certificate: it holds the site name, the public key and a signature proving you own the private key. The authority checks it and gives you the certificate back.',
+  'guide.csr-generator.q.2': 'What goes in the alternative names?',
+  'guide.csr-generator.a.2': 'Every address the certificate must cover, including the main one: for example example.com and www.example.com. Browsers look only at these and ignore the common name.',
+  'guide.csr-generator.q.3': 'I lost the private key: can I get it back from the CSR?',
+  'guide.csr-generator.a.3': 'No, the CSR only holds the public key. Generate a new pair with a new CSR and ask the authority to reissue the certificate.',
+  'guide.csr-generator.q.4': 'Do I need a CSR for Let\'s Encrypt?',
+  'guide.csr-generator.a.4': 'Usually not: programs such as certbot or Caddy create it for you. You need one when you buy a certificate or when a company\'s internal authority issues it.',
+  'guide.csr-generator.privacy': 'The key and the request are created in your browser and are not sent.',
 };
 
 export const CSR_DICTIONARIES: ToolDictionaries = { it, en };

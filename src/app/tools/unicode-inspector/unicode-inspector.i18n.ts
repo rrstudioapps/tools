@@ -96,6 +96,7 @@ const it = {
   'uni.cat.Cs': 'Surrogato isolato',
   'uni.cat.Co': 'Uso privato',
   'uni.cat.Cn': 'Non assegnato',
+  'guide.unicode-inspector.privacy': 'Il testo viene analizzato nel tuo browser e non viene inviato.',
 };
 
 const en: typeof it = {
@@ -192,6 +193,7 @@ const en: typeof it = {
   'uni.cat.Cs': 'Lone surrogate',
   'uni.cat.Co': 'Private use',
   'uni.cat.Cn': 'Unassigned',
+  'guide.unicode-inspector.privacy': 'The text is analyzed in your browser and is not sent.',
 };
 
 export const UNICODE_DICTIONARIES: ToolDictionaries = { it, en };

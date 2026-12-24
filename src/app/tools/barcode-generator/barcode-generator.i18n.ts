@@ -67,6 +67,18 @@ const it = {
   'bc.info.print.title': 'Stampa e lettura',
   'bc.info.print.desc':
     'Per una buona lettura servono contrasto alto (barre scure su sfondo chiaro), margine bianco attorno al codice e barre abbastanza larghe per la stampante. L\'SVG si ingrandisce senza perdere nitidezza.',
+  'guide.barcode-generator.step.1': 'Scegli il formato: EAN-13 per i prodotti in negozio, Code 128 per usi interni.',
+  'guide.barcode-generator.step.2': 'Scrivi il contenuto; la cifra di controllo viene calcolata da sola.',
+  'guide.barcode-generator.step.3': 'Regola dimensioni e colori, poi scarica in SVG o PNG. Per molti codici usa l\'elenco.',
+  'guide.barcode-generator.q.1': 'Posso inventare un EAN-13 per vendere un prodotto?',
+  'guide.barcode-generator.a.1': 'No: per negozi e grandi siti di vendita il numero va richiesto a GS1, che assegna un prefisso alla tua azienda. Un codice inventato può coincidere con il prodotto di qualcun altro. Per il magazzino interno sei libero.',
+  'guide.barcode-generator.q.2': 'Meglio SVG o PNG?',
+  'guide.barcode-generator.a.2': 'SVG per la stampa, perché resta nitido a ogni misura. PNG per documenti e programmi che non leggono l\'SVG, con un ingrandimento alto.',
+  'guide.barcode-generator.q.3': 'Perché il lettore non legge il codice?',
+  'guide.barcode-generator.a.3': 'Di solito è troppo piccolo, manca lo spazio bianco ai lati o il contrasto è basso. Usa barre scure su fondo chiaro, mai il contrario, e prova una stampa prima di farne molte.',
+  'guide.barcode-generator.q.4': 'Che differenza c\'è con un codice QR?',
+  'guide.barcode-generator.a.4': 'Un codice a barre contiene poche cifre o lettere e si legge con qualunque lettore da cassa. Un QR contiene molto più testo, per esempio un indirizzo web, e si legge con il telefono.',
+  'guide.barcode-generator.privacy': 'I codici vengono creati nel tuo browser e nulla viene inviato.',
 };
 
 const en: typeof it = {
@@ -134,6 +146,18 @@ const en: typeof it = {
   'bc.info.print.title': 'Printing and scanning',
   'bc.info.print.desc':
     'For a reliable scan you need high contrast (dark bars on a light background), a white margin around the code and bars wide enough for your printer. SVG scales without losing sharpness.',
+  'guide.barcode-generator.step.1': 'Choose the format: EAN-13 for products in shops, Code 128 for internal use.',
+  'guide.barcode-generator.step.2': 'Type the content; the check digit is computed automatically.',
+  'guide.barcode-generator.step.3': 'Set size and colors, then download as SVG or PNG. For many codes use the list.',
+  'guide.barcode-generator.q.1': 'Can I make up an EAN-13 to sell a product?',
+  'guide.barcode-generator.a.1': 'No: for shops and large marketplaces the number must be requested from GS1, which assigns a prefix to your company. A made-up code may match someone else\'s product. For your own warehouse you are free.',
+  'guide.barcode-generator.q.2': 'SVG or PNG?',
+  'guide.barcode-generator.a.2': 'SVG for printing, because it stays sharp at any size. PNG for documents and programs that cannot read SVG, with a high scale.',
+  'guide.barcode-generator.q.3': 'Why does the scanner not read the code?',
+  'guide.barcode-generator.a.3': 'Usually it is too small, the white space at the sides is missing or the contrast is low. Use dark bars on a light background, never the opposite, and test one print before making many.',
+  'guide.barcode-generator.q.4': 'What is the difference from a QR code?',
+  'guide.barcode-generator.a.4': 'A barcode holds a few digits or letters and is read by any checkout scanner. A QR code holds much more text, such as a web address, and is read with a phone.',
+  'guide.barcode-generator.privacy': 'Codes are created in your browser and nothing is sent.',
 };
 
 export const BC_DICTIONARIES: ToolDictionaries = { it, en };

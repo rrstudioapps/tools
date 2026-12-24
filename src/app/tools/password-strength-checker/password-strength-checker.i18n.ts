@@ -94,6 +94,18 @@ const it = {
   'pws.info.priv.title': 'Privacy',
   'pws.info.priv.desc':
     'Libreria e dizionari vengono caricati con la pagina e il calcolo avviene nel tuo browser. Non c\'è nessuna richiesta di rete quando scrivi e la password non viene salvata da nessuna parte.',
+  'guide.password-strength-checker.step.1': 'Scrivi una password simile alla tua, non quella vera di un account importante.',
+  'guide.password-strength-checker.step.2': 'Leggi il punteggio da 0 a 4 e il tempo stimato per indovinarla nei diversi scenari.',
+  'guide.password-strength-checker.step.3': 'Segui i suggerimenti e riprova finché la stima non ti convince.',
+  'guide.password-strength-checker.q.1': 'Quanto deve essere lunga una password?',
+  'guide.password-strength-checker.a.1': 'La lunghezza conta più dei simboli. Una frase di quattro o cinque parole scelte a caso è più robusta di una parola con qualche cifra al posto delle lettere, e si ricorda meglio.',
+  'guide.password-strength-checker.q.2': 'Perché una password con simboli e numeri risulta debole?',
+  'guide.password-strength-checker.a.2': 'Sostituzioni come «P@ssw0rd» sono le prime che un programma prova. Contano gli schemi riconoscibili (parole, date, sequenze di tasti), non solo i tipi di carattere usati.',
+  'guide.password-strength-checker.q.3': 'Perché ci sono tempi così diversi?',
+  'guide.password-strength-checker.a.3': 'Dipende da come avviene l\'attacco. Un sito che limita i tentativi rallenta molto chi prova; se invece viene rubato l\'archivio delle password, si possono fare miliardi di prove al secondo sul proprio computer.',
+  'guide.password-strength-checker.q.4': 'Lo strumento sa se la mia password è stata rubata?',
+  'guide.password-strength-checker.a.4': 'No, non fa nessuna verifica online. La cosa più utile resta usare una password diversa per ogni sito, con un gestore di password, e attivare la verifica in due passaggi.',
+  'guide.password-strength-checker.privacy': 'La password viene valutata nel tuo browser: non viene inviata né salvata.',
 };
 
 const en: typeof it = {
@@ -188,6 +200,18 @@ const en: typeof it = {
   'pws.info.priv.title': 'Privacy',
   'pws.info.priv.desc':
     'The library and dictionaries load with the page and the calculation runs in your browser. Nothing is requested over the network while you type and the password is not stored anywhere.',
+  'guide.password-strength-checker.step.1': 'Type a password similar to yours, not the real one of an important account.',
+  'guide.password-strength-checker.step.2': 'Read the score from 0 to 4 and the estimated time to guess it in the different scenarios.',
+  'guide.password-strength-checker.step.3': 'Follow the suggestions and try again until the estimate convinces you.',
+  'guide.password-strength-checker.q.1': 'How long should a password be?',
+  'guide.password-strength-checker.a.1': 'Length matters more than symbols. A phrase of four or five randomly chosen words is stronger than one word with some digits instead of letters, and easier to remember.',
+  'guide.password-strength-checker.q.2': 'Why is a password with symbols and digits rated weak?',
+  'guide.password-strength-checker.a.2': 'Substitutions such as "P@ssw0rd" are the first ones a program tries. Recognizable patterns (words, dates, keyboard runs) matter, not just the kinds of characters used.',
+  'guide.password-strength-checker.q.3': 'Why are the times so different?',
+  'guide.password-strength-checker.a.3': 'It depends on how the attack happens. A site that limits attempts slows an attacker down a lot; if the password database is stolen instead, billions of guesses per second can be made on one\'s own computer.',
+  'guide.password-strength-checker.q.4': 'Does the tool know if my password has been stolen?',
+  'guide.password-strength-checker.a.4': 'No, it makes no online check. The most useful thing is still to use a different password for every site, with a password manager, and to turn on two-step verification.',
+  'guide.password-strength-checker.privacy': 'The password is rated in your browser: it is not sent or saved.',
 };
 
 export const PWS_DICTIONARIES: ToolDictionaries = { it, en };

@@ -64,6 +64,18 @@ const it = {
   'xml.info.priv.title': 'Dove vanno i dati',
   'xml.info.priv.desc':
     'Tutto avviene in questa pagina: il testo non viene salvato, messo nell\'indirizzo o inviato. Un file XML con entità esterne non viene mai scaricato né espanso.',
+  'guide.xml-formatter.step.1': 'Incolla l\'XML o trascina un file (massimo 5 MB), anche .svg, .rss o .xhtml.',
+  'guide.xml-formatter.step.2': 'Scegli se formattarlo, minificarlo o convertirlo in JSON.',
+  'guide.xml-formatter.step.3': 'Se c\'è un errore usa il pulsante che ti porta alla riga giusta, poi copia o scarica il risultato.',
+  'guide.xml-formatter.q.1': 'Ben formato e valido sono la stessa cosa?',
+  'guide.xml-formatter.a.1': 'No. Ben formato vuol dire che la sintassi è corretta: tag chiusi, un solo elemento radice, attributi tra virgolette. Valido vuol dire che rispetta anche uno schema, per esempio un XSD, che si controlla con un altro strumento.',
+  'guide.xml-formatter.q.2': 'Quali sono gli errori più comuni?',
+  'guide.xml-formatter.a.2': 'Il carattere & scritto da solo, che va reso con &amp;, un tag chiuso nell\'ordine sbagliato e i dati copiati da un registro che comprendono più documenti uno dopo l\'altro.',
+  'guide.xml-formatter.q.3': 'Formattare può cambiare i dati?',
+  'guide.xml-formatter.a.3': 'Gli spazi aggiunti tra i tag di solito non contano, ma in documenti con testo misto, come l\'XHTML, possono contare. Non formattare un XML firmato: la firma non sarebbe più valida.',
+  'guide.xml-formatter.q.4': 'Come vengono convertiti gli attributi in JSON?',
+  'guide.xml-formatter.a.4': 'Diventano chiavi con la chiocciola, per esempio "@id"; il testo accanto ad altri elementi diventa "#text" e gli elementi ripetuti diventano un elenco.',
+  'guide.xml-formatter.privacy': 'L\'XML viene elaborato nel tuo browser e non viene inviato.',
 };
 
 const en: typeof it = {
@@ -128,6 +140,18 @@ const en: typeof it = {
   'xml.info.priv.title': 'Where your data goes',
   'xml.info.priv.desc':
     'Everything happens on this page: the text is not stored, put in the address or sent. External entities in an XML file are never downloaded or expanded.',
+  'guide.xml-formatter.step.1': 'Paste the XML or drop a file (up to 5 MB), including .svg, .rss or .xhtml.',
+  'guide.xml-formatter.step.2': 'Choose whether to format it, minify it or convert it to JSON.',
+  'guide.xml-formatter.step.3': 'If there is an error use the button that takes you to the right line, then copy or download the result.',
+  'guide.xml-formatter.q.1': 'Are well-formed and valid the same thing?',
+  'guide.xml-formatter.a.1': 'No. Well-formed means the syntax is right: closed tags, a single root element, quoted attributes. Valid means it also follows a schema, such as an XSD, which is checked with another tool.',
+  'guide.xml-formatter.q.2': 'What are the most common errors?',
+  'guide.xml-formatter.a.2': 'A bare & character, which must be written &amp;, a tag closed in the wrong order, and data copied from a log that holds several documents one after another.',
+  'guide.xml-formatter.q.3': 'Can formatting change the data?',
+  'guide.xml-formatter.a.3': 'Spaces added between tags usually do not matter, but in documents with mixed text, such as XHTML, they can. Do not format a signed XML: the signature would no longer be valid.',
+  'guide.xml-formatter.q.4': 'How are attributes converted to JSON?',
+  'guide.xml-formatter.a.4': 'They become keys with an at sign, for example "@id"; text next to other elements becomes "#text" and repeated elements become a list.',
+  'guide.xml-formatter.privacy': 'The XML is processed in your browser and is not sent.',
 };
 
 export const XML_DICTIONARIES: ToolDictionaries = { it, en };

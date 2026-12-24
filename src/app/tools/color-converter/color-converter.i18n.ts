@@ -39,6 +39,18 @@ const it = {
   'colc.info.priv.title': 'Dove vanno i dati',
   'colc.info.priv.desc':
     'Tutto avviene in questa pagina. Il link di condivisione contiene solo il colore e le opzioni, nella parte dopo il # che il server non riceve.',
+  'guide.color-converter.step.1': 'Scrivi un colore in qualunque formato CSS, oppure usa il selettore.',
+  'guide.color-converter.step.2': 'Copia la notazione che ti serve tra HEX, RGB, HSL, OKLCH e le altre.',
+  'guide.color-converter.step.3': 'Genera la scala dalla 50 alla 950 o le armonie ed esportale come variabili.',
+  'guide.color-converter.q.1': 'Quale formato conviene usare nel CSS?',
+  'guide.color-converter.a.1': 'HEX è il più comune e lo capiscono tutti. OKLCH è più comodo per costruire una palette, perché a parità di luminosità i colori sembrano davvero chiari o scuri uguali.',
+  'guide.color-converter.q.2': 'Il CMYK va bene per la tipografia?',
+  'guide.color-converter.a.2': 'No, è solo un\'indicazione. La stampa dipende da carta e inchiostri: chiedi alla tipografia quale profilo usare e converti con un programma di grafica.',
+  'guide.color-converter.q.3': 'Che cosa vuol dire «fuori gamut»?',
+  'guide.color-converter.a.3': 'Che quel colore non si può mostrare su uno schermo sRGB, di solito perché è troppo saturo. Viene proposto il più simile tra quelli possibili.',
+  'guide.color-converter.q.4': 'A cosa servono le due cifre in più di #RRGGBBAA?',
+  'guide.color-converter.a.4': 'Indicano l\'opacità: FF è pieno, 80 circa a metà, 00 trasparente. Per esempio #00000080 è un nero al 50%.',
+  'guide.color-converter.privacy': 'I colori vengono convertiti nel tuo browser e nulla viene inviato.',
 };
 
 const en: typeof it = {
@@ -78,6 +90,18 @@ const en: typeof it = {
   'colc.info.priv.title': 'Where the data goes',
   'colc.info.priv.desc':
     'Everything happens on this page. The share link holds only the color and the options, in the part after the # that the server never receives.',
+  'guide.color-converter.step.1': 'Type a color in any CSS format, or use the picker.',
+  'guide.color-converter.step.2': 'Copy the notation you need among HEX, RGB, HSL, OKLCH and the others.',
+  'guide.color-converter.step.3': 'Generate the 50 to 950 scale or the harmonies and export them as variables.',
+  'guide.color-converter.q.1': 'Which format is best in CSS?',
+  'guide.color-converter.a.1': 'HEX is the most common and everybody understands it. OKLCH is handier for building a palette, because colors with the same lightness really look equally light or dark.',
+  'guide.color-converter.q.2': 'Is the CMYK value fine for a print shop?',
+  'guide.color-converter.a.2': 'No, it is only an indication. Printing depends on paper and inks: ask the print shop which profile to use and convert with a graphics program.',
+  'guide.color-converter.q.3': 'What does "out of gamut" mean?',
+  'guide.color-converter.a.3': 'That the color cannot be shown on an sRGB screen, usually because it is too saturated. The most similar possible one is suggested.',
+  'guide.color-converter.q.4': 'What are the two extra digits in #RRGGBBAA?',
+  'guide.color-converter.a.4': 'They set the opacity: FF is solid, 80 about half, 00 transparent. For example #00000080 is black at 50%.',
+  'guide.color-converter.privacy': 'Colors are converted in your browser and nothing is sent.',
 };
 
 export const COLOR_CONVERTER_DICTIONARIES: ToolDictionaries = { it, en };

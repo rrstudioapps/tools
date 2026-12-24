@@ -56,6 +56,18 @@ const it = {
   'fenc.info.limits.title': 'Limiti',
   'fenc.info.limits.desc':
     'WebCrypto lavora su tutto il file in memoria, quindi il limite è {max}; il calcolo non blocca la pagina. Il nome del file non è cifrato né salvato nel file: decifrando si toglie l\'estensione .rrenc. Non c\'è recupero della passphrase.',
+  'guide.file-encrypt.step.1': 'Scegli se cifrare o decifrare, e se lavorare su un file o su un testo.',
+  'guide.file-encrypt.step.2': 'Scrivi una passphrase lunga, meglio una frase di più parole, e ripetila.',
+  'guide.file-encrypt.step.3': 'Scarica il file .rrenc o copia il testo cifrato; per riaprirlo torna qui con la stessa passphrase.',
+  'guide.file-encrypt.q.1': 'Ho dimenticato la passphrase: si può recuperare?',
+  'guide.file-encrypt.a.1': 'No, non esiste una copia né una porta di servizio. Conservala in un gestore di password e tieni il file originale finché non hai provato a decifrare quello nuovo.',
+  'guide.file-encrypt.q.2': 'Con quale programma si apre un file .rrenc?',
+  'guide.file-encrypt.a.2': 'Con questo strumento, anche senza rete se lo hai reso disponibile offline. Il formato è descritto nella pagina, quindi un programmatore può leggerlo anche con altri mezzi, ma un programma comune come 7-Zip non lo apre.',
+  'guide.file-encrypt.q.3': 'Come mando la passphrase a chi riceve il file?',
+  'guide.file-encrypt.a.3': 'Con un canale diverso da quello del file: se il file va per email, dilla al telefono. Chi intercetta un solo messaggio non deve avere entrambe le cose.',
+  'guide.file-encrypt.q.4': 'Il nome del file resta visibile?',
+  'guide.file-encrypt.a.4': 'Il contenuto è cifrato, ma chi vede il file ne conosce comunque la dimensione e il nome che gli dai. Se il nome dice troppo, cambialo prima di inviarlo.',
+  'guide.file-encrypt.privacy': 'File, testo e passphrase restano nel tuo browser e non vengono inviati.',
 };
 
 const en: typeof it = {
@@ -112,6 +124,18 @@ const en: typeof it = {
   'fenc.info.limits.title': 'Limits',
   'fenc.info.limits.desc':
     'WebCrypto works on the whole file in memory, so the limit is {max}; the computation does not freeze the page. The file name is neither encrypted nor stored in the file: when decrypting the .rrenc extension is removed. There is no passphrase recovery.',
+  'guide.file-encrypt.step.1': 'Choose whether to encrypt or decrypt, and whether to work on a file or on text.',
+  'guide.file-encrypt.step.2': 'Write a long passphrase, ideally a phrase of several words, and repeat it.',
+  'guide.file-encrypt.step.3': 'Download the .rrenc file or copy the encrypted text; to reopen it, come back here with the same passphrase.',
+  'guide.file-encrypt.q.1': 'I forgot the passphrase: can it be recovered?',
+  'guide.file-encrypt.a.1': 'No, there is no copy and no back door. Keep it in a password manager, and keep the original file until you have tried decrypting the new one.',
+  'guide.file-encrypt.q.2': 'Which program opens an .rrenc file?',
+  'guide.file-encrypt.a.2': 'This tool, even without a connection if you made it available offline. The format is described on the page, so a programmer can read it by other means, but a common program such as 7-Zip will not open it.',
+  'guide.file-encrypt.q.3': 'How do I send the passphrase to whoever receives the file?',
+  'guide.file-encrypt.a.3': 'Through a different channel from the file: if the file goes by email, say it on the phone. Someone who intercepts one message should not get both.',
+  'guide.file-encrypt.q.4': 'Is the file name still visible?',
+  'guide.file-encrypt.a.4': 'The content is encrypted, but anyone who sees the file still knows its size and the name you give it. If the name says too much, change it before sending.',
+  'guide.file-encrypt.privacy': 'The file, the text and the passphrase stay in your browser and are not sent.',
 };
 
 export const FE_DICTIONARIES: ToolDictionaries = { it, en };

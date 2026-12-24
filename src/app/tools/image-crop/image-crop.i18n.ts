@@ -52,6 +52,18 @@ const it = {
   'crop.info.exif.desc': 'Le foto scattate in verticale si aprono già dritte. Nel file di uscita non resta nessun metadato.',
   'crop.info.priv.title': 'Dove vanno i dati',
   'crop.info.priv.desc': 'Tutto avviene in questa pagina: l\'immagine non viene caricata né salvata da nessuna parte.',
+  'guide.image-crop.step.1': 'Trascina la foto e scegli le proporzioni, libere o fisse.',
+  'guide.image-crop.step.2': 'Sposta e ridimensiona l\'area con il mouse, il dito o le frecce; se serve raddrizza o rifletti.',
+  'guide.image-crop.step.3': 'Indica la dimensione finale e il formato, poi scarica.',
+  'guide.image-crop.q.1': 'Quale formato uso per la foto tessera?',
+  'guide.image-crop.a.1': '35×45 mm, il formato dei documenti italiani. A 300 dpi corrisponde a circa 413×531 pixel. Per stamparne più copie su un foglio c\'è lo strumento per le fototessere.',
+  'guide.image-crop.q.2': 'Ritagliare riduce la qualità?',
+  'guide.image-crop.a.2': 'I pixel che restano sono gli stessi, ma sono di meno: un ritaglio piccolo stampato in grande risulta sgranato. Parti sempre dalla foto originale, non da quella ricevuta in chat.',
+  'guide.image-crop.q.3': 'Quali proporzioni per i social?',
+  'guide.image-crop.a.3': 'Il quadrato (1:1) e il verticale 4:5 vanno bene per i post, 9:16 per storie e video, 16:9 per copertine e schermi.',
+  'guide.image-crop.q.4': 'La parte tagliata si può recuperare?',
+  'guide.image-crop.a.4': 'Non dal file scaricato: contiene solo l\'area scelta, e i metadati vengono tolti. L\'originale sul tuo dispositivo non viene modificato.',
+  'guide.image-crop.privacy': 'L\'immagine viene elaborata nel tuo browser e non viene caricata.',
 };
 
 const en: typeof it = {
@@ -104,6 +116,18 @@ const en: typeof it = {
   'crop.info.exif.desc': 'Photos taken in portrait mode open upright. The output file keeps no metadata at all.',
   'crop.info.priv.title': 'Where the data goes',
   'crop.info.priv.desc': 'Everything happens on this page: the image is never uploaded or stored anywhere.',
+  'guide.image-crop.step.1': 'Drop the photo and choose the proportions, free or fixed.',
+  'guide.image-crop.step.2': 'Move and resize the area with the mouse, your finger or the arrow keys; straighten or flip if needed.',
+  'guide.image-crop.step.3': 'Set the final size and the format, then download.',
+  'guide.image-crop.q.1': 'Which size do I use for an ID photo?',
+  'guide.image-crop.a.1': '35×45 mm, the format of Italian and many other European documents. At 300 dpi it is about 413×531 pixels. To print several copies on a sheet there is the ID photo sheet tool.',
+  'guide.image-crop.q.2': 'Does cropping reduce quality?',
+  'guide.image-crop.a.2': 'The remaining pixels are the same, but there are fewer of them: a small crop printed large looks grainy. Always start from the original photo, not from one received in a chat.',
+  'guide.image-crop.q.3': 'Which proportions for social networks?',
+  'guide.image-crop.a.3': 'Square (1:1) and vertical 4:5 suit posts, 9:16 stories and videos, 16:9 covers and screens.',
+  'guide.image-crop.q.4': 'Can the cropped part be recovered?',
+  'guide.image-crop.a.4': 'Not from the downloaded file: it only holds the chosen area, and the metadata is removed. The original on your device is not changed.',
+  'guide.image-crop.privacy': 'The image is processed in your browser and is not uploaded.',
 };
 
 export const IMAGE_CROP_DICTIONARIES: ToolDictionaries = { it, en };

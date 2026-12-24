@@ -118,6 +118,18 @@ const it = {
   'ex.zip.name': 'foto-senza-metadati',
   'ex.reset': 'Ricomincia',
   'ex.bytes': '{n} byte',
+  'guide.exif-viewer.step.1': 'Trascina una o più foto JPEG, PNG o WebP.',
+  'guide.exif-viewer.step.2': 'Leggi i dati nascosti: in evidenza trovi posizione GPS, numeri di serie e nome dell\'autore.',
+  'guide.exif-viewer.step.3': 'Rimuovi i metadati e scarica la copia pulita, prima di condividere la foto.',
+  'guide.exif-viewer.q.1': 'Che cosa rivela una foto?',
+  'guide.exif-viewer.a.1': 'Spesso il modello del telefono, il giorno e l\'ora dello scatto e, se la posizione era attiva, le coordinate esatte. Una foto fatta in casa può quindi dire dove abiti a chi riceve il file originale.',
+  'guide.exif-viewer.q.2': 'WhatsApp e i social tolgono già i metadati?',
+  'guide.exif-viewer.a.2': 'Di solito sì quando mandi una foto normale, ma non quando la invii come documento o file, né via email o con un link a un archivio online. Pulirla prima toglie il dubbio.',
+  'guide.exif-viewer.q.3': 'Rimuovere i metadati peggiora la qualità?',
+  'guide.exif-viewer.a.3': 'No: l\'immagine non viene ricompressa, si toglie solo la parte con i dati. Se la foto era ruotata tramite i metadati puoi scegliere come conservarne l\'orientamento.',
+  'guide.exif-viewer.q.4': 'Perché le foto HEIC non si aprono?',
+  'guide.exif-viewer.a.4': 'È il formato di molti iPhone e i browser in genere non lo leggono. Esportala in JPG dall\'app Foto, oppure imposta la fotocamera su «Più compatibile».',
+  'guide.exif-viewer.privacy': 'Le foto vengono lette nel tuo browser. L\'unico link esterno è quello alla mappa, e si apre solo se lo premi.',
 };
 
 const en: typeof it = {
@@ -236,6 +248,18 @@ const en: typeof it = {
   'ex.zip.name': 'photos-no-metadata',
   'ex.reset': 'Start over',
   'ex.bytes': '{n} {n|byte|bytes}',
+  'guide.exif-viewer.step.1': 'Drop one or more JPEG, PNG or WebP photos.',
+  'guide.exif-viewer.step.2': 'Read the hidden data: GPS position, serial numbers and author name are highlighted.',
+  'guide.exif-viewer.step.3': 'Remove the metadata and download the clean copy before sharing the photo.',
+  'guide.exif-viewer.q.1': 'What does a photo reveal?',
+  'guide.exif-viewer.a.1': 'Often the phone model, the day and time it was taken and, if location was on, the exact coordinates. A photo taken at home can therefore tell anyone who gets the original file where you live.',
+  'guide.exif-viewer.q.2': 'Do WhatsApp and social networks already remove metadata?',
+  'guide.exif-viewer.a.2': 'Usually yes when you send a normal photo, but not when you send it as a document or file, by email, or through a link to online storage. Cleaning it first removes the doubt.',
+  'guide.exif-viewer.q.3': 'Does removing metadata reduce quality?',
+  'guide.exif-viewer.a.3': 'No: the image is not recompressed, only the part holding the data is removed. If the photo was rotated through its metadata, you can choose how to keep the orientation.',
+  'guide.exif-viewer.q.4': 'Why do HEIC photos not open?',
+  'guide.exif-viewer.a.4': 'It is the format of many iPhones and browsers generally cannot read it. Export it as JPG from the Photos app, or set the camera to "Most Compatible".',
+  'guide.exif-viewer.privacy': 'Photos are read in your browser. The only external link is the one to the map, and it opens only if you press it.',
 };
 
 export const EXIF_DICTIONARIES: ToolDictionaries = { it, en };

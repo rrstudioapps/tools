@@ -80,6 +80,7 @@ const it = {
   'guide.scadenze-fatture.a.4': 'Il D.Lgs. 231/2002 prevede di regola 30 giorni, fino a 60 tra imprese se pattuiti. È un\'informazione generale: lo strumento non calcola gli interessi di mora, che dipendono da tassi variabili.',
   'guide.scadenze-fatture.q.5': 'I dati della fattura vengono inviati a un server?',
   'guide.scadenze-fatture.a.5': 'No: il calcolo e le esportazioni avvengono nel tuo browser.',
+  'guide.scadenze-fatture.privacy': 'Date e importi restano nel tuo browser e non vengono inviati.',
 };
 
 const en: typeof it = {
@@ -160,6 +161,7 @@ const en: typeof it = {
   'guide.scadenze-fatture.a.4': 'Legislative Decree 231/2002 sets 30 days as a rule, up to 60 between businesses if agreed. This is general information: the tool does not calculate late-payment interest, which depends on variable rates.',
   'guide.scadenze-fatture.q.5': 'Is the invoice data sent to a server?',
   'guide.scadenze-fatture.a.5': 'No: the calculation and exports happen in your browser.',
+  'guide.scadenze-fatture.privacy': 'Dates and amounts stay in your browser and are not sent.',
 };
 
 export const SCADENZE_DICTIONARIES: ToolDictionaries = { it, en };

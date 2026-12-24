@@ -41,6 +41,18 @@ const it = {
   'hash.how.title': 'Come funziona',
   'hash.how.desc':
     'SHA-1, SHA-256, SHA-384 e SHA-512 usano Web Crypto del browser; MD5 e, per i file molto grandi, SHA-256 sono calcolati a blocchi in TypeScript puro (verificati con i vettori ufficiali e con Web Crypto). Un file fino a 500 MB si legge a blocchi con barra di avanzamento e si può annullare.',
+  'guide.hash-generator.step.1': 'Scrivi un testo o trascina un file, fino a 2 GB.',
+  'guide.hash-generator.step.2': 'Leggi gli hash in esadecimale o in Base64 e copia quello che ti serve.',
+  'guide.hash-generator.step.3': 'Per verificare un download incolla il checksum pubblicato dal sito: lo strumento dice se corrisponde.',
+  'guide.hash-generator.q.1': 'Come controllo che un download sia integro?',
+  'guide.hash-generator.a.1': 'Prendi il checksum dalla pagina ufficiale, trascina qui il file e confrontali. Se differiscono, il download è incompleto o il file non è quello originale: scaricalo di nuovo prima di aprirlo.',
+  'guide.hash-generator.q.2': 'Dall\'hash posso risalire al testo?',
+  'guide.hash-generator.a.2': 'Non direttamente, è un calcolo a senso unico. Ma per testi brevi o comuni basta provarne molti finché l\'hash coincide: per questo un semplice hash non protegge una password.',
+  'guide.hash-generator.q.3': 'Quale algoritmo scelgo?',
+  'guide.hash-generator.a.3': 'SHA-256 per quasi tutto. MD5 e SHA-1 sono superati, perché si possono costruire due file diversi con lo stesso hash: usali solo se il sito pubblica quelli.',
+  'guide.hash-generator.q.4': 'Perché lo stesso testo mi dà un hash diverso altrove?',
+  'guide.hash-generator.a.4': 'Basta un carattere invisibile: un a capo in fondo, una codifica diversa o fine riga di Windows invece che di Linux. Da terminale, per esempio, echo aggiunge un a capo: usa echo -n.',
+  'guide.hash-generator.privacy': 'Testo e file vengono letti nel tuo browser e non vengono caricati.',
 };
 
 const en: typeof it = {
@@ -82,6 +94,18 @@ const en: typeof it = {
   'hash.how.title': 'How it works',
   'hash.how.desc':
     'SHA-1, SHA-256, SHA-384 and SHA-512 use the browser\'s Web Crypto; MD5 and, for very large files, SHA-256 are computed block by block in plain TypeScript (checked against the official test vectors and Web Crypto). A file up to 500 MB is read in blocks with a progress bar and can be cancelled.',
+  'guide.hash-generator.step.1': 'Type some text or drop a file, up to 2 GB.',
+  'guide.hash-generator.step.2': 'Read the hashes in hexadecimal or Base64 and copy the one you need.',
+  'guide.hash-generator.step.3': 'To verify a download, paste the checksum published by the site: the tool says whether it matches.',
+  'guide.hash-generator.q.1': 'How do I check that a download is intact?',
+  'guide.hash-generator.a.1': 'Take the checksum from the official page, drop the file here and compare them. If they differ, the download is incomplete or the file is not the original: download it again before opening it.',
+  'guide.hash-generator.q.2': 'Can I get the text back from the hash?',
+  'guide.hash-generator.a.2': 'Not directly, it is a one-way calculation. But for short or common texts it is enough to try many until the hash matches: that is why a plain hash does not protect a password.',
+  'guide.hash-generator.q.3': 'Which algorithm should I choose?',
+  'guide.hash-generator.a.3': 'SHA-256 for almost everything. MD5 and SHA-1 are outdated, because two different files with the same hash can be built: use them only if that is what the site publishes.',
+  'guide.hash-generator.q.4': 'Why does the same text give a different hash elsewhere?',
+  'guide.hash-generator.a.4': 'One invisible character is enough: a trailing newline, a different encoding, or Windows line endings instead of Linux ones. In a terminal, for example, echo adds a newline: use echo -n.',
+  'guide.hash-generator.privacy': 'Text and files are read in your browser and are not uploaded.',
 };
 
 export const HASH_DICTIONARIES: ToolDictionaries = { it, en };

@@ -51,6 +51,18 @@ const it = {
     'Usa il confronto del browser (Intl.Collator): le lettere accentate stanno vicino alle loro base ("è" accanto a "e") e senza distinzione di maiuscole "a" e "A" valgono uguale. Con l\'ordine naturale i numeri si confrontano come numeri.',
   'sl.info.priv.title': 'Privacy',
   'sl.info.priv.desc': 'Le righe restano nel tuo browser. L\'ordine casuale usa il generatore crittografico del sistema.',
+  'guide.sort-lines.step.1': 'Incolla l\'elenco, una voce per riga.',
+  'guide.sort-lines.step.2': 'Scegli l\'ordine e che cosa togliere: duplicati, righe vuote, spazi.',
+  'guide.sort-lines.step.3': 'Copia il risultato o usalo come nuovo punto di partenza.',
+  'guide.sort-lines.q.1': 'Che cos\'è l\'ordine naturale?',
+  'guide.sort-lines.a.1': 'Confronta i numeri come numeri: file2 viene prima di file10. In ordine alfabetico semplice sarebbe il contrario, perché 1 viene prima di 2.',
+  'guide.sort-lines.q.2': 'Come trovo le voci che si ripetono di più?',
+  'guide.sort-lines.a.2': 'Attiva il conteggio delle occorrenze e ordina per frequenza: le righe uguali diventano una sola, con davanti il numero di volte in cui compaiono.',
+  'guide.sort-lines.q.3': 'Perché due righe uguali non vengono riconosciute come duplicati?',
+  'guide.sort-lines.a.3': 'Probabilmente cambia uno spazio in fondo o una maiuscola. Attiva la rimozione degli spazi e il confronto che ignora le maiuscole.',
+  'guide.sort-lines.q.4': 'Come ordino per cognome?',
+  'guide.sort-lines.a.4': 'L\'ordine guarda l\'inizio della riga, quindi serve il cognome davanti. Con «Trova e sostituisci» in modalità regex, con i flag g e m, puoi scambiare nome e cognome: cerca ^(\\S+) (.+)$ e sostituisci con $2 $1.',
+  'guide.sort-lines.privacy': 'Le righe restano nel tuo browser e non vengono inviate.',
 };
 
 const en: typeof it = {
@@ -102,6 +114,18 @@ const en: typeof it = {
     'It uses the browser\'s comparison (Intl.Collator): accented letters sit next to their base ("è" beside "e") and, ignoring case, "a" and "A" are equal. With natural order numbers are compared as numbers.',
   'sl.info.priv.title': 'Privacy',
   'sl.info.priv.desc': 'The lines stay in your browser. Random order uses the system\'s cryptographic generator.',
+  'guide.sort-lines.step.1': 'Paste the list, one item per line.',
+  'guide.sort-lines.step.2': 'Choose the order and what to remove: duplicates, blank lines, spaces.',
+  'guide.sort-lines.step.3': 'Copy the result or use it as the new starting point.',
+  'guide.sort-lines.q.1': 'What is natural order?',
+  'guide.sort-lines.a.1': 'It compares numbers as numbers: file2 comes before file10. In plain alphabetical order it would be the opposite, because 1 comes before 2.',
+  'guide.sort-lines.q.2': 'How do I find the most repeated items?',
+  'guide.sort-lines.a.2': 'Turn on the occurrence count and sort by frequency: equal lines become one, with the number of times they appear in front.',
+  'guide.sort-lines.q.3': 'Why are two equal lines not seen as duplicates?',
+  'guide.sort-lines.a.3': 'Probably a trailing space or a capital letter differs. Turn on space trimming and the comparison that ignores case.',
+  'guide.sort-lines.q.4': 'How do I sort by last name?',
+  'guide.sort-lines.a.4': 'Sorting looks at the start of the line, so the last name must come first. With "Find and replace" in regex mode, with the g and m flags, you can swap first and last name: search for ^(\\S+) (.+)$ and replace with $2 $1.',
+  'guide.sort-lines.privacy': 'The lines stay in your browser and are not sent.',
 };
 
 export const SL_DICTIONARIES: ToolDictionaries = { it, en };

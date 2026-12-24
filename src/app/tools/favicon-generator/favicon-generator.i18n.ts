@@ -64,6 +64,18 @@ const it = {
     'Una favicon è minuscola: scegli un\'immagine semplice e quadrata, con pochi dettagli e buon contrasto. Una lettera o un\'emoji su un colore pieno funziona quasi sempre meglio di un logo complesso.',
   'fav.info.priv.title': 'Dove vanno i dati',
   'fav.info.priv.desc': 'L\'immagine viene elaborata in questa pagina e non viene caricata da nessuna parte.',
+  'guide.favicon-generator.step.1': 'Carica un\'immagine quadrata, oppure scrivi una lettera o un\'emoji e scegli i colori.',
+  'guide.favicon-generator.step.2': 'Controlla come appare alle dimensioni più piccole.',
+  'guide.favicon-generator.step.3': 'Scarica il pacchetto ZIP, copia i file nella cartella principale del sito e incolla le righe HTML nell\'<head>.',
+  'guide.favicon-generator.q.1': 'Perché vedo ancora la vecchia icona?',
+  'guide.favicon-generator.a.1': 'I browser conservano la favicon a lungo. Prova in una finestra anonima o apri direttamente /favicon.ico; nei risultati di Google l\'aggiornamento può richiedere settimane.',
+  'guide.favicon-generator.q.2': 'Mi servono davvero tutti questi file?',
+  'guide.favicon-generator.a.2': 'Il minimo è favicon.ico più l\'icona da 180 px per iPhone. Quelle da 192 e 512 px servono se il sito si può installare come app, soprattutto su Android.',
+  'guide.favicon-generator.q.3': 'Posso usare solo un SVG?',
+  'guide.favicon-generator.a.3': 'I browser recenti lo accettano ed è sempre nitido, ma tieni anche favicon.ico come riserva: programmi e browser più vecchi cercano quello.',
+  'guide.favicon-generator.q.4': 'Perché l\'icona su iPhone ha lo sfondo nero?',
+  'guide.favicon-generator.a.4': 'iOS non gestisce la trasparenza e la riempie. Per l\'icona da 180 px scegli uno sfondo pieno.',
+  'guide.favicon-generator.privacy': 'L\'immagine viene elaborata nel tuo browser e non viene caricata.',
 };
 
 const en: typeof it = {
@@ -128,6 +140,18 @@ const en: typeof it = {
     'A favicon is tiny: choose a simple, square image with few details and good contrast. A letter or an emoji on a solid color almost always works better than a complex logo.',
   'fav.info.priv.title': 'Where the data goes',
   'fav.info.priv.desc': 'The image is processed on this page and is not uploaded anywhere.',
+  'guide.favicon-generator.step.1': 'Load a square image, or type a letter or an emoji and choose the colors.',
+  'guide.favicon-generator.step.2': 'Check how it looks at the smallest sizes.',
+  'guide.favicon-generator.step.3': 'Download the ZIP package, copy the files to the site root and paste the HTML lines into the <head>.',
+  'guide.favicon-generator.q.1': 'Why do I still see the old icon?',
+  'guide.favicon-generator.a.1': 'Browsers keep the favicon for a long time. Try a private window or open /favicon.ico directly; in Google results the update can take weeks.',
+  'guide.favicon-generator.q.2': 'Do I really need all these files?',
+  'guide.favicon-generator.a.2': 'The minimum is favicon.ico plus the 180 px icon for iPhone. The 192 and 512 px ones are needed if the site can be installed as an app, mostly on Android.',
+  'guide.favicon-generator.q.3': 'Can I use just an SVG?',
+  'guide.favicon-generator.a.3': 'Recent browsers accept it and it is always sharp, but keep favicon.ico as a fallback: older programs and browsers look for that.',
+  'guide.favicon-generator.q.4': 'Why does the icon on iPhone have a black background?',
+  'guide.favicon-generator.a.4': 'iOS does not handle transparency and fills it in. For the 180 px icon choose a solid background.',
+  'guide.favicon-generator.privacy': 'The image is processed in your browser and is not uploaded.',
 };
 
 export const FAV_DICTIONARIES: ToolDictionaries = { it, en };

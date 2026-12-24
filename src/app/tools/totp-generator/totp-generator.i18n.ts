@@ -69,6 +69,7 @@ const it = {
   'guide.totp-generator.a.4': 'È pensato per provare integrazioni e controllare segreti. Il segreto resta nel tuo browser, ma per gli account veri è più sicura un\'app di autenticazione dedicata.',
   'guide.totp-generator.q.5': 'Posso creare il QR per un\'app di autenticazione?',
   'guide.totp-generator.a.5': 'Sì: compila etichetta ed emittente e scarica il QR in SVG. Contiene il segreto, quindi non condividerlo.',
+  'guide.totp-generator.privacy': 'Il segreto e i codici restano nel tuo browser e non vengono inviati.',
 };
 
 const en: typeof it = {
@@ -138,6 +139,7 @@ const en: typeof it = {
   'guide.totp-generator.a.4': 'It is meant for testing integrations and checking secrets. The secret stays in your browser, but for real accounts a dedicated authenticator app is safer.',
   'guide.totp-generator.q.5': 'Can I create the QR code for an authenticator app?',
   'guide.totp-generator.a.5': 'Yes: fill in label and issuer and download the QR code as SVG. It contains the secret, so do not share it.',
+  'guide.totp-generator.privacy': 'The secret and the codes stay in your browser and are not sent.',
 };
 
 export const TOTP_DICTIONARIES: ToolDictionaries = { it, en };

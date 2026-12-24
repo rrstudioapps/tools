@@ -42,6 +42,18 @@ const it = {
   'sql.info.priv.title': 'Dove vanno i dati',
   'sql.info.priv.desc':
     'Tutto avviene in questa pagina: la query non viene salvata, messa nell\'indirizzo o inviata. Non viene mai eseguita su nessun database.',
+  'guide.sql-formatter.step.1': 'Incolla la query o trascina un file .sql (massimo 2 MB).',
+  'guide.sql-formatter.step.2': 'Scegli il dialetto del tuo database, le maiuscole e l\'indentazione, oppure minifica.',
+  'guide.sql-formatter.step.3': 'Copia o scarica il risultato.',
+  'guide.sql-formatter.q.1': 'Il dialetto fa differenza?',
+  'guide.sql-formatter.a.1': 'Sì: ogni database ha parole chiave e virgolette proprie, per esempio i backtick di MySQL o le parentesi quadre di SQL Server. Se la query non si formatta, il dialetto è la prima cosa da cambiare.',
+  'guide.sql-formatter.q.2': 'Lo strumento controlla che la query sia corretta?',
+  'guide.sql-formatter.a.2': 'No, sistema solo l\'aspetto. Una query ben formattata può comunque nominare tabelle inesistenti o contenere errori che solo il database rileva.',
+  'guide.sql-formatter.q.3': 'Perché formattare il codice SQL?',
+  'guide.sql-formatter.a.3': 'Con una clausola per riga si vedono subito i JOIN senza condizione e i filtri dimenticati, e nel controllo di versione le modifiche risultano più chiare.',
+  'guide.sql-formatter.q.4': 'Quando ha senso minificare?',
+  'guide.sql-formatter.a.4': 'Quando la query va in una sola riga dentro un file di configurazione, un registro o una variabile. Per il database non cambia nulla in velocità.',
+  'guide.sql-formatter.privacy': 'La query resta nel tuo browser e non viene mai eseguita.',
 };
 
 const en: typeof it = {
@@ -84,6 +96,18 @@ const en: typeof it = {
   'sql.info.priv.title': 'Where your data goes',
   'sql.info.priv.desc':
     'Everything happens on this page: the query is not stored, put in the address or sent. It is never run against any database.',
+  'guide.sql-formatter.step.1': 'Paste the query or drop a .sql file (up to 2 MB).',
+  'guide.sql-formatter.step.2': 'Choose your database dialect, letter case and indentation, or minify.',
+  'guide.sql-formatter.step.3': 'Copy or download the result.',
+  'guide.sql-formatter.q.1': 'Does the dialect matter?',
+  'guide.sql-formatter.a.1': 'Yes: each database has its own keywords and quotes, such as MySQL backticks or SQL Server square brackets. If the query does not format, the dialect is the first thing to change.',
+  'guide.sql-formatter.q.2': 'Does the tool check that the query is correct?',
+  'guide.sql-formatter.a.2': 'No, it only tidies the look. A well formatted query can still name tables that do not exist or hold errors only the database can detect.',
+  'guide.sql-formatter.q.3': 'Why format SQL?',
+  'guide.sql-formatter.a.3': 'With one clause per line you spot joins without a condition and forgotten filters at once, and changes read more clearly in version control.',
+  'guide.sql-formatter.q.4': 'When does minifying make sense?',
+  'guide.sql-formatter.a.4': 'When the query must fit on one line in a configuration file, a log or a variable. It makes no difference to the database speed.',
+  'guide.sql-formatter.privacy': 'The query stays in your browser and is never run.',
 };
 
 export const SQL_DICTIONARIES: ToolDictionaries = { it, en };

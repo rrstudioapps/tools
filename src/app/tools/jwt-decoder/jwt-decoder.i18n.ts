@@ -81,6 +81,18 @@ const it = {
   'jwt.info.priv.title': 'Dove vanno i dati',
   'jwt.info.priv.desc':
     'Il token viene decodificato in questa pagina e non viene salvato, né messo nell\'indirizzo, né inviato a nessuno. Sparisce quando ricarichi.',
+  'guide.jwt-decoder.step.1': 'Incolla il token: viene letto mentre scrivi.',
+  'guide.jwt-decoder.step.2': 'Controlla algoritmo, contenuto e date di emissione e scadenza, mostrate nel tuo fuso orario.',
+  'guide.jwt-decoder.step.3': 'Copia l\'intestazione o il payload in JSON, se ti servono.',
+  'guide.jwt-decoder.q.1': 'Il token decodificato è valido?',
+  'guide.jwt-decoder.a.1': 'Questo strumento non lo sa: legge il contenuto ma non verifica la firma. La validità la decide solo il server che possiede la chiave, controllando anche scadenza, emittente e destinatario.',
+  'guide.jwt-decoder.q.2': 'Chiunque può leggere un JWT?',
+  'guide.jwt-decoder.a.2': 'Sì. Un JWT normale è firmato, non cifrato: chi lo ha in mano ne legge il contenuto. Non metterci dentro password, dati sanitari o altre informazioni riservate.',
+  'guide.jwt-decoder.q.3': 'Che cosa significano exp, iat e nbf?',
+  'guide.jwt-decoder.a.3': 'Sono date in secondi dal 1970: exp è la scadenza, iat il momento dell\'emissione, nbf l\'inizio della validità. Lo strumento le traduce in ore leggibili.',
+  'guide.jwt-decoder.q.4': 'Che cosa indica l\'algoritmo none?',
+  'guide.jwt-decoder.a.4': 'Che il token non è firmato, quindi chiunque può averlo scritto o cambiato. Un server non dovrebbe mai accettarlo.',
+  'guide.jwt-decoder.privacy': 'Il token viene letto nel tuo browser e non viene inviato. Un token ancora valido è come una password: non condividerlo.',
 };
 
 const en: typeof it = {
@@ -162,6 +174,18 @@ const en: typeof it = {
   'jwt.info.priv.title': 'Where the data goes',
   'jwt.info.priv.desc':
     'The token is decoded on this page and is not saved, put in the address or sent to anyone. It disappears when you reload.',
+  'guide.jwt-decoder.step.1': 'Paste the token: it is read as you type.',
+  'guide.jwt-decoder.step.2': 'Check the algorithm, the content and the issue and expiry dates, shown in your time zone.',
+  'guide.jwt-decoder.step.3': 'Copy the header or the payload as JSON if you need them.',
+  'guide.jwt-decoder.q.1': 'Is the decoded token valid?',
+  'guide.jwt-decoder.a.1': 'This tool cannot tell: it reads the content but does not verify the signature. Only the server that holds the key decides, also checking expiry, issuer and audience.',
+  'guide.jwt-decoder.q.2': 'Can anyone read a JWT?',
+  'guide.jwt-decoder.a.2': 'Yes. A normal JWT is signed, not encrypted: whoever holds it can read its content. Do not put passwords, health data or other confidential information in it.',
+  'guide.jwt-decoder.q.3': 'What do exp, iat and nbf mean?',
+  'guide.jwt-decoder.a.3': 'They are dates in seconds since 1970: exp is the expiry, iat the time of issue, nbf the start of validity. The tool turns them into readable times.',
+  'guide.jwt-decoder.q.4': 'What does the none algorithm mean?',
+  'guide.jwt-decoder.a.4': 'That the token is not signed, so anyone may have written or changed it. A server should never accept it.',
+  'guide.jwt-decoder.privacy': 'The token is read in your browser and is not sent. A token that is still valid is like a password: do not share it.',
 };
 
 export const JWT_DICTIONARIES: ToolDictionaries = { it, en };

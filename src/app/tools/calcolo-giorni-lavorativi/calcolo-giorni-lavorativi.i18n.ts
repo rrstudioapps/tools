@@ -67,6 +67,7 @@ const it = {
   'guide.calcolo-giorni-lavorativi.a.4': 'Scegli «Tra due date», metti dal 1° gennaio al 31 dicembre con «Includi la data finale» attivo: ottieni i giorni lavorativi e l\'elenco delle festività che cadono in giorni feriali.',
   'guide.calcolo-giorni-lavorativi.q.5': 'Il santo patrono è incluso?',
   'guide.calcolo-giorni-lavorativi.a.5': 'Puoi scegliere quello di un capoluogo di regione. Vale di solito solo nel comune, e le date dell\'elenco sono indicative: verificale con il comune.',
+  'guide.calcolo-giorni-lavorativi.privacy': 'Le date vengono elaborate nel tuo browser e nulla viene inviato.',
 } as const;
 
 const en: Record<keyof typeof it, string> = {
@@ -130,6 +131,7 @@ const en: Record<keyof typeof it, string> = {
   'guide.calcolo-giorni-lavorativi.a.4': 'Choose «Between two dates», from 1 January to 31 December with «Include the end date» on: you get the working days and the list of holidays falling on weekdays.',
   'guide.calcolo-giorni-lavorativi.q.5': 'Is the patron saint included?',
   'guide.calcolo-giorni-lavorativi.a.5': 'You can choose the one of a regional capital. It usually applies only in that municipality, and the dates in the list are indicative: check them with the municipality.',
+  'guide.calcolo-giorni-lavorativi.privacy': 'Dates are processed in your browser and nothing is sent.',
 };
 
 export const WD_DICTIONARIES: ToolDictionaries = { it, en };

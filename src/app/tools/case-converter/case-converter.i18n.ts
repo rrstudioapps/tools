@@ -39,6 +39,18 @@ const it = {
   'case.info.priv.title': 'Dove vanno i dati',
   'case.info.priv.desc':
     'Tutto avviene in questa pagina: il testo non viene salvato, messo nell\'indirizzo o inviato. Sparisce quando ricarichi.',
+  'guide.case-converter.step.1': 'Scrivi o incolla il testo: tutte le forme compaiono insieme.',
+  'guide.case-converter.step.2': 'Attiva «Riga per riga» se hai un elenco di nomi da convertire uno per uno.',
+  'guide.case-converter.step.3': 'Decidi se mantenere le sigle o togliere gli accenti, poi copia la forma che ti serve.',
+  'guide.case-converter.q.1': 'Quando si usa camelCase e quando snake_case?',
+  'guide.case-converter.a.1': 'Dipende dal linguaggio: camelCase per variabili JavaScript e Java, PascalCase per le classi, snake_case in Python e nei database, kebab-case per CSS e indirizzi web.',
+  'guide.case-converter.q.2': 'Perché le maiuscole nei titoli cambiano tra italiano e inglese?',
+  'guide.case-converter.a.2': 'In inglese si mettono maiuscole quasi tutte le parole di un titolo, in italiano di norma solo la prima e i nomi propri. La versione italiana qui è pensata per chi segue comunque lo stile con le maiuscole.',
+  'guide.case-converter.q.3': 'Che cosa succede alle sigle?',
+  'guide.case-converter.a.3': 'Senza l\'opzione, HTTP diventa Http dentro un nome composto, come consigliano molte guide di stile. Con l\'opzione attiva resta tutto maiuscolo.',
+  'guide.case-converter.q.4': 'Posso rimettere le maiuscole a un testo scritto tutto in maiuscolo?',
+  'guide.case-converter.a.4': 'La forma a frase rimette la maiuscola all\'inizio, ma i nomi propri non si possono indovinare: rileggi il risultato e correggili a mano.',
+  'guide.case-converter.privacy': 'Il testo resta nel tuo browser e sparisce quando ricarichi la pagina.',
 };
 
 const en: typeof it = {
@@ -78,6 +90,18 @@ const en: typeof it = {
   'case.info.priv.title': 'Where your data goes',
   'case.info.priv.desc':
     'Everything happens on this page: the text is not stored, put in the address or sent. It disappears when you reload.',
+  'guide.case-converter.step.1': 'Type or paste the text: all the forms appear together.',
+  'guide.case-converter.step.2': 'Turn on the line-by-line option if you have a list of names to convert one by one.',
+  'guide.case-converter.step.3': 'Decide whether to keep acronyms or strip accents, then copy the form you need.',
+  'guide.case-converter.q.1': 'When do I use camelCase and when snake_case?',
+  'guide.case-converter.a.1': 'It depends on the language: camelCase for JavaScript and Java variables, PascalCase for classes, snake_case in Python and databases, kebab-case for CSS and web addresses.',
+  'guide.case-converter.q.2': 'Why do title capitals differ between Italian and English?',
+  'guide.case-converter.a.2': 'English capitalizes almost every word of a title, Italian normally only the first one and proper names. The Italian version here is for those who follow the capitalized style anyway.',
+  'guide.case-converter.q.3': 'What happens to acronyms?',
+  'guide.case-converter.a.3': 'Without the option, HTTP becomes Http inside a compound name, as many style guides suggest. With the option on it stays all upper case.',
+  'guide.case-converter.q.4': 'Can I restore normal case to a text written in capitals?',
+  'guide.case-converter.a.4': 'Sentence case puts the capital back at the start, but proper names cannot be guessed: read the result and fix them by hand.',
+  'guide.case-converter.privacy': 'The text stays in your browser and disappears when you reload the page.',
 };
 
 export const CASE_DICTIONARIES: ToolDictionaries = { it, en };

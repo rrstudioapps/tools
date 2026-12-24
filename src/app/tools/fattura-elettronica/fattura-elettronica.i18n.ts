@@ -117,6 +117,18 @@ const it = {
   'fe.say.copied': 'Dati principali copiati.',
   'fe.yes': 'sì',
   'fe.none': 'nessuno',
+  'guide.fattura-elettronica.step.1': 'Trascina uno o più file .xml, .p7m o .zip.',
+  'guide.fattura-elettronica.step.2': 'Leggi la fattura impaginata: parti, righe, IVA, totali, pagamento e allegati.',
+  'guide.fattura-elettronica.step.3': 'Stampala, salvala in PDF o scarica gli allegati e l\'XML estratto.',
+  'guide.fattura-elettronica.q.1': 'Il PDF che salvo vale come fattura?',
+  'guide.fattura-elettronica.a.1': 'No, è una copia leggibile. Per una fattura emessa con il Sistema di Interscambio l\'originale è il file XML: conserva quello, il PDF serve per leggerlo o archiviarlo per comodità.',
+  'guide.fattura-elettronica.q.2': 'Che cos\'è un file .p7m?',
+  'guide.fattura-elettronica.a.2': 'È l\'XML con sopra una firma digitale. Lo strumento ne estrae il contenuto ma non verifica la firma: per quello serve un programma di firma o il servizio di un certificatore.',
+  'guide.fattura-elettronica.q.3': 'Come devo conservare le fatture?',
+  'guide.fattura-elettronica.a.3': 'Vanno conservate a norma, in formato elettronico, per dieci anni: tenere i file sul computer non basta. L\'Agenzia delle Entrate offre un servizio gratuito a chi vi aderisce, e molti gestionali lo includono. Per il tuo caso chiedi al commercialista.',
+  'guide.fattura-elettronica.q.4': 'Perché manca il totale o un allegato?',
+  'guide.fattura-elettronica.a.4': 'Lo strumento mostra ciò che c\'è nel file. Alcuni campi sono facoltativi: se il totale non è indicato viene calcolato dalle righe e segnalato, e gli allegati ci sono solo se chi ha emesso la fattura li ha inseriti.',
+  'guide.fattura-elettronica.privacy': 'Le fatture vengono lette nel tuo browser e non vengono caricate da nessuna parte.',
 };
 
 const en: typeof it = {
@@ -234,6 +246,18 @@ const en: typeof it = {
   'fe.say.copied': 'Key details copied.',
   'fe.yes': 'yes',
   'fe.none': 'none',
+  'guide.fattura-elettronica.step.1': 'Drop one or more .xml, .p7m or .zip files.',
+  'guide.fattura-elettronica.step.2': 'Read the laid-out invoice: parties, lines, VAT, totals, payment and attachments.',
+  'guide.fattura-elettronica.step.3': 'Print it, save it as PDF, or download the attachments and the extracted XML.',
+  'guide.fattura-elettronica.q.1': 'Is the PDF I save a valid invoice?',
+  'guide.fattura-elettronica.a.1': 'No, it is a readable copy. For an invoice issued through the Italian exchange system (SdI) the original is the XML file: keep that one, the PDF is for reading or for your own convenience.',
+  'guide.fattura-elettronica.q.2': 'What is a .p7m file?',
+  'guide.fattura-elettronica.a.2': 'It is the XML wrapped in a digital signature. The tool extracts the content but does not verify the signature: that takes signing software or a certification provider\'s service.',
+  'guide.fattura-elettronica.q.3': 'How must the invoices be stored?',
+  'guide.fattura-elettronica.a.3': 'Italian rules require compliant electronic storage for ten years: keeping the files on your computer is not enough. The Italian Revenue Agency offers a free service to those who join, and many accounting programs include it. Ask your accountant about your case.',
+  'guide.fattura-elettronica.q.4': 'Why is the total or an attachment missing?',
+  'guide.fattura-elettronica.a.4': 'The tool shows what is in the file. Some fields are optional: if the total is not stated it is computed from the lines and flagged, and attachments exist only if the issuer included them.',
+  'guide.fattura-elettronica.privacy': 'Invoices are read in your browser and are not uploaded anywhere.',
 };
 
 export const FATTURA_DICTIONARIES: ToolDictionaries = { it, en };

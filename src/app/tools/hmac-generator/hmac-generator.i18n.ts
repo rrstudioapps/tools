@@ -38,6 +38,18 @@ const it = {
     'Firma dei webhook (GitHub, Stripe…), API autenticate, token e cookie firmati. Per le firme dei webhook calcola l\'HMAC sul corpo grezzo, byte per byte.',
   'hmac.info.priv.title': 'Privacy',
   'hmac.info.priv.desc': 'Chiave e messaggio restano nel tuo browser e sono elaborati con WebCrypto: non sono inviati né salvati e non finiscono mai nei link.',
+  'guide.hmac-generator.step.1': 'Scrivi il messaggio o scegli un file, poi inserisci la chiave segreta e indicane il formato.',
+  'guide.hmac-generator.step.2': 'Scegli l\'algoritmo (di solito SHA-256) e il formato dell\'uscita.',
+  'guide.hmac-generator.step.3': 'Copia l\'HMAC, oppure incolla la firma attesa per vedere se coincide.',
+  'guide.hmac-generator.q.1': 'Che differenza c\'è tra un hash e un HMAC?',
+  'guide.hmac-generator.a.1': 'Un hash lo può calcolare chiunque e dice solo se i dati sono cambiati. Un HMAC richiede la chiave segreta: se coincide sai anche che il messaggio arriva da chi conosce quella chiave.',
+  'guide.hmac-generator.q.2': 'Perché la firma del mio webhook non coincide?',
+  'guide.hmac-generator.a.2': 'Quasi sempre il corpo è stato modificato: va firmato grezzo, byte per byte, prima che il programma lo interpreti come JSON. Controlla anche il formato della chiave e se il servizio firma pure un orario o un prefisso.',
+  'guide.hmac-generator.q.3': 'La chiave è testo, esadecimale o Base64?',
+  'guide.hmac-generator.a.3': 'Lo dice la documentazione del servizio. La stessa scritta letta in due modi dà chiavi diverse, e quindi firme diverse: se non torna, prova gli altri formati.',
+  'guide.hmac-generator.q.4': 'SHA-1 va ancora bene?',
+  'guide.hmac-generator.a.4': 'Per le firme nuove usa SHA-256 o superiore. SHA-1 è qui per verificare servizi più vecchi che lo usano ancora.',
+  'guide.hmac-generator.privacy': 'Messaggio e chiave restano nel tuo browser e non finiscono mai nei link.',
 };
 
 const en: typeof it = {
@@ -76,6 +88,18 @@ const en: typeof it = {
     'Webhook signatures (GitHub, Stripe…), authenticated APIs, signed tokens and cookies. For webhook signatures compute the HMAC over the raw body, byte for byte.',
   'hmac.info.priv.title': 'Privacy',
   'hmac.info.priv.desc': 'Key and message stay in your browser and are processed with WebCrypto: they are neither sent nor stored and never end up in links.',
+  'guide.hmac-generator.step.1': 'Type the message or choose a file, then enter the secret key and its format.',
+  'guide.hmac-generator.step.2': 'Choose the algorithm (usually SHA-256) and the output format.',
+  'guide.hmac-generator.step.3': 'Copy the HMAC, or paste the expected signature to see whether it matches.',
+  'guide.hmac-generator.q.1': 'What is the difference between a hash and an HMAC?',
+  'guide.hmac-generator.a.1': 'Anyone can compute a hash, and it only tells whether the data changed. An HMAC needs the secret key: if it matches you also know the message comes from someone who has that key.',
+  'guide.hmac-generator.q.2': 'Why does my webhook signature not match?',
+  'guide.hmac-generator.a.2': 'Almost always the body was altered: it must be signed raw, byte for byte, before your program parses it as JSON. Also check the key format, and whether the service signs a timestamp or a prefix as well.',
+  'guide.hmac-generator.q.3': 'Is the key text, hexadecimal or Base64?',
+  'guide.hmac-generator.a.3': 'The service documentation says so. The same string read in two ways gives different keys, and so different signatures: if it does not match, try the other formats.',
+  'guide.hmac-generator.q.4': 'Is SHA-1 still fine?',
+  'guide.hmac-generator.a.4': 'For new signatures use SHA-256 or higher. SHA-1 is here to check older services that still use it.',
+  'guide.hmac-generator.privacy': 'The message and the key stay in your browser and never end up in links.',
 };
 
 export const HMAC_DICTIONARIES: ToolDictionaries = { it, en };
