@@ -3731,4 +3731,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.trz.title', descriptionKey: 'seo.trz.desc' },
     loadComponent: () => import('./training-zones/training-zones.page').then((m) => m.TrainingZonesPage),
   },
+  {
+    id: 'savings-goal',
+    path: 'savings-goal',
+    icon: 'chart',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'obiettivo di risparmio salvadanaio quanto mettere da parte al mese accantonare interessi piano di accumulo quando ci arrivo',
+      en: 'savings goal how much to save per month set aside interest saving plan when will I reach',
+    },
+    titleKey: 'tool.sgo.title',
+    descriptionKey: 'tool.sgo.desc',
+    seo: { titleKey: 'seo.sgo.title', descriptionKey: 'seo.sgo.desc' },
+    loadComponent: () => import('./savings-goal/savings-goal.page').then((m) => m.SavingsGoalPage),
+  },
 ];

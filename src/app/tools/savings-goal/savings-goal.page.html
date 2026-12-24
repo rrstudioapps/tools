@@ -1,0 +1,115 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.sgo.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('sgo.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-segmented [label]="i18n.t('sgo.mode')" [options]="modes()" [(value)]="mode" />
+
+  <div class="controls">
+    <div class="row">
+      <div class="field">
+        <label for="sgo-target">{{ i18n.t('sgo.target') }}</label>
+        <input id="sgo-target" type="text" inputmode="decimal" autocomplete="off" data-testid="sgo-target" [value]="targetText()" [attr.aria-invalid]="error() === 'target' || error() === 'reached'" [attr.aria-describedby]="error() === 'target' || error() === 'reached' ? 'sgo-err' : null" (input)="targetText.set($any($event.target).value)" />
+      </div>
+      @if (mode() === 'monthly') {
+        <div class="field">
+          <label for="sgo-duration">{{ i18n.t('sgo.duration') }}</label>
+          <input id="sgo-duration" type="text" inputmode="numeric" autocomplete="off" data-testid="sgo-duration" [value]="durationText()" [attr.aria-invalid]="error() === 'months'" [attr.aria-describedby]="error() === 'months' ? 'sgo-err' : null" (input)="durationText.set($any($event.target).value)" />
+          <app-segmented [label]="i18n.t('sgo.unit')" [options]="units()" [(value)]="unit" />
+        </div>
+      } @else {
+        <div class="field">
+          <label for="sgo-monthly">{{ i18n.t('sgo.monthly') }}</label>
+          <input id="sgo-monthly" type="text" inputmode="decimal" autocomplete="off" data-testid="sgo-monthly" [value]="monthlyText()" [attr.aria-invalid]="error() === 'monthly' || error() === 'never'" [attr.aria-describedby]="error() === 'monthly' || error() === 'never' ? 'sgo-err' : null" (input)="monthlyText.set($any($event.target).value)" />
+        </div>
+      }
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="sgo-initial">{{ i18n.t('sgo.initial') }}</label>
+        <input id="sgo-initial" type="text" inputmode="decimal" autocomplete="off" data-testid="sgo-initial" [value]="initialText()" [attr.aria-invalid]="error() === 'initial'" [attr.aria-describedby]="error() === 'initial' ? 'sgo-err' : null" (input)="initialText.set($any($event.target).value)" />
+      </div>
+      <div class="field">
+        <label for="sgo-rate">{{ i18n.t('sgo.rate') }}</label>
+        <input id="sgo-rate" type="text" inputmode="decimal" autocomplete="off" data-testid="sgo-rate" [value]="rateText()" [attr.aria-invalid]="error() === 'rate'" [attr.aria-describedby]="error() === 'rate' ? 'sgo-err' : null" (input)="rateText.set($any($event.target).value)" />
+      </div>
+    </div>
+    @if (error(); as e) {
+      <p id="sgo-err" class="tool-error" data-testid="sgo-error">{{ i18n.t('sgo.err.' + e) }}</p>
+    }
+    <div>
+      <button type="button" class="btn" data-shortcut="clear" data-testid="sgo-clear" (click)="clear()">{{ i18n.t('sgo.clear') }}</button>
+    </div>
+  </div>
+
+  <section class="result" [attr.aria-label]="i18n.t('sgo.result')" aria-live="polite">
+    <h2 class="eyebrow">{{ i18n.t('sgo.result') }}</h2>
+    @if (plan(); as p) {
+      @if (mode() === 'monthly') {
+        <p class="headline" data-testid="sgo-headline">{{ i18n.t('sgo.perMonth', { amount: money(p.monthly) }) }}</p>
+        @if (p.monthly === 0) {
+          <p class="note">{{ i18n.t('sgo.enough', { time: duration() }) }}</p>
+        }
+      } @else {
+        <p class="headline" data-testid="sgo-headline">{{ duration() }}</p>
+      }
+      @if (arrival()) {
+        <p class="note" data-testid="sgo-arrival">{{ i18n.t('sgo.arrival', { date: arrival() }) }}</p>
+      }
+      <dl>
+        <div>
+          <dt>{{ i18n.t('sgo.deposited') }}</dt>
+          <dd data-testid="sgo-deposited">{{ money(p.deposited) }}</dd>
+        </div>
+        <div>
+          <dt>{{ i18n.t('sgo.interest') }}</dt>
+          <dd data-testid="sgo-interest">{{ money(p.interest) }}</dd>
+        </div>
+        <div>
+          <dt>{{ i18n.t('sgo.balance') }}</dt>
+          <dd data-testid="sgo-balance">{{ money(p.balance) }}</dd>
+        </div>
+        @if (plain() !== null) {
+          <div>
+            <dt>{{ i18n.t('sgo.plain') }}</dt>
+            <dd data-testid="sgo-plain">{{ money(plain()!) }}</dd>
+          </div>
+        }
+      </dl>
+      <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('sgo.table')">
+        <table data-testid="sgo-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('sgo.col.month') }}</th>
+              <th scope="col">{{ i18n.t('sgo.deposited') }}</th>
+              <th scope="col">{{ i18n.t('sgo.interest') }}</th>
+              <th scope="col">{{ i18n.t('sgo.balance') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of p.rows; track row.month) {
+              <tr>
+                <th scope="row">{{ row.month }}</th>
+                <td>{{ money(row.deposited) }}</td>
+                <td>{{ money(row.interest) }}</td>
+                <td>{{ money(row.balance) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="hint">{{ i18n.t('sgo.empty') }}</p>
+    }
+  </section>
+
+  <p class="disclaimer" role="note">{{ i18n.t('sgo.disclaimer') }}</p>
+
+  <div class="tool-foot">
+    <app-share-link toolId="savings-goal" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

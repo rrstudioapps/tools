@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: obiettivo di risparmio, per sapere quanto mettere da parte ogni mese o fra quanto arrivi alla cifra che vuoi.',
+        en: 'New tool: savings goal calculator, to see how much to set aside each month or how long it takes to reach your amount.',
+        toolIds: ['savings-goal'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: zone di frequenza cardiaca, anche con il metodo Karvonen, e stima del massimale con la tabella dei carichi.',
         en: 'New tool: heart rate zones, also with the Karvonen method, and a one-rep max estimate with a load table.',
         toolIds: ['training-zones'],
