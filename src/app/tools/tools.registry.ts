@@ -4781,4 +4781,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.rgs.title', descriptionKey: 'seo.rgs.desc' },
     loadComponent: () => import('./regex-string-generator/regex-string-generator.page').then((m) => m.RegexStringGeneratorPage),
   },
+  {
+    id: 'package-json-diff',
+    path: 'package-json-diff',
+    icon: 'swap',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'package.json package-lock confronta dipendenze semver versioni major pull request npm',
+      en: 'package.json package-lock compare dependencies semver versions major pull request npm',
+    },
+    titleKey: 'tool.pjd.title',
+    descriptionKey: 'tool.pjd.desc',
+    seo: { titleKey: 'seo.pjd.title', descriptionKey: 'seo.pjd.desc' },
+    loadComponent: () => import('./package-json-diff/package-json-diff.page').then((m) => m.PackageJsonDiffPage),
+  },
 ];

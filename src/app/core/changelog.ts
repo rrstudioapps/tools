@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: confronta due package.json o package-lock e prepara il riepilogo delle dipendenze per la pull request.',
+        en: 'New: compare two package.json or lock files and get a dependency summary for your pull request.',
+        toolIds: ['package-json-diff'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: da un\'espressione regolare ottieni stringhe di prova valide e non valide.',
         en: 'New: get matching and non-matching test strings from a regular expression.',
         toolIds: ['regex-string-generator'],

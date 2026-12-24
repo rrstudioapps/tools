@@ -1,0 +1,124 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.pjd.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('pjd.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="inputs">
+    @for (side of sides; track side) {
+      <app-file-drop accept=".json,application/json" [hint]="i18n.t('pjd.drop.' + side)" (fileSelected)="openFile(side, $event)">
+        <div class="field">
+          <label [for]="'pjd-' + side">{{ i18n.t('pjd.input.' + side) }}</label>
+          <textarea
+            [id]="'pjd-' + side"
+            rows="10"
+            spellcheck="false"
+            [placeholder]="i18n.t('pjd.input.ph')"
+            [value]="text(side)"
+            [attr.aria-invalid]="error(side) ? 'true' : null"
+            [attr.aria-describedby]="error(side) ? 'pjd-err-' + side : null"
+            [attr.data-testid]="'pjd-' + side"
+            (input)="setText(side, $any($event.target).value)"
+          ></textarea>
+          @if (error(side)) {
+            <p class="tool-error" role="alert" [id]="'pjd-err-' + side">{{ error(side) }}</p>
+          }
+        </div>
+      </app-file-drop>
+    }
+  </div>
+  <div class="actions">
+    <button type="button" class="btn" data-testid="pjd-example" (click)="loadExample()">{{ i18n.t('pjd.example') }}</button>
+    <button type="button" class="btn" data-testid="pjd-swap" [disabled]="!text('old') && !text('new')" (click)="swap()">{{ i18n.t('pjd.swap') }}</button>
+    <button type="button" class="btn" data-shortcut="clear" (click)="clear()">{{ i18n.t('pjd.clear') }}</button>
+  </div>
+  @if (mismatch()) {
+    <p class="tool-error" role="alert" data-testid="pjd-mismatch">{{ mismatch() }}</p>
+  }
+
+  <div aria-live="polite">
+    @if (result(); as r) {
+      <p class="counts" data-testid="pjd-summary">
+        {{ i18n.t('pjd.summary', { added: summary()!.added, removed: summary()!.removed, updated: summary()!.updated }) }}
+        @if (summary()!.other) {
+          {{ i18n.t('pjd.summary.other', { n: summary()!.other }) }}
+        }
+        <strong>{{ i18n.t('pjd.summary.breaking', { n: summary()!.breaking }) }}</strong>
+      </p>
+      <div class="actions">
+        <app-copy-button shortcut="copy" [text]="markdown()" [label]="i18n.t('pjd.copy')" />
+        <button type="button" class="btn small" data-shortcut="download" data-testid="pjd-download" (click)="download()">{{ i18n.t('pjd.download') }}</button>
+        <label class="check">
+          <input type="checkbox" [checked]="onlyBreaking()" data-testid="pjd-only" (change)="onlyBreaking.set($any($event.target).checked)" />
+          {{ i18n.t('pjd.only') }}
+        </label>
+      </div>
+
+      @if (!r.dependencies.length && !r.fields.length) {
+        <p data-testid="pjd-same">{{ i18n.t('pjd.same') }}</p>
+      }
+      @if (rows().length) {
+        <h2 class="eyebrow">{{ i18n.t('pjd.deps') }}</h2>
+        <div class="table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('pjd.col.name') }}</th>
+                <th scope="col">{{ i18n.t('pjd.col.change') }}</th>
+                <th scope="col">{{ i18n.t('pjd.col.from') }}</th>
+                <th scope="col">{{ i18n.t('pjd.col.to') }}</th>
+                <th scope="col">{{ i18n.t('pjd.col.section') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of rows(); track $index) {
+                <tr [class.breaking]="row.d.breaking" data-testid="pjd-row">
+                  <th scope="row">{{ row.d.name }}</th>
+                  <td [attr.data-label]="i18n.t('pjd.col.change')">{{ row.change }}</td>
+                  <td class="mono" [attr.data-label]="i18n.t('pjd.col.from')">{{ row.d.from }}</td>
+                  <td class="mono" [attr.data-label]="i18n.t('pjd.col.to')">{{ row.d.to }}</td>
+                  <td [attr.data-label]="i18n.t('pjd.col.section')">{{ row.section }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else if (onlyBreaking() && r.dependencies.length) {
+        <p data-testid="pjd-nobreaking">{{ i18n.t('pjd.nobreaking') }}</p>
+      }
+      @if (hidden()) {
+        <p class="hint">{{ i18n.t('pjd.hidden', { n: hidden() }) }}</p>
+      }
+      @if (r.fields.length) {
+        <h2 class="eyebrow">{{ i18n.t('pjd.fields') }}</h2>
+        <div class="table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('pjd.col.name') }}</th>
+                <th scope="col">{{ i18n.t('pjd.col.from') }}</th>
+                <th scope="col">{{ i18n.t('pjd.col.to') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (f of r.fields; track f.group + f.name) {
+                <tr data-testid="pjd-field">
+                  <th scope="row">{{ i18n.t('pjd.group.' + f.group) }}&ngsp;{{ f.name }}</th>
+                  <td class="mono" [attr.data-label]="i18n.t('pjd.col.from')">{{ f.from ?? '—' }}</td>
+                  <td class="mono" [attr.data-label]="i18n.t('pjd.col.to')">{{ f.to ?? '—' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="package-json-diff" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" settingsOnly />
+  </div>
+</div>
