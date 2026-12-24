@@ -5066,4 +5066,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.sdt.title', descriptionKey: 'seo.sdt.desc' },
     loadComponent: () => import('./speed-distance-time/speed-distance-time.page').then((m) => m.SpeedDistanceTimePage),
   },
+  {
+    id: 'flashcards',
+    path: 'flashcards',
+    icon: 'copy',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'flashcard carte di studio schede memorizzare leitner ripasso vocaboli domande risposte stampa fronte retro',
+      en: 'flashcards study cards leitner memorise review vocabulary questions answers print double sided',
+    },
+    titleKey: 'tool.fcd.title',
+    descriptionKey: 'tool.fcd.desc',
+    seo: { titleKey: 'seo.fcd.title', descriptionKey: 'seo.fcd.desc' },
+    loadComponent: () => import('./flashcards/flashcards.page').then((m) => m.FlashcardsPage),
+  },
 ];

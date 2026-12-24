@@ -1,0 +1,182 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro no-print">
+    <h1>{{ i18n.t('tool.fcd.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('fcd.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <section class="panel no-print" [attr.aria-label]="i18n.t('fcd.deck')">
+    <app-file-drop [hint]="i18n.t('fcd.drop')" accept=".json,.csv,.tsv,.txt" (fileSelected)="load($event)">
+      <div class="field">
+        <label for="fcd-text">{{ i18n.t('fcd.text') }}</label>
+        <textarea
+          id="fcd-text"
+          class="io-textarea"
+          rows="8"
+          spellcheck="false"
+          [attr.maxlength]="max.text"
+          [placeholder]="i18n.t('fcd.text.ph')"
+          aria-describedby="fcd-text-hint"
+          [value]="text()"
+          data-testid="fcd-text"
+          (input)="setText($any($event.target).value)"
+        ></textarea>
+      </div>
+    </app-file-drop>
+    <p class="hint" id="fcd-text-hint">{{ i18n.t('fcd.text.hint') }}</p>
+    @if (fileError()) {
+      <p class="tool-error" role="alert" data-testid="fcd-error">{{ i18n.t(fileError(), { max: max.text }) }}</p>
+    }
+    <div class="row">
+      <div class="field">
+        <label for="fcd-sep">{{ i18n.t('fcd.sep') }}</label>
+        <select id="fcd-sep" (change)="setSep($any($event.target).value)">
+          @for (s of separators; track s) {
+            <option [value]="s" [selected]="sep() === s">{{ i18n.t('fcd.sep.' + s) }}</option>
+          }
+        </select>
+      </div>
+      <label class="check">
+        <input type="checkbox" [checked]="header()" (change)="setHeader($any($event.target).checked)" />
+        {{ i18n.t('fcd.header') }}
+      </label>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn small" data-testid="fcd-example" (click)="example()">{{ i18n.t('fcd.example.btn') }}</button>
+      <button type="button" class="btn small" data-shortcut="clear" data-testid="fcd-clear" (click)="clear()">{{ i18n.t('fcd.clear') }}</button>
+    </div>
+    <div aria-live="polite">
+      <p class="count" data-testid="fcd-count">{{ i18n.t('fcd.count', { n: deck().cards.length }) }}</p>
+      @if (deck().skipped) {
+        <p class="hint" data-testid="fcd-skipped">{{ i18n.t('fcd.skipped', { n: deck().skipped }) }}</p>
+      }
+      @if (deck().truncated) {
+        <p class="hint">{{ i18n.t('fcd.truncated', { n: deck().truncated, max: max.side }) }}</p>
+      }
+      @if (deck().dropped) {
+        <p class="hint">{{ i18n.t('fcd.dropped', { n: deck().dropped, max: max.cards }) }}</p>
+      }
+    </div>
+  </section>
+
+  <section class="panel no-print" [attr.aria-label]="i18n.t('fcd.study')">
+    <h2 class="eyebrow">{{ i18n.t('fcd.study') }}</h2>
+    <div class="row">
+      <label class="check">
+        <input type="checkbox" [checked]="shuffleCards()" (change)="shuffleCards.set($any($event.target).checked)" />
+        {{ i18n.t('fcd.shuffle') }}
+      </label>
+      <label class="check">
+        <input type="checkbox" [checked]="reverse()" data-testid="fcd-reverse" (change)="setReverse($any($event.target).checked)" />
+        {{ i18n.t('fcd.reverse') }}
+      </label>
+      <label class="check">
+        <input type="checkbox" [checked]="written()" data-testid="fcd-written" (change)="setWritten($any($event.target).checked)" />
+        {{ i18n.t('fcd.written') }}
+      </label>
+    </div>
+
+    @if (card(); as c) {
+      <!-- Il riquadro riceve il fuoco per le scorciatoie da tastiera. -->
+      <div class="study" #study tabindex="0" role="group" [attr.aria-label]="i18n.t('fcd.card')" aria-describedby="fcd-keys" (keydown)="onKey($event)">
+        <p class="pos" data-testid="fcd-pos">{{ i18n.t('fcd.pos', { round: session()!.round, i: session()!.pos + 1, total: session()!.queue.length }) }}</p>
+        <div aria-live="polite">
+          <p class="side" data-testid="fcd-question">{{ c.question }}</p>
+          @if (flipped()) {
+            <p class="side back" data-testid="fcd-answer"><span class="visually-hidden">{{ i18n.t('fcd.answerIs') }}&ngsp;</span>{{ c.answer }}</p>
+            @if (verdict(); as v) {
+              <p class="verdict" data-testid="fcd-verdict">{{ i18n.t('fcd.verdict.' + v) }}</p>
+            }
+          }
+        </div>
+        @if (!flipped()) {
+          @if (written()) {
+            <form class="write" (submit)="$event.preventDefault(); reveal()">
+              <div class="field">
+                <label for="fcd-given">{{ i18n.t('fcd.given') }}</label>
+                <input
+                  id="fcd-given"
+                  #answerInput
+                  type="text"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  [value]="typed()"
+                  data-testid="fcd-given"
+                  (input)="typed.set($any($event.target).value)"
+                />
+              </div>
+              <button type="submit" class="btn primary" data-shortcut="run" data-testid="fcd-check">{{ i18n.t('fcd.check') }}</button>
+            </form>
+          } @else {
+            <div class="actions">
+              <button type="button" class="btn primary" data-shortcut="run" data-testid="fcd-flip" (click)="reveal()">{{ i18n.t('fcd.flip') }}</button>
+            </div>
+          }
+        } @else {
+          <div class="actions">
+            <button type="button" class="btn" [class.primary]="verdict() === 'wrong'" data-testid="fcd-wrong" (click)="rate(false)">{{ i18n.t('fcd.wrong') }}</button>
+            <button type="button" class="btn" [class.primary]="verdict() !== 'wrong'" data-testid="fcd-right" (click)="rate(true)">{{ i18n.t('fcd.right') }}</button>
+          </div>
+        }
+        <p class="hint" id="fcd-keys">{{ i18n.t('fcd.keys') }}</p>
+      </div>
+      @if (allMastered()) {
+        <p class="hint" data-testid="fcd-mastered">{{ i18n.t('fcd.mastered') }}</p>
+      }
+      <div class="actions">
+        <button type="button" class="btn small" data-testid="fcd-stop" (click)="stop()">{{ i18n.t('fcd.stop') }}</button>
+      </div>
+    } @else {
+      <div class="actions">
+        <button type="button" class="btn primary" data-shortcut="run" data-testid="fcd-start" [disabled]="!deck().cards.length" (click)="start()">
+          {{ i18n.t('fcd.start') }}
+        </button>
+      </div>
+    }
+
+    @if (deck().cards.length) {
+      <ul class="boxes" [attr.aria-label]="i18n.t('fcd.boxes')" data-testid="fcd-boxes">
+        @for (n of counts(); track $index) {
+          <li><span>{{ i18n.t('fcd.box', { n: $index + 1 }) }}</span>&ngsp;<strong>{{ n }}</strong></li>
+        }
+      </ul>
+    }
+    <p class="hint">{{ i18n.t('fcd.nosave') }}</p>
+    <div class="actions">
+      <button type="button" class="btn small" data-shortcut="download" data-testid="fcd-save" [disabled]="!deck().cards.length" (click)="save()">{{ i18n.t('fcd.save') }}</button>
+      <button type="button" class="btn small" data-testid="fcd-reset" [disabled]="!deck().cards.length" (click)="resetProgress()">{{ i18n.t('fcd.reset') }}</button>
+    </div>
+  </section>
+
+  <section class="panel no-print" [attr.aria-label]="i18n.t('fcd.print.title')">
+    <h2 class="eyebrow">{{ i18n.t('fcd.print.title') }}</h2>
+    <div class="row">
+      <div class="field">
+        <label for="fcd-flip-side">{{ i18n.t('fcd.print.flip') }}</label>
+        <select id="fcd-flip-side" aria-describedby="fcd-print-hint" (change)="setFlip($any($event.target).value)">
+          <option value="long" [selected]="flip() === 'long'">{{ i18n.t('fcd.print.long') }}</option>
+          <option value="short" [selected]="flip() === 'short'">{{ i18n.t('fcd.print.short') }}</option>
+        </select>
+      </div>
+      <button type="button" class="btn" data-testid="fcd-print" [disabled]="!deck().cards.length" (click)="print()">{{ i18n.t('fcd.print.btn') }}</button>
+    </div>
+    <p class="hint" id="fcd-print-hint">{{ i18n.t('fcd.print.hint', { n: sheets().length }) }}</p>
+  </section>
+
+  <div class="sheets" aria-hidden="true" data-testid="fcd-sheets">
+    @for (sheet of sheets(); track $index) {
+      <div class="sheet">
+        @for (cell of sheet.cells; track $index) {
+          <div class="cell" [class.long]="(cell?.length ?? 0) > 120" [class.empty]="cell === null">{{ cell }}</div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="flashcards" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

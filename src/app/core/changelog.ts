@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: flashcard da un elenco, con ripasso a scatole di Leitner, risposta scritta, stampa fronte-retro e file per continuare.',
+        en: 'New tool: flashcards from a list, with Leitner box review, typed answers, double-sided printing and a file to continue later.',
+        toolIds: ['flashcards'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo calcolo di velocità, distanza e tempo, anche per viaggi a tappe con soste e ora di arrivo.',
         en: 'New speed, distance and time calculator, including trips in stages with stops and arrival time.',
         toolIds: ['speed-distance-time'],
