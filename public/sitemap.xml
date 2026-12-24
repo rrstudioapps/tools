@@ -4048,6 +4048,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/bit-flags"/>
   </url>
   <url>
+    <loc>https://tools.rrstudio.app/snowflake-id-decoder</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/snowflake-id-decoder"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/snowflake-id-decoder"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/snowflake-id-decoder"/>
+  </url>
+  <url>
+    <loc>https://tools.rrstudio.app/en/snowflake-id-decoder</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/snowflake-id-decoder"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/snowflake-id-decoder"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/snowflake-id-decoder"/>
+  </url>
+  <url>
     <loc>https://tools.rrstudio.app/privacy</loc>
     <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/privacy"/>

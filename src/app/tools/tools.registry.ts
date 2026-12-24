@@ -4361,4 +4361,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.bfl.title', descriptionKey: 'seo.bfl.desc' },
     loadComponent: () => import('./bit-flags/bit-flags.page').then((m) => m.BitFlagsPage),
   },
+  {
+    id: 'snowflake-id-decoder',
+    path: 'snowflake-id-decoder',
+    icon: 'hash',
+    category: 'dev',
+    added: '2026-12-24',
+    keywords: {
+      it: 'snowflake id discord twitter instagram uuid v1 v6 v7 ulid objectid mongodb data creazione timestamp decodifica',
+      en: 'snowflake id decoder discord twitter instagram uuid v1 v6 v7 ulid objectid mongodb creation date timestamp',
+    },
+    titleKey: 'tool.snw.title',
+    descriptionKey: 'tool.snw.desc',
+    seo: { titleKey: 'seo.snw.title', descriptionKey: 'seo.snw.desc' },
+    loadComponent: () => import('./snowflake-id-decoder/snowflake-id-decoder.page').then((m) => m.SnowflakeIdDecoderPage),
+  },
 ];

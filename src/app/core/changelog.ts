@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: incolla un ID di Discord o X, un UUID o un ULID e scopri quando è stato creato.',
+        en: 'New tool: paste a Discord or X ID, a UUID or a ULID and see when it was created.',
+        toolIds: ['snowflake-id-decoder'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: dai un nome ai bit di una maschera, leggi i flag attivi di un valore e copia le costanti per il tuo codice.',
         en: 'New tool: name the bits of a mask, see which flags a value has set and copy the constants for your code.',
         toolIds: ['bit-flags'],
