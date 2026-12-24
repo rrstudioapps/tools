@@ -4691,4 +4691,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.osc.title', descriptionKey: 'seo.osc.desc' },
     loadComponent: () => import('./openssl-command-builder/openssl-command-builder.page').then((m) => m.OpensslCommandBuilderPage),
   },
+  {
+    id: 'nginx-config-generator',
+    path: 'nginx-config-generator',
+    icon: 'globe',
+    category: 'web',
+    added: '2026-12-24',
+    keywords: {
+      it: 'nginx configurazione server block reverse proxy websocket spa php-fpm https redirect www gzip cache intestazioni sicurezza',
+      en: 'nginx config server block reverse proxy websocket spa php-fpm https redirect www gzip cache security headers',
+    },
+    titleKey: 'tool.ngx.title',
+    descriptionKey: 'tool.ngx.desc',
+    seo: { titleKey: 'seo.ngx.title', descriptionKey: 'seo.ngx.desc' },
+    loadComponent: () => import('./nginx-config-generator/nginx-config-generator.page').then((m) => m.NginxConfigGeneratorPage),
+  },
 ];

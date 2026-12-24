@@ -1,0 +1,118 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.ngx.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('ngx.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout">
+    <section class="panel" [attr.aria-label]="i18n.t('ngx.settings')">
+      <div class="field">
+        <label for="ngx-preset">{{ i18n.t('ngx.preset') }}</label>
+        <select id="ngx-preset" data-testid="ngx-preset" (change)="set('preset', $any($event.target).value)">
+          @for (r of presets; track r) {
+            <option [value]="r" [selected]="r === cfg().preset">{{ i18n.t('ngx.preset.' + r) }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="grid">
+        @for (f of fields(); track f.key) {
+          @if (f.type === 'check') {
+            <div class="wide">
+              <label class="check">
+                <input type="checkbox" [id]="'ngx-' + f.key" [attr.data-testid]="'ngx-' + f.key" [checked]="value(f.key) === 'true'"
+                  [attr.aria-describedby]="describedBy(f)" (change)="set(f.key, $any($event.target).checked)" />
+                {{ i18n.t('ngx.f.' + f.key) }}
+              </label>
+              @if (f.hint) {
+                <p class="hint" [id]="'ngx-' + f.key + '-hint'">{{ i18n.t('ngx.h.' + f.hint) }}</p>
+              }
+            </div>
+          } @else {
+            <div class="field" [class.wide]="f.wide">
+              <label [attr.for]="'ngx-' + f.key">{{ i18n.t('ngx.f.' + f.key) }}</label>
+              @if (f.type === 'select') {
+                <select [id]="'ngx-' + f.key" [attr.data-testid]="'ngx-' + f.key" [attr.aria-describedby]="describedBy(f)" (change)="set(f.key, $any($event.target).value)">
+                  @for (o of f.options; track o) {
+                    <option [value]="o" [selected]="o === value(f.key)">{{ i18n.t('ngx.o.' + f.key + '.' + o) }}</option>
+                  }
+                </select>
+              } @else if (f.type === 'area') {
+                <textarea [id]="'ngx-' + f.key" [attr.data-testid]="'ngx-' + f.key" rows="4" spellcheck="false" autocapitalize="off" [value]="value(f.key)"
+                  [attr.aria-invalid]="invalid(f.key)" [attr.aria-describedby]="describedBy(f)" (input)="set(f.key, $any($event.target).value)"></textarea>
+              } @else {
+                <input [id]="'ngx-' + f.key" [attr.data-testid]="'ngx-' + f.key" type="text" autocomplete="off" spellcheck="false" autocapitalize="off"
+                  [value]="value(f.key)" [attr.aria-invalid]="invalid(f.key)"
+                  [attr.aria-describedby]="describedBy(f)" (input)="set(f.key, $any($event.target).value)" />
+              }
+              @if (f.hint) {
+                <p class="hint" [id]="'ngx-' + f.key + '-hint'">{{ i18n.t('ngx.h.' + f.hint) }}</p>
+              }
+            </div>
+          }
+        }
+      </div>
+
+      <div>
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="ngx-clear" (click)="clear()">{{ i18n.t('ngx.clear') }}</button>
+      </div>
+    </section>
+
+    <section class="panel" [attr.aria-label]="i18n.t('ngx.out')">
+      <div class="out" aria-live="polite">
+        @if (errors().length) {
+          <div id="ngx-errors" class="tool-error" data-testid="ngx-error">
+            <strong>{{ i18n.t('ngx.errors') }}</strong>
+            <ul>
+              @for (e of errors(); track $index) {
+                <li>{{ e }}</li>
+              }
+            </ul>
+          </div>
+        }
+        @if (warnings().length) {
+          <div class="tool-warn" data-testid="ngx-warnings">
+            <strong>{{ i18n.t('ngx.warnings') }}</strong>
+            <ul>
+              @for (w of warnings(); track $index) {
+                <li>{{ w }}</li>
+              }
+            </ul>
+          </div>
+        }
+        @if (result().config) {
+          <h2 class="eyebrow">{{ result().fileName }}</h2>
+          <pre class="code" tabindex="0" data-testid="ngx-config">{{ result().config }}</pre>
+          <div class="actions">
+            <app-copy-button shortcut="copy" [text]="result().config" [label]="i18n.t('ngx.copy')" />
+            <button type="button" class="btn primary" data-shortcut="download" data-testid="ngx-download" (click)="download()">{{ i18n.t('ngx.download') }}</button>
+          </div>
+          <h2 class="eyebrow">{{ i18n.t('ngx.commands') }}</h2>
+          <pre class="code" tabindex="0" data-testid="ngx-commands">{{ result().commands }}</pre>
+          <div class="actions">
+            <app-copy-button [text]="result().commands" [label]="i18n.t('ngx.copyCommands')" />
+          </div>
+        }
+      </div>
+
+      @if (result().directives.length) {
+        <h2 class="eyebrow">{{ i18n.t('ngx.explain') }}</h2>
+        <dl class="explain" data-testid="ngx-explain">
+          @for (d of result().directives; track d) {
+            <div>
+              <dt class="mono">{{ d }}</dt>
+              <dd>{{ i18n.t('ngx.ex.' + d) }}</dd>
+            </div>
+          }
+        </dl>
+      }
+    </section>
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="nginx-config-generator" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo: crea la configurazione nginx del tuo sito o della tua applicazione, con spiegazioni.',
+        en: 'New: create the nginx configuration for your site or application, with explanations.',
+        toolIds: ['nginx-config-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: scegli un compito e ottieni i comandi OpenSSL per chiavi e certificati, spiegati riga per riga.',
         en: 'New: pick a task and get the OpenSSL commands for keys and certificates, explained.',
         toolIds: ['openssl-command-builder'],
