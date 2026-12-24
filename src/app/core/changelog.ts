@@ -25,7 +25,7 @@ export interface ChangelogVersion {
 export const CHANGELOG: readonly ChangelogVersion[] = [
   {
     date: '2026-12-24',
-    title: { it: 'Strumenti nuovi per sviluppo, siti web, matematica, casa, immagini, video, CSV, JSON, email, PDF e stampa', en: 'New tools for development, websites, maths, home, images, video, CSV, JSON, email, PDF and printing' },
+    title: { it: 'Strumenti nuovi per sviluppo, siti web, matematica, casa, immagini, video, musica, testi, mappe, CSV, JSON, email e PDF', en: 'New tools for development, websites, maths, home, images, video, music, text, maps, CSV, JSON, email and PDF' },
     entries: [
       {
         kind: 'new-tool',

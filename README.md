@@ -63,6 +63,13 @@ Write, compare, sort and clean up text.
 | [**HTML to Markdown**](https://tools.rrstudio.app/html-to-markdown) | Paste HTML or rich text from the web, Word or Google Docs and get GitHub Flavored Markdown. |
 | [**Subtitle editor**](https://tools.rrstudio.app/subtitle-editor) | Sync, convert and clean SRT, VTT and SBV subtitles and spot cues that are too fast. |
 | [**Mail merge**](https://tools.rrstudio.app/mail-merge) | Turn a template with placeholders and a CSV into one document per row, with conditions and defaults: ZIP, single text or print. |
+| [**Wrap and join lines**](https://tools.rrstudio.app/text-wrapper) | Wrap text at N columns, justify it, join lines, or add indents, prefixes and suffixes. |
+| [**Braille translator**](https://tools.rrstudio.app/braille-translator) | Translate text to uncontracted braille, Italian or English, and back. Download the dots as SVG or print them. |
+| [**Special characters**](https://tools.rrstudio.app/special-characters) | Find a symbol and copy it with one click, with Unicode code, HTML entity and Windows and Mac shortcuts. |
+| [**Citation generator**](https://tools.rrstudio.app/citation-generator) | APA, MLA, Chicago and ISO 690 citations, a sorted bibliography, BibTeX and RIS import and export. |
+| [**NATO phonetic alphabet**](https://tools.rrstudio.app/nato-alphabet) | Spell text with the NATO, Italian or German alphabet, hear it aloud or turn words back into letters. |
+| [**Typing test**](https://tools.rrstudio.app/typing-test) | Measure words per minute, accuracy and mistyped keys, in Italian, English or with your own text. |
+| [**Word cloud**](https://tools.rrstudio.app/word-cloud) | Make a word cloud from any text, without common words, with your colours and format. Download it as SVG or PNG. |
 
 ### Data
 
@@ -99,6 +106,8 @@ Tables and structured formats.
 | [**VCF and CSV contact converter**](https://tools.rrstudio.app/vcf-csv-converter) | Convert a .vcf address book to Google or Outlook CSV and back, with column mapping, duplicate merging and preview. |
 | [**ICS file viewer**](https://tools.rrstudio.app/ics-viewer) | Open an .ics calendar: events in a table, time zones, repetitions explained in words and CSV export. |
 | [**Flatten JSON**](https://tools.rrstudio.app/json-flatten) | Turn nested JSON into paths such as a.b[0] and rebuild it without losses. |
+| [**GPX, KML and GeoJSON converter**](https://tools.rrstudio.app/geo-converter) | Converts tracks and points between GPX, KML, GeoJSON and CSV, and coordinates between decimal degrees, DMS and UTM. |
+| [**GPX track analyzer**](https://tools.rrstudio.app/gpx-analyzer) | Distance, elevation gain, speed, profile and splits of a GPX track; thin it out and cut off start and finish. |
 
 ### Images, PDF & codes
 
@@ -162,6 +171,8 @@ Images, PDFs, QR codes and barcodes.
 | [**GIF frame extractor**](https://tools.rrstudio.app/gif-frame-extractor) | Split an animated GIF into its frames: single PNGs, a ZIP or one sheet, with the duration of each. |
 | [**Video frame extractor**](https://tools.rrstudio.app/video-frame-extractor) | Save images from a video: a precise moment, one frame every N seconds or a contact sheet. |
 | [**Label sheets**](https://tools.rrstudio.app/label-sheet) | Make a PDF of labels from a list or CSV on 24, 21, 14 or 8 per sheet or your own sizes, with QR codes or barcodes. |
+| [**Tone and noise generator**](https://tools.rrstudio.app/tone-generator) | Tones at any frequency, sweeps and white, pink or brown noise, to play or save as WAV. |
+| [**Instrument tuner**](https://tools.rrstudio.app/instrument-tuner) | Tune a guitar, bass, ukulele or violin with your microphone, or by ear with reference tones and an adjustable A. |
 
 ### Calculators
 
@@ -214,6 +225,7 @@ Percentages, units, dates, time zones and number bases.
 | [**Moon phases**](https://tools.rrstudio.app/moon-phase) | The Moon phase on any date, the next four phases and a monthly lunar calendar. |
 | [**Heart rate zones and 1RM**](https://tools.rrstudio.app/training-zones) | Your heart rate zones, also with Karvonen, and your estimated one-rep max with a load table. |
 | [**Savings goal calculator**](https://tools.rrstudio.app/savings-goal) | How much to set aside each month for a goal, or how long it takes, with interest too. |
+| [**Online metronome**](https://tools.rrstudio.app/metronome) | Accurate metronome with per-beat accents, subdivisions, tap tempo and a visual indicator. |
 
 ### Developers
 
