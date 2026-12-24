@@ -1,0 +1,279 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.sub.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('sub.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('sub.drop')" accept=".srt,.vtt,.sbv,.txt" (fileSelected)="load($event, true)">
+    <div class="field">
+      <label for="sub-text">{{ i18n.t('sub.input') }}</label>
+      <textarea
+        id="sub-text"
+        rows="8"
+        spellcheck="false"
+        autocomplete="off"
+        [placeholder]="i18n.t('sub.ph')"
+        [value]="text()"
+        [attr.aria-invalid]="inputError() ? 'true' : null"
+        [attr.aria-describedby]="inputError() ? 'sub-error' : null"
+        data-testid="sub-text"
+        (input)="setText($any($event.target).value)"
+      ></textarea>
+    </div>
+  </app-file-drop>
+  @if (inputError()) {
+    <p id="sub-error" class="tool-error" data-testid="sub-error">{{ inputError() }}</p>
+  }
+  @if (detected()) {
+    <p class="hint" data-testid="sub-detected">{{ detected() }}</p>
+  }
+  @for (w of warnings(); track w) {
+    <p class="hint" data-testid="sub-warning">{{ w }}</p>
+  }
+
+  <section class="panel" [attr.aria-label]="i18n.t('sub.timing')">
+    <h2 class="eyebrow">{{ i18n.t('sub.timing') }}</h2>
+    <app-segmented [label]="i18n.t('sub.timing')" [options]="modes()" [(value)]="mode" />
+    @switch (mode()) {
+      @case ('shift') {
+        <div class="field narrow">
+          <label for="sub-shift">{{ i18n.t('sub.shift') }}</label>
+          <input
+            id="sub-shift"
+            type="text"
+            autocomplete="off"
+            [value]="shift()"
+            [attr.aria-invalid]="timeError() ? 'true' : null"
+            [attr.aria-describedby]="timeError() ? 'sub-time-error' : 'sub-shift-hint'"
+            (input)="shift.set($any($event.target).value)"
+          />
+          <p id="sub-shift-hint" class="hint">{{ i18n.t('sub.shift.hint') }}</p>
+        </div>
+      }
+      @case ('fps') {
+        <div class="grid">
+          <div class="field">
+            <label for="sub-fps-from">{{ i18n.t('sub.fps.from') }}</label>
+            <select id="sub-fps-from" (change)="fpsFrom.set($any($event.target).value)">
+              @for (r of rates; track r) {
+                <option [value]="r" [selected]="r === fpsFrom()">{{ r }} fps</option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="sub-fps-to">{{ i18n.t('sub.fps.to') }}</label>
+            <select id="sub-fps-to" (change)="fpsTo.set($any($event.target).value)">
+              @for (r of rates; track r) {
+                <option [value]="r" [selected]="r === fpsTo()">{{ r }} fps</option>
+              }
+            </select>
+          </div>
+        </div>
+      }
+      @case ('points') {
+        <p id="sub-points-hint" class="hint">{{ i18n.t('sub.points.hint') }}</p>
+        <div class="grid">
+          <div class="field">
+            <label for="sub-cue1">{{ i18n.t('sub.points.cue1') }}</label>
+            <input id="sub-cue1" type="number" min="1" inputmode="numeric" [value]="cue1()" (input)="cue1.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="sub-time1">{{ i18n.t('sub.points.time1') }}</label>
+            <input
+              id="sub-time1"
+              type="text"
+              autocomplete="off"
+              placeholder="00:00:05,000"
+              [value]="time1()"
+              [attr.aria-invalid]="timeError() ? 'true' : null"
+              [attr.aria-describedby]="timeError() ? 'sub-time-error' : 'sub-points-hint'"
+              (input)="time1.set($any($event.target).value)"
+            />
+          </div>
+          <div class="field">
+            <label for="sub-cue2">{{ i18n.t('sub.points.cue2') }}</label>
+            <input id="sub-cue2" type="number" min="1" inputmode="numeric" [value]="cue2()" (input)="cue2.set($any($event.target).value)" />
+          </div>
+          <div class="field">
+            <label for="sub-time2">{{ i18n.t('sub.points.time2') }}</label>
+            <input
+              id="sub-time2"
+              type="text"
+              autocomplete="off"
+              placeholder="01:30:00,000"
+              [value]="time2()"
+              [attr.aria-invalid]="timeError() ? 'true' : null"
+              [attr.aria-describedby]="timeError() ? 'sub-time-error' : 'sub-points-hint'"
+              (input)="time2.set($any($event.target).value)"
+            />
+          </div>
+        </div>
+      }
+    }
+    @if (timeError()) {
+      <p id="sub-time-error" class="tool-error" data-testid="sub-time-error">{{ timeError() }}</p>
+    }
+  </section>
+
+  <section class="panel" [attr.aria-label]="i18n.t('sub.clean')">
+    <h2 class="eyebrow">{{ i18n.t('sub.clean') }}</h2>
+    <label class="check">
+      <input type="checkbox" [checked]="tags()" data-testid="sub-tags" (change)="tags.set($any($event.target).checked)" />
+      {{ i18n.t('sub.clean.tags') }}
+    </label>
+    <label class="check">
+      <input type="checkbox" [checked]="sdh()" data-testid="sub-sdh" (change)="sdh.set($any($event.target).checked)" />
+      {{ i18n.t('sub.clean.sdh') }}
+    </label>
+    <label class="check">
+      <input type="checkbox" [checked]="fix()" data-testid="sub-fix" (change)="fix.set($any($event.target).checked)" />
+      {{ i18n.t('sub.clean.fix') }}
+    </label>
+    <div class="grid">
+      <div class="field">
+        <label for="sub-cps">{{ i18n.t('sub.maxCps') }}</label>
+        <input id="sub-cps" type="number" min="5" max="60" inputmode="numeric" [value]="maxCps()" (change)="setLimit(maxCps, $any($event.target).value, 5, 60, 17)" />
+      </div>
+      <div class="field">
+        <label for="sub-line">{{ i18n.t('sub.maxLine') }}</label>
+        <input id="sub-line" type="number" min="20" max="100" inputmode="numeric" [value]="maxLine()" (change)="setLimit(maxLine, $any($event.target).value, 20, 100, 42)" />
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" [attr.aria-label]="i18n.t('sub.join')">
+    <h2 class="eyebrow">{{ i18n.t('sub.join') }}</h2>
+    <app-file-drop [hint]="i18n.t('sub.join.drop')" accept=".srt,.vtt,.sbv,.txt" (fileSelected)="load($event, false)">
+      <div class="field">
+        <label for="sub-second">{{ i18n.t('sub.join.input') }}</label>
+        <textarea
+          id="sub-second"
+          rows="3"
+          spellcheck="false"
+          autocomplete="off"
+          [value]="second()"
+          [attr.aria-invalid]="secondError() ? 'true' : null"
+          [attr.aria-describedby]="secondError() ? 'sub-second-error' : null"
+          (input)="setSecond($any($event.target).value)"
+        ></textarea>
+      </div>
+    </app-file-drop>
+    @if (secondError()) {
+      <p id="sub-second-error" class="tool-error">{{ secondError() }}</p>
+    }
+    <div class="field narrow">
+      <label for="sub-offset">{{ i18n.t('sub.join.offset') }}</label>
+      <input
+        id="sub-offset"
+        type="text"
+        autocomplete="off"
+        placeholder="00:45:00,000"
+        [value]="offset()"
+        [attr.aria-invalid]="offsetError() ? 'true' : null"
+        [attr.aria-describedby]="offsetError() ? 'sub-offset-error' : 'sub-offset-hint'"
+        (input)="offset.set($any($event.target).value)"
+      />
+      <p id="sub-offset-hint" class="hint">{{ i18n.t('sub.join.offsetHint') }}</p>
+      @if (offsetError()) {
+        <p id="sub-offset-error" class="tool-error">{{ offsetError() }}</p>
+      }
+    </div>
+    <h3 class="eyebrow">{{ i18n.t('sub.split') }}</h3>
+    <app-segmented [label]="i18n.t('sub.split')" [options]="parts()" [(value)]="part" />
+    @if (part() !== 'all') {
+      <div class="field narrow">
+        <label for="sub-split">{{ i18n.t('sub.split.at') }}</label>
+        <input
+          id="sub-split"
+          type="text"
+          autocomplete="off"
+          placeholder="00:45:00,000"
+          [value]="splitAt()"
+          [attr.aria-invalid]="splitError() ? 'true' : null"
+          [attr.aria-describedby]="splitError() ? 'sub-split-error' : null"
+          (input)="splitAt.set($any($event.target).value)"
+        />
+        @if (splitError()) {
+          <p id="sub-split-error" class="tool-error">{{ splitError() }}</p>
+        }
+      </div>
+      @if (part() === 'second') {
+        <label class="check">
+          <input type="checkbox" [checked]="rebase()" (change)="rebase.set($any($event.target).checked)" />
+          {{ i18n.t('sub.split.rebase') }}
+        </label>
+      }
+    }
+  </section>
+
+  <section class="panel" [attr.aria-label]="i18n.t('sub.result')">
+    <h2 class="eyebrow">{{ i18n.t('sub.result') }}</h2>
+    <div class="field narrow">
+      <label for="sub-format">{{ i18n.t('sub.format') }}</label>
+      <select id="sub-format" (change)="output.set($any($event.target).value)">
+        <option value="auto" [selected]="output() === 'auto'">{{ i18n.t('sub.format.auto') }}</option>
+        @for (f of formats; track f) {
+          <option [value]="f" [selected]="output() === f">{{ f.toUpperCase() }}</option>
+        }
+      </select>
+    </div>
+    <div aria-live="polite">
+      @if (summary()) {
+        <p class="summary" data-testid="sub-summary">{{ summary() }}</p>
+      } @else {
+        <p class="hint">{{ i18n.t('sub.empty') }}</p>
+      }
+    </div>
+    <div class="actions">
+      <button type="button" class="btn primary" data-shortcut="download" data-testid="sub-download" [disabled]="result() === ''" (click)="download()">
+        <app-icon name="download" /> {{ i18n.t('sub.download') }}
+      </button>
+      <app-copy-button shortcut="copy" [text]="result()" [disabled]="result() === ''" />
+      <button type="button" class="btn" data-shortcut="clear" data-testid="sub-reset" (click)="reset()">{{ i18n.t('sub.reset') }}</button>
+    </div>
+    @if (result()) {
+      <label class="visually-hidden" for="sub-out">{{ i18n.t('sub.out') }}</label>
+      <textarea id="sub-out" rows="12" readonly spellcheck="false" [value]="preview()" data-testid="sub-out"></textarea>
+      @if (previewCut()) {
+        <p class="hint">{{ i18n.t('sub.out.cut') }}</p>
+      }
+    }
+    @if (rows().length > 0) {
+      <h3 class="eyebrow">{{ i18n.t('sub.check') }}</h3>
+      <div class="scroll" tabindex="0" role="region" [attr.aria-label]="i18n.t('sub.check')">
+        <table data-testid="sub-issues">
+          <thead>
+            <tr>
+              <th scope="col">{{ i18n.t('sub.col.n') }}</th>
+              <th scope="col">{{ i18n.t('sub.col.start') }}</th>
+              <th scope="col">{{ i18n.t('sub.col.issues') }}</th>
+              <th scope="col">{{ i18n.t('sub.col.cps') }}</th>
+              <th scope="col">{{ i18n.t('sub.col.text') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of rows(); track r.n) {
+              <tr>
+                <td>{{ r.n }}</td>
+                <td>{{ r.start }}</td>
+                <td>{{ r.issues }}</td>
+                <td>{{ r.cps }}</td>
+                <td class="text">{{ r.text }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      @if (rowsCut()) {
+        <p class="hint">{{ i18n.t('sub.check.cut', { n: maxRows }) }}</p>
+      }
+    }
+  </section>
+
+  <div class="tool-foot">
+    <app-share-link toolId="subtitle-editor" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

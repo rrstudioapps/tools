@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo editor di sottotitoli: sincronizza, converti, unisci e controlla file SRT, VTT e SBV.',
+        en: 'New subtitle editor: sync, convert, merge and check SRT, VTT and SBV files.',
+        toolIds: ['subtitle-editor'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: calendario da stampare in PDF, mensile o annuale, con numeri di settimana, festività italiane ed eventi tuoi.',
         en: 'New tool: printable PDF calendar, monthly or yearly, with week numbers, Italian holidays and your own events.',
         toolIds: ['printable-calendar'],

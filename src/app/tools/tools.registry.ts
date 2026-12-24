@@ -2936,4 +2936,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.pcl.title', descriptionKey: 'seo.pcl.desc' },
     loadComponent: () => import('./printable-calendar/printable-calendar.page').then((m) => m.PrintableCalendarPage),
   },
+  {
+    id: 'subtitle-editor',
+    path: 'subtitle-editor',
+    icon: 'type',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'sottotitoli srt vtt sbv sincronizza sposta fps converti film video didascalie',
+      en: 'subtitles srt vtt sbv sync shift fps convert movie video captions',
+    },
+    titleKey: 'tool.sub.title',
+    descriptionKey: 'tool.sub.desc',
+    seo: { titleKey: 'seo.sub.title', descriptionKey: 'seo.sub.desc' },
+    loadComponent: () => import('./subtitle-editor/subtitle-editor.page').then((m) => m.SubtitleEditorPage),
+  },
 ];
