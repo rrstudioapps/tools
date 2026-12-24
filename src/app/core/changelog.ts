@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: dividi immagine in righe e colonne o in riquadri, con griglie per il profilo e download in ZIP.',
+        en: 'New tool: split an image into rows and columns or tiles, with profile grid presets and ZIP download.',
+        toolIds: ['image-split'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo: Crea GIF animata, per trasformare le tue immagini in un\'animazione.',
         en: 'New: GIF maker, to turn your pictures into an animation.',
         toolIds: ['gif-maker'],

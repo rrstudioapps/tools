@@ -2846,4 +2846,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.gfm.title', descriptionKey: 'seo.gfm.desc' },
     loadComponent: () => import('./gif-maker/gif-maker.page').then((m) => m.GifMakerPage),
   },
+  {
+    id: 'image-split',
+    path: 'image-split',
+    icon: 'table',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'dividi immagine tagliare foto griglia righe colonne riquadri mosaico instagram profilo 3x3 carosello tessere zip',
+      en: 'split image cut photo grid rows columns tiles mosaic instagram profile 3x3 carousel slicer zip',
+    },
+    titleKey: 'tool.isp.title',
+    descriptionKey: 'tool.isp.desc',
+    seo: { titleKey: 'seo.isp.title', descriptionKey: 'seo.isp.desc' },
+    loadComponent: () => import('./image-split/image-split.page').then((m) => m.ImageSplitPage),
+  },
 ];

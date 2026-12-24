@@ -1,0 +1,107 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.isp.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('isp.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('isp.drop')" accept="image/*" (fileSelected)="onFile($event)">
+    <div role="status" aria-live="polite">
+      @if (loading()) {
+        <p class="tool-ok">{{ i18n.t('isp.loading') }}</p>
+      }
+    </div>
+    @if (error()) {
+      <p class="tool-error" role="alert" data-testid="isp-error">{{ error() }}</p>
+    }
+
+    <section class="settings" [attr.aria-label]="i18n.t('isp.settings')">
+      <app-segmented [label]="i18n.t('isp.mode')" [options]="modes()" [(value)]="mode" />
+      @if (mode() === 'grid') {
+        <div class="fields">
+          <label class="field" for="isp-cols">
+            <span>{{ i18n.t('isp.cols') }}</span>
+            <input id="isp-cols" type="number" inputmode="numeric" min="1" [max]="maxCount" data-testid="isp-cols" [value]="cols() || ''"
+              [attr.aria-invalid]="!!planError()" aria-describedby="isp-plan-err" (input)="setNumber('cols', $any($event.target).value)" />
+          </label>
+          <label class="field" for="isp-rows">
+            <span>{{ i18n.t('isp.rows') }}</span>
+            <input id="isp-rows" type="number" inputmode="numeric" min="1" [max]="maxCount" data-testid="isp-rows" [value]="rows() || ''"
+              [attr.aria-invalid]="!!planError()" aria-describedby="isp-plan-err" (input)="setNumber('rows', $any($event.target).value)" />
+          </label>
+        </div>
+        <div class="row" role="group" [attr.aria-label]="i18n.t('isp.profile')">
+          <span class="hint">{{ i18n.t('isp.profile') }}</span>
+          @for (r of profileRows; track r) {
+            <button type="button" class="btn small" [attr.data-testid]="'isp-profile-' + r" (click)="profile(r)">3×{{ r }}</button>
+          }
+        </div>
+      } @else {
+        <div class="fields">
+          <label class="field" for="isp-tile-w">
+            <span>{{ i18n.t('isp.tileW') }}</span>
+            <input id="isp-tile-w" type="number" inputmode="numeric" min="1" [max]="maxTilePx" data-testid="isp-tile-w" [value]="tileW() || ''"
+              [attr.aria-invalid]="!!planError()" aria-describedby="isp-plan-err" (input)="setNumber('tileW', $any($event.target).value)" />
+          </label>
+          <label class="field" for="isp-tile-h">
+            <span>{{ i18n.t('isp.tileH') }}</span>
+            <input id="isp-tile-h" type="number" inputmode="numeric" min="1" [max]="maxTilePx" data-testid="isp-tile-h" [value]="tileH() || ''"
+              [attr.aria-invalid]="!!planError()" aria-describedby="isp-plan-err" (input)="setNumber('tileH', $any($event.target).value)" />
+          </label>
+        </div>
+      }
+      <div id="isp-plan-err">
+        @if (planError()) {
+          <p class="tool-error" role="alert" data-testid="isp-plan-error">{{ planError() }}</p>
+        }
+      </div>
+      <div class="row">
+        <span class="hint">{{ i18n.t('isp.order') }}</span>
+        <app-segmented [label]="i18n.t('isp.order')" [options]="orders()" [(value)]="order" />
+      </div>
+      <div class="row">
+        <span class="hint">{{ i18n.t('isp.format') }}</span>
+        <app-segmented [label]="i18n.t('isp.format')" [options]="formats" [(value)]="format" />
+        @if (format() === 'jpeg') {
+          <label class="quality" for="isp-quality">
+            <span>{{ i18n.t('isp.quality', { n: quality() }) }}</span>
+            <input id="isp-quality" type="range" min="10" max="100" [value]="quality()" (input)="quality.set(+$any($event.target).value)" />
+          </label>
+        }
+      </div>
+    </section>
+
+    @if (source(); as src) {
+      <p class="tool-ok" data-testid="isp-source">{{ i18n.t('isp.source', { name: src.name, w: src.width, h: src.height }) }}</p>
+      <div class="result" aria-live="polite">
+        <p class="summary" data-testid="isp-summary">{{ summary() }}</p>
+      </div>
+      <div class="stage" [style]="stageStyle()">
+        <canvas #preview class="img" role="img" [attr.aria-label]="i18n.t('isp.preview')"></canvas>
+        @for (c of cells(); track c.index) {
+          <div class="cell" [style]="c.style" aria-hidden="true"><span>{{ c.n }}</span></div>
+        }
+      </div>
+      <div class="row">
+        <button type="button" class="btn primary" data-shortcut="download" data-testid="isp-zip" [disabled]="working() || cells().length === 0" (click)="downloadZip()">
+          <app-icon name="download" /> {{ i18n.t('isp.zip') }}
+        </button>
+      </div>
+      <p class="tool-ok" role="status" aria-live="polite" data-testid="isp-status">{{ working() ? i18n.t('isp.working') : status() }}</p>
+      @if (cells().length > 0) {
+        <h2 class="eyebrow">{{ i18n.t('isp.single') }}</h2>
+        <ul class="tiles" data-testid="isp-tiles">
+          @for (c of cells(); track c.index) {
+            <li><button type="button" class="btn small" [disabled]="working()" (click)="downloadOne(c.index)">{{ c.label }}</button></li>
+          }
+        </ul>
+      }
+    }
+  </app-file-drop>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="image-split" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
