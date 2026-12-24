@@ -97,6 +97,17 @@ dl {
     fill: var(--muted);
     font-size: 13px;
   }
+  // su telefono il disegno si rimpicciolisce: numeri più grandi, uno sì e uno no
+  @media (max-width: 600px) {
+    overflow: visible;
+    text {
+      font-size: 26px;
+      transform: translateY(8px);
+    }
+    .minor {
+      display: none;
+    }
+  }
 }
 .hint {
   margin: 0;

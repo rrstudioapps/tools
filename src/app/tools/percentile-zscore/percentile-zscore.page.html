@@ -64,7 +64,7 @@
         <path class="curve" [attr.d]="g.line" />
         @for (t of g.ticks; track t.pos) {
           <line class="axis" [attr.x1]="t.pos" [attr.y1]="baseline" [attr.x2]="t.pos" [attr.y2]="baseline + 4" />
-          <text [attr.x]="t.pos" [attr.y]="baseline + 18" text-anchor="middle">{{ t.label }}</text>
+          <text [attr.x]="t.pos" [attr.y]="baseline + 18" text-anchor="middle" [class.minor]="($index - (g.ticks.length - 1) / 2) % 2 !== 0">{{ t.label }}</text>
         }
       </svg>
       <p class="hint">{{ i18n.t('pzs.graph.hint') }}</p>

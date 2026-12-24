@@ -117,7 +117,7 @@ export function parseNumber(input: string): { ok: true; value: ParsedNumber } | 
     intPart = v.slice(0, lastComma);
     frac = v.slice(lastComma + 1);
   } else if (lastDot >= 0) {
-    if (/^\d{1,3}(\.\d{3})+$/.test(v)) intPart = v.replace(/\./g, '');
+    if (/^[1-9]\d{0,2}(\.\d{3})+$/.test(v)) intPart = v.replace(/\./g, '');
     else if (v.indexOf('.') === lastDot) {
       intPart = v.slice(0, lastDot);
       frac = v.slice(lastDot + 1);

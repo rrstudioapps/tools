@@ -11,6 +11,13 @@ describe('parseDecimal', () => {
     expect(parseDecimal('1.5', 'it')).toBe(1.5);
     expect(parseDecimal('1.234.567', 'it')).toBe(1234567);
   });
+  it('uno zero iniziale non è mai un raggruppamento', () => {
+    expect(parseDecimal('0.001', 'it')).toBe(0.001);
+    expect(parseDecimal('-0.125', 'it')).toBe(-0.125);
+    expect(parseDecimal('0,001', 'en')).toBe(0.001);
+    expect(parseDecimal('0.500e3', 'it')).toBe(500);
+    expect(parseDecimal('0.001.000', 'it')).toBeNull();
+  });
   it('inglese: punto decimale, virgola delle migliaia', () => {
     expect(parseDecimal('1.5', 'en')).toBe(1.5);
     expect(parseDecimal('1,234.56', 'en')).toBe(1234.56);

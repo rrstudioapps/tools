@@ -143,6 +143,7 @@ describe('lettura del numero', () => {
     expect(ok('1234.56')).toEqual({ negative: false, int: 1234n, frac: '56' });
     expect(ok('1,234.56')).toEqual({ negative: false, int: 1234n, frac: '56' });
     expect(ok('1.234')).toEqual({ negative: false, int: 1234n, frac: '' });
+    expect(ok('0.500')).toEqual({ negative: false, int: 0n, frac: '500' });
     expect(ok('1.234.567')).toEqual({ negative: false, int: 1234567n, frac: '' });
     expect(ok('-12,5')).toEqual({ negative: true, int: 12n, frac: '5' });
     expect(ok('−7')).toEqual({ negative: true, int: 7n, frac: '' });

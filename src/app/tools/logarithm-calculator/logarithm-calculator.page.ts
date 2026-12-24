@@ -35,9 +35,9 @@ export class LogarithmCalculatorPage {
     value: signal('2'),
     ref: signal('1'),
     db: signal('3'),
-    h: signal('0.001'),
+    h: signal('1e-3'),
     ph: signal('7'),
-    oh: signal('0.001'),
+    oh: signal('1e-3'),
     poh: signal('7'),
   };
 

@@ -221,6 +221,7 @@ describe('numeri digitati', () => {
     expect(parseMoney('1234.56')).toBe(123456);
     expect(parseMoney('1,234.56')).toBe(123456);
     expect(parseMoney('1.234')).toBe(123400);
+    expect(parseMoney('0.500')).toBe(50);
     expect(parseMoney('12,5')).toBe(1250);
     expect(parseMoney('€ 10')).toBe(1000);
     expect(parseMoney('0,005')).toBe(1);

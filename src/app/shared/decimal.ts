@@ -8,7 +8,8 @@ type DecimalLang = 'it' | 'en';
  * Numero digitato → number, accettando le due convenzioni. Spazi, apostrofi e simbolo % ignorati;
  * segno + o - (anche il meno tipografico) ed esponente ("1e3", "2,5E-4").
  * Con un solo separatore: nella lingua dell'interfaccia è il decimale ("1,5" in italiano); l'altro carattere
- * è un raggruppamento solo se segue il modello delle migliaia ("1.500" in italiano = 1500), altrimenti è un decimale.
+ * è un raggruppamento solo se segue il modello delle migliaia ("1.500" in italiano = 1500), altrimenti è un decimale:
+ * con lo zero davanti non è mai un raggruppamento ("0.001" = un millesimo in tutte e due le lingue).
  * Con entrambi, l'ultimo è il decimale. null se non è un numero finito valido.
  */
 export function parseDecimal(input: string, lang: DecimalLang): number | null {
@@ -32,7 +33,7 @@ export function parseDecimal(input: string, lang: DecimalLang): number | null {
   const lastGrp = v.lastIndexOf(grpMain);
   let intPart: string;
   let frac = '';
-  const grouped = (s: string, sep: string) => new RegExp(`^\\d{1,3}(\\${sep}\\d{3})+$`).test(s);
+  const grouped = (s: string, sep: string) => new RegExp(`^[1-9]\\d{0,2}(\\${sep}\\d{3})+$`).test(s);
   if (lastDec >= 0 && lastGrp >= 0) {
     // entrambi: il decimale è l'ultimo dei due, e compare una volta sola
     const dec = Math.max(lastDec, lastGrp);

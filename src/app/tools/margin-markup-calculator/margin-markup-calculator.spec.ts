@@ -7,6 +7,7 @@ import {
 describe('parseMoney / parseBp / format', () => {
   it('legge gli importi in entrambe le convenzioni', () => {
     expect(parseMoney('1.234,56')).toBe(123456);
+    expect(parseMoney('0.500')).toBe(50);
     expect(parseMoney('12.5')).toBe(1250);
     expect(parseMoney('€ 60')).toBe(6000);
     expect(parseMoney('0,005')).toBe(1);
