@@ -39,7 +39,9 @@ describe('filterTools', () => {
       'media-voti-laurea',
       'numeri-in-lettere',
       'ponti-e-festivita',
+      'qr-bonifico',
       'ravvedimento-operoso',
+      'ripartizione-spese-condominio',
       'scadenze-fatture',
     ]);
   });

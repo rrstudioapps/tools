@@ -89,7 +89,9 @@ describe('URL ↔ lingua', () => {
       'media-voti-laurea',
       'numeri-in-lettere',
       'ponti-e-festivita',
+      'qr-bonifico',
       'ravvedimento-operoso',
+      'ripartizione-spese-condominio',
       'scadenze-fatture',
     ]);
     expect(new Set(CATEGORIES.map((c) => c.slugEn)).size).toBe(CATEGORIES.length);
