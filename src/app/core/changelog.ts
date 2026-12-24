@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento per applicare filtri alle foto, anche a più file insieme, con confronto prima e dopo.',
+        en: 'New tool to apply filters to photos, many at once, with a before and after view.',
+        toolIds: ['image-filters'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: obiettivo di risparmio, per sapere quanto mettere da parte ogni mese o fra quanto arrivi alla cifra che vuoi.',
         en: 'New tool: savings goal calculator, to see how much to set aside each month or how long it takes to reach your amount.',
         toolIds: ['savings-goal'],

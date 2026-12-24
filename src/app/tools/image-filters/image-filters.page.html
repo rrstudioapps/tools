@@ -1,0 +1,89 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.ifl.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('ifl.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <app-file-drop [hint]="i18n.t('ifl.drop', { max: maxFiles })" [accept]="accept" [multiple]="true" (filesSelected)="onFiles($event)">
+    <div role="status" aria-live="polite">
+      @if (error()) {
+        <p class="tool-error" role="alert" data-testid="ifl-error">{{ error() }}</p>
+      }
+      @if (notice()) {
+        <p class="hint">{{ notice() }}</p>
+      }
+    </div>
+
+    @if (items().length > 0) {
+      <ul class="files" data-testid="ifl-files" [attr.aria-label]="i18n.t('ifl.files')">
+        @for (it of items(); track it.id) {
+          <li [class.sel]="it.id === selectedId()">
+            <button type="button" class="pick" [attr.aria-pressed]="it.id === selectedId()" (click)="select(it.id)">
+              <span class="fname">{{ it.file.name }}</span>
+              <span class="fsize">{{ size(it.file.size) }}</span>
+            </button>
+            <button type="button" class="btn small" [attr.aria-label]="i18n.t('ifl.remove', { name: it.file.name })" [disabled]="working()" (click)="remove(it)">
+              <app-icon name="close" />
+            </button>
+          </li>
+        }
+      </ul>
+    }
+
+    <div class="workspace">
+      <section class="stages" [attr.aria-label]="i18n.t('ifl.preview')">
+        @if (items().length > 0) {
+          <figure>
+            <figcaption class="eyebrow">{{ i18n.t('ifl.before') }}</figcaption>
+            <canvas #before role="img" data-testid="ifl-before" [attr.aria-label]="i18n.t('ifl.before.alt')"></canvas>
+          </figure>
+          <figure>
+            <figcaption class="eyebrow">{{ i18n.t('ifl.after') }}</figcaption>
+            <canvas #after role="img" data-testid="ifl-after" [attr.aria-label]="i18n.t('ifl.after.alt')"></canvas>
+          </figure>
+        } @else {
+          <p class="hint">{{ i18n.t('ifl.empty') }}</p>
+        }
+      </section>
+
+      <section class="panel" [attr.aria-label]="i18n.t('ifl.filters')">
+        <h2 class="eyebrow">{{ i18n.t('ifl.filters') }}</h2>
+        @for (k of keys; track k) {
+          <div class="slider">
+            <label [for]="'ifl-' + k">{{ i18n.t('ifl.f.' + k) }}</label>
+            <output [attr.for]="'ifl-' + k" [attr.data-testid]="'ifl-value-' + k">{{ settings()[k] }}</output>
+            <input [id]="'ifl-' + k" type="range" [min]="limits[k].min" [max]="limits[k].max" step="1" [value]="settings()[k]" (input)="setFilter(k, $any($event.target).value)" />
+          </div>
+        }
+        <button type="button" class="btn small reset" data-testid="ifl-reset" [disabled]="neutral()" (click)="reset()">{{ i18n.t('ifl.reset') }}</button>
+
+        <h2 class="eyebrow">{{ i18n.t('ifl.out') }}</h2>
+        <app-segmented [label]="i18n.t('ifl.format')" [options]="formats()" [(value)]="format" />
+        @if (format() !== 'png') {
+          <div class="slider">
+            <label for="ifl-quality">{{ i18n.t('ifl.quality') }}</label>
+            <output for="ifl-quality">{{ quality() }}</output>
+            <input id="ifl-quality" type="range" min="10" max="100" [value]="quality()" (input)="setQuality($any($event.target).value)" />
+          </div>
+        }
+        <div class="row">
+          <button data-shortcut="download" type="button" class="btn primary" data-testid="ifl-download" [disabled]="working() || items().length === 0" (click)="download()">
+            <app-icon name="download" /> {{ i18n.t(items().length > 1 ? 'ifl.download.zip' : 'ifl.download') }}
+          </button>
+          <app-send-to from="image-filters" kind="image" [files]="resultFiles" [disabled]="working() || items().length === 0" />
+          <button data-shortcut="clear" type="button" class="btn small" [disabled]="working() || items().length === 0" (click)="clearAll()">
+            <app-icon name="trash" /> {{ i18n.t('ifl.clear') }}
+          </button>
+        </div>
+        <p class="hint" role="status" aria-live="polite" data-testid="ifl-status">{{ status() }}</p>
+      </section>
+    </div>
+  </app-file-drop>
+
+  <div class="tool-foot">
+    <app-share-link settingsOnly toolId="image-filters" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

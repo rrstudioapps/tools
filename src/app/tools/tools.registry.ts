@@ -3746,4 +3746,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.sgo.title', descriptionKey: 'seo.sgo.desc' },
     loadComponent: () => import('./savings-goal/savings-goal.page').then((m) => m.SavingsGoalPage),
   },
+  {
+    id: 'image-filters',
+    path: 'image-filters',
+    icon: 'sliders',
+    category: 'media',
+    added: '2026-12-24',
+    keywords: {
+      it: 'filtri foto luminosità contrasto saturazione bianco nero seppia nitidezza sfocatura vignettatura immagine',
+      en: 'photo filters brightness contrast saturation black white grayscale sepia sharpen blur vignette image',
+    },
+    titleKey: 'tool.ifl.title',
+    descriptionKey: 'tool.ifl.desc',
+    seo: { titleKey: 'seo.ifl.title', descriptionKey: 'seo.ifl.desc' },
+    loadComponent: () => import('./image-filters/image-filters.page').then((m) => m.ImageFiltersPage),
+  },
 ];
