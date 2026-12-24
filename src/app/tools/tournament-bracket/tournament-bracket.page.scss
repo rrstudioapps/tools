@@ -1,0 +1,135 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// © 2026 rrstudio — rrstudio Tools
+.controls,
+.output {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.controls {
+  max-width: 560px;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  > label {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  select,
+  textarea {
+    width: 100%;
+  }
+  textarea {
+    padding: var(--space-3);
+    border: 1px solid var(--line-control);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--mono);
+    resize: vertical;
+  }
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+h2,
+h3 {
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  th,
+  td {
+    padding: var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+  }
+  .name {
+    text-align: left;
+    min-width: 8rem;
+    overflow-wrap: anywhere;
+  }
+}
+.rounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+.round {
+  min-width: 0;
+  break-inside: avoid;
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: var(--space-2) 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+.match {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.25rem 3.25rem minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: center;
+  overflow-wrap: anywhere;
+  .home {
+    text-align: right;
+  }
+  input {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    text-align: center;
+  }
+}
+.tie {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.side {
+  justify-content: space-between;
+  width: 100%;
+  min-height: 40px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  &.won {
+    border-color: var(--ink);
+    font-weight: 700;
+  }
+}
+.champion {
+  margin: 0;
+  font-size: var(--fs-lg, 1.125rem);
+  overflow-wrap: anywhere;
+}

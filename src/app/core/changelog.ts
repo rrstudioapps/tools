@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: tornei a girone con classifica o a eliminazione diretta.',
+        en: 'New tool: round-robin or single-elimination tournaments.',
+        toolIds: ['tournament-bracket'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: sudoku da generare, giocare, risolvere e stampare in PDF.',
         en: 'New tool: sudoku to generate, play, solve and print as PDF.',
         toolIds: ['sudoku-generator'],

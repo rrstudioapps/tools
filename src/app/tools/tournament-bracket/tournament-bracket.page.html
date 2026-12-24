@@ -1,0 +1,176 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro">
+    <h1>{{ i18n.t('tool.tbr.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('tbr.lead') }}</p>
+  </header>
+
+  @if (tournament()) {
+    <app-print-button [title]="i18n.t('tool.tbr.title')" [params]="printParams()" />
+  }
+
+  <app-privacy-note />
+
+  <div class="controls no-print">
+    <div class="field">
+      <label for="tbr-names">{{ i18n.t('tbr.names') }}</label>
+      <textarea
+        id="tbr-names"
+        rows="8"
+        spellcheck="false"
+        data-testid="tbr-names"
+        [placeholder]="i18n.t('tbr.names.ph')"
+        [value]="text()"
+        [attr.aria-invalid]="error() ? true : null"
+        [attr.aria-describedby]="error() ? 'tbr-names-hint tbr-error' : 'tbr-names-hint'"
+        (input)="text.set($any($event.target).value)"
+      ></textarea>
+      <p id="tbr-names-hint" class="hint">{{ i18n.t('tbr.names.hint', { n: count() }) }}</p>
+    </div>
+    <div>
+      <app-segmented [label]="i18n.t('tbr.format')" [options]="formats()" [(value)]="format" />
+    </div>
+    @if (format() === 'robin') {
+      <div class="row">
+        <div class="field">
+          <label for="tbr-legs">{{ i18n.t('tbr.legs') }}</label>
+          <select id="tbr-legs" data-testid="tbr-legs" (change)="legs.set($any(+$any($event.target).value))">
+            <option value="1" [selected]="legs() === 1">{{ i18n.t('tbr.legs.1') }}</option>
+            <option value="2" [selected]="legs() === 2">{{ i18n.t('tbr.legs.2') }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tbr-win">{{ i18n.t('tbr.win') }}</label>
+          <select id="tbr-win" (change)="win.set(+$any($event.target).value)">
+            <option value="3" [selected]="win() === 3">3</option>
+            <option value="2" [selected]="win() === 2">2</option>
+          </select>
+        </div>
+      </div>
+    }
+    @if (error(); as e) {
+      <p id="tbr-error" class="tool-error" data-testid="tbr-error">{{ i18n.t('tbr.err.' + e) }}</p>
+    }
+    <div class="actions">
+      <button type="button" class="btn primary" data-shortcut="run" data-testid="tbr-create" (click)="create()">{{ i18n.t('tbr.create') }}</button>
+      <button type="button" class="btn" data-testid="tbr-draw" [disabled]="count() < 2" (click)="draw()">{{ i18n.t('tbr.draw') }}</button>
+      <button type="button" class="btn" data-shortcut="clear" (click)="clear()">{{ i18n.t('tbr.clear') }}</button>
+    </div>
+    @if (tournament()) {
+      <p class="hint">{{ i18n.t('tbr.resetNote') }}</p>
+    }
+  </div>
+
+  @if (tournament(); as t) {
+    <section class="output" [attr.aria-label]="i18n.t('tbr.result')">
+      <div class="actions">
+        <button type="button" class="btn small" data-shortcut="download" data-testid="tbr-csv" (click)="downloadCsv()">{{ i18n.t('tbr.csv') }}</button>
+        <app-copy-button shortcut="copy" [text]="summary()" />
+      </div>
+
+      @if (t.format === 'robin') {
+        <h2>{{ i18n.t('tbr.table') }}</h2>
+        <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('tbr.table')">
+          <table data-testid="tbr-table" aria-live="polite">
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n.t('tbr.col.rank') }}</th>
+                <th scope="col" class="name">{{ i18n.t('tbr.col.name') }}</th>
+                <th scope="col">{{ i18n.t('tbr.col.points') }}</th>
+                <th scope="col">{{ i18n.t('tbr.col.played') }}</th>
+                <th scope="col">{{ i18n.t('tbr.col.won') }}</th>
+                <th scope="col">{{ i18n.t('tbr.col.drawn') }}</th>
+                <th scope="col">{{ i18n.t('tbr.col.lost') }}</th>
+                <th scope="col">{{ i18n.t('tbr.col.scored') }}</th>
+                <th scope="col">{{ i18n.t('tbr.col.conceded') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of table(); track r.player) {
+                <tr>
+                  <td>{{ r.rank }}</td>
+                  <th scope="row" class="name">{{ t.names[r.player] }}</th>
+                  <td>{{ r.points }}</td>
+                  <td>{{ r.played }}</td>
+                  <td>{{ r.won }}</td>
+                  <td>{{ r.drawn }}</td>
+                  <td>{{ r.lost }}</td>
+                  <td>{{ r.scored }}</td>
+                  <td>{{ r.conceded }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <h2>{{ i18n.t('tbr.schedule') }}</h2>
+        <div class="rounds">
+          @for (round of rounds(); track $index; let r = $index) {
+            <section class="round">
+              <h3>{{ i18n.t('tbr.day', { n: r + 1 }) }}</h3>
+              <ul>
+                @for (m of round.matches; track m.id) {
+                  <li class="match">
+                    <span class="home">{{ t.names[m.home] }}</span>
+                    <input type="text" inputmode="numeric" maxlength="3" autocomplete="off" [attr.data-testid]="'tbr-' + m.id + '-0'" [attr.aria-label]="i18n.t('tbr.score', { name: t.names[m.home], day: r + 1 })" [value]="scores()[m.id]?.[0] ?? ''" (input)="setScore(m.id, 0, $any($event.target).value)" />
+                    <input type="text" inputmode="numeric" maxlength="3" autocomplete="off" [attr.data-testid]="'tbr-' + m.id + '-1'" [attr.aria-label]="i18n.t('tbr.score', { name: t.names[m.away], day: r + 1 })" [value]="scores()[m.id]?.[1] ?? ''" (input)="setScore(m.id, 1, $any($event.target).value)" />
+                    <span class="away">{{ t.names[m.away] }}</span>
+                  </li>
+                }
+              </ul>
+              @if (round.rest !== null) {
+                <p class="hint">{{ i18n.t('tbr.rest', { name: t.names[round.rest] }) }}</p>
+              }
+            </section>
+          }
+        </div>
+      } @else {
+        <p class="champion" aria-live="polite" data-testid="tbr-champion">
+          @if (champion() !== null) {
+            {{ i18n.t('tbr.champion', { name: name(champion()) }) }}
+          } @else {
+            {{ i18n.t('tbr.pickHint') }}
+          }
+        </p>
+        <div class="rounds">
+          @for (ties of bracket(); track $index; let r = $index) {
+            <section class="round">
+              <h2>{{ roundName(r) }}</h2>
+              <ul>
+                @for (tie of ties; track tie.id) {
+                  <li class="tie">
+                    @if (tie.bye) {
+                      <p class="hint">{{ i18n.t('tbr.bye', { name: name(tie.a) }) }}</p>
+                    } @else {
+                      @for (player of [tie.a, tie.b]; track $index) {
+                        <button
+                          type="button"
+                          class="btn side"
+                          [attr.data-testid]="'tbr-' + tie.id + '-' + $index"
+                          [class.won]="player !== null && tie.winner === player"
+                          [attr.aria-pressed]="player !== null && tie.winner === player"
+                          [disabled]="tie.a === null || tie.b === null"
+                          (click)="pick(tie.id, player)"
+                        >
+                          {{ name(player) }}
+                          @if (player !== null && tie.winner === player) {
+                            <span aria-hidden="true">✓</span>
+                          }
+                        </button>
+                        <span class="print-only">{{ name(player) }}{{ player !== null && tie.winner === player ? ' ✓' : '' }}</span>
+                      }
+                    }
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  <div class="tool-foot">
+    <app-share-link toolId="tournament-bracket" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>

@@ -4331,4 +4331,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.sdk.title', descriptionKey: 'seo.sdk.desc' },
     loadComponent: () => import('./sudoku-generator/sudoku-generator.page').then((m) => m.SudokuGeneratorPage),
   },
+  {
+    id: 'tournament-bracket',
+    path: 'tournament-bracket',
+    icon: 'award',
+    category: 'calc',
+    added: '2026-12-24',
+    keywords: {
+      it: 'torneo tabellone girone italiana eliminazione diretta calendario partite classifica teste di serie',
+      en: 'tournament bracket round robin single elimination schedule fixtures standings seeds',
+    },
+    titleKey: 'tool.tbr.title',
+    descriptionKey: 'tool.tbr.desc',
+    seo: { titleKey: 'seo.tbr.title', descriptionKey: 'seo.tbr.desc' },
+    loadComponent: () => import('./tournament-bracket/tournament-bracket.page').then((m) => m.TournamentBracketPage),
+  },
 ];
