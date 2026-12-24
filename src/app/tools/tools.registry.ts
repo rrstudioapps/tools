@@ -3251,4 +3251,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.hrl.title', descriptionKey: 'seo.hrl.desc' },
     loadComponent: () => import('./hreflang-generator/hreflang-generator.page').then((m) => m.HreflangGeneratorPage),
   },
+  {
+    id: 'redirect-generator',
+    path: 'redirect-generator',
+    icon: 'swap',
+    category: 'web',
+    added: '2026-12-24',
+    keywords: {
+      it: 'redirect 301 302 307 308 reindirizzamento htaccess apache nginx cloudflare netlify _redirects catene cicli migrazione sito seo',
+      en: 'redirect 301 302 307 308 htaccess apache nginx cloudflare netlify _redirects chains loops site migration seo',
+    },
+    titleKey: 'tool.rdg.title',
+    descriptionKey: 'tool.rdg.desc',
+    seo: { titleKey: 'seo.rdg.title', descriptionKey: 'seo.rdg.desc' },
+    loadComponent: () => import('./redirect-generator/redirect-generator.page').then((m) => m.RedirectGeneratorPage),
+  },
 ];

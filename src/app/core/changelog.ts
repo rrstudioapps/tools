@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: generatore di redirect per Apache, nginx, Cloudflare e Netlify, con controllo di catene, cicli e doppioni.',
+        en: 'New tool: redirect generator for Apache, nginx, Cloudflare and Netlify, with checks for chains, loops and duplicates.',
+        toolIds: ['redirect-generator'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: generatore di tag hreflang, con controllo dei codici lingua e paese e verifica dei link di ritorno in una sitemap.',
         en: 'New tool: hreflang tag generator, with language and country code checks and return link verification for sitemaps.',
         toolIds: ['hreflang-generator'],
