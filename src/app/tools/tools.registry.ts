@@ -3881,4 +3881,19 @@ export const TOOLS: readonly ToolDefinition[] = [
     seo: { titleKey: 'seo.lbs.title', descriptionKey: 'seo.lbs.desc' },
     loadComponent: () => import('./label-sheet/label-sheet.page').then((m) => m.LabelSheetPage),
   },
+  {
+    id: 'mail-merge',
+    path: 'mail-merge',
+    icon: 'users',
+    category: 'text',
+    added: '2026-12-24',
+    keywords: {
+      it: 'stampa unione lettere personalizzate csv modello campi segnaposto condizioni documenti zip mail merge',
+      en: 'mail merge personalised letters csv template fields placeholders conditions documents zip bulk',
+    },
+    titleKey: 'tool.mmg.title',
+    descriptionKey: 'tool.mmg.desc',
+    seo: { titleKey: 'seo.mmg.title', descriptionKey: 'seo.mmg.desc' },
+    loadComponent: () => import('./mail-merge/mail-merge.page').then((m) => m.MailMergePage),
+  },
 ];

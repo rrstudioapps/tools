@@ -29,6 +29,12 @@ export const CHANGELOG: readonly ChangelogVersion[] = [
     entries: [
       {
         kind: 'new-tool',
+        it: 'Nuovo strumento: stampa unione, per creare tanti documenti personalizzati da un modello e un CSV.',
+        en: 'New tool: mail merge, to create many personalised documents from a template and a CSV.',
+        toolIds: ['mail-merge'],
+      },
+      {
+        kind: 'new-tool',
         it: 'Nuovo strumento: etichette su fogli, da elenco o CSV al PDF pronto da stampare, con QR e codici a barre.',
         en: 'New tool: label sheets, from a list or CSV to a print-ready PDF, with QR codes and barcodes.',
         toolIds: ['label-sheet'],

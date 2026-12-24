@@ -1,0 +1,128 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio Tools -->
+<div class="container tool-page">
+  <header class="tool-intro no-print">
+    <h1>{{ i18n.t('tool.mmg.title') }}</h1>
+    <p class="tool-lead">{{ i18n.t('mmg.lead') }}</p>
+  </header>
+
+  <app-privacy-note />
+
+  <div class="layout no-print">
+    <section class="panel" [attr.aria-label]="i18n.t('mmg.data')">
+      <div class="field">
+        <label for="mmg-template">{{ i18n.t('mmg.template') }}</label>
+        <textarea
+          id="mmg-template"
+          rows="10"
+          [value]="template()"
+          [placeholder]="i18n.t('mmg.template.placeholder')"
+          [attr.aria-invalid]="!!templateError()"
+          [attr.aria-describedby]="templateError() ? 'mmg-template-error' : 'mmg-template-hint'"
+          data-testid="mmg-template"
+          (input)="template.set($any($event.target).value)"
+        ></textarea>
+        <span class="hint" id="mmg-template-hint">{{ i18n.t('mmg.template.hint') }}</span>
+        @if (templateError()) {
+          <p class="tool-error" id="mmg-template-error" data-testid="mmg-template-error">{{ templateError() }}</p>
+        }
+      </div>
+
+      <app-file-drop [hint]="i18n.t('mmg.drop')" accept=".csv,.tsv,.txt,text/csv,text/plain" (fileSelected)="openFile($event)">
+        <div class="field">
+          <label for="mmg-csv">{{ i18n.t('mmg.csv') }}</label>
+          <textarea
+            id="mmg-csv"
+            rows="6"
+            spellcheck="false"
+            [value]="csvText()"
+            [placeholder]="i18n.t('mmg.csv.placeholder')"
+            [attr.aria-invalid]="csvTooLong()"
+            [attr.aria-describedby]="csvTooLong() ? 'mmg-csv-error' : null"
+            data-testid="mmg-csv"
+            (input)="setCsv($any($event.target).value)"
+          ></textarea>
+        </div>
+      </app-file-drop>
+      @if (headers().length) {
+        <p class="hint" data-testid="mmg-columns">{{ i18n.t('mmg.columns', { list: headers().join(', ') }) }}</p>
+      }
+
+      <div class="actions">
+        <button type="button" class="btn small" data-testid="mmg-example" (click)="example()">{{ i18n.t('mmg.example') }}</button>
+        <button type="button" class="btn small" data-shortcut="clear" data-testid="mmg-clear" (click)="clear()">{{ i18n.t('mmg.clear') }}</button>
+      </div>
+    </section>
+
+    <section class="panel" [attr.aria-label]="i18n.t('mmg.result')">
+      <div aria-live="polite">
+        @if (failure()) {
+          <p class="tool-error">{{ failure() }}</p>
+        }
+        @if (csvTooLong()) {
+          <p class="tool-error" id="mmg-csv-error">{{ i18n.t('mmg.err.csvTooLong') }}</p>
+        }
+        @if (tooBig()) {
+          <p class="tool-error">{{ i18n.t('mmg.err.tooBig') }}</p>
+        }
+        @if (dropped()) {
+          <p class="tool-error">{{ i18n.t('mmg.warn.dropped', { max: maxRows, n: dropped() }) }}</p>
+        }
+        @if (unknown()) {
+          <p class="tool-error" data-testid="mmg-unknown">{{ i18n.t('mmg.warn.unknown', { list: unknown() }) }}</p>
+        }
+        @if (documents().length) {
+          <p data-testid="mmg-summary">{{ i18n.t('mmg.summary', { n: documents().length }) }}</p>
+        } @else {
+          <p class="hint">{{ i18n.t('mmg.empty') }}</p>
+        }
+      </div>
+
+      @if (documents().length) {
+        <div class="pager">
+          <button type="button" class="btn small" data-testid="mmg-prev" [disabled]="current() === 0" (click)="move(-1)">{{ i18n.t('mmg.prev') }}</button>
+          <span data-testid="mmg-position">{{ i18n.t('mmg.rowOf', { n: current() + 1, total: documents().length }) }}</span>
+          <button type="button" class="btn small" data-testid="mmg-next" [disabled]="current() >= documents().length - 1" (click)="move(1)">{{ i18n.t('mmg.next') }}</button>
+        </div>
+        <p class="hint" data-testid="mmg-filename">{{ i18n.t('mmg.fileName', { name: shownName() }) }}</p>
+        <pre class="preview" tabindex="0" role="region" [attr.aria-label]="i18n.t('mmg.preview')" data-testid="mmg-preview">{{ shown() }}</pre>
+      }
+
+      <div class="field">
+        <label for="mmg-name">{{ i18n.t('mmg.name') }}</label>
+        <input id="mmg-name" type="text" autocomplete="off" maxlength="200" [value]="namePattern()" [placeholder]="i18n.t('mmg.name.placeholder')" [attr.aria-invalid]="badName()" data-testid="mmg-name" (input)="namePattern.set($any($event.target).value)" />
+        @if (badName()) {
+          <p class="tool-error">{{ i18n.t('mmg.err.name') }}</p>
+        }
+      </div>
+      <app-segmented [label]="i18n.t('mmg.ext')" [options]="extOptions" [(value)]="ext" />
+      <div class="field">
+        <label for="mmg-separator">{{ i18n.t('mmg.separator') }}</label>
+        <select id="mmg-separator" data-testid="mmg-separator" (change)="setSeparator($any($event.target).value)">
+          @for (s of separators; track s) {
+            <option [value]="s" [selected]="s === separator()">{{ i18n.t('mmg.separator.' + s) }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" data-testid="mmg-zip" [disabled]="!documents().length" (click)="downloadZip()">{{ i18n.t('mmg.zip') }}</button>
+        <button type="button" class="btn" data-testid="mmg-text" [disabled]="!documents().length" (click)="downloadText()">{{ i18n.t('mmg.single') }}</button>
+        <app-copy-button shortcut="copy" [text]="joined()" [disabled]="!documents().length" [label]="i18n.t('mmg.copy')" />
+        <button type="button" class="btn" data-shortcut="print" data-testid="mmg-print" [disabled]="!printable().length" (click)="print()">{{ i18n.t('mmg.print') }}</button>
+      </div>
+      @if (documents().length > maxPrint) {
+        <p class="hint">{{ i18n.t('mmg.printLimit', { max: maxPrint }) }}</p>
+      }
+    </section>
+  </div>
+
+  <div class="print-only" data-testid="mmg-print-area">
+    @for (d of printable(); track $index) {
+      <pre class="sheet">{{ d }}</pre>
+    }
+  </div>
+
+  <div class="tool-foot">
+    <app-share-link toolId="mail-merge" [schema]="shareSchema" [state]="shareState" (restored)="restoreShared($event)" />
+  </div>
+</div>
