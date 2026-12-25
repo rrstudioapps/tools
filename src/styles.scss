@@ -29,6 +29,54 @@
     format('woff2');
 }
 
+// Caratteri di riserva già presenti sul dispositivo (niente rete), con larghezza e altezza portate a quelle di Inter Tight:
+// quando arriva il font vero il testo non va a capo in modo diverso e la pagina non salta. Rapporti fra le larghezze medie, per peso.
+@font-face {
+  font-family: 'Inter Tight Fallback Arial';
+  font-weight: 100 500;
+  src: local('Arial'),
+    local('ArialMT'),
+    local('Liberation Sans'),
+    local('LiberationSans');
+  size-adjust: 96.4%;
+  ascent-override: 100.5%;
+  descent-override: 25.0%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Tight Fallback Arial';
+  font-weight: 600 900;
+  src: local('Arial Bold'),
+    local('Arial-BoldMT'),
+    local('Liberation Sans Bold'),
+    local('LiberationSans-Bold');
+  size-adjust: 93.9%;
+  ascent-override: 103.2%;
+  descent-override: 25.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Tight Fallback Roboto';
+  font-weight: 100 500;
+  src: local('Roboto'),
+    local('Roboto Regular'),
+    local('Roboto-Regular');
+  size-adjust: 96.6%;
+  ascent-override: 100.3%;
+  descent-override: 25.0%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Tight Fallback Roboto';
+  font-weight: 600 900;
+  src: local('Roboto Bold'),
+    local('Roboto-Bold');
+  size-adjust: 99.7%;
+  ascent-override: 97.2%;
+  descent-override: 24.2%;
+  line-gap-override: 0%;
+}
+
 // Colori solo in esadecimale: html2canvas (export PNG/PDF) non supporta color-mix/oklch.
 @mixin theme-light {
   color-scheme: light;
@@ -99,7 +147,7 @@
   --space-7: 64px;
   --gutter: 32px;
   --container-max: 1120px;
-  --font: 'Inter Tight Variable', system-ui, sans-serif;
+  --font: 'Inter Tight Variable', 'Inter Tight Fallback Arial', 'Inter Tight Fallback Roboto', system-ui, sans-serif;
   --mono: 'JetBrains Mono', monospace;
   --fs-xs: 11px;
   --fs-sm: 13px;
