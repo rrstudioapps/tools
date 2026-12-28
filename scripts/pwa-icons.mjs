@@ -12,7 +12,7 @@ import { pathToFileURL } from 'node:url';
 const root = resolve(import.meta.dirname, '..');
 const svg = readFileSync(join(root, 'public/favicon.svg'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
 const font = pathToFileURL(join(root, 'node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2')).href;
-const BG = '#1c1c1e';
+const BG = '#14161b';
 
 /** Pagina HTML con il logo a `size` px; maskable: sfondo pieno e logo ridotto al 72% (cerchio ~37% del lato). */
 const page = (size, maskable) => `<!doctype html><meta charset="utf-8"><style>

@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<!-- © 2026 rrstudio — logo rrstudio. Marchio: vedi NOTICE. -->
-  <circle cx="256" cy="256" r="256" fill="#1c1c1e"/>
-  <circle cx="256" cy="256" r="170" fill="none" stroke="#fff" stroke-width="22"/>
-  <text x="256" y="300" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="800" font-size="150" fill="#fff" text-anchor="middle" letter-spacing="-6">rr</text>
-  <text x="256" y="372" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="600" font-size="30" fill="#8e8e93" text-anchor="middle" letter-spacing="8">STUDIO</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 161.29 161.29"><!-- © 2026 rrstudio — logo rrstudio. Marchio: vedi NOTICE. --><rect width="161.29" height="161.29" rx="32.26" fill="#14161b"/><g transform="translate(30.65 30.65)"><path fill="#fff" d="M0 0h60v35H35v65H0z"/><path fill="#ffc53d" d="M100 100H40V65h25V0h35z"/></g></svg>
