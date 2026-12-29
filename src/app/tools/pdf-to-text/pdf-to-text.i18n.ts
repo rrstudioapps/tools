@@ -39,7 +39,7 @@ const it = {
   'p2t.ocr.title': 'Questo PDF è un\'immagine: serve l\'OCR.',
   'p2t.ocr.all':
     'Le pagine sono scansioni o foto e non hanno un livello di testo da estrarre. Qui non c\'è un OCR, perché i file non vengono mai mandati a server esterni. Puoi ricavare le pagine come immagini e passarle a un programma di riconoscimento del testo:',
-  'p2t.ocr.some': 'Le pagine {pages} non hanno testo (scansioni o immagini): per leggerle serve un OCR, che qui non c\'è.',
+  'p2t.ocr.some': 'Senza testo (scansioni o immagini) le pagine: {pages}. Per leggerle serve un OCR, che qui non c\'è.',
   'p2t.ocr.link': 'Estrai le pagine come immagini',
   'p2t.text.label': 'Testo estratto da {name}, pagina per pagina',
   'p2t.pageWord': 'Pagina',
@@ -118,7 +118,7 @@ const en: typeof it = {
   'p2t.ocr.title': 'This PDF is an image: it needs OCR.',
   'p2t.ocr.all':
     'The pages are scans or photos and have no text layer to extract. There is no OCR here, because files are never sent to external servers. You can export the pages as images and run them through a text recognition program:',
-  'p2t.ocr.some': 'Pages {pages} have no text (scans or images): reading them needs OCR, which is not available here.',
+  'p2t.ocr.some': 'No text (scans or images) on these pages: {pages}. Reading them needs OCR, which is not available here.',
   'p2t.ocr.link': 'Extract the pages as images',
   'p2t.text.label': 'Text extracted from {name}, page by page',
   'p2t.pageWord': 'Page',

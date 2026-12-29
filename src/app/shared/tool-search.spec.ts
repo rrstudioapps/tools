@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import * as itDict from '../core/i18n/it';
 import * as enDict from '../core/i18n/en';
 import { TOOLS } from '../tools/tools.registry';
-import { ToolSearch, normalizeText, oneTypo, searchTerms, stem } from './tool-search';
+import { ToolSearch, normalizeText, oneTypo, searchTerms, stem, skippedLetter } from './tool-search';
 import { QUERIES_EN, QUERIES_IT } from './tool-search.queries';
 
 const mk = (id: string, title: string, description = '', keywords = '') => ({ id, title, description, keywords });
@@ -95,5 +95,13 @@ describe('ricerche reali: lo strumento giusto è fra i primi 3', () => {
   it('una ricerca assurda non trova niente', () => {
     expect(idx.it.search('qwertyuiop')).toEqual([]);
     expect(idx.it.search('meteo')).toEqual([]);
+  });
+});
+
+describe('parole corte con una lettera saltata', () => {
+  it('«jsn» trova json, ma «meteo» non diventa «meter»', () => {
+    expect(skippedLetter('jsn', 'json')).toBe(true);
+    expect(skippedLetter('meteo', 'meter')).toBe(false);
+    expect(new ToolSearch([{ id: 'j', title: 'JSON formatter', description: '', keywords: '' }]).search('jsn')).toEqual(['j']);
   });
 });

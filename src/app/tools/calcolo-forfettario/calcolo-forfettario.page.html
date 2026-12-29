@@ -112,19 +112,22 @@
         } @else if (v.over) {
           <p class="notice" data-testid="forf-over">{{ i18n.t('forf.over') }}</p>
         }
-        <p class="label">{{ i18n.t('forf.net') }}</p>
-        <p class="big" data-testid="forf-net">{{ v.net }} €</p>
-        <p class="label">{{ i18n.t('forf.per100') }}: <strong data-testid="forf-per100">{{ v.per100 }} €</strong></p>
-        <dl class="kv">
-          <dt>{{ i18n.t('forf.income') }}</dt>
-          <dd data-testid="forf-income">{{ v.income }} €</dd>
-          <dt>{{ i18n.t('forf.inpsOut') }}</dt>
-          <dd data-testid="forf-inps-out">{{ v.inps }} €</dd>
-          <dt>{{ i18n.t('forf.taxable') }}</dt>
-          <dd data-testid="forf-taxable">{{ v.taxable }} €</dd>
-          <dt>{{ i18n.t('forf.taxOut') }}</dt>
-          <dd data-testid="forf-tax-out">{{ v.tax }} €</dd>
-        </dl>
+        <!-- oltre 100.000 € il forfettario non vale più: un netto calcolato così sarebbe falso -->
+        @if (!v.overHard) {
+          <p class="label">{{ i18n.t('forf.net') }}</p>
+          <p class="big" data-testid="forf-net">{{ v.net }} €</p>
+          <p class="label">{{ i18n.t('forf.per100') }}: <strong data-testid="forf-per100">{{ v.per100 }} €</strong></p>
+          <dl class="kv">
+            <dt>{{ i18n.t('forf.income') }}</dt>
+            <dd data-testid="forf-income">{{ v.income }} €</dd>
+            <dt>{{ i18n.t('forf.inpsOut') }}</dt>
+            <dd data-testid="forf-inps-out">{{ v.inps }} €</dd>
+            <dt>{{ i18n.t('forf.taxable') }}</dt>
+            <dd data-testid="forf-taxable">{{ v.taxable }} €</dd>
+            <dt>{{ i18n.t('forf.taxOut') }}</dt>
+            <dd data-testid="forf-tax-out">{{ v.tax }} €</dd>
+          </dl>
+        }
       }
       <p class="hint" data-testid="forf-note">{{ i18n.t('forf.note') }}</p>
     </section>

@@ -536,6 +536,8 @@ html .rv.in {
 .check {
   display: inline-flex;
   align-items: center;
+  // la casella è piccola: l'etichetta intera è il bersaglio
+  min-height: 24px;
   gap: var(--space-2);
   font-size: var(--fs-sm);
   color: var(--ink-2);

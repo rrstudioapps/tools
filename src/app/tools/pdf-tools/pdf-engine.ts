@@ -9,7 +9,7 @@ export interface OutPage {
   rotation: number;
 }
 
-export const PRODUCER = 'rrstudio tools';
+export const PRODUCER = 'rrstudio Tools';
 
 /**
  * Costruisce PDF con pdf-lib (caricata solo alla prima richiesta). Tiene in cache i documenti

@@ -35,6 +35,8 @@ export class FakeDataGeneratorPage {
 
   protected readonly fields = signal<FieldId[]>([...DEFAULT_CONFIG.fields]);
   protected readonly count = signal(DEFAULT_CONFIG.count);
+  /** Avviso quando il numero di righe chiesto è stato ridotto ai limiti. */
+  protected readonly clamped = signal('');
   protected readonly seed = signal('');
   protected readonly birthFrom = signal(DEFAULT_CONFIG.birthFrom);
   protected readonly birthTo = signal(DEFAULT_CONFIG.birthTo);
@@ -198,7 +200,9 @@ export class FakeDataGeneratorPage {
 
   protected setCount(value: string): void {
     const n = Math.round(Number(value));
-    this.count.set(Number.isFinite(n) ? Math.min(MAX_ROWS, Math.max(MIN_ROWS, n)) : DEFAULT_CONFIG.count);
+    const used = Number.isFinite(n) ? Math.min(MAX_ROWS, Math.max(MIN_ROWS, n)) : DEFAULT_CONFIG.count;
+    this.clamped.set(used === n ? '' : this.i18n.t('common.clamped', { min: MIN_ROWS, max: MAX_ROWS, n: used }));
+    this.count.set(used);
   }
   protected setNum(target: 'min' | 'max', value: string): void {
     const n = Number(value.replace(',', '.'));

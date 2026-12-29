@@ -56,6 +56,12 @@ img {
   border-radius: 8px;
   background: transparent;
   cursor: pointer;
+  // a mappa rimpicciolita il nodo è alto pochi pixel: l'area sensibile resta più grande
+  &::after {
+    content: '';
+    position: absolute;
+    inset: min(0px, calc((100% - 24px) / 2)) 0;
+  }
   &:focus-visible {
     outline: 3px solid #0b5cad; /* sempre su fondo bianco */
     outline-offset: 2px;

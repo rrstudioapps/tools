@@ -11,7 +11,7 @@ export const SOFT_HYPHEN = '\u00AD';
 
 /** Parole che le regole non possono indovinare: iati con «i»/«u» accentata non scritta e composti con «sub». */
 const EXCEPTION_LIST = [
-  'al-le-gri-a', 'ba-u-le', 'ba-u-li', 'bu-e', 'bu-gi-a', 'bu-gi-e', 'com-pa-gni-a', 'du-e', 'e-go-i-smo', 'e-go-i-sta',
+  'al-le-gri-a', 'al-ler-gi-a', 'al-ler-gi-e', 'ba-u-le', 'ba-u-li', 'bu-e', 'bu-gi-a', 'bu-gi-e', 'com-pa-gni-a', 'du-e', 'e-go-i-smo', 'e-go-i-sta',
   'e-ner-gi-a', 'e-ro-i-na', 'fa-i-na', 'far-ma-ci-a', 'far-ma-ci-e', 'fol-li-a', 'ma-gi-a', 'ma-gi-e', 'mi-a', 'mi-o',
   'pa-u-ra', 'pa-u-re', 'pa-u-ro-so', 'po-e-si-a', 'po-e-si-e', 'ri-a-pri-re', 'ri-a-ve-re', 'ri-u-ni-re', 'ri-u-nio-ne',
   'ri-u-nio-ni', 'spa-u-ri-to', 'su-a', 'sub-lin-gua-le', 'sub-lo-ca-re', 'sub-lo-ca-zio-ne', 'sub-lu-na-re', 'su-o',
@@ -91,7 +91,9 @@ export function syllabify(word: string): string[] {
     letters += c.toLowerCase()[0];
     at.push(i);
   }
-  const cuts = EXCEPTIONS.get(letters) ?? ruleBreaks(letters);
+  let cuts = EXCEPTIONS.get(letters) ?? ruleBreaks(letters);
+  // in «-logìa» la i è accentata ma non lo si scrive: psi-co-lo-gi-a (non «-logia-» di «logiaco»)
+  if (/logi[ae]$/.test(letters) && !cuts.includes(letters.length - 1)) cuts = [...cuts, letters.length - 1];
   const out: string[] = [];
   let start = 0;
   for (const k of cuts) {

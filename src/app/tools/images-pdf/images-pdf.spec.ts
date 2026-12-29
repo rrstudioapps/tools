@@ -86,7 +86,7 @@ describe('buildImagesPdf', () => {
     const { width, height } = doc.getPage(0).getSize();
     expect(width).toBeCloseTo(PAGE_SIZES.a4.width, 1);
     expect(height).toBeCloseTo(PAGE_SIZES.a4.height, 1);
-    expect(doc.getProducer()).toBe('rrstudio tools');
+    expect(doc.getProducer()).toBe('rrstudio Tools');
   });
   it('due per pagina: 2 pagine; Letter orizzontale', async () => {
     const out = await buildImagesPdf(sizes, load, { ...base, format: 'letter', orientation: 'landscape', perPage: 2 });

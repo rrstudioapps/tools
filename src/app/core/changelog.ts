@@ -24,6 +24,47 @@ export interface ChangelogVersion {
 /** Novità del sito, dalla più recente. Testi per gli utenti, non per gli sviluppatori. */
 export const CHANGELOG: readonly ChangelogVersion[] = [
   {
+    date: '2026-12-29',
+    title: { it: 'Nuovo aspetto e correzioni', en: 'New look and fixes' },
+    entries: [
+      {
+        kind: 'improvement',
+        it: 'Nuovo aspetto del sito: un blocco per categoria, riquadri più chiari e un nuovo carattere.',
+        en: 'A new look: one block per category, clearer panels and a new typeface.',
+      },
+      {
+        kind: 'fix',
+        it: 'Foto più riservate: il compressore e il PDF da immagini non lasciano più GPS e dati della fotocamera nei file, nemmeno quando tengono l’originale.',
+        en: 'More private photos: the compressor and the images-to-PDF tool no longer leave GPS and camera data in the files, even when they keep the original.',
+        toolIds: ['image-compressor', 'images-to-pdf'],
+      },
+      {
+        kind: 'fix',
+        it: 'I numeri lunghi nel JSON non vengono più cambiati dalla formattazione; dove non si può evitare, compare un avviso.',
+        en: 'Long numbers in JSON are no longer changed by formatting; where that cannot be avoided, a warning appears.',
+        toolIds: ['json-formatter', 'json-viewer', 'json-query', 'json-diff', 'yaml-json-converter'],
+      },
+      {
+        kind: 'fix',
+        it: 'Nella versione inglese «100,000» vale di nuovo centomila nei calcolatori.',
+        en: 'In the English version “100,000” means one hundred thousand again in the calculators.',
+        toolIds: ['calcolo-rata-mutuo', 'calcolo-iva', 'calcolo-ritenuta-acconto', 'ravvedimento-operoso', 'margin-markup-calculator', 'numeri-in-lettere'],
+      },
+      {
+        kind: 'fix',
+        it: 'SMS ed emoji contati come fanno i telefoni, codice tributo della ritenuta aggiornato e avviso di rsync per gli indirizzi remoti.',
+        en: 'SMS and emoji counted the way phones do, updated withholding tax code and an rsync warning for remote addresses.',
+        toolIds: ['word-counter', 'calcolo-ritenuta-acconto', 'rsync-command-builder'],
+      },
+      {
+        kind: 'improvement',
+        it: 'Ritocchi alla versione inglese, alla ricerca, alla sillabazione, alle frazioni in cucina, al forfettario oltre soglia e agli script negli SVG.',
+        en: 'Refinements to the English version, search, Italian hyphenation, cooking fractions, the flat-rate scheme above the limit and scripts in SVG files.',
+        toolIds: ['cooking-converter', 'italian-hyphenation', 'calcolo-forfettario', 'svg-optimizer'],
+      },
+    ],
+  },
+  {
     date: '2026-12-24',
     title: { it: 'Strumenti nuovi per lavoro e ufficio, sviluppo, siti web, matematica, casa, immagini, video, musica, giochi, testi, mappe, dati, email e PDF', en: 'New tools for work and office, development, websites, maths, home, images, video, music, games, text, maps, data, email and PDF' },
     entries: [

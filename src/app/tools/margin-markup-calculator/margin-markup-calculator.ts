@@ -197,7 +197,8 @@ export interface Scenario {
 export function scenarios(cost: number): Scenario[] {
   return SCENARIO_MARGINS_BP.map((marginBp) => {
     const price = priceFromCostMargin(cost, marginBp);
-    return { marginBp, price, profit: price - cost, markupBp: cost === 0 ? null : roundDiv((price - cost) * 10000, cost) };
+    // il ricarico si ricava dal margine esatto, non dal prezzo arrotondato al centesimo
+    return { marginBp, price, profit: price - cost, markupBp: cost === 0 ? null : roundDiv(marginBp * 10000, 10000 - marginBp) };
   });
 }
 

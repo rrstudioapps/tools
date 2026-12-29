@@ -32,6 +32,8 @@ export class UuidGeneratorPage {
 
   protected readonly kind = signal<IdKind>('v4');
   protected readonly count = signal(5);
+  /** Avviso quando il numero chiesto è stato ridotto ai limiti. */
+  protected readonly clamped = signal('');
   protected readonly upper = signal(false);
   protected readonly hyphens = signal(true);
   protected readonly braces = signal(false);
@@ -129,7 +131,9 @@ export class UuidGeneratorPage {
   }
 
   protected setCount(value: string): void {
-    this.count.set(clampCount(Number(value)));
+    const n = clampCount(Number(value));
+    this.clamped.set(Number(value) === n ? '' : this.i18n.t('common.clamped', { min: MIN_COUNT, max: MAX_COUNT, n }));
+    this.count.set(n);
   }
 
   protected download(): void {

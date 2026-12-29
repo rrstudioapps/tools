@@ -53,6 +53,7 @@
       <input id="fake-seed" type="text" class="seed mono" spellcheck="false" autocomplete="off" maxlength="100"
         [placeholder]="i18n.t('fake.seed.ph')" [value]="seed()" (input)="seed.set($any($event.target).value)" />
     </div>
+    <p class="tool-error" role="status" [hidden]="!clamped()">{{ clamped() }}</p>
     <div class="row">
       <span class="hint" data-testid="fake-seed-used">{{ i18n.t('fake.seed.used') }}: <code class="mono">{{ usedSeed() }}</code></span>
       @if (!seed().trim() && usedSeed()) {

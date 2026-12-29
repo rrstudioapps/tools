@@ -3,14 +3,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://tools.rrstudio.app/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/"/>
@@ -73,14 +73,14 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/word-counter</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/word-counter"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/word-counter"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/word-counter"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/word-counter</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/word-counter"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/word-counter"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/word-counter"/>
@@ -143,56 +143,56 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/json-formatter</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/json-formatter"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/json-formatter"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/json-formatter"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/json-formatter</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/json-formatter"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/json-formatter"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/json-formatter"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/json-diff</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/json-diff"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/json-diff"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/json-diff"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/json-diff</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/json-diff"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/json-diff"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/json-diff"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/json-viewer</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/json-viewer"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/json-viewer"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/json-viewer"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/json-viewer</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/json-viewer"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/json-viewer"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/json-viewer"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/image-compressor</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/image-compressor"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/image-compressor"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/image-compressor"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/image-compressor</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/image-compressor"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/image-compressor"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/image-compressor"/>
@@ -213,14 +213,14 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/images-to-pdf</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/images-to-pdf"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/images-to-pdf"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/images-to-pdf"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/images-to-pdf</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/images-to-pdf"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/images-to-pdf"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/images-to-pdf"/>
@@ -423,14 +423,14 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/yaml-json-converter</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/yaml-json-converter"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/yaml-json-converter"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/yaml-json-converter"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/yaml-json-converter</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/yaml-json-converter"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/yaml-json-converter"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/yaml-json-converter"/>
@@ -745,14 +745,14 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/calcolo-iva</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/calcolo-iva"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/calcolo-iva"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/calcolo-iva"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/calcolo-iva</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/calcolo-iva"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/calcolo-iva"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/calcolo-iva"/>
@@ -773,28 +773,28 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/calcolo-forfettario</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/calcolo-forfettario"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/calcolo-forfettario"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/calcolo-forfettario"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/calcolo-forfettario</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/calcolo-forfettario"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/calcolo-forfettario"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/calcolo-forfettario"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/ravvedimento-operoso</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/ravvedimento-operoso"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/ravvedimento-operoso"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/ravvedimento-operoso"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/ravvedimento-operoso</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/ravvedimento-operoso"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/ravvedimento-operoso"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/ravvedimento-operoso"/>
@@ -843,42 +843,42 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/calcolo-ritenuta-acconto</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/calcolo-ritenuta-acconto"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/calcolo-ritenuta-acconto"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/calcolo-ritenuta-acconto"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/calcolo-ritenuta-acconto</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/calcolo-ritenuta-acconto"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/calcolo-ritenuta-acconto"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/calcolo-ritenuta-acconto"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/calcolo-rata-mutuo</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/calcolo-rata-mutuo"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/calcolo-rata-mutuo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/calcolo-rata-mutuo"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/calcolo-rata-mutuo</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/calcolo-rata-mutuo"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/calcolo-rata-mutuo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/calcolo-rata-mutuo"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/numeri-in-lettere</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/numeri-in-lettere"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/numeri-in-lettere"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/numeri-in-lettere"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/numeri-in-lettere</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/numeri-in-lettere"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/numeri-in-lettere"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/numeri-in-lettere"/>
@@ -1067,14 +1067,14 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/svg-optimizer</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/svg-optimizer"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/svg-optimizer"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/svg-optimizer"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/svg-optimizer</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/svg-optimizer"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/svg-optimizer"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/svg-optimizer"/>
@@ -1123,14 +1123,14 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/json-query</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/json-query"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/json-query"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/json-query"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/json-query</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/json-query"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/json-query"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/json-query"/>
@@ -2145,14 +2145,14 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/margin-markup-calculator</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/margin-markup-calculator"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/margin-markup-calculator"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/margin-markup-calculator"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/margin-markup-calculator</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/margin-markup-calculator"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/margin-markup-calculator"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/margin-markup-calculator"/>
@@ -3363,14 +3363,14 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/cooking-converter</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/cooking-converter"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/cooking-converter"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/cooking-converter"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/cooking-converter</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/cooking-converter"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/cooking-converter"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/cooking-converter"/>
@@ -4287,14 +4287,14 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/rsync-command-builder</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/rsync-command-builder"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/rsync-command-builder"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/rsync-command-builder"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/rsync-command-builder</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/rsync-command-builder"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/rsync-command-builder"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/rsync-command-builder"/>
@@ -4763,14 +4763,14 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/italian-hyphenation</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/italian-hyphenation"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/italian-hyphenation"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/italian-hyphenation"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/italian-hyphenation</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/italian-hyphenation"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/italian-hyphenation"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/italian-hyphenation"/>
@@ -5099,28 +5099,28 @@
   </url>
   <url>
     <loc>https://tools.rrstudio.app/tutorial</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/tutorial"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/tutorial"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/tutorial"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/tutorial</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/tutorial"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/tutorial"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/tutorial"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/novita</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/novita"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/changelog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/changelog"/>
   </url>
   <url>
     <loc>https://tools.rrstudio.app/en/changelog</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://tools.rrstudio.app/novita"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tools.rrstudio.app/en/changelog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tools.rrstudio.app/en/changelog"/>

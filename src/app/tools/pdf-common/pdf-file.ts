@@ -6,7 +6,7 @@ import { PasswordProtectedError, openPdf } from '../pdf-tools/pdf-thumbs';
 /** Base degli strumenti PDF a un solo file: lettura, controlli e salvataggio con lo stesso comportamento. */
 
 export const MAX_PDF_BYTES = 100 * 1024 * 1024;
-export const PRODUCER = 'rrstudio tools';
+export const PRODUCER = 'rrstudio Tools';
 
 export interface LoadedPdf {
   /** Nome del file caricato. */

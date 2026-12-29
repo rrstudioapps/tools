@@ -14,6 +14,8 @@ export interface SvgOptions {
   removeDimensions: boolean;
   /** Accorcia e rinomina gli id (può rompere riferimenti esterni da CSS o JavaScript). */
   minifyIds: boolean;
+  /** Toglie <script> e gli attributi on… (spento: in un SVG interattivo servono). */
+  removeScripts: boolean;
   /** Codice indentato e leggibile invece che compatto. */
   pretty: boolean;
 }
@@ -26,6 +28,7 @@ export const DEFAULT_OPTIONS: SvgOptions = {
   removeTitle: false,
   removeDimensions: false,
   minifyIds: false,
+  removeScripts: false,
   pretty: false,
 };
 
@@ -56,6 +59,7 @@ export function buildConfig(opts: SvgOptions): Record<string, unknown> {
   if (!opts.removeTitle) overrides['removeDesc'] = false;
   const plugins: unknown[] = [{ name: 'preset-default', params: { overrides } }];
   if (opts.removeViewBox) plugins.push('removeViewBox');
+  if (opts.removeScripts) plugins.push('removeScripts');
   if (opts.removeTitle) plugins.push('removeTitle');
   if (opts.removeDimensions && !opts.removeViewBox) plugins.push('removeDimensions');
   return {

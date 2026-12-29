@@ -10,7 +10,7 @@ export interface PreparedImage {
   height: number;
 }
 
-export const PRODUCER = 'rrstudio tools';
+export const PRODUCER = 'rrstudio Tools';
 
 /**
  * Crea il PDF con pdf-lib (caricata solo alla prima richiesta). `load(i)` rende l'immagine i-esima solo

@@ -155,6 +155,7 @@ import { formatNumber } from './format';
       font-variant-numeric: tabular-nums;
     }
     .sort {
+      min-height: 24px;
       display: inline-flex;
       align-items: center;
       gap: var(--space-1);

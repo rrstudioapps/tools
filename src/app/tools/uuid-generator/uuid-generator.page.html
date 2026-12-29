@@ -22,6 +22,7 @@
         (change)="setCount($any($event.target).value); $any($event.target).value = count()"
       />
     </div>
+    <p class="tool-error" role="status" [hidden]="!clamped()">{{ clamped() }}</p>
     <div class="row">
       <label class="check"><input type="checkbox" [checked]="upper()" (change)="upper.set($any($event.target).checked)" /> {{ i18n.t('uuid.upper') }}</label>
       <label class="check"><input type="checkbox" [checked]="hyphens()" [disabled]="kind() === 'ulid'" (change)="hyphens.set($any($event.target).checked)" /> {{ i18n.t('uuid.hyphens') }}</label>

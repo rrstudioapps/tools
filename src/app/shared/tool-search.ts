@@ -95,6 +95,11 @@ export function oneTypo(a: string, b: string): boolean {
   return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
 }
 
+/** Parola corta con una lettera saltata («jsn» per «json»): prima e ultima lettera devono coincidere. */
+export function skippedLetter(term: string, word: string): boolean {
+  return word.length === term.length + 1 && term[0] === word[0] && term.at(-1) === word.at(-1) && oneTypo(term, word);
+}
+
 /** Sotto questa lunghezza un refuso si confonde con un'altra parola (meteo/meter). */
 const MIN_TYPO = 6;
 
@@ -179,7 +184,9 @@ export class ToolSearch {
     perTerm = perTerm.map((row, i) =>
       terms[i].w.length >= MIN_TYPO && row.every((s) => s === 0)
         ? this.entries.map((e) => this.best(e, (w) => (w.w.length >= MIN_TYPO - 1 && oneTypo(terms[i].w, w.w) ? 0.6 : 0)))
-        : row,
+        : terms[i].w.length >= 3 && terms[i].w.length < MIN_TYPO && row.every((s) => s === 0)
+          ? this.entries.map((e) => this.best(e, (w) => (skippedLetter(terms[i].w, w.w) ? 0.5 : 0)))
+          : row,
     );
     const out = new Map<string, number>();
     this.entries.forEach((e, n) => {

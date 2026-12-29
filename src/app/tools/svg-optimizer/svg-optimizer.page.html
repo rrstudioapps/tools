@@ -53,6 +53,9 @@
         <span class="hint" id="svgo-vb-hint">{{ i18n.t('svgo.opt.viewBox.hint') }}</span>
       </div>
       <div class="opt">
+        <label class="check"><input type="checkbox" [checked]="options().removeScripts" (change)="setOption('removeScripts', $any($event.target).checked)" /> {{ i18n.t('svgo.opt.scripts') }}</label>
+      </div>
+      <div class="opt">
         <label class="check"><input type="checkbox" [checked]="options().removeMetadata" (change)="setOption('removeMetadata', $any($event.target).checked)" /> {{ i18n.t('svgo.opt.metadata') }}</label>
       </div>
       <div class="opt">

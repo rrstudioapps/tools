@@ -8,7 +8,7 @@ import { PrivacyNote } from '../../shared/privacy-note';
 import { Segmented, type SegmentOption } from '../../shared/segmented';
 import { ShareLink } from '../../shared/share-link';
 import type { ShareData } from '../../shared/share-state';
-import {
+import { readQty,
   GAS_MARKS, INGREDIENTS, INGREDIENT_IDS, MAX_AMOUNT, MAX_RECIPE_CHARS, UNITS, convertAll, formatQty, oven, panArea, scaleRecipe,
   type CupStandard, type Ingredient, type OvenUnit, type PanShape, type Unit,
 } from './cooking-converter';
@@ -162,7 +162,7 @@ export class CookingConverterPage {
   }
 
   private num(text: string, min: number, max: number): number | null {
-    const n = parseDecimal(text, this.i18n.lang());
+    const n = readQty(text, this.i18n.lang()); // anche «1/2» e «1 1/2»
     return n !== null && n >= min && n <= max ? n : null;
   }
 

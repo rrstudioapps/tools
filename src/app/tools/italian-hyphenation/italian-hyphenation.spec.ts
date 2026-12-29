@@ -80,3 +80,11 @@ describe('wrapText', () => {
   });
   it('limita la larghezza ammessa', () => expect(wrapText('uno due tre', 1).text).toBe('uno due\ntre'));
 });
+
+describe('parole in -logia e «allergia»', () => {
+  it('separa l\'ultima «a»', () => {
+    for (const [w, s] of [['psicologia', 'psi-co-lo-gi-a'], ['biologia', 'bio-lo-gi-a'], ['geologia', 'ge-o-lo-gi-a'], ['allergia', 'al-ler-gi-a'], ['ciliegia', 'ci-lie-gia']]) {
+      expect(syllabify(w).join('-')).toBe(s);
+    }
+  });
+});

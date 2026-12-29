@@ -3,10 +3,17 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>https://tools.rrstudio.app/en/changelog</id>
   <title>rrstudio tools: What's new</title>
-  <updated>2026-12-24T00:00:00Z</updated>
+  <updated>2026-12-29T00:00:00Z</updated>
   <link rel="self" type="application/atom+xml" href="https://tools.rrstudio.app/changelog.en.xml"/>
   <link rel="alternate" type="text/html" href="https://tools.rrstudio.app/en/changelog"/>
   <author><name>rrstudio</name></author>
+  <entry>
+    <id>https://tools.rrstudio.app/en/changelog#2026-12-29</id>
+    <title>New look and fixes</title>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://tools.rrstudio.app/en/changelog#v-2026-12-29"/>
+    <content type="html">&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Improvement&lt;/strong&gt;: A new look: one block per category, clearer panels and a new typeface.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Fix&lt;/strong&gt;: More private photos: the compressor and the images-to-PDF tool no longer leave GPS and camera data in the files, even when they keep the original.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Fix&lt;/strong&gt;: Long numbers in JSON are no longer changed by formatting; where that cannot be avoided, a warning appears.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Fix&lt;/strong&gt;: In the English version “100,000” means one hundred thousand again in the calculators.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Fix&lt;/strong&gt;: SMS and emoji counted the way phones do, updated withholding tax code and an rsync warning for remote addresses.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Improvement&lt;/strong&gt;: Refinements to the English version, search, Italian hyphenation, cooking fractions, the flat-rate scheme above the limit and scripts in SVG files.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <id>https://tools.rrstudio.app/en/changelog#2026-12-24</id>
     <title>New tools for work and office, development, websites, maths, home, images, video, music, games, text, maps, data, email and PDF</title>

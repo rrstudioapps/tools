@@ -122,7 +122,7 @@ export class EmailSignatureGeneratorPage {
       name: this.i18n.t('esg.sample.name'),
       role: this.i18n.t('esg.sample.role'),
       company: this.i18n.t('esg.sample.company'),
-      email: 'giulia.bianchi@example.com',
+      email: this.i18n.lang() === 'en' ? 'julia.white@example.com' : 'giulia.bianchi@example.com',
       phone: '+39 06 1234567',
       website: 'www.example.com',
       address: this.i18n.t('esg.sample.address'),

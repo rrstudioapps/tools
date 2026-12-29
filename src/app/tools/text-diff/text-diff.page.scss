@@ -258,3 +258,10 @@ mark.chg {
     font-size: var(--fs-xs);
   }
 }
+// con il dito i numeri di riga hanno un bersaglio di almeno 24 px
+@media (pointer: coarse) {
+  .goto {
+    min-width: 24px;
+    min-height: 24px;
+  }
+}

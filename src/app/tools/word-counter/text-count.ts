@@ -122,12 +122,19 @@ export function countCharsNoSpaces(text: string): number {
   return countChars(text.replace(/\s+/gu, ''));
 }
 
+/** «il dott. Rossi»: il punto di un titolo davanti a un nome non finisce la frase. */
+const TITLE_ABBR = /(?<![\p{L}])(?:dott|dr|sig|sigg|sig\.ra|prof|ing|avv|arch|geom|rag|on|mr|mrs|ms|st)\.\s*$/iu;
+
 export function countSentences(text: string, locale = 'it'): number {
   if (!text.trim()) return 0;
   const seg = segmenter('sentence', locale);
   if (seg) {
     let n = 0;
-    for (const s of seg.segment(text)) if (HAS_ALNUM.test(s.segment)) n++;
+    let joined = false;
+    for (const s of seg.segment(text)) {
+      if (!joined && HAS_ALNUM.test(s.segment)) n++;
+      joined = TITLE_ABBR.test(s.segment);
+    }
     return n;
   }
   return text.split(/(?<=[.!?…]+)\s+/u).filter((s) => HAS_ALNUM.test(s)).length;
