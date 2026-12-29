@@ -12,7 +12,7 @@
   padding: 6px 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
-  background: transparent;
+  background: var(--surface);
   color: var(--ink-2);
   font-size: var(--fs-sm);
   cursor: pointer;
@@ -73,8 +73,9 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-4);
-  border: 1px solid var(--line);
+  box-shadow: var(--blocco);
   border-radius: var(--radius);
+  background: var(--surface);
   p {
     margin: 0;
   }
@@ -126,6 +127,7 @@
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--surface);
 }
 .conv-table {
   width: 100%;

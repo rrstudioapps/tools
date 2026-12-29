@@ -60,7 +60,7 @@ input.bpm {
   padding: var(--space-2) var(--space-1);
   border: 1px solid var(--line-control);
   border-radius: var(--radius-sm);
-  background: transparent;
+  background: var(--surface);
   color: var(--ink);
   cursor: pointer;
   overflow-wrap: anywhere;

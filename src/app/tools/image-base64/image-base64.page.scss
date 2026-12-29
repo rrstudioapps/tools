@@ -57,8 +57,9 @@
   gap: var(--space-4);
   margin-top: var(--space-4);
   padding: var(--space-4);
-  border: 1px solid var(--line);
+  box-shadow: var(--blocco);
   border-radius: var(--radius);
+  background: var(--surface);
   @media (min-width: 860px) {
     grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
   }

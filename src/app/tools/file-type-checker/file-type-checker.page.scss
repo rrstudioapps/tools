@@ -37,8 +37,9 @@ input[type='text'] {
 }
 .card {
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--line);
+  box-shadow: var(--blocco);
   border-radius: var(--radius);
+  background: var(--surface);
   &.alert {
     border: 2px solid var(--ink);
     background: var(--surface-2);

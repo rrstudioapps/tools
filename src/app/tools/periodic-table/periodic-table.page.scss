@@ -52,7 +52,7 @@
   padding: 2px;
   border: 1px solid var(--line-control);
   border-radius: var(--radius-sm);
-  background: transparent;
+  background: var(--surface);
   color: var(--ink);
   cursor: pointer;
   &.block-s,
@@ -82,8 +82,9 @@
 .detail {
   margin: var(--space-4) 0;
   padding: var(--space-4);
-  border: 1px solid var(--line);
+  box-shadow: var(--blocco);
   border-radius: var(--radius);
+  background: var(--surface);
   .head {
     display: flex;
     flex-wrap: wrap;

@@ -35,7 +35,7 @@
     padding: var(--space-3);
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
-    background: transparent;
+    background: var(--surface);
     color: var(--ink);
     font-family: var(--mono);
     font-size: var(--fs-sm);
@@ -44,8 +44,9 @@
 }
 .panel {
   padding: var(--space-4);
-  border: 1px solid var(--line);
+  box-shadow: var(--blocco);
   border-radius: var(--radius);
+  background: var(--surface);
   min-width: 0;
   summary {
     cursor: pointer;

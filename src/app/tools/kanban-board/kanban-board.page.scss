@@ -27,7 +27,7 @@ textarea {
   padding: 8px 10px;
   border: 1px solid var(--line-control);
   border-radius: var(--radius-sm);
-  background: transparent;
+  background: var(--surface);
   color: var(--ink);
   color-scheme: light dark;
   font: inherit;
@@ -95,7 +95,7 @@ textarea {
   padding: var(--space-3);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: var(--bg);
+  background: var(--surface);
   cursor: grab;
   p {
     margin: 0;

@@ -90,10 +90,7 @@ select {
   gap: var(--space-3) var(--space-4);
   margin: 0;
   dt {
-    font-family: var(--mono);
     font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--muted);
     padding-top: 3px;
   }
@@ -117,10 +114,7 @@ table.bulk {
     vertical-align: top;
   }
   thead th {
-    font-family: var(--mono);
     font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--muted);
     font-weight: var(--fw-medium);
   }
@@ -131,10 +125,7 @@ table.bulk {
 }
 .badge {
   display: inline-block;
-  font-family: var(--mono);
   font-size: var(--fs-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   padding: 2px var(--space-3);
   border-radius: var(--radius-pill);
   border: 1px dashed var(--ink);
@@ -186,10 +177,7 @@ table.bulk {
       }
       &::before {
         content: attr(data-label);
-        font-family: var(--mono);
         font-size: var(--fs-xs);
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
         color: var(--muted);
       }
     }

@@ -98,8 +98,8 @@ const KNOWN = new Set(TOOLS.map((t) => t.id));
     }
     .box {
       margin-bottom: var(--space-5);
-      padding: var(--space-4) var(--space-5);
-      border: 1px dashed var(--line);
+      padding: var(--space-5);
+      border: 2px dashed var(--ink);
       border-radius: var(--radius);
       background: var(--surface);
     }

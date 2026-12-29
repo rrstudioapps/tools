@@ -63,7 +63,7 @@ $hl-alt: color-mix(in srgb, var(--src-4) 30%, transparent);
   height: 32px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: transparent;
+  background: var(--surface);
   color: var(--ink-2);
   font-family: var(--mono);
   cursor: pointer;

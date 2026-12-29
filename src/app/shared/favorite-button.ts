@@ -39,7 +39,7 @@ import { Icon } from './icon';
       height: 36px;
       font-size: 18px;
       border: 1px solid var(--line);
-      border-radius: 50%;
+      border-radius: var(--radius-sm);
       background: var(--bg);
       color: var(--muted);
       cursor: pointer;

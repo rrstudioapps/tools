@@ -193,7 +193,7 @@ input.mono {
   max-width: 100%;
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
-  background: transparent;
+  background: var(--surface);
   color: var(--ink);
   padding: 2px var(--space-3);
   font-family: var(--mono);
@@ -222,10 +222,7 @@ input.mono {
   border-radius: var(--radius-sm);
   legend {
     padding: 0 var(--space-2);
-    font-family: var(--mono);
     font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--muted);
   }
 }
@@ -322,10 +319,7 @@ input.mono {
   gap: var(--space-3);
   align-items: center;
   dt {
-    font-family: var(--mono);
     font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--muted);
   }
   dd {
@@ -346,10 +340,7 @@ input.mono {
 }
 .chip {
   flex: none;
-  font-family: var(--mono);
   font-size: var(--fs-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--muted);
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
@@ -386,7 +377,7 @@ input.mono {
   padding: var(--space-3);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: transparent;
+  background: var(--surface);
   color: var(--ink);
   font-family: var(--mono);
   font-size: var(--fs-sm);

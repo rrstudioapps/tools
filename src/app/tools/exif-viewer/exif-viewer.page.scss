@@ -125,7 +125,7 @@
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: transparent;
+  background: var(--surface);
   color: var(--ink-2);
   cursor: pointer;
   &:hover {

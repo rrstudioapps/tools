@@ -36,7 +36,7 @@ $type: var(--src-3);
   font: inherit;
   font-size: var(--fs-sm);
   color: var(--ink);
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   padding: 6px 10px;
@@ -149,7 +149,7 @@ $type: var(--src-3);
   padding: 2px 10px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--line);
-  background: transparent;
+  background: var(--surface);
   color: var(--ink);
   &.k-added {
     border-color: color-mix(in srgb, $added 60%, var(--line));

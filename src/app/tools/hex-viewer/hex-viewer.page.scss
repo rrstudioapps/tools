@@ -86,6 +86,7 @@
   overflow: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--surface);
   padding: var(--space-2);
   font-family: var(--mono);
   font-size: 0.8125rem;
@@ -153,8 +154,9 @@
   gap: var(--space-3);
   min-width: 0;
   padding: var(--space-4);
-  border: 1px solid var(--line);
+  box-shadow: var(--blocco);
   border-radius: var(--radius);
+  background: var(--surface);
 }
 .panel-head {
   display: flex;

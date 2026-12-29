@@ -77,8 +77,9 @@
   margin: 0;
   .card {
     padding: var(--space-3) var(--space-4);
-    border: 1px solid var(--line);
+    box-shadow: var(--blocco);
     border-radius: var(--radius);
+    background: var(--surface);
     min-width: 0;
   }
   dt {
@@ -95,6 +96,7 @@
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--surface);
 }
 table {
   width: 100%;

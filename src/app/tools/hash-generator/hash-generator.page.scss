@@ -85,10 +85,7 @@
   font-size: var(--fs-md);
 }
 .badge {
-  font-family: var(--mono);
   font-size: var(--fs-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   padding: 2px var(--space-3);
   border-radius: var(--radius-pill);
   background: var(--ink);
@@ -101,10 +98,7 @@
   gap: var(--space-3);
 }
 .kind {
-  font-family: var(--mono);
   font-size: var(--fs-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--muted);
 }
 .val {

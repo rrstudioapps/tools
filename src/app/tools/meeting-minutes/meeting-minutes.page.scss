@@ -15,8 +15,9 @@
 }
 .panel {
   padding: var(--space-4);
-  border: 1px solid var(--line);
+  box-shadow: var(--blocco);
   border-radius: var(--radius);
+  background: var(--surface);
 }
 .grid {
   display: grid;

@@ -30,6 +30,7 @@ label.btn:focus-within {
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--surface);
   min-width: 0;
   &.gone .name {
     text-decoration: line-through;

@@ -18,8 +18,9 @@
   gap: var(--space-4);
   min-width: 0;
   padding: var(--space-5);
-  border: 1px solid var(--line);
+  box-shadow: var(--blocco);
   border-radius: var(--radius);
+  background: var(--surface);
 }
 .field {
   display: flex;
@@ -103,6 +104,7 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--surface);
   img {
     display: block;
     width: 100%;
@@ -144,6 +146,7 @@
   overflow-wrap: anywhere;
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--surface);
 }
 .batch-list {
   display: flex;
@@ -158,6 +161,7 @@
     font-size: var(--fs-sm);
     border: 1px solid var(--line);
     border-radius: var(--radius);
+    background: var(--surface);
   }
 }
 ul.tool-error {
@@ -168,7 +172,7 @@ ul.tool-error {
   height: var(--control-h);
   border: 1px solid var(--line-control);
   border-radius: var(--radius-sm);
-  background: transparent;
+  background: var(--surface);
 }
 @media (max-width: 640px) {
   .panel .btn.small {

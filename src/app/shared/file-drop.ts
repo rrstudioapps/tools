@@ -23,7 +23,7 @@ import { Icon } from './icon';
       <div class="bar">
         <app-icon name="upload" />
         <span class="hint">{{ hint() }}</span>
-        <label class="btn small">
+        <label class="btn primary">
           {{ i18n.t('common.chooseFile') }}
           <input class="visually-hidden" type="file" [attr.accept]="accept() || null" [multiple]="multiple()" (change)="onPick($event)" />
         </label>
@@ -39,9 +39,10 @@ import { Icon } from './icon';
       display: flex;
       flex-direction: column;
       gap: var(--space-4);
-      padding: var(--space-3);
-      border: 1px dashed var(--line);
+      padding: var(--space-5);
+      border: 2px dashed var(--ink);
       border-radius: var(--radius);
+      background: var(--surface);
       transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
     }
     .zone.over {
@@ -52,9 +53,22 @@ import { Icon } from './icon';
       display: flex;
       align-items: center;
       gap: var(--space-3);
-      color: var(--muted);
-      font-size: var(--fs-sm);
+      color: var(--ink);
+      font-size: var(--fs-md);
       flex-wrap: wrap;
+    }
+    app-icon {
+      font-size: 22px;
+    }
+    /* telefono: il pulsante è la cosa da toccare, quindi largo e subito sotto la frase */
+    @media (max-width: 640px) {
+      .zone {
+        padding: var(--space-4);
+      }
+      label {
+        flex: 1 0 100%;
+        height: 52px;
+      }
     }
     .hint {
       flex: 1;

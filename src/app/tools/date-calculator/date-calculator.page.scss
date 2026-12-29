@@ -47,8 +47,9 @@
   gap: var(--space-3);
   margin: 0;
   padding: var(--space-4);
-  border: 1px solid var(--line);
+  box-shadow: var(--blocco);
   border-radius: var(--radius);
+  background: var(--surface);
   min-width: 0;
   legend {
     padding-inline: var(--space-2);
@@ -70,8 +71,9 @@
   gap: var(--space-3);
   min-width: 0;
   padding: var(--space-4);
-  border: 1px solid var(--line);
+  box-shadow: var(--blocco);
   border-radius: var(--radius);
+  background: var(--surface);
 }
 .headline {
   display: flex;
@@ -171,7 +173,7 @@ input[type='date'] {
   padding: 0 var(--space-3);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: transparent;
+  background: var(--surface);
   color: var(--ink);
   color-scheme: light dark;
   &:hover {

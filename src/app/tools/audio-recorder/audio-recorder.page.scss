@@ -7,8 +7,9 @@
   max-width: 640px;
   margin-bottom: var(--space-4);
   padding: var(--space-5);
-  border: 1px solid var(--line);
+  box-shadow: var(--blocco);
   border-radius: var(--radius);
+  background: var(--surface);
   min-width: 0;
 }
 .settings {
@@ -42,8 +43,9 @@
   gap: var(--space-3);
   align-items: center;
   padding: var(--space-5) var(--space-3);
-  border: 1px solid var(--line);
+  box-shadow: var(--blocco);
   border-radius: var(--radius);
+  background: var(--surface);
   &.rec {
     border-color: var(--ink);
   }

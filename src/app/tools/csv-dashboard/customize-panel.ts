@@ -116,12 +116,9 @@ const colIndex = (v: string): number | null => (v === '' ? null : Number(v));
       padding-top: var(--space-4);
     }
     h3 {
-      font-family: var(--mono);
       font-weight: 400;
       font-size: var(--fs-sm);
       color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
     }
     .fields {
       display: grid;
@@ -150,7 +147,7 @@ const colIndex = (v: string): number | null => (v === '' ? null : Number(v));
       padding: 2px;
       border: 1px solid var(--line);
       border-radius: var(--radius-sm);
-      background: transparent;
+      background: var(--surface);
     }
     .swatch {
       width: 28px;

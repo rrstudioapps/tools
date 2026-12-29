@@ -57,8 +57,9 @@
   margin: 0;
   .card {
     padding: var(--space-3) var(--space-4);
-    border: 1px solid var(--line);
+    box-shadow: var(--blocco);
     border-radius: var(--radius);
+    background: var(--surface);
     min-width: 0;
     &.warn {
       border-style: dashed;
@@ -83,6 +84,7 @@
 .invalid {
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--surface);
   padding: var(--space-3);
   summary {
     cursor: pointer;
@@ -128,6 +130,7 @@ h3 {
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--surface);
 }
 table {
   width: 100%;

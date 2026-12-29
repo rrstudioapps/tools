@@ -61,11 +61,6 @@
                 "output": "/pdfjs"
               },
               {
-                "glob": "inter-tight-latin-wght-normal.woff2",
-                "input": "node_modules/@fontsource-variable/inter-tight/files",
-                "output": "/fonts"
-              },
-              {
                 "glob": "jetbrains-mono-latin-{400,500}-normal.woff2",
                 "input": "node_modules/@fontsource/jetbrains-mono/files",
                 "output": "/fonts"

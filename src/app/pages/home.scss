@@ -1,158 +1,104 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
-// Hero più basso: la ricerca deve stare nella prima schermata anche su desktop
+// Apertura: titolo, una frase e subito la ricerca, anche sul telefono
 .hero {
-  padding-top: 72px;
-  padding-bottom: 40px;
+  padding-top: 40px;
+  padding-bottom: var(--space-5);
   h1 {
     font-size: var(--fs-hero);
-    line-height: 0.98;
-    letter-spacing: -0.045em;
-    margin: var(--space-5) 0;
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+    font-weight: 700;
+    margin: 0 0 var(--space-4);
     span {
       display: block;
     }
   }
 }
-.faint {
-  color: var(--faint); // testo decorativo grande
-}
 .lead {
   font-size: var(--fs-lg);
+  line-height: 1.4;
   color: var(--ink-2);
-  max-width: 40ch;
-  margin: 0 0 var(--space-4);
+  max-width: 44ch;
+  margin: 0;
 }
+// Strumenti: blocchi col fianco pieno, quadratino del colore della categoria
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
 }
 .item {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-5) var(--space-5) var(--space-6);
+  gap: var(--space-2);
+  min-width: 0;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--blocco);
   color: var(--ink);
-  text-decoration: none;
-  border-left: 1px solid var(--line);
-  &:first-child {
-    border-left: 0;
-    padding-left: 0;
-  }
   h3 {
-    font-size: var(--fs-item);
-    letter-spacing: -0.03em;
+    font-size: 19px;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
     margin: 0;
   }
   p {
     margin: 0;
+    font-size: 15px;
+    line-height: 1.4;
     color: var(--ink-2);
-    flex: 1;
   }
 }
-@media (max-width: 640px) {
-  .item {
-    border-left: 0;
-    padding-left: 0;
-    border-bottom: 1px solid var(--line);
+.card-link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+  // tutta la card si tocca
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
   }
-  .hero {
-    padding-top: 64px;
-    padding-bottom: 56px;
-  }
-}
-// Griglia degli strumenti: 3 colonne su desktop, 2 su tablet, 1 su mobile; ogni riga ha la sua linea in alto
-.tools-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 0;
-  .item {
-    border-top: 1px solid var(--line);
-    border-bottom: 0;
-    border-left: 1px solid var(--line);
-    padding-left: var(--space-5);
-    &:nth-child(3n + 1) {
-      border-left: 0;
-      padding-left: 0;
-    }
-  }
-}
-@media (max-width: 900px) {
-  .tools-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    .item:nth-child(n) {
-      border-left: 1px solid var(--line);
-      padding-left: var(--space-5);
-      &:nth-child(2n + 1) {
-        border-left: 0;
-        padding-left: 0;
-      }
-    }
-  }
-}
-@media (max-width: 640px) {
-  .tools-grid {
-    grid-template-columns: minmax(0, 1fr);
-    .item:nth-child(n) {
-      border-left: 0;
-      padding-left: 0;
-    }
-  }
-}
-// Card compatte: con 130+ strumenti la home non deve diventare un muro di titoli giganti
-.tools-grid .item {
-  padding-top: var(--space-4);
-  padding-bottom: var(--space-4);
-  gap: var(--space-2);
   h3 {
-    font-size: var(--fs-lg);
-    letter-spacing: -0.02em;
+    padding-right: 40px; // spazio per la stella
+    &::before {
+      content: '';
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin-right: 9px;
+      border-radius: 3px;
+      background: var(--cat);
+    }
   }
   p {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    font-size: var(--fs-sm);
-    // Senza flex: 1 il paragrafo non si allunga e non mostra la terza riga sotto i puntini
-    flex: none;
-  }
-}
-// Card con link e stella affiancati (il pulsante sta fuori dall'<a>: niente elementi interattivi annidati)
-.card {
-  position: relative;
-}
-.card-link {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  flex: 1;
-  color: inherit;
-  text-decoration: none;
-  h3 {
-    padding-right: 44px; // spazio per la stella
   }
 }
 .fav {
   position: absolute;
-  top: var(--space-3);
-  right: var(--space-3);
+  z-index: 1;
+  top: 8px;
+  right: 8px;
 }
-// Senza la riga «Apri lo strumento» il segnale del link è il titolo sottolineato al passaggio
 .card-link:hover h3,
 .card-link:focus-visible h3 {
   text-decoration: underline;
-  text-underline-offset: 0.15em;
+  text-underline-offset: 0.18em;
   text-decoration-thickness: 2px;
 }
 .soon {
-  h3,
-  p {
-    color: var(--muted);
-  }
-  h3 {
-    color: var(--faint);
-  }
+  background: transparent;
+  box-shadow: none;
+  border: 2px dashed var(--line);
 }
 // Badge «Nuovo»: il testo resta per i lettori di schermo, il maiuscolo è solo grafico
 .new {
@@ -162,18 +108,12 @@
   padding: 1px 8px;
   border: 1px solid currentColor;
   border-radius: var(--radius-pill);
-  font-family: var(--mono);
   font-size: var(--fs-xs);
   font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--ink-2);
 }
 .chip {
-  font-family: var(--mono);
   font-size: var(--fs-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--muted);
 }
 .why {
@@ -182,65 +122,80 @@
     margin-bottom: var(--space-4);
   }
 }
-// ---- Filtri e sezioni per categoria ----
+// ---- Ricerca e categorie ----
 .filters {
   padding-bottom: var(--space-5);
 }
-.filters-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3) var(--space-5);
-}
-.pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  min-width: 0;
-}
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  height: 34px;
-  padding: 0 var(--space-4);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--ink-2);
-  font: inherit;
-  font-size: var(--fs-sm);
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    background-color var(--dur) var(--ease),
-    color var(--dur) var(--ease),
-    border-color var(--dur) var(--ease);
-  &:hover {
-    border-color: var(--muted);
-    color: var(--ink);
-  }
-  &[aria-pressed='true'] {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--bg);
-  }
-  .n {
-    font-family: var(--mono);
-    font-size: var(--fs-xs);
-    opacity: 0.9;
-  }
-}
-// Ricerca a tutta larghezza sopra le categorie: con 130+ strumenti è il modo principale per trovarne uno
 .search {
   position: relative;
-  flex: 1 1 100%;
-  min-width: 0;
   input {
     width: 100%;
-    min-height: 52px;
+    height: 64px;
+    padding: 0 20px;
+    border: 0;
+    box-shadow: var(--blocco);
     font-size: var(--fs-lg);
+    font-weight: 500;
+    &::placeholder {
+      color: var(--muted);
+      opacity: 1;
+    }
+  }
+}
+.pills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+}
+.pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: 104px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--cat, var(--surface));
+  color: var(--cat-ink, var(--ink));
+  text-align: left;
+  line-height: 1.2;
+  cursor: pointer;
+  .nome {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .n {
+    font-size: 15px;
+    font-weight: 500;
+  }
+  &:hover .nome {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+}
+// ricerca o categoria aperta: i blocchi si stringono e i risultati salgono
+.attivo .pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.attivo .pill {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 13px;
+  .nome {
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  &[aria-pressed='true'] {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
   }
 }
 // Suggerimento della scorciatoia: solo con mouse/tastiera, non sui dispositivi touch
@@ -270,31 +225,37 @@
 .results {
   margin: var(--space-3) 0 0;
   min-height: 1.5em;
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+.results:empty {
+  display: none;
 }
 .cat {
-  margin-top: var(--space-6);
+  margin-top: 56px;
 }
 .cat-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-1) var(--space-4);
-  margin-bottom: var(--space-4);
+  margin-bottom: 20px;
 }
 .cat-title {
-  color: var(--ink);
+  font-size: 32px;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  font-weight: 700;
 }
 .cat-count {
-  color: var(--muted);
-  margin-left: var(--space-1);
+  margin-left: 2px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 .cat-desc {
   margin: 0;
-  color: var(--muted);
-  font-size: var(--fs-sm);
+  color: var(--ink-2);
 }
 .soon-wrap {
   margin-top: var(--space-6);
@@ -319,68 +280,50 @@
     color: var(--ink-2);
   }
 }
-@media (max-width: 640px) {
-  .search {
-    flex-basis: 100%;
-  }
-  .filters-row {
-    flex-wrap: nowrap;
-    flex-direction: column;
-    align-items: stretch;
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
-// Schermi stretti: pill in una sola riga scorrevole e card compatte
-@media (max-width: 600px) {
-  .pills {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-bottom: 2px; // non tagliare il bordo delle pill
-    -webkit-overflow-scrolling: touch;
-    &::-webkit-scrollbar {
-      display: none;
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 22px;
+    padding-bottom: 18px;
+    h1 {
+      margin-bottom: 10px;
     }
+  }
+  .lead {
+    font-size: 16.5px;
+  }
+  .search input {
+    height: 56px;
+    padding: 0 16px;
+  }
+  .pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 22px;
   }
   .pill {
-    flex: 0 0 auto;
+    min-height: 72px;
+    padding: 10px 13px;
+    .nome {
+      font-size: 18px;
+    }
+    .n {
+      font-size: 14px;
+    }
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .item {
+    padding: 14px 15px;
   }
   .cat {
-    margin-top: var(--space-5);
-  }
-  .cat-desc {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .tools-grid .item {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-1);
-    padding-block: var(--space-3);
-    .card-link {
-      display: grid;
-      gap: var(--space-1);
-    }
-    .fav {
-      top: var(--space-2);
-      right: 0;
-    }
-    h3 {
-      font-size: var(--fs-lg);
-    }
-    p {
-      font-size: var(--fs-sm);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-  }
-  .why .item {
-    padding-block: var(--space-4);
+    margin-top: 44px;
   }
 }
 
@@ -389,7 +332,7 @@
   display: none;
 }
 .cat-more {
-  margin-top: var(--space-4);
+  margin-top: 26px;
 }
 .narrow-only {
   display: none;

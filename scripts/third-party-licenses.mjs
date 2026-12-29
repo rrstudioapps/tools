@@ -53,7 +53,8 @@ ${sorted.map(row).join('\n')}
 - **SheetJS Community Edition** (\`xlsx\`) is installed from the official SheetJS CDN tarball
   (\`https://cdn.sheetjs.com/\`), Apache-2.0. Only the build process downloads it: the website never
   contacts external servers.
-- **Inter Tight** and **JetBrains Mono** fonts (via Fontsource) are licensed under the SIL Open Font
+- **Geist** (© The Geist Project Authors, \`public/fonts/\`), **Inter Tight** (social preview images only) and
+  **JetBrains Mono** fonts (via Fontsource) are licensed under the SIL Open Font
   License 1.1 and are served from the same origin as the site.
 - **pdf.js** (\`pdfjs-dist\`, Apache-2.0, Mozilla) renders the page thumbnails of the PDF tools. Its worker script
   and the standard font files (Foxit and Liberation fonts, with their own licenses in

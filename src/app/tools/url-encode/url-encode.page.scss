@@ -23,11 +23,8 @@
     overflow-wrap: anywhere;
   }
   thead th {
-    font-family: var(--mono);
     font-weight: 400;
     font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--muted);
   }
   tbody th {

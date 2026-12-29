@@ -23,8 +23,9 @@
 }
 .panel {
   padding: var(--space-4);
-  border: 1px solid var(--line);
+  box-shadow: var(--blocco);
   border-radius: var(--radius);
+  background: var(--surface);
 }
 h2,
 h3,
@@ -62,7 +63,7 @@ h3,
     padding: 9px 12px;
     border: 1px solid var(--line-control);
     border-radius: var(--radius-sm);
-    background: transparent;
+    background: var(--surface);
     color: var(--ink);
     font: inherit;
     resize: vertical;

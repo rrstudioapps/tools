@@ -18,7 +18,7 @@
     padding: 9px 12px;
     border: 1px solid var(--line-control);
     border-radius: var(--radius-sm);
-    background: transparent;
+    background: var(--surface);
     color: var(--ink);
     font-family: var(--mono);
     font-size: var(--fs-sm);
@@ -52,8 +52,9 @@
   min-width: 0;
   margin-bottom: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--line);
+  box-shadow: var(--blocco);
   border-radius: var(--radius);
+  background: var(--surface);
 }
 .summary {
   background: var(--surface-2);

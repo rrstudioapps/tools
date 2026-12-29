@@ -95,7 +95,7 @@ export type TypedStyle = 'script' | 'serif' | 'sans' | 'mono';
 export const TYPED_FONTS: Record<TypedStyle, string> = {
   script: '"Segoe Script", "Snell Roundhand", "Brush Script MT", "Apple Chancery", "URW Chancery L", "Z003", cursive',
   serif: 'Georgia, "Times New Roman", "Liberation Serif", serif',
-  sans: '"Inter Tight Variable", "Helvetica Neue", Arial, sans-serif',
+  sans: '"Geist", "Helvetica Neue", Arial, sans-serif',
   mono: '"JetBrains Mono", "Courier New", monospace',
 };
 export const TYPED_STYLES = Object.keys(TYPED_FONTS) as TypedStyle[];

@@ -81,7 +81,7 @@ legend {
   gap: var(--space-3);
   min-height: 72px;
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--line);
+  box-shadow: var(--blocco);
   border-radius: var(--radius);
   background: var(--surface-2);
   min-width: 0;

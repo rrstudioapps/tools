@@ -39,7 +39,7 @@ input[type='date'] {
   padding: 0 var(--space-3);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: transparent;
+  background: var(--surface);
   color: var(--ink);
   font-family: inherit;
   font-size: inherit;
@@ -109,10 +109,7 @@ table.parts {
     vertical-align: top;
   }
   thead th {
-    font-family: var(--mono);
     font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--muted);
     font-weight: var(--fw-medium);
   }
@@ -167,9 +164,7 @@ table.parts {
   .lvl {
     width: 80px;
     font-size: var(--fs-xs);
-    font-family: var(--mono);
     color: var(--muted);
-    text-transform: uppercase;
   }
 }
 .verdict {
@@ -204,10 +199,7 @@ table.parts {
   gap: var(--space-3) var(--space-4);
   margin: 0;
   dt {
-    font-family: var(--mono);
     font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--muted);
     padding-top: 3px;
   }

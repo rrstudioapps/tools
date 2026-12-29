@@ -22,10 +22,7 @@
   gap: var(--space-2);
   min-width: 0;
   .lab {
-    font-family: var(--mono);
     font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--muted);
   }
 }
@@ -48,7 +45,7 @@
   padding: 0 var(--space-4);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: transparent;
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
   font-weight: var(--fw-medium);
@@ -96,7 +93,7 @@
   padding: 2px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: transparent;
+  background: var(--surface);
   cursor: pointer;
   &:disabled {
     opacity: 0.4;

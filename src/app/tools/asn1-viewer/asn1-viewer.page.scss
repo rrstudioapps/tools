@@ -14,7 +14,7 @@
     padding: var(--space-3);
     border: 1px solid var(--line-control);
     border-radius: var(--radius-sm);
-    background: transparent;
+    background: var(--surface);
     color: var(--ink);
     font-family: var(--mono);
     resize: vertical;
@@ -57,6 +57,7 @@
   overflow: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--surface);
   min-width: 0;
   li {
     display: flex;
@@ -89,7 +90,7 @@ span.twisty {
   padding: var(--space-1) var(--space-2);
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
-  background: transparent;
+  background: var(--surface);
   color: var(--ink);
   font-family: var(--mono);
   font-size: var(--fs-sm);
@@ -135,8 +136,9 @@ span.twisty {
   gap: var(--space-3);
   min-width: 0;
   padding: var(--space-4);
-  border: 1px solid var(--line);
+  box-shadow: var(--blocco);
   border-radius: var(--radius);
+  background: var(--surface);
   h2,
   h3 {
     margin: 0;

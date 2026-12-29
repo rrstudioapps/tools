@@ -5,8 +5,7 @@
     <p class="tool-lead">{{ i18n.t('pdf.lead') }}</p>
   </header>
 
-  <app-privacy-note />
-  <p class="conf-note" role="note"><app-icon name="lock" /> {{ i18n.t('pdf.confidential') }}</p>
+  <app-privacy-note [detail]="i18n.t('pdf.confidential')" />
 
   <app-file-drop
     [hint]="i18n.t('pdf.drop', { max: maxFiles })"

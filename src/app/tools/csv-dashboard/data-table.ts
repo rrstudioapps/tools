@@ -146,12 +146,9 @@ import { formatNumber } from './format';
       border-bottom: 0;
     }
     th {
-      font-family: var(--mono);
       font-weight: 400;
       font-size: var(--fs-xs);
-      text-transform: uppercase;
       color: var(--muted);
-      letter-spacing: 0.04em;
     }
     td.num {
       text-align: right;

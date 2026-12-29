@@ -5,7 +5,7 @@ import { FitMode, Shape, clipText, cornerRadius, layoutImage, textFontSize } fro
 export type FontFamily = 'sans' | 'serif' | 'mono';
 
 const FONT_STACKS: Record<FontFamily, string> = {
-  sans: '"Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif',
+  sans: '"Geist", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif',
   serif: 'Georgia, "Times New Roman", serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji"',
   mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji"',
 };

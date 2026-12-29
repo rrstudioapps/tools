@@ -36,16 +36,18 @@ export interface SegmentOption<T extends string> {
       display: inline-flex;
       flex-wrap: wrap;
       max-width: 100%;
-      border: 1px solid var(--line);
-      border-radius: 20px; /* come una capsula su una riga, angoli contenuti quando va a capo su due */
+      border: 2px solid var(--ink);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
       padding: 2px;
     }
     .seg-btn {
       border: 0;
-      border-radius: var(--radius-pill);
       background: transparent;
       color: var(--muted);
-      padding: 6px 14px;
+      padding: 7px 14px;
+      font-weight: var(--fw-bold);
+      border-radius: 3px;
       /* Pulsanti, non etichette: nel font del testo si leggono meglio del monospazio */
       font-size: var(--fs-sm);
       cursor: pointer;

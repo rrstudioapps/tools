@@ -23,6 +23,7 @@ import { ToolGuide } from './tool-guide';
   imports: [RouterLink, RouterOutlet, FavoriteButton, ToolGuide, ToolFeedback, ShortcutsHelp, RelatedTools],
   providers: [ShortcutsService],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[attr.data-cat]': 'category?.id' },
   template: `
     @if (category; as c) {
       <nav class="container crumbs" [attr.aria-label]="i18n.t('nav.crumbs')">
@@ -65,8 +66,8 @@ import { ToolGuide } from './tool-guide';
       flex-wrap: wrap;
       gap: 0 var(--space-2);
       padding-top: var(--space-4);
-      font-size: var(--fs-sm);
-      line-height: 24px;
+      font-size: 15px;
+      line-height: 28px;
       color: var(--muted);
       a {
         color: var(--muted);

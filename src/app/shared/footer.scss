@@ -3,7 +3,11 @@
 .foot {
   margin-top: var(--space-7);
   padding-block: var(--space-6) var(--space-5);
-  border-top: 1px solid var(--line);
+  --ink: #fff;
+  --ink-2: #e4e6ec;
+  --muted: #e4e6ec;
+  --line: #ffffff33;
+  background: #14161b;
   color: var(--muted);
   font-size: var(--fs-sm);
 }
@@ -34,10 +38,9 @@
 }
 .h {
   margin: 0 0 var(--space-1);
-  font: 500 0.75rem var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
+  font-weight: 650;
+  font-size: 15px;
+  color: #ffc53d;
 }
 ul {
   list-style: none;
@@ -99,4 +102,7 @@ a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-4) var(--space-3);
   }
+}
+:host-context([data-theme='dark']) .foot {
+  background: #0c0d11;
 }

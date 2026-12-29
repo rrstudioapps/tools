@@ -27,7 +27,7 @@
   padding: 2px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: transparent;
+  background: var(--surface);
 }
 input[type='range'] {
   flex: 1 1 140px;

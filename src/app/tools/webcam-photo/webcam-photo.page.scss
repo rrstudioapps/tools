@@ -15,8 +15,9 @@
   gap: var(--space-4);
   min-width: 0;
   padding: var(--space-5);
-  border: 1px solid var(--line);
+  box-shadow: var(--blocco);
   border-radius: var(--radius);
+  background: var(--surface);
 }
 .stage {
   position: relative;
@@ -108,6 +109,7 @@
   margin: 0 auto var(--space-4);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--surface);
 }
 .grid {
   display: grid;
@@ -125,6 +127,7 @@
   padding: var(--space-2);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  background: var(--surface);
   img {
     display: block;
     width: 100%;

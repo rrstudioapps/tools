@@ -1,39 +1,38 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 rrstudio — rrstudio tools -->
 <section class="container hero rise">
-  <p class="eyebrow">{{ i18n.t('home.eyebrow') }}</p>
   <h1>
     <span>{{ i18n.t('home.h1a') }}</span>
-    <span class="faint">{{ i18n.t('home.h1b') }}</span>
+    <span>{{ i18n.t('home.h1b') }}</span>
   </h1>
   <p class="lead">{{ i18n.t('home.subtitle') }}</p>
-  <app-privacy-note />
 </section>
 
-<section class="container filters" [attr.aria-label]="i18n.t('home.filters.label')">
-  <div class="filters-row">
-    <div class="search">
-      <label class="visually-hidden" for="tool-q">{{ i18n.t('home.search.label') }}</label>
-      <input
-        id="tool-q"
-        type="search"
-        autocomplete="off"
-        spellcheck="false"
-        [placeholder]="i18n.t('home.search.ph')"
-        [value]="query()"
-        aria-keyshortcuts="/ Control+K Meta+K"
-        #searchInput
-        (input)="onSearch($event)"
-        (keydown)="onSearchKey($event)"
-      />
-      <kbd class="kbd" aria-hidden="true">{{ modKey() }} K</kbd>
-    </div>
-    <div class="pills" role="group" [attr.aria-label]="i18n.t('home.filters.label')">
-      @for (p of pills(); track p.id ?? 'all') {
-        <button type="button" class="pill" [attr.aria-pressed]="category() === p.id" (click)="select(p.id)">
-          {{ p.label }} <span class="n">{{ p.count }}</span>
+<section class="container filters" [class.attivo]="filtering()" [attr.aria-label]="i18n.t('home.filters.label')">
+  <div class="search">
+    <label class="visually-hidden" for="tool-q">{{ i18n.t('home.search.label') }}</label>
+    <input
+      id="tool-q"
+      type="search"
+      autocomplete="off"
+      spellcheck="false"
+      [placeholder]="i18n.t('home.search.ph')"
+      [value]="query()"
+      aria-keyshortcuts="/ Control+K Meta+K"
+      #searchInput
+      (input)="onSearch($event)"
+      (keydown)="onSearchKey($event)"
+    />
+    <kbd class="kbd" aria-hidden="true">{{ modKey() }} K</kbd>
+  </div>
+  <!-- un blocco per categoria; mentre si filtra diventano una riga compatta e compare «Tutti» -->
+  <div class="pills" role="group" [attr.aria-label]="i18n.t('home.filters.label')">
+    @for (p of pills(); track p.id ?? 'all') {
+      @if (p.id !== null || filtering()) {
+        <button type="button" class="pill" [attr.data-cat]="p.id" [attr.aria-pressed]="category() === p.id" (click)="select(p.id)">
+          <span class="nome">{{ p.label }}</span> <span class="n">{{ p.count }}</span>
         </button>
       }
-    </div>
+    }
   </div>
   <p class="results" role="status" aria-live="polite">{{ resultText() }}</p>
 </section>
@@ -82,7 +81,7 @@
 }
 
 <ng-template #card let-tool>
-  <div class="item card">
+  <div class="item card" [attr.data-cat]="tool.category">
     <a class="card-link link" [routerLink]="i18n.link(tool.path)">
       <h3>
         {{ i18n.t(tool.titleKey) }}
@@ -109,7 +108,7 @@
 }
 
 @for (g of sections(); track g.category.id) {
-  <section class="container cat" [id]="anchor(g.category)" [attr.aria-labelledby]="anchor(g.category) + '-h'">
+  <section class="container cat" [attr.data-cat]="g.category.id" [id]="anchor(g.category)" [attr.aria-labelledby]="anchor(g.category) + '-h'">
     <div class="cat-head">
       <h2 class="eyebrow cat-title" [id]="anchor(g.category) + '-h'">
         {{ title(g.category) }} <span class="cat-count">{{ g.tools.length }}</span>

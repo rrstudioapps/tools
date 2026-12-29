@@ -45,7 +45,7 @@
     padding: var(--space-3);
     border: 1px solid var(--line-control);
     border-radius: var(--radius-sm);
-    background: transparent;
+    background: var(--surface);
     color: var(--ink);
     font-family: var(--mono);
     resize: vertical;
@@ -76,8 +76,9 @@
   gap: var(--space-3);
   min-width: 0;
   padding: var(--space-4);
-  border: 1px solid var(--line);
+  box-shadow: var(--blocco);
   border-radius: var(--radius);
+  background: var(--surface);
 }
 .result-head {
   display: flex;

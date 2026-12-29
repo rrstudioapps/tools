@@ -283,10 +283,7 @@ $pad-y: 12px;
   gap: var(--space-3);
   align-items: center;
   dt {
-    font-family: var(--mono);
     font-size: var(--fs-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--muted);
   }
   dd {
@@ -307,10 +304,7 @@ $pad-y: 12px;
 }
 .chip {
   flex: none;
-  font-family: var(--mono);
   font-size: var(--fs-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--muted);
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);

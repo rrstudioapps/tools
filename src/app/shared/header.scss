@@ -5,7 +5,6 @@
 }
 .bar {
   position: relative; // àncora del pannello dei preferiti su schermi stretti
-  border-bottom: 1px solid var(--line);
 }
 .bar-inner {
   display: flex;
@@ -22,7 +21,7 @@
   font-size: var(--fs-lg);
   letter-spacing: -0.02em;
   img {
-    border-radius: 50%;
+    border-radius: 6px;
   }
 }
 .name {
@@ -51,9 +50,7 @@
 }
 .lang {
   display: inline-flex;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  padding: 2px;
+  border: 0;
 }
 .lang-btn {
   border: 0;
@@ -61,8 +58,8 @@
   background: transparent;
   color: var(--muted);
   padding: 4px 12px;
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
+  font-weight: 650;
+  font-size: 14px;
   cursor: pointer;
   text-decoration: none;
   transition:
@@ -71,7 +68,7 @@
   &.on {
     cursor: default;
     background: var(--ink);
-    color: var(--bg);
+    color: var(--on-ink, var(--bg));
   }
   &.off {
     cursor: not-allowed;
@@ -85,17 +82,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  font-size: 18px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 21px;
+  border: 0;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--ink);
   cursor: pointer;
-  transition: border-color var(--dur) var(--ease);
+  transition: background-color var(--dur) var(--ease);
   &:hover {
-    border-color: var(--ink);
+    background: color-mix(in srgb, currentColor 14%, transparent);
   }
 }
 @media (max-width: 640px) {
@@ -113,7 +110,7 @@
     white-space: nowrap;
   }
   .actions {
-    gap: var(--space-2);
+    gap: 2px;
   }
   .lang-btn {
     padding-inline: 9px;
