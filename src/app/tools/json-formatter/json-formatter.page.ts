@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
+import { jsonRisks, reformatJson, riskList } from '../../shared/json-lossless';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { CopyButton } from '../../shared/copy-button';
@@ -12,7 +13,7 @@ import { formatBytes, textStats } from '../../shared/text-stats';
 import { JSON_ERROR_DICTIONARIES } from './json-error.i18n';
 import { explainJsonError } from './json-error';
 import { JSON_FORMATTER_DICTIONARIES } from './json-formatter.i18n';
-import { Indent, JsonToken, formatJson, jsonStats, minifyJson, parseJson, tokenizeJson } from './json-tools';
+import { JsonToken, jsonStats, parseJson, tokenizeJson } from './json-tools';
 import { ShareLink, applyShare, snapshotShare } from '../../shared/share-link';
 import type { ShareData } from '../../shared/share-state';
 import { SHARE_SCHEMA } from './json-formatter.share';
@@ -69,14 +70,20 @@ export class JsonFormatterPage {
   protected readonly output = computed(() => {
     const p = this.parsed();
     if (!p || !p.ok) return '';
-    if (this.action() === 'minify') return minifyJson(p.value, this.sortKeys());
     const ind = this.indent();
-    return formatJson(p.value, (ind === 'tab' ? 'tab' : Number(ind)) as Indent, this.sortKeys());
+    const pad = this.action() === 'minify' ? '' : ind === 'tab' ? '\t' : ' '.repeat(Number(ind));
+    return reformatJson(this.input(), pad, this.sortKeys());
   });
 
   protected readonly tokens = computed<JsonToken[] | null>(() => {
     const out = this.output();
     return out && out.length <= MAX_HIGHLIGHT ? tokenizeJson(out) : null;
+  });
+
+  protected readonly keysNote = computed(() => {
+    if (!this.parsed()?.ok) return '';
+    const { keys } = jsonRisks(this.input());
+    return keys.length ? this.i18n.t('json.risk.kept', { list: riskList(keys) }) : '';
   });
 
   protected readonly errorLine = computed(() => {

@@ -28,6 +28,9 @@
     @if (status(); as s) {
       <p [class]="s.kind === 'ok' ? 'tool-ok' : 'tool-error'">{{ s.text }}</p>
     }
+    @if (keysNote(); as note) {
+      <p class="tool-error" data-testid="json-keys">{{ note }}</p>
+    }
   </div>
 
   <app-file-drop [hint]="i18n.t('json.drop')" accept=".json,application/json" (fileSelected)="onFile($event)">

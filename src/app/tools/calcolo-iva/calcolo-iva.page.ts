@@ -75,7 +75,7 @@ export class CalcoloIvaPage {
   protected readonly effectiveVatBp = computed(() => (this.isInvoiceLike() && this.forfettario() ? 0 : this.vatBp()));
   protected readonly showNature = computed(() => this.isInvoiceLike() && this.effectiveVatBp() === 0 && !this.forfettario());
 
-  protected readonly amount = computed(() => parseMoney(this.amountText()));
+  protected readonly amount = computed(() => parseMoney(this.amountText(), this.i18n.lang()));
   protected readonly amountError = computed(() => this.amountText().trim() !== '' && this.amount() === null);
   private readonly cassaBp = computed<number | null>(() => {
     const c = this.cassa();

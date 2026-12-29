@@ -37,7 +37,7 @@ export class CalcoloRataMutuoPage {
     (Object.keys(PERIODICITY_MONTHS) as Periodicity[]).map((p) => ({ value: p, label: this.i18n.t('mutuo.period.' + p) })),
   );
 
-  private readonly capital = computed(() => parseMoney(this.capitalText()));
+  private readonly capital = computed(() => parseMoney(this.capitalText(), this.i18n.lang()));
   private readonly tan = computed(() => parseRate(this.tanText()));
   private readonly totalMonths = computed(() => {
     const y = parseWhole(this.yearsText());

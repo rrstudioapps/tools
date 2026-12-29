@@ -20,7 +20,7 @@ const guideIt = {
     'Sulla rivalsa INPS dipende dal caso: lo strumento ti lascia scegliere con «La ritenuta si applica anche alla rivalsa INPS». Sul contributo della cassa previdenziale la ritenuta non si calcola.',
   'guide.calcolo-ritenuta-acconto.q.4': 'Quando e come si versa la ritenuta?',
   'guide.calcolo-ritenuta-acconto.a.4':
-    'Con il modello F24, entro il 16 del mese successivo a quello del pagamento: codice tributo 1040 per i professionisti e 1038 per le prestazioni occasionali. Va poi certificata con la Certificazione Unica.',
+    'Con il modello F24, entro il 16 del mese successivo a quello del pagamento: codice tributo 1040, sia per i professionisti sia per le prestazioni occasionali. Va poi certificata con la Certificazione Unica.',
   'guide.calcolo-ritenuta-acconto.q.5': 'Che cosa fa «Dal netto al lordo»?',
   'guide.calcolo-ritenuta-acconto.a.5':
     'Parte dal netto che vuoi incassare e ricava il compenso lordo da indicare. Con gli arrotondamenti al centesimo il netto esatto potrebbe non essere raggiungibile: lo strumento mostra il più vicino e la differenza.',
@@ -77,7 +77,7 @@ const it = {
   'rit.note.bollo': 'Imposta di bollo di 2,00 € addebitata al cliente: l\'importo senza IVA supera 77,47 €.',
   'rit.note.bolloNot': 'Bollo di 2,00 € dovuto ma a carico di chi emette: non è sommato al totale.',
   'rit.note.cassa': 'La ritenuta non si calcola sul contributo della cassa previdenziale.',
-  'rit.note.cu': 'La ritenuta va versata con F24 entro il 16 del mese successivo (codice tributo 1040 per i professionisti, 1038 per le prestazioni occasionali) e certificata con la Certificazione Unica.',
+  'rit.note.cu': 'La ritenuta va versata con F24 entro il 16 del mese successivo (codice tributo 1040, anche per le prestazioni occasionali) e certificata con la Certificazione Unica.',
   'rit.empty': 'Scrivi un importo per vedere il prospetto.',
 };
 
@@ -99,7 +99,7 @@ const guideEn = {
     'For the INPS surcharge (rivalsa) it depends on the case: the tool lets you choose with “Withholding also applies to the INPS surcharge”. The pension fund contribution is not subject to withholding.',
   'guide.calcolo-ritenuta-acconto.q.4': 'When and how is the withholding paid?',
   'guide.calcolo-ritenuta-acconto.a.4':
-    'With form F24, by the 16th of the month after the payment: tax code 1040 for professionals and 1038 for occasional services. It must then be certified with the Certificazione Unica (CU).',
+    'With form F24, by the 16th of the month after the payment: tax code 1040, both for professionals and for occasional services. It must then be certified with the Certificazione Unica (CU).',
   'guide.calcolo-ritenuta-acconto.q.5': 'What does “Net to gross” do?',
   'guide.calcolo-ritenuta-acconto.a.5':
     'It starts from the net amount you want to receive and works out the gross fee to invoice. Because of rounding to the cent the exact net amount may not be reachable: the tool shows the closest one and the difference.',
@@ -156,7 +156,7 @@ const en: typeof it = {
   'rit.note.bollo': '€2.00 stamp duty charged to the client: the amount excluding VAT exceeds €77.47.',
   'rit.note.bolloNot': '€2.00 stamp duty is due but borne by the issuer: it is not added to the total.',
   'rit.note.cassa': 'Withholding is not calculated on the pension fund contribution.',
-  'rit.note.cu': 'The withholding must be paid with form F24 by the 16th of the following month (tax code 1040 for professionals, 1038 for occasional services) and certified with the Certificazione Unica.',
+  'rit.note.cu': 'The withholding must be paid with form F24 by the 16th of the following month (tax code 1040, also for occasional services) and certified with the Certificazione Unica.',
   'rit.empty': 'Enter an amount to see the breakdown.',
 };
 

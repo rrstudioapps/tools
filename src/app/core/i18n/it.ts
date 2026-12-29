@@ -225,6 +225,9 @@ export const it = {
   'seo.share.title': 'Contenuto ricevuto',
   'seo.share.desc': 'Pagina di ricezione dei contenuti condivisi con rrstudio tools o aperti con l\'app: scegli lo strumento adatto.',
   'common.clear': 'Cancella',
+  'json.risk.numbers': 'Attenzione: numeri troppo lunghi per JavaScript ({list}), qui vengono approssimati.',
+  'json.risk.keys': 'Attenzione: chiavi ripetute nello stesso oggetto ({list}), conta solo l\'ultimo valore.',
+  'json.risk.kept': 'Chiavi ripetute nello stesso oggetto ({list}): nel testo restano, ma i programmi di solito leggono solo l\'ultima.',
   'common.swap': 'Inverti',
 
   'shortcuts.btn': 'Scorciatoie',

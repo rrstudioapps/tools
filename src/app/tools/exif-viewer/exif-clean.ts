@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
-import { UnsupportedImageError, detectFormat, jpegSegments, pngChunks, webpChunks } from './exif-parser';
+import { UnsupportedImageError, detectFormat, jpegSegments, pngChunks, readOrientation, webpChunks } from './exif-parser';
 
 /**
  * Rimozione dei metadati SENZA ricompressione: si ricopiano i byte dell'immagine così come sono e si
@@ -153,5 +153,17 @@ export function cleanImage(b: Uint8Array, o: CleanOptions): Uint8Array {
       throw new UnsupportedImageError('heic');
     default:
       throw new UnsupportedImageError('unknown');
+  }
+}
+
+/**
+ * Copia senza metadati che si vede come l'originale (l'orientamento resta). null se il file non si riesce a leggere:
+ * chi chiama deve allora ricodificare l'immagine, mai consegnare l'originale.
+ */
+export function stripMetadata(b: Uint8Array): Uint8Array | null {
+  try {
+    return cleanImage(b, { keepOrientation: true, orientation: readOrientation(b) });
+  } catch {
+    return null;
   }
 }

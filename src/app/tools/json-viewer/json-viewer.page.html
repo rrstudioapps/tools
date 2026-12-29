@@ -291,6 +291,10 @@
     }
   </app-file-drop>
 
+  @for (note of riskNotes(); track note) {
+    <p class="tool-error" data-testid="jv-risk">{{ note }}</p>
+  }
+
   @if (view() === 'tree') {
     <div class="tool-status" aria-live="polite">
       @if (status(); as s) {

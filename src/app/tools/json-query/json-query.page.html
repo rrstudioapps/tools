@@ -32,6 +32,9 @@
       [value]="json()"
       (input)="json.set($any($event.target).value)"
     ></textarea>
+    @for (note of riskNotes(); track note) {
+      <p class="tool-error" data-testid="jq-risk">{{ note }}</p>
+    }
     <div class="tool-status" role="status" aria-live="polite">
       @if (jsonError(); as e) {
         <div class="tool-error" id="jq-json-err" data-testid="jq-json-error">

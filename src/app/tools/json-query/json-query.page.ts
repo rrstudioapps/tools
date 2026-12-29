@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
+import { jsonRisks, riskWarnings } from '../../shared/json-lossless';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { CopyButton } from '../../shared/copy-button';
@@ -65,6 +66,9 @@ export class JsonQueryPage {
 
   // ---- JSON ----
   private readonly parsed = computed(() => (this.json().trim() === '' ? null : parseJson(this.json())));
+  protected readonly riskNotes = computed(() =>
+    this.parsed()?.ok ? riskWarnings(jsonRisks(this.json()), (k, p) => this.i18n.t(k, p)) : [],
+  );
   protected readonly jsonError = computed(() => {
     const p = this.parsed();
     if (!p || p.ok) return null;

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
+import { stripMetadata } from '../exif-viewer/exif-clean';
 import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, PLATFORM_ID, afterNextRender, computed, effect, inject, signal, untracked } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n.service';
@@ -271,10 +272,14 @@ export class ImageCompressorPage {
         const mime = resolveOutputMime(item.sourceMime, settings.format, this.supported());
         try {
           const r = await this.client.process({ file: item.file, settings, mime, wantThumb: item.thumbUrl === null });
+          // l'originale si tiene solo senza i suoi metadati (GPS compreso); se non si riesce a pulirlo vale il file ricodificato
+          const original = shouldKeepOriginal(item.sourceMime, mime, item.file.size, r.blob.size)
+            ? stripMetadata(new Uint8Array(await item.file.arrayBuffer()))
+            : null;
           if (gen !== this.generation) continue; // impostazioni cambiate nel frattempo
           if (!this.items().some((i) => i.id === item.id)) continue; // rimosso
-          const keep = shouldKeepOriginal(item.sourceMime, mime, item.file.size, r.blob.size);
-          const blob = keep ? item.file : r.blob;
+          const keep = original !== null;
+          const blob = original ? new Blob([original as BlobPart], { type: item.sourceMime }) : r.blob;
           const outMime = keep ? item.sourceMime : mime;
           if (item.resultUrl) URL.revokeObjectURL(item.resultUrl);
           this.patch(item.id, {

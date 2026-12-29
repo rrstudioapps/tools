@@ -54,7 +54,7 @@ export class RavvedimentoOperosoPage {
 
   protected readonly maxPeriods = MAX_PERIODS;
 
-  protected readonly amount = computed(() => parseMoney(this.amountText()));
+  protected readonly amount = computed(() => parseMoney(this.amountText(), this.i18n.lang()));
   protected readonly amountError = computed(() => this.amountText().trim() !== '' && (this.amount() === null || this.amount() === 0));
   private readonly dueDay = computed(() => parseIsoDay(this.dueText()));
   private readonly payDay = computed(() => parseIsoDay(this.payText()));

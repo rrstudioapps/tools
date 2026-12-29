@@ -43,12 +43,12 @@ export class MarginMarkupCalculatorPage {
   /** Il prezzo inserito può essere ivato solo quando è un dato di partenza. */
   protected readonly canGross = computed(() => this.vatOn() && this.usesPrice());
 
-  private readonly costC = computed(() => parseMoney(this.cost()));
-  private readonly priceC = computed(() => parseMoney(this.price()));
+  private readonly costC = computed(() => parseMoney(this.cost(), this.i18n.lang()));
+  private readonly priceC = computed(() => parseMoney(this.price(), this.i18n.lang()));
   private readonly marginB = computed(() => parseBp(this.margin(), 10000));
   private readonly markupB = computed(() => parseBp(this.markup()));
   private readonly targetB = computed(() => parseBp(this.target(), 9999));
-  private readonly fixedC = computed(() => parseMoney(this.fixed()));
+  private readonly fixedC = computed(() => parseMoney(this.fixed(), this.i18n.lang()));
 
   // Un campo è in errore solo se contiene qualcosa che non si legge: il campo vuoto non è un errore, manca il risultato.
   protected readonly costBad = computed(() => this.usesCost() && this.cost().trim() !== '' && this.costC() === null);

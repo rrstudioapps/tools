@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
+import { jsonRisksIfValid, reformatJson, riskWarnings } from '../../shared/json-lossless';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, inject, signal, viewChild,
@@ -225,6 +226,20 @@ export class JsonViewerPage {
   private copyTimer: ReturnType<typeof setTimeout> | undefined;
   protected readonly scrollTopText = signal(0);
 
+  /** Testo da cui è nato un documento: finché l'albero non si modifica si riparte da quello, senza perdite. */
+  private readonly source = signal<{ value: unknown; text: string } | null>(null);
+  protected readonly riskNotes = computed(() => {
+    const s = this.source();
+    const text = this.view() === 'text' ? this.text() : (s?.text ?? '');
+    return riskWarnings(jsonRisksIfValid(text.length > LIVE_PARSE_MAX ? '' : text), (k, p) => this.i18n.t(k, p));
+  });
+  private docText(indent: string): string {
+    const s = this.source();
+    const root = this.root();
+    if (s && s.value === root) return reformatJson(s.text, indent);
+    return indent ? formatJson(root, 2, false) : minifyJson(root, false);
+  }
+
   private readonly liveParse = computed(() => {
     const t = this.text();
     if (this.view() !== 'text' || t.trim() === '' || t.length > LIVE_PARSE_MAX) return null;
@@ -296,7 +311,7 @@ export class JsonViewerPage {
   // Link di condivisione: documento in forma compatta + vista (vedi shared/share-link.ts)
   protected readonly shareSchema = SHARE_SCHEMA;
   protected readonly shareState = (): ShareData => ({
-    text: this.view() === 'tree' && this.hasDoc() ? minifyJson(this.root(), false) : this.text(),
+    text: this.view() === 'tree' && this.hasDoc() ? this.docText('') : this.text(),
     view: this.view(),
   });
 
@@ -337,7 +352,7 @@ export class JsonViewerPage {
   protected loadSample(): void {
     this.fileError.set(null);
     const value = JSON.parse(SAMPLE) as unknown;
-    this.load(value, new Blob([SAMPLE]).size, 3);
+    this.load(value, new Blob([SAMPLE]).size, 3, SAMPLE);
   }
 
   protected clear(): void {
@@ -367,7 +382,7 @@ export class JsonViewerPage {
       await new Promise((r) => setTimeout(r, 30));
       const p = parseJson(content);
       if (p.ok) {
-        this.load(p.value, f.size, 2);
+        this.load(p.value, f.size, 2, content);
       } else {
         this.history.set(null);
         // un testo enorme bloccherebbe la textarea: si mostra solo l'errore con riga e colonna
@@ -384,7 +399,8 @@ export class JsonViewerPage {
   }
 
   /** Mette un documento nuovo: azzera cronologia, apertura dei nodi, ricerca e selezione. */
-  private load(value: unknown, bytes: number, levels: number): void {
+  private load(value: unknown, bytes: number, levels: number, source: string): void {
+    this.source.set({ value, text: source });
     this.history.set(createHistory(value));
     const { ids, truncated } = expandToLevel(value, levels);
     this.expanded.set(ids.size > 0 ? ids : new Set(['']));
@@ -432,7 +448,7 @@ export class JsonViewerPage {
         return;
       }
       if (this.hasDoc()) {
-        this.text.set(formatJson(this.root(), 2, false));
+        this.text.set(this.docText('  '));
         this.textDirty = false;
       }
       this.parseError.set(null);
@@ -462,10 +478,11 @@ export class JsonViewerPage {
     this.parseError.set(null);
     const h = this.history();
     if (h === null) {
-      this.load(p.value, new Blob([t]).size, 2);
+      this.load(p.value, new Blob([t]).size, 2, t);
       return;
     }
     this.history.set(pushState(h, p.value));
+    this.source.set({ value: p.value, text: t });
     this.textDirty = false;
     this.view.set('tree');
     this.resetSearch();
@@ -498,7 +515,7 @@ export class JsonViewerPage {
       return;
     }
     this.parseError.set(null);
-    this.text.set(minify ? minifyJson(p.value, false) : formatJson(p.value, 2, false));
+    this.text.set(reformatJson(this.text(), minify ? '' : '  '));
     this.textDirty = true;
   }
 
@@ -508,7 +525,7 @@ export class JsonViewerPage {
 
   protected currentText(): string {
     if (this.view() === 'text') return this.text();
-    return this.hasDoc() ? formatJson(this.root(), 2, false) : '';
+    return this.hasDoc() ? this.docText('  ') : '';
   }
 
   protected readonly canExport = computed(() =>

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
+import { stripMetadata } from '../exif-viewer/exif-clean';
 import { detectFormat, readOrientation } from '../exif-viewer/exif-parser';
 import type { PreparedImage } from './pdf-build';
 
@@ -58,7 +59,9 @@ export async function prepareImage(file: File, quality: number, size: { width: n
   const bytes = new Uint8Array(await file.arrayBuffer());
   const format = detectFormat(bytes);
   if (quality >= 100 && readOrientation(bytes) === 1) {
-    if (format === 'jpeg') return { bytes, kind: 'jpg', ...size };
+    // il JPEG entra nel PDF byte per byte: senza pulizia ci finirebbero anche GPS e dati della fotocamera
+    const clean = format === 'jpeg' ? stripMetadata(bytes) : null;
+    if (clean) return { bytes: clean, kind: 'jpg', ...size };
     if (format === 'png') return { bytes, kind: 'png', ...size };
   }
   const bitmap = await createImageBitmap(new Blob([bytes as BlobPart]), { imageOrientation: 'from-image' });

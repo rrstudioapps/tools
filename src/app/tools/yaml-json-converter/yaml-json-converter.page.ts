@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
+import { jsonRisksIfValid, riskWarnings } from '../../shared/json-lossless';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { CopyButton } from '../../shared/copy-button';
@@ -60,6 +61,9 @@ export class YamlJsonConverterPage {
     { value: 'tab', label: this.i18n.t('yj.indent.tab') },
   ]);
 
+  protected readonly riskNotes = computed(() =>
+    this.from() === 'json' ? riskWarnings(jsonRisksIfValid(this.input()), (k, p) => this.i18n.t(k, p)) : [],
+  );
   protected readonly result = computed<ConvertResult | null>(() => {
     const text = this.input();
     if (text.trim() === '') return null;

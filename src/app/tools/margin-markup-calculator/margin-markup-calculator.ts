@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio Tools
+import { toItalianSeparators } from '../../shared/decimal';
 
 /**
  * Margine, ricarico e prezzo di vendita. Tutti gli importi sono interi in CENTESIMI e le percentuali in PUNTI BASE
@@ -41,8 +42,8 @@ export function percentOf(cents: number, bp: number): number {
 // ---- Lettura e formattazione dei numeri digitati ----
 
 /** Importo digitato → centesimi ("1.234,56", "1234.56", "€ 12"); null se non valido, negativo o oltre MAX_CENTS. */
-export function parseMoney(input: string): number | null {
-  const v = input.replace(/[€\s ]/g, '');
+export function parseMoney(input: string, lang: 'it' | 'en' = 'it'): number | null {
+  const v = toItalianSeparators(input, lang).replace(/[€\s ]/g, '');
   if (!v || !/^[\d.,]+$/.test(v)) return null;
   const lastComma = v.lastIndexOf(',');
   const lastDot = v.lastIndexOf('.');

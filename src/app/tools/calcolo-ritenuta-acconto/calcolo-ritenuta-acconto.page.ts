@@ -51,7 +51,7 @@ export class CalcoloRitenutaAccontoPage {
     { value: 'net', label: this.i18n.t('rit.dir.net') },
   ]);
 
-  protected readonly amount = computed(() => parseMoney(this.amountText()));
+  protected readonly amount = computed(() => parseMoney(this.amountText(), this.i18n.lang()));
   protected readonly amountError = computed(() => this.amountText().trim() !== '' && this.amount() === null);
   private readonly ritenutaBp = computed(() => parsePercent(this.ritenutaText()));
   protected readonly ritenutaError = computed(() => this.ritenutaBp() === null);

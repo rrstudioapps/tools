@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
+import { toItalianSeparators } from '../../shared/decimal';
 
 /**
  * Calcoli di IVA, scorporo e notula/fattura di un professionista (rivalsa INPS, cassa previdenziale,
@@ -40,8 +41,8 @@ export function percentOf(cents: number, bp: number): number {
  * Importo digitato → centesimi. Accetta "1.234,56", "1234,56", "1234.56", "1.234" (migliaia all'italiana),
  * simbolo € e spazi. Oltre due decimali arrotonda al centesimo. null se non è un numero valido o è negativo.
  */
-export function parseMoney(input: string): number | null {
-  let v = input.replace(/[€\s ]/g, '');
+export function parseMoney(input: string, lang: 'it' | 'en' = 'it'): number | null {
+  let v = toItalianSeparators(input, lang).replace(/[€\s ]/g, '');
   if (!v || !/^[\d.,]+$/.test(v)) return null;
   const lastComma = v.lastIndexOf(',');
   const lastDot = v.lastIndexOf('.');

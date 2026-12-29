@@ -3,7 +3,7 @@
 // @vitest-environment jsdom
 import { unzlibSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
-import { cleanImage, crc32, minimalTiff } from './exif-clean';
+import { cleanImage, crc32, minimalTiff, stripMetadata } from './exif-clean';
 import {
   JPEG_SCAN,
   PNG_PIXELS,
@@ -245,5 +245,18 @@ describe('pulizia WebP', () => {
 describe('pulizia: errori', () => {
   it('rifiuta HEIC e formati sconosciuti', () => {
     expect(() => cleanImage(new TextEncoder().encode('testo'), KEEP)).toThrow(UnsupportedImageError);
+  });
+});
+
+describe('stripMetadata (originale tenuto dal compressore e dal PDF da immagini)', () => {
+  it('toglie GPS e metadati ma mantiene l\'orientamento', () => {
+    const src = buildJpeg({ ...sampleEntries(6), xmp: true, iptc: true, orientation: 6 });
+    expect(readGps(readMetadata(src))).not.toBeNull();
+    const out = readMetadata(stripMetadata(src)!);
+    expect(readGps(out)).toBeNull();
+    expect(out.orientation).toBe(6);
+  });
+  it('dà null su un file che non è un\'immagine gestita', () => {
+    expect(stripMetadata(new Uint8Array([1, 2, 3, 4]))).toBeNull();
   });
 });

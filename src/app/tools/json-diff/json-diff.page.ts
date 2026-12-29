@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
+import { jsonRisksIfValid, riskWarnings } from '../../shared/json-lossless';
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, Injector, signal } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { CopyButton } from '../../shared/copy-button';
@@ -111,6 +112,14 @@ export class JsonDiffPage {
     if (o.a) out.push({ side: 'a', label: this.i18n.t('jd.a'), error: o.a });
     if (o.b) out.push({ side: 'b', label: this.i18n.t('jd.b'), error: o.b });
     return out;
+  });
+  /** Avvisi per i due testi: con numeri approssimati «identici» non si può dire. */
+  protected readonly riskNotes = computed(() => {
+    if (!this.result()) return [];
+    const a = jsonRisksIfValid(this.textA());
+    const b = jsonRisksIfValid(this.textB());
+    const both = { numbers: [...new Set([...a.numbers, ...b.numbers])], keys: [...new Set([...a.keys, ...b.keys])] };
+    return riskWarnings(both, (k, p) => this.i18n.t(k, p));
   });
   protected readonly diffs = computed<readonly Difference[]>(() => this.result()?.differences ?? []);
   protected readonly counts = computed(() => this.result()?.counts ?? null);

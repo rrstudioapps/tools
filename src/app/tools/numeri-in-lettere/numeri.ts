@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
+import { toItalianSeparators } from '../../shared/decimal';
 
 /**
  * Numeri in lettere, in italiano corretto. Parte intera con BigInt, fino a 999.999.999.999 (miliardi).
@@ -90,8 +91,8 @@ export type ParseError = 'empty' | 'invalid' | 'range';
  * Numero all'italiana: "1.234,56", "1234,56", "-12,5", ma anche "1234.56" (punto decimale se non è un raggruppamento
  * di migliaia). Spazi e simbolo € ignorati. Accetta il segno meno (anche tipografico).
  */
-export function parseNumber(input: string): { ok: true; value: ParsedNumber } | { ok: false; error: ParseError } {
-  let v = input.replace(/[€\s ']/g, '').replace(/[−–]/g, '-');
+export function parseNumber(input: string, lang: 'it' | 'en' = 'it'): { ok: true; value: ParsedNumber } | { ok: false; error: ParseError } {
+  let v = toItalianSeparators(input, lang).replace(/[€\s ']/g, '').replace(/[−–]/g, '-');
   if (v === '') return { ok: false, error: 'empty' };
   let negative = false;
   if (v[0] === '-' || v[0] === '+') {
@@ -135,6 +136,8 @@ export type NumberMode = 'text' | 'cheque';
 export type LetterCase = 'lower' | 'upper' | 'capitalize';
 
 export interface ConvertOptions {
+  /** Lingua dell'interfaccia: decide come si leggono punto e virgola (il testo prodotto resta italiano). */
+  lang?: 'it' | 'en';
   mode: NumberMode;
   joined?: boolean;
   /** Modalità assegno: antepone "euro". */
@@ -176,7 +179,7 @@ function applyCase(s: string, c: LetterCase): string {
 }
 
 export function convertNumber(input: string, opts: ConvertOptions): ConvertOutcome {
-  const p = parseNumber(input);
+  const p = parseNumber(input, opts.lang);
   if (!p.ok) return p;
   const { negative, frac } = p.value;
   let int = p.value.int;

@@ -5,6 +5,14 @@
 type DecimalLang = 'it' | 'en';
 
 /**
+ * Per i lettori che applicano le regole italiane ("1.234" = migliaia, "1,5" = decimale): in inglese scambia punto e
+ * virgola, così "100,000" vale centomila e "1.5" uno e mezzo.
+ */
+export function toItalianSeparators(text: string, lang: DecimalLang): string {
+  return lang === 'en' ? text.replace(/[.,]/g, (c) => (c === '.' ? ',' : '.')) : text;
+}
+
+/**
  * Numero digitato → number, accettando le due convenzioni. Spazi, apostrofi e simbolo % ignorati;
  * segno + o - (anche il meno tipografico) ed esponente ("1e3", "2,5E-4").
  * Con un solo separatore: nella lingua dell'interfaccia è il decimale ("1,5" in italiano); l'altro carattere

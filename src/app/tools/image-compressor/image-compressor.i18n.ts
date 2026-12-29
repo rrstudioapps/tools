@@ -17,7 +17,7 @@ const guideIt = {
     'Dipende dall\'uso: prova a scendere e guarda il confronto prima e dopo, fermandoti quando noti la differenza. Per il PNG la qualità non si applica, perché il formato è senza perdita.',
   'guide.image-compressor.q.3': 'Perché a volte il file risultante pesa di più?',
   'guide.image-compressor.a.3':
-    'Capita con immagini già molto compresse. In quel caso lo strumento tiene il file originale e te lo segnala, invece di darti un file più pesante.',
+    'Capita con immagini già molto compresse. In quel caso lo strumento tiene l\'originale, senza i metadati, e te lo segnala, invece di darti un file più pesante.',
   'guide.image-compressor.q.4': 'Le informazioni delle foto vengono mantenute?',
   'guide.image-compressor.a.4':
     'No: i metadati EXIF vengono rimossi, quindi anche la posizione GPS non finisce nei file prodotti. Se ti servono data o fotocamera, conserva l\'originale.',
@@ -46,7 +46,7 @@ const guideEn = {
     'It depends on the use: lower it step by step and watch the before and after comparison, stopping when you notice a difference. Quality does not apply to PNG, which is lossless.',
   'guide.image-compressor.q.3': 'Why is the result sometimes bigger than the original?',
   'guide.image-compressor.a.3':
-    'It happens with images that are already heavily compressed. In that case the tool keeps the original file and tells you, rather than giving you a heavier one.',
+    'It happens with images that are already heavily compressed. In that case the tool keeps the original, without its metadata, and tells you, rather than giving you a heavier one.',
   'guide.image-compressor.q.4': 'Is the photo information kept?',
   'guide.image-compressor.a.4':
     'No: EXIF metadata is removed, so the GPS location does not end up in the output files either. If you need the date or camera data, keep the original.',
@@ -86,7 +86,7 @@ const it = {
   'ic.st.processing': 'In elaborazione',
   'ic.st.done': 'Fatto',
   'ic.st.error': 'Errore',
-  'ic.kept': 'Il risultato pesava di più: tenuto il file originale.',
+  'ic.kept': 'Il risultato pesava di più: tenuto l\'originale, senza metadati.',
   'ic.err.item': 'Impossibile leggere questa immagine (file danneggiato o formato non decodificabile da questo browser).',
   'ic.err.type': '{n} {n|file ignorato|file ignorati}: formato non supportato.',
   'ic.err.size': '{n} {n|file ignorato|file ignorati}: {n|supera|superano} i 50 MB.',
@@ -134,7 +134,7 @@ const en: typeof it = {
   'ic.st.processing': 'Processing',
   'ic.st.done': 'Done',
   'ic.st.error': 'Error',
-  'ic.kept': 'The result was larger: kept the original file.',
+  'ic.kept': 'The result was larger: kept the original, without its metadata.',
   'ic.err.item': 'Cannot read this image (damaged file, or a format this browser cannot decode).',
   'ic.err.type': '{n} {n|file skipped|files skipped}: unsupported format.',
   'ic.err.size': '{n} {n|file skipped|files skipped}: larger than 50 MB.',

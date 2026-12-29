@@ -34,7 +34,7 @@ export class NumeriInLetterePage {
 
   private readonly outcome = computed(() => {
     if (this.input().trim() === '') return null;
-    return convertNumber(this.input(), { mode: this.mode(), euro: this.euro(), joined: this.joined(), letterCase: this.letterCase() });
+    return convertNumber(this.input(), { lang: this.i18n.lang(), mode: this.mode(), euro: this.euro(), joined: this.joined(), letterCase: this.letterCase() });
   });
   protected readonly text = computed(() => {
     const o = this.outcome();

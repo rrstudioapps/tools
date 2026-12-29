@@ -246,3 +246,13 @@ describe('numeri digitati', () => {
     expect(formatPercent(250)).toBe('2,5%');
   });
 });
+
+describe('importi scritti in inglese', () => {
+  it('la virgola separa le migliaia, il punto i decimali', () => {
+    expect(parseMoney('100,000', 'en')).toBe(10_000_000);
+    expect(parseMoney('1,234.56', 'en')).toBe(123456);
+    expect(parseMoney('12.5', 'en')).toBe(1250);
+    expect(parseMoney('12,5', 'en')).toBe(1250);
+    expect(parseMoney('100.000', 'it')).toBe(10_000_000);
+  });
+});

@@ -226,6 +226,9 @@ export const en: Dict = {
   'seo.share.title': 'Content received',
   'seo.share.desc': 'Page that receives content shared with rrstudio tools or opened with the app: pick the right tool.',
   'common.clear': 'Clear',
+  'json.risk.numbers': 'Warning: numbers too long for JavaScript ({list}) are rounded here.',
+  'json.risk.keys': 'Warning: repeated keys in the same object ({list}), only the last value counts.',
+  'json.risk.kept': 'Repeated keys in the same object ({list}): they stay in the text, but programs usually read only the last one.',
   'common.swap': 'Swap',
 
   'shortcuts.btn': 'Shortcuts',
