@@ -104,6 +104,8 @@ try {
       await page.goto(base + path);
       await page.waitForTimeout(900); // animazione d'ingresso delle sezioni
       if (setup) await setup(page);
+      // le schede sotto la piega compaiono scorrendo (.rv, core/reveal.ts): per lo scatto a pagina intera si mostrano tutte
+      if (!CHECK) await page.evaluate(() => document.querySelectorAll('.rv').forEach((e) => e.classList.remove('rv')));
       if (!CHECK) await page.screenshot({ path: join(out, name), fullPage: true });
     } catch (e) {
       // un'interazione fallita non ferma gli altri: viene riportata alla fine con exit 1
