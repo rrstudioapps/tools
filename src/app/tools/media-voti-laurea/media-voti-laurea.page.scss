@@ -71,6 +71,8 @@
   }
 }
 .table-wrap {
+  // i testi solo per lettori di schermo (position: absolute) restano dentro il riquadro che scorre
+  position: relative;
   max-width: 100%;
   overflow-x: auto;
 }

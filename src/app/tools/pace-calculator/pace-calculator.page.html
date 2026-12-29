@@ -115,7 +115,7 @@
   @if (splitRows().rows.length) {
     <section class="tables" [attr.aria-label]="i18n.t('pcc.splits.title')">
       <h2 class="eyebrow">{{ i18n.t(unit() === 'km' ? 'pcc.splits.km' : 'pcc.splits.mi') }}</h2>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('pcc.splits.title')">
         <table data-testid="pcc-splits">
           <thead>
             <tr>
@@ -143,7 +143,7 @@
 
     <section class="tables" [attr.aria-label]="i18n.t('pcc.est.title')">
       <h2 class="eyebrow">{{ i18n.t('pcc.est.title') }}</h2>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" [attr.aria-label]="i18n.t('pcc.est.title')">
         <table data-testid="pcc-estimates">
           <thead>
             <tr>

@@ -36,6 +36,7 @@ export class Home {
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
   private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
+  private readonly pillGroup = viewChild<ElementRef<HTMLElement>>('pillGroup');
   /** ⌘K su Mac, Ctrl+K altrove: solo per il suggerimento mostrato accanto alla ricerca. */
   protected readonly modKey = signal('Ctrl');
 
@@ -157,6 +158,9 @@ export class Home {
 
   protected select(id: HomeFilter): void {
     if (id === this.urlCategory()) return;
+    // tornando a tutti gli strumenti il pulsante premuto sparisce: il focus passa al gruppo dei filtri
+    // (non alla ricerca, che sul telefono aprirebbe la tastiera)
+    if (id === null) this.pillGroup()?.nativeElement.focus({ preventScroll: true });
     this.urlCategory.set(id);
     // location.go aggiunge una voce alla cronologia senza far scattare la navigazione del router
     // (che riporterebbe la pagina in cima a ogni clic sui filtri)

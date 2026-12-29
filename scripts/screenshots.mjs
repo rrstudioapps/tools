@@ -3031,6 +3031,8 @@ try {
         }, null, { timeout: 5000 })
         .catch(() => need(false, 'il ritaglio 1:1 non è quadrato'));
       const w0 = Number(await page.inputValue('#crop-w'));
+      // la maniglia può stare sotto la finestra: page.mouse non scorre la pagina da sé
+      await page.locator('[data-handle=se]').scrollIntoViewIfNeeded();
       const handle = await page.locator('[data-handle=se]').boundingBox();
       await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2);
       await page.mouse.down();
@@ -3329,7 +3331,10 @@ try {
       await page.reload(); // il filtro sopravvive al ricaricamento (dall'URL)
       await page.waitForSelector('.pill[aria-pressed=true]:has-text("Preferiti")');
       await page.locator('.pills button.pill').first().click(); // torna a "Tutti"
-      await page.waitForSelector('.pill[aria-pressed=true]:has-text("Tutti")');
+      // senza filtro il pulsante «Tutti» sparisce: tornano le categorie e il focus resta sui filtri
+      await page.locator('.pills button.pill', { hasText: 'Tutti' }).waitFor({ state: 'detached' });
+      await page.locator('section.cat:not(.fav-sec) .card').first().waitFor();
+      must(await page.locator('.pills').evaluate((el) => el === document.activeElement), 'il focus non resta sui filtri');
       // la stella nella pagina di uno strumento
       await page.goto(base + '/url-encode/');
       const toolStar = page.getByRole('button', { name: 'Aggiungi ai preferiti', exact: true });

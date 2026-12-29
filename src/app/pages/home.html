@@ -25,7 +25,7 @@
     <kbd class="kbd" aria-hidden="true">{{ modKey() }} K</kbd>
   </div>
   <!-- un blocco per categoria; mentre si filtra diventano una riga compatta e compare «Tutti» -->
-  <div class="pills" role="group" [attr.aria-label]="i18n.t('home.filters.label')">
+  <div class="pills" #pillGroup tabindex="-1" role="group" [attr.aria-label]="i18n.t('home.filters.label')">
     @for (p of pills(); track p.id ?? 'all') {
       @if (p.id !== null || filtering()) {
         <button type="button" class="pill" [attr.data-cat]="p.id" [attr.aria-pressed]="category() === p.id" (click)="select(p.id)">
