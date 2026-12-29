@@ -19,6 +19,8 @@ import {
   durationSeconds,
   formatDuration,
   limitStatus,
+  smsInfo,
+  xLength,
   topWords,
   words,
 } from './text-count';
@@ -119,14 +121,19 @@ export class WordCounterPage {
     const defs = LIMITS.map((l) => ({ id: l.id, label: this.i18n.t('wc.limit.' + l.id), chars: l.chars }));
     const custom = parseInt(this.customLimit(), 10);
     if (Number.isFinite(custom) && custom > 0) defs.push({ id: 'custom', label: this.i18n.t('wc.limit.custom'), chars: custom });
+    const sms = smsInfo(this.text());
+    const x = xLength(this.text());
     return defs.map((d) => {
-      const s = limitStatus(used, d.chars);
-      const text = s.over
+      const count = d.id === 'sms' ? sms.units : d.id === 'x' ? x : used;
+      const max = d.id === 'sms' ? sms.limit : d.chars;
+      const s = limitStatus(count, max);
+      let text = s.over
         ? this.i18n.t('wc.limit.over', { n: n.format(-s.remaining) })
         : s.remaining === 0 && used > 0
           ? this.i18n.t('wc.limit.exact')
           : this.i18n.t('wc.limit.left', { n: n.format(s.remaining) });
-      return { id: d.id, label: d.label, used: n.format(used), limit: n.format(d.chars), fraction: s.fraction, over: s.over, text };
+      if (d.id === 'sms' && sms.messages > 1) text = this.i18n.t('wc.limit.messages', { n: n.format(sms.messages) });
+      return { id: d.id, label: d.label, used: n.format(count), limit: n.format(max), fraction: s.fraction, over: s.over, text };
     });
   });
 

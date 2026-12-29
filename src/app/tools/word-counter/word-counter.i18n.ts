@@ -20,7 +20,7 @@ const guideIt = {
     'In base alle parole: lettura a circa 200 parole al minuto e parlato a circa 130. È una stima media: la velocità reale cambia da persona a persona e dal tipo di testo.',
   'guide.word-counter.q.4': 'I limiti di SMS, X e meta description sono precisi?',
   'guide.word-counter.a.4':
-    'Sono indicativi. Lo strumento conta i caratteri visibili, ma alcune piattaforme contano diversamente link ed emoji (per esempio X) e i limiti possono cambiare: per un limite preciso usa «Limite personalizzato».',
+    'Per gli SMS si usa la codifica vera: 160 caratteri, che scendono a 70 con emoji o caratteri fuori dall\'alfabeto GSM. Per X emoji e ideogrammi valgono 2 e i link 23. Le altre piattaforme contano i caratteri visibili; i limiti possono cambiare.',
   'guide.word-counter.q.5': 'A che cosa servono le parole più frequenti?',
   'guide.word-counter.a.5':
     'A vedere se ripeti troppo una parola, per esempio in un articolo o in una descrizione. Le parole comuni (articoli, congiunzioni) si possono escludere scegliendo la lingua.',
@@ -49,7 +49,7 @@ const guideEn = {
     'From the word count: reading at about 200 words per minute and speaking at about 130. It is an average estimate: real speed varies from person to person and by type of text.',
   'guide.word-counter.q.4': 'Are the SMS, X and meta description limits exact?',
   'guide.word-counter.a.4':
-    'They are indicative. The tool counts visible characters, but some platforms count links and emoji differently (X, for example) and limits can change: for an exact limit use "Custom limit".',
+    'SMS use the real encoding: 160 characters, down to 70 with emoji or characters outside the GSM alphabet. On X emoji and ideographs count 2 and links 23. The other platforms count visible characters; limits can change.',
   'guide.word-counter.q.5': 'What are the most frequent words for?',
   'guide.word-counter.a.5':
     'To see whether you repeat a word too often, for instance in an article or a description. Common words (articles, conjunctions) can be excluded by choosing the language.',
@@ -90,7 +90,7 @@ const it = {
   'wc.copyStats': 'Copia i conteggi',
   'wc.summary': '{words} {words|parola|parole}, {chars} {chars|carattere|caratteri} ({noSpaces} senza spazi), {sentences} {sentences|frase|frasi}, {paragraphs} {paragraphs|paragrafo|paragrafi}, {lines} {lines|riga|righe}, lettura {reading}, parlato {speaking}',
   'wc.limits': 'Limiti di lunghezza',
-  'wc.limit.sms': 'SMS (1 messaggio)',
+  'wc.limit.sms': 'SMS',
   'wc.limit.x': 'Post su X',
   'wc.limit.meta': 'Meta description',
   'wc.limit.title': 'Tag title (SEO)',
@@ -100,7 +100,8 @@ const it = {
   'wc.limit.left': 'mancano {n}',
   'wc.limit.over': 'sforati di {n}',
   'wc.limit.exact': 'limite raggiunto',
-  'wc.limit.note': 'Conteggio in caratteri visibili: alcune piattaforme contano diversamente link ed emoji (per esempio X), quindi è indicativo.',
+  'wc.limit.note': 'SMS e X sono contati con le loro regole (emoji comprese), gli altri in caratteri visibili. Valori indicativi.',
+  'wc.limit.messages': 'servono {n} SMS',
   'wc.freq': 'Parole più frequenti',
   'wc.freq.lang': 'Parole da escludere',
   'wc.freq.auto': 'Rileva la lingua',
@@ -149,7 +150,7 @@ const en: Record<keyof typeof it, string> = {
   'wc.copyStats': 'Copy the counts',
   'wc.summary': '{words} {words|word|words}, {chars} {chars|character|characters} ({noSpaces} without spaces), {sentences} {sentences|sentence|sentences}, {paragraphs} {paragraphs|paragraph|paragraphs}, {lines} {lines|line|lines}, reading {reading}, speaking {speaking}',
   'wc.limits': 'Length limits',
-  'wc.limit.sms': 'SMS (1 message)',
+  'wc.limit.sms': 'SMS',
   'wc.limit.x': 'X post',
   'wc.limit.meta': 'Meta description',
   'wc.limit.title': 'Title tag (SEO)',
@@ -160,6 +161,7 @@ const en: Record<keyof typeof it, string> = {
   'wc.limit.over': 'over by {n}',
   'wc.limit.exact': 'limit reached',
   'wc.limit.note': 'Counted in visible characters: some platforms count links and emoji differently (X, for example), so this is a guide.',
+  'wc.limit.messages': '{n} SMS needed',
   'wc.freq': 'Most frequent words',
   'wc.freq.lang': 'Words to exclude',
   'wc.freq.auto': 'Detect language',

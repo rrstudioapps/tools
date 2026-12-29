@@ -94,6 +94,30 @@ export const SAMPLE_HTML = `<!doctype html>
 <body></body>
 </html>`;
 
+export const SAMPLE_HTML_EN = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joe's Pizzeria - la vera pizza napoletana a Roma</title>
+  <meta name="description" content="Neapolitan pizza from a wood-fired oven, slow-proved dough and ingredients from Campania. Book your table in Soho, London, online.">
+  <link rel="canonical" href="https://www.joespizzeria.example/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="alternate" hreflang="en" href="https://www.joespizzeria.example/">
+  <link rel="alternate" hreflang="en" href="https://www.joespizzeria.example/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Joe's Pizzeria, Roma">
+  <meta property="og:description" content="True Neapolitan pizza in the heart of Soho.">
+  <meta property="og:url" content="https://www.joespizzeria.example/">
+  <meta property="og:image" content="https://www.joespizzeria.example/img/preview.jpg">
+  <meta property="og:site_name" content="Joe's Pizzeria">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://cdn.joespizzeria.example/style.css">
+  <script src="https://cdn.joespizzeria.example/analytics.js"></script>
+</head>
+<body></body>
+</html>`;
+
 type Device = 'desktop' | 'mobile';
 
 @Component({
@@ -196,7 +220,7 @@ export class MetaTagPreviewPage {
     this.info.set(parsed.info);
   }
   protected loadSample(): void {
-    this.onHtml(SAMPLE_HTML);
+    this.onHtml(this.i18n.lang() === 'en' ? SAMPLE_HTML_EN : SAMPLE_HTML);
   }
   protected clearAll(): void {
     this.html.set('');

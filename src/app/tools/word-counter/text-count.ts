@@ -68,6 +68,55 @@ export function countChars(text: string): number {
   return Array.from(text).length;
 }
 
+/** Alfabeto GSM 03.38 di base; quelli della tabella di estensione occupano due posti. */
+const GSM = new Set('@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !"#¤%&\'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà');
+const GSM_EXT = new Set('^{}\\[~]|€\f');
+
+export interface SmsInfo {
+  /** Posti occupati nella codifica scelta. */
+  units: number;
+  /** Posti di un SMS singolo: 160 in GSM, 70 se serve UCS-2 (emoji, «ê», alfabeti non latini). */
+  limit: 160 | 70;
+  messages: number;
+}
+
+export function smsInfo(text: string): SmsInfo {
+  const chars = Array.from(text.replace(/\r\n/g, '\n'));
+  const gsm = chars.every((c) => GSM.has(c) || GSM_EXT.has(c));
+  const sizes = chars.map((c) => (gsm ? (GSM_EXT.has(c) ? 2 : 1) : c.length));
+  const units = sizes.reduce((a, b) => a + b, 0);
+  const limit = gsm ? 160 : 70;
+  if (units <= limit) return { units, limit, messages: units ? 1 : 0 };
+  // nei messaggi concatenati parte dello spazio va all'intestazione, e un carattere doppio non si spezza
+  const part = gsm ? 153 : 67;
+  let messages = 1;
+  let used = 0;
+  for (const s of sizes) {
+    if (used + s > part) {
+      messages++;
+      used = 0;
+    }
+    used += s;
+  }
+  return { units, limit, messages };
+}
+
+/** Lunghezza come la conta X: emoji e ideogrammi valgono 2, ogni link 23. */
+export function xLength(text: string): number {
+  let n = 0;
+  const rest = text.normalize('NFC').replace(/https?:\/\/\S+/g, () => {
+    n += 23;
+    return '';
+  });
+  const seg = segmenter('grapheme', 'en');
+  const parts = seg ? Array.from(seg.segment(rest), (s) => s.segment) : Array.from(rest);
+  for (const g of parts) {
+    if (/\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3/u.test(g)) n += 2;
+    else for (const c of g) n += /[\u0000-\u10ff\u2000-\u200d\u2010-\u201f\u2032-\u2037]/.test(c) ? 1 : 2;
+  }
+  return n;
+}
+
 /** Caratteri senza spazi (spazi, tabulazioni e a capo esclusi). */
 export function countCharsNoSpaces(text: string): number {
   return countChars(text.replace(/\s+/gu, ''));

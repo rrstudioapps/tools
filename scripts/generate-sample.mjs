@@ -73,4 +73,8 @@ for (;; s0++) {
   if (delta >= 0.03 && delta <= 0.15 && ultimo > primo * 1.6) break;
 }
 writeFileSync(new URL('../public/samples/vendite-demo.csv', import.meta.url), rows.join('\n') + '\n');
+// stessa serie per la versione inglese: si traducono solo intestazioni ed etichette
+const EN = { Sud: 'South', Nord: 'North', Centro: 'Central', Isole: 'Islands', Rivenditore: 'Reseller', Negozio: 'Shop', 'Tastiera meccanica': 'Mechanical keyboard', 'Cuffie Bluetooth': 'Bluetooth headphones', 'Mouse wireless': 'Wireless mouse' };
+const inglese = rows.slice(1).map((r) => r.replace(/Tastiera meccanica|Cuffie Bluetooth|Mouse wireless|Rivenditore|Negozio|Centro|Isole|Nord|Sud/g, (w) => EN[w]));
+writeFileSync(new URL('../public/samples/sales-demo.csv', import.meta.url), ['Date,Region,Product,Channel,Quantity,Unit price,Revenue (€)', ...inglese].join('\n') + '\n');
 console.log(`${rows.length - 1} righe scritte (seme ${s0})`);

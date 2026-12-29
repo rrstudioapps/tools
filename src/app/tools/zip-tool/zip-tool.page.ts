@@ -52,7 +52,7 @@ export class ZipToolPage {
   protected readonly level = signal<ZipLevel>(6);
   protected readonly levels = computed<SegmentOption<string>[]>(() => ZIP_LEVELS.map((l) => ({ value: String(l), label: this.i18n.t('zip.level.' + l) })));
   protected readonly levelKey = computed(() => String(this.level()));
-  protected readonly name = signal('archivio');
+  protected readonly name = signal(this.i18n.lang() === 'en' ? 'archive' : 'archivio');
   protected readonly totalBytes = computed(() => this.items().reduce((n, i) => n + i.file.size, 0));
 
   // ---- estrai ----
@@ -284,7 +284,7 @@ export class ZipToolPage {
       const inputs: ZipInput[] = [];
       for (const e of list) inputs.push({ path: e.path, data: await extractEntry(this.data, e), mtime: e.date?.getTime() });
       const out = await createZip(inputs, 6);
-      const stem = this.archiveFile().replace(/\.zip$/i, '') || 'archivio';
+      const stem = this.archiveFile().replace(/\.zip$/i, '') || (this.i18n.lang() === 'en' ? 'archive' : 'archivio');
       const file = archiveName(`${stem}-${this.i18n.t(suffixKey)}`);
       saveBytes(out, file, 'application/zip');
       this.status.set(this.i18n.t('zip.extracted', { name: file, n: list.length }));

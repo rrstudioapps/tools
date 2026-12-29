@@ -48,7 +48,7 @@ export class FirewallRulesGeneratorPage {
     { value: 'nft', label: 'nftables' },
   ];
 
-  private readonly built = computed(() => build(this.settings(), this.rules()));
+  private readonly built = computed(() => build(this.settings(), this.rules(), this.i18n.lang()));
   protected readonly errors = computed(() => {
     const b = this.built();
     return b.ok ? [] : b.errors;

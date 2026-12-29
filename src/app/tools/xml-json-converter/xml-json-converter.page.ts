@@ -25,6 +25,11 @@ const SAMPLES: Record<Mode, string> = {
   j2x: '{\n  "catalogo": {\n    "@lingua": "it",\n    "libro": [\n      { "@id": "1", "titolo": "Il nome della rosa", "autore": "Umberto Eco", "prezzo": { "@valuta": "EUR", "#text": "12.50" } },\n      { "@id": "2", "titolo": "Se questo è un uomo", "autore": "Primo Levi", "prezzo": null }\n    ]\n  }\n}\n',
 };
 
+const SAMPLES_EN: Record<Mode, string> = {
+  x2j: '<?xml version="1.0" encoding="UTF-8"?>\n<catalogue lang="en">\n  <book id="1" available="true">\n    <title>The Name of the Rose</title>\n    <author>Umberto Eco</author>\n    <price currency="EUR">12.50</price>\n  </book>\n  <book id="2">\n    <title>Of Mice and Men</title>\n    <author>John Steinbeck</author>\n    <price currency="EUR">9</price>\n  </book>\n</catalogue>\n',
+  j2x: '{\n  "catalogue": {\n    "@lang": "en",\n    "book": [\n      { "@id": "1", "title": "The Name of the Rose", "author": "Umberto Eco", "price": { "@currency": "EUR", "#text": "12.50" } },\n      { "@id": "2", "title": "Of Mice and Men", "author": "John Steinbeck", "price": null }\n    ]\n  }\n}\n',
+};
+
 interface ErrorInfo {
   title: string;
   text: string;
@@ -158,7 +163,7 @@ export class XmlJsonConverterPage {
 
   protected loadSample(): void {
     this.fileError.set('');
-    this.input.set(SAMPLES[this.mode()]);
+    this.input.set((this.i18n.lang() === 'en' ? SAMPLES_EN : SAMPLES)[this.mode()]);
   }
 
   protected clear(): void {

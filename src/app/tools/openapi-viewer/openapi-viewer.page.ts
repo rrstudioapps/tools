@@ -85,6 +85,67 @@ components:
         sequel: { $ref: "#/components/schemas/Book" }
 `;
 
+const EXAMPLE_EN = `openapi: 3.1.0
+info:
+  title: Bookshop
+  version: "1.0"
+  description: Sample API.
+servers:
+  - url: https://api.example.com/v1
+tags:
+  - name: books
+    description: Catalogue
+security:
+  - bearer: []
+paths:
+  /books:
+    get:
+      tags: [books]
+      summary: Lists the books
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, default: 20 } }
+      responses:
+        "200":
+          description: List
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Book" } }
+    post:
+      tags: [books]
+      summary: Adds a book
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Book" }
+      responses:
+        "201": { description: Created }
+  /books/{id}:
+    get:
+      tags: [books]
+      summary: Reads a book
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, example: 7 } }
+      responses:
+        "200":
+          description: The book
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Book" }
+        "404": { description: Not found }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  schemas:
+    Book:
+      type: object
+      required: [title]
+      properties:
+        id: { type: integer, readOnly: true }
+        title: { type: string, example: The Name of the Rose }
+        sequel: { $ref: "#/components/schemas/Book" }
+`;
+
 @Component({
   selector: 'app-openapi-viewer',
   imports: [ShareLink, PrivacyNote, FileDrop, CopyButton, NgTemplateOutlet],
@@ -225,7 +286,7 @@ export class OpenapiViewerPage {
   }
 
   protected loadExample(): void {
-    this.text.set(EXAMPLE);
+    this.text.set(this.i18n.lang() === 'en' ? EXAMPLE_EN : EXAMPLE);
     this.query.set('');
     this.show();
   }

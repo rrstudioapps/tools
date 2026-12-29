@@ -25,6 +25,9 @@ const MAX_FILE = 5 * 1024 * 1024;
 const SAMPLE =
   '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Catalogo di esempio -->\n<catalogo xmlns:t="urn:esempio"><libro id="1" lingua="it"><titolo>Il barone rampante</titolo><autore>Italo Calvino</autore><nota><![CDATA[Prezzo < 10 & disponibile]]></nota></libro><libro id="2" lingua="en"><titolo>Invisible Cities</titolo><autore>Italo Calvino</autore><t:tag/></libro></catalogo>';
 
+const SAMPLE_EN =
+  '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Sample catalogue -->\n<catalogue xmlns:t="urn:example"><book id="1" lang="en"><title>The Baron in the Trees</title><author>Italo Calvino</author><note><![CDATA[Price < 10 & available]]></note></book><book id="2" lang="en"><title>Invisible Cities</title><author>Italo Calvino</author><t:tag/></book></catalogue>';
+
 @Component({
   selector: 'app-xml-formatter',
   imports: [ShareLink, Icon, IoPanel, PrivacyNote, Segmented, CopyButton, FileDrop, SendTo],
@@ -128,7 +131,7 @@ export class XmlFormatterPage {
 
   protected loadSample(): void {
     this.fileError.set('');
-    this.input.set(SAMPLE);
+    this.input.set(this.i18n.lang() === 'en' ? SAMPLE_EN : SAMPLE);
   }
 
   protected clear(): void {

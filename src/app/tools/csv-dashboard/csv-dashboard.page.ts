@@ -71,7 +71,7 @@ export class CsvDashboardPage {
   }
 
   protected onSample(): Promise<void> {
-    return this.run(() => this.parser.loadSample());
+    return this.run(() => this.parser.loadSample(this.i18n.lang()));
   }
 
   private async run(load: () => Promise<import('./models').Dataset>): Promise<void> {

@@ -35,6 +35,11 @@ const SAMPLE =
   '"indirizzo":{"via":"Via Roma 1","citta":"Milano","cap":"20121"},' +
   '"tag":["dev","json","test"],"note":null,"ordini":[{"id":2,"totale":19.9},{"id":1,"totale":5}]}';
 
+const SAMPLE_EN =
+  '{"name":"John Smith","age":34,"active":true,"score":4.5,' +
+  '"address":{"street":"1 High Street","city":"London","postcode":"EC1A 1BB"},' +
+  '"tag":["dev","json","test"],"notes":null,"orders":[{"id":2,"total":19.9},{"id":1,"total":5}]}';
+
 @Component({
   selector: 'app-json-formatter',
   imports: [ShareLink, Icon, PrivacyNote, Segmented, IoPanel, CopyButton, FileDrop, SendTo],
@@ -179,7 +184,7 @@ export class JsonFormatterPage {
 
   protected loadSample(): void {
     this.fileError.set(null);
-    this.input.set(SAMPLE);
+    this.input.set(this.i18n.lang() === 'en' ? SAMPLE_EN : SAMPLE);
   }
 
   protected clear(): void {

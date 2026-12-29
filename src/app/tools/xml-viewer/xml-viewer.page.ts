@@ -59,6 +59,32 @@ const SAMPLE = `<?xml version="1.0" encoding="UTF-8"?>
 </biblioteca>
 `;
 
+const SAMPLE_EN = `<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sample catalogue -->
+<library city="London" open="true">
+  <book id="b1" lang="en">
+    <title>Pride and Prejudice</title>
+    <author>Jane Austen</author>
+    <year>1827</year>
+    <price currency="EUR">12.90</price>
+  </book>
+  <book id="b2" lang="en">
+    <title>The Name of the Rose</title>
+    <author>Umberto Eco</author>
+    <year>1980</year>
+    <price currency="EUR">14.50</price>
+    <notes><![CDATA[Edition with <illustrations> & maps]]></notes>
+  </book>
+  <book id="b3" lang="en">
+    <title>Invisible Cities</title>
+    <author>Italo Calvino</author>
+    <year>1972</year>
+    <price currency="USD">11.00</price>
+  </book>
+  <closed/>
+</library>
+`;
+
 const truncate = (s: string): string => {
   const one = s.replace(/\s+/g, ' ').trim();
   return one.length > PREVIEW ? one.slice(0, PREVIEW) + '…' : one;
@@ -240,7 +266,7 @@ export class XmlViewerPage {
 
   protected loadSample(): void {
     this.resetMessages();
-    this.text.set(SAMPLE);
+    this.text.set(this.i18n.lang() === 'en' ? SAMPLE_EN : SAMPLE);
     this.textDirty = true;
     this.changed.set(false);
     if (this.commitText()) this.view.set('tree');

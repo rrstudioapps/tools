@@ -8,7 +8,7 @@ export const MAX_FILE_BYTES = 50 * 1024 * 1024;
 export const ACCEPTED_EXTENSIONS = ['csv', 'tsv', 'txt', 'xlsx', 'xls'] as const;
 export const ACCEPT_ATTR = ACCEPTED_EXTENSIONS.map((e) => `.${e}`).join(',');
 
-const SAMPLE_URL = 'samples/vendite-demo.csv';
+const SAMPLE_NAMES = { it: 'vendite-demo', en: 'sales-demo' };
 
 /** Decodifica UTF-8; se non valido ripiega su windows-1252 (tipico dei CSV esportati da Excel). */
 export function decodeText(buffer: ArrayBuffer): string {
@@ -41,10 +41,11 @@ export class FileParserService {
   }
 
   /** Carica il file di esempio dallo stesso sito (stessa origine). */
-  async loadSample(): Promise<Dataset> {
-    const res = await fetch(SAMPLE_URL);
+  async loadSample(lang: 'it' | 'en' = 'it'): Promise<Dataset> {
+    const name = SAMPLE_NAMES[lang];
+    const res = await fetch(`samples/${name}.csv`);
     if (!res.ok) throw new FileError('failed');
-    return this.parseCsv(decodeText(await res.arrayBuffer()), 'vendite-demo');
+    return this.parseCsv(decodeText(await res.arrayBuffer()), name);
   }
 
   /** CSV/TSV/TXT con PapaParse: il delimitatore (`,` `;` tab `|`) viene rilevato da solo. */

@@ -128,13 +128,14 @@ interface Parsed {
 }
 
 interface Model {
+  c: (typeof COMMENTS)['it' | 'en'];
   s: Settings;
   sshPort: number;
   sshSource: Address | null;
   rules: Parsed[];
 }
 
-export function build(s: Settings, rules: readonly Rule[]): BuildResult {
+export function build(s: Settings, rules: readonly Rule[], lang: 'it' | 'en' = 'it'): BuildResult {
   const errors: Issue[] = [];
   let sshPort = 0;
   let sshSource: Address | null = null;
@@ -163,7 +164,7 @@ export function build(s: Settings, rules: readonly Rule[]): BuildResult {
     parsed.push({ action: r.action, dir: r.dir, proto: r.proto, ports: rulePorts, address, comment: cleanComment(r.comment) });
   });
   if (errors.length) return { ok: false, errors };
-  const model: Model = { s, sshPort, sshSource, rules: parsed };
+  const model: Model = { s, sshPort, sshSource, rules: parsed, c: COMMENTS[lang] };
   return { ok: true, files: { ufw: ufw(model), v4: iptables(model, false), v6: iptables(model, true), nft: nft(model) }, warnings: warnings(model) };
 }
 
@@ -193,7 +194,34 @@ function warnings({ s, sshPort, sshSource, rules }: Model): Warning[] {
 }
 
 const HEAD = '# rrstudio Tools';
-const DOCKER_NOTE = '# Docker: le porte pubblicate dei container aggirano queste regole in entrata (usa la catena DOCKER-USER o pubblica su 127.0.0.1).';
+
+/** Commenti scritti negli script: sono avvisi di sicurezza, seguono la lingua della pagina. */
+const COMMENTS = {
+  it: {
+    docker: '# Docker: le porte pubblicate dei container aggirano queste regole in entrata (usa la catena DOCKER-USER o pubblica su 127.0.0.1).',
+    ufwHead: 'Controlla che in /etc/default/ufw ci sia IPV6=yes.',
+    reset: '# cancella TUTTE le regole esistenti (e disattiva ufw finché non lo riattivi)',
+    sshFirst: '# SSH prima di tutto il resto',
+    ping: "# ufw accetta il ping in /etc/ufw/before.rules (e before6.rules): per rifiutarlo cambia lì la riga «echo-request»",
+    confirm: '# chiede conferma: tieni aperta la sessione SSH attuale e provane una seconda',
+    apply: "Con ritorno automatico se perdi l'accesso:",
+    replaces: '# Attenzione: il caricamento sostituisce tutta la tabella filter, comprese le catene di Docker (riavvialo dopo).',
+    nftCheck: 'Prima controlla la sintassi:',
+    nftTable: "# Sostituisce solo la tabella «inet rrfilter»: le altre (anche quelle di Docker) restano, e un loro «drop» vale comunque.",
+  },
+  en: {
+    docker: '# Docker: published container ports bypass these incoming rules (use the DOCKER-USER chain or publish on 127.0.0.1).',
+    ufwHead: 'Check that /etc/default/ufw has IPV6=yes.',
+    reset: '# deletes ALL existing rules (and disables ufw until you enable it again)',
+    sshFirst: '# SSH before everything else',
+    ping: '# ufw accepts ping in /etc/ufw/before.rules (and before6.rules): to refuse it change the "echo-request" line there',
+    confirm: '# asks for confirmation: keep the current SSH session open and try a second one',
+    apply: 'With automatic rollback if you lose access:',
+    replaces: '# Warning: loading this replaces the whole filter table, Docker chains included (restart Docker afterwards).',
+    nftCheck: 'Check the syntax first:',
+    nftTable: '# Replaces only the "inet rrfilter" table: the others (Docker ones too) stay, and a "drop" in them still applies.',
+  },
+} as const;
 
 /** Protocolli da scrivere uno per uno. */
 const each = (p: Proto): ('tcp' | 'udp' | null)[] => (p === 'both' ? ['tcp', 'udp'] : p === 'any' ? [null] : [p]);
@@ -210,11 +238,11 @@ function ufwRule(verb: string, dir: Direction, proto: 'tcp' | 'udp' | null, addr
   return parts.join(' ');
 }
 
-function ufw({ s, sshPort, sshSource, rules }: Model): string {
-  const lines = ['#!/bin/sh', HEAD + ' - ufw. Controlla che in /etc/default/ufw ci sia IPV6=yes.', DOCKER_NOTE, 'set -eu', ''];
-  if (s.ufwReset) lines.push('# cancella TUTTE le regole esistenti (e disattiva ufw finché non lo riattivi)', 'ufw --force reset', '');
+function ufw({ s, sshPort, sshSource, rules, c }: Model): string {
+  const lines = ['#!/bin/sh', `${HEAD} - ufw. ${c.ufwHead}`, c.docker, 'set -eu', ''];
+  if (s.ufwReset) lines.push(c.reset, 'ufw --force reset', '');
   // SSH per primo: se ufw è già attivo, la politica «deny» vale subito
-  if (s.ssh) lines.push('# SSH prima di tutto il resto', ufwRule(s.sshLimit ? 'limit' : 'allow', 'in', 'tcp', sshSource, String(sshPort), 'SSH'), '');
+  if (s.ssh) lines.push(c.sshFirst, ufwRule(s.sshLimit ? 'limit' : 'allow', 'in', 'tcp', sshSource, String(sshPort), 'SSH'), '');
   for (const r of rules) {
     const ports = r.ports.map(([a, b]) => (a === b ? `${a}` : `${a}:${b}`)).join(',');
     // una porta sola senza protocollo vale già per TCP e UDP; liste e intervalli vogliono il protocollo
@@ -226,8 +254,8 @@ function ufw({ s, sshPort, sshSource, rules }: Model): string {
   }
   lines.push('', `ufw default ${s.inPolicy} incoming`, `ufw default ${s.outPolicy} outgoing`);
   if (s.blockForward) lines.push('ufw default deny routed');
-  if (!s.ping) lines.push("# ufw accetta il ping in /etc/ufw/before.rules (e before6.rules): per rifiutarlo cambia lì la riga «echo-request»");
-  lines.push('', '# chiede conferma: tieni aperta la sessione SSH attuale e provane una seconda', 'ufw enable', 'ufw status verbose');
+  if (!s.ping) lines.push(c.ping);
+  lines.push('', c.confirm, 'ufw enable', 'ufw status verbose');
   return lines.join('\n') + '\n';
 }
 
@@ -251,12 +279,12 @@ function iptablesRule(chain: string, r: Parsed, proto: 'tcp' | 'udp' | null): st
   return parts.join(' ');
 }
 
-function iptables({ s, sshPort, sshSource, rules }: Model, v6: boolean): string {
+function iptables({ s, sshPort, sshSource, rules, c }: Model, v6: boolean): string {
   const restore = v6 ? 'ip6tables' : 'iptables';
   const lines = [
-    `${HEAD} - ${restore}. Con ritorno automatico se perdi l'accesso: ${restore}-apply -t 30 ${v6 ? 'rules.v6' : 'rules.v4'}`,
-    '# Attenzione: il caricamento sostituisce tutta la tabella filter, comprese le catene di Docker (riavvialo dopo).',
-    DOCKER_NOTE,
+    `${HEAD} - ${restore}. ${c.apply} ${restore}-apply -t 30 ${v6 ? 'rules.v6' : 'rules.v4'}`,
+    c.replaces,
+    c.docker,
     '*filter',
     `:INPUT ${s.inPolicy === 'allow' ? 'ACCEPT' : 'DROP'} [0:0]`,
     `:FORWARD ${s.blockForward ? 'DROP' : 'ACCEPT'} [0:0]`,
@@ -311,7 +339,7 @@ function nftRule(r: Parsed): string {
   return parts.join(' ');
 }
 
-function nft({ s, sshPort, sshSource, rules }: Model): string {
+function nft({ s, sshPort, sshSource, rules, c }: Model): string {
   const input = ['iifname "lo" accept', 'ct state established,related accept', 'ct state invalid drop', `icmpv6 type { ${ICMP6_NAMES} } accept`, 'ip6 saddr fe80::/10 udp dport 546 accept'];
   if (s.ping) input.push('icmp type echo-request accept', 'icmpv6 type echo-request accept');
   else if (s.inPolicy === 'allow') input.push('icmp type echo-request drop', 'icmpv6 type echo-request drop');
@@ -342,9 +370,9 @@ function nft({ s, sshPort, sshSource, rules }: Model): string {
   return (
     [
       '#!/usr/sbin/nft -f',
-      HEAD + ' - nftables. Prima controlla la sintassi: nft -c -f nftables.conf',
-      "# Sostituisce solo la tabella «inet rrfilter»: le altre (anche quelle di Docker) restano, e un loro «drop» vale comunque.",
-      DOCKER_NOTE,
+      `${HEAD} - nftables. ${c.nftCheck} nft -c -f nftables.conf`,
+      c.nftTable,
+      c.docker,
       '',
       'table inet rrfilter',
       'delete table inet rrfilter',

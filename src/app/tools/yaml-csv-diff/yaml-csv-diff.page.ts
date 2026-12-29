@@ -33,6 +33,17 @@ const SAMPLES: Record<Mode, [string, string]> = {
   ],
 };
 
+const SAMPLES_EN: Record<Mode, [string, string]> = {
+  yaml: [
+    'service: api\nreplicas: 2\nports: [80, 443]\nenvironment:\n  LOG_LEVEL: info\n  DEBUG: "false"\nusers:\n  - id: 1\n    name: John\n  - id: 2\n    name: Emma\n',
+    '# new configuration\nservice: api\nreplicas: 3\nports: [80, 8443]\nenvironment:\n  LOG_LEVEL: warn\n  REGION: eu\nusers:\n  - id: 2\n    name: Emma Brown\n  - id: 3\n    name: Luke\n',
+  ],
+  csv: [
+    'id,name,price\n1,Bread,2.50\n2,Milk,1.20\n3,Eggs,3.00\n',
+    'id,name,price,vat\n1,Bread,2.80,4\n3,Eggs,3.00,4\n4,Honey,6.00,10\n',
+  ],
+};
+
 @Component({
   selector: 'app-yaml-csv-diff',
   imports: [ShareLink, Icon, IoPanel, PrivacyNote, FileDrop, Segmented, CopyButton],
@@ -141,7 +152,7 @@ export class YamlCsvDiffPage {
 
   protected loadSample(): void {
     this.fileError.set('');
-    const [sa, sb] = SAMPLES[this.mode()];
+    const [sa, sb] = (this.i18n.lang() === 'en' ? SAMPLES_EN : SAMPLES)[this.mode()];
     this.a.set(sa);
     this.b.set(sb);
     if (this.mode() === 'yaml') {

@@ -93,6 +93,47 @@ ruoli = ["design"]
 `,
 };
 
+const SAMPLES_EN: Record<Fmt, string> = {
+  yaml: `# Sample configuration
+service: api
+version: 1.4
+active: true
+replicas: 3
+ports: [8080, 8443]
+environment:
+  NODE_ENV: production
+  LOG_LEVEL: info
+users:
+  - id: 1
+    name: John Smith
+    roles: [admin, dev]
+  - id: 2
+    name: Emma Brown
+    roles: [design]
+`,
+  toml: `# Sample configuration
+service = "api"
+version = 1.4
+active = true
+replicas = 3
+ports = [8080, 8443]
+
+[environment]
+NODE_ENV = "production"
+LOG_LEVEL = "info"
+
+[[users]]
+id = 1
+name = "John Smith"
+roles = ["admin", "dev"]
+
+[[users]]
+id = 2
+name = "Emma Brown"
+roles = ["design"]
+`,
+};
+
 type WindowRow = { i: number; id: string; node: NodeRow; more: null } | { i: number; id: string; node: null; more: MoreRow };
 
 @Component({
@@ -352,7 +393,7 @@ export class YamlViewerPage {
   protected loadSample(): void {
     this.fileError.set(null);
     this.convError.set(null);
-    const sample = SAMPLES[this.format()];
+    const sample = (this.i18n.lang() === 'en' ? SAMPLES_EN : SAMPLES)[this.format()];
     const p = this.parseDoc(sample);
     if (p.ok) this.load(p.value, new Blob([sample]).size, 3);
   }

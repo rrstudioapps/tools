@@ -85,6 +85,39 @@ const SAMPLE = JSON.stringify(
   2,
 );
 
+const SAMPLE_EN = JSON.stringify(
+  {
+    users: [
+      {
+        id: 1,
+        name: 'John Smith',
+        age: 34,
+        active: true,
+        address: { street: '1 High Street', city: 'London', postcode: 'EC1A 1BB' },
+        tag: ['dev', 'json', 'test'],
+        notes: null,
+      },
+      {
+        id: 2,
+        name: 'Emma Brown',
+        age: 29,
+        active: false,
+        address: { street: '22 Park Road', city: 'Leeds', postcode: 'LS1 4AP' },
+        tag: ['design'],
+        notes: 'Prefers email',
+      },
+    ],
+    total: 2,
+    updated: '2026-11-16T08:00:00Z',
+    orders: [
+      { id: 'A-100', amount: 19.9 },
+      { id: 'A-101', amount: 5 },
+    ],
+  },
+  null,
+  2,
+);
+
 type WindowRow = { i: number; id: string; node: NodeRow; more: null } | { i: number; id: string; node: null; more: MoreRow };
 
 @Component({
@@ -351,8 +384,9 @@ export class JsonViewerPage {
 
   protected loadSample(): void {
     this.fileError.set(null);
-    const value = JSON.parse(SAMPLE) as unknown;
-    this.load(value, new Blob([SAMPLE]).size, 3, SAMPLE);
+    const sample = this.i18n.lang() === 'en' ? SAMPLE_EN : SAMPLE;
+    const value = JSON.parse(sample) as unknown;
+    this.load(value, new Blob([sample]).size, 3, sample);
   }
 
   protected clear(): void {

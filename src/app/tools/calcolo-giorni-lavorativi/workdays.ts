@@ -272,14 +272,37 @@ export function addWorkdays(start: DayNo, n: number, opts: DayOptions): AddResul
 }
 
 const WEEKDAYS_IT = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
-export function weekdayName(n: DayNo): string {
-  return WEEKDAYS_IT[weekday(n)];
+const WEEKDAYS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+export function weekdayName(n: DayNo, lang: 'it' | 'en' = 'it'): string {
+  return (lang === 'en' ? WEEKDAYS_EN : WEEKDAYS_IT)[weekday(n)];
 }
 
 const MONTHS_IT = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
-/** "lunedì 6 aprile 2026" (senza Intl: il risultato è identico in ogni browser). */
-export function formatDate(n: DayNo, withWeekday = true): string {
+const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** "lunedì 6 aprile 2026" o "Monday 6 April 2026" (senza Intl: il risultato è identico in ogni browser). */
+export function formatDate(n: DayNo, withWeekday = true, lang: 'it' | 'en' = 'it'): string {
   const { y, m, d } = fromDayNo(n);
-  const base = `${d} ${MONTHS_IT[m - 1]} ${y}`;
-  return withWeekday ? `${weekdayName(n)} ${base}` : base;
+  const base = `${d} ${(lang === 'en' ? MONTHS_EN : MONTHS_IT)[m - 1]} ${y}`;
+  return withWeekday ? `${weekdayName(n, lang)} ${base}` : base;
+}
+
+const HOLIDAYS_EN: Record<string, string> = {
+  Capodanno: "New Year's Day",
+  Epifania: 'Epiphany',
+  'Festa della Liberazione': 'Liberation Day',
+  'Festa del Lavoro': 'Labour Day',
+  'Festa della Repubblica': 'Republic Day',
+  'Assunzione (Ferragosto)': 'Assumption (Ferragosto)',
+  Ognissanti: "All Saints' Day",
+  'Immacolata Concezione': 'Immaculate Conception',
+  Natale: 'Christmas Day',
+  'Santo Stefano': "St Stephen's Day",
+  "San Francesco d'Assisi": 'St Francis of Assisi',
+  Pasqua: 'Easter Sunday',
+  "Lunedì dell'Angelo": 'Easter Monday',
+};
+
+/** Nome della festività nella lingua della pagina; patroni e date personali restano come sono. */
+export function holidayName(name: string, lang: 'it' | 'en'): string {
+  return lang === 'en' ? (HOLIDAYS_EN[name] ?? name) : name;
 }

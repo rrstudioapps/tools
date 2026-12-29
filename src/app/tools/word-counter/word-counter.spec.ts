@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // © 2026 rrstudio — rrstudio tools
 import { describe, expect, it } from 'vitest';
-import {
+import { smsInfo, xLength,
   collapseSpaces,
   convert,
   countChars,
@@ -131,5 +131,19 @@ describe('conversioni', () => {
     const t = 'Ciao  Mondo\n\nFine';
     expect(convert(convert(t, 'upper'), 'upper')).toBe('CIAO  MONDO\n\nFINE');
     expect(convert(convert(t, 'spaces'), 'spaces')).toBe(convert(t, 'spaces'));
+  });
+});
+
+describe('SMS e X', () => {
+  it('un\'emoji porta il singolo SMS a 70 caratteri', () => {
+    expect(smsInfo('ciao 😀'.repeat(20))).toEqual({ units: 140, limit: 70, messages: 3 });
+    expect(smsInfo('a'.repeat(160)).messages).toBe(1);
+    expect(smsInfo('a'.repeat(161)).messages).toBe(2);
+    expect(smsInfo('€').units).toBe(2);
+  });
+  it('X conta doppie le emoji e 23 i link', () => {
+    expect(xLength('ciao 😀')).toBe(7);
+    expect(xLength('👨‍👩‍👧')).toBe(2);
+    expect(xLength('è https://example.com/un/percorso/lungo')).toBe(25);
   });
 });

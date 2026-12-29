@@ -16,6 +16,7 @@ import {
   countRange,
   easter,
   formatDate,
+  holidayName,
   fromDayNo,
   parseIso,
   toDayNo,
@@ -134,7 +135,7 @@ export class CalcoloGiorniLavorativiPage {
     const a = this.addResult();
     if (a?.res) {
       return [
-        { id: 'date', label: t('date'), value: formatDate(a.res.result), strong: true },
+        { id: 'date', label: t('date'), value: formatDate(a.res.result, true, this.i18n.lang()), strong: true },
         { id: 'skipped', label: t('skipped'), value: this.fmtNum(a.res.skipped.length) },
       ];
     }
@@ -142,7 +143,7 @@ export class CalcoloGiorniLavorativiPage {
   });
 
   private toRows(hits: readonly HolidayHit[]): HolidayRow[] {
-    return hits.map((h) => ({ iso: toIso(h.day), date: formatDate(h.day), name: h.name }));
+    return hits.map((h) => ({ iso: toIso(h.day), date: formatDate(h.day, true, this.i18n.lang()), name: holidayName(h.name, this.i18n.lang()) }));
   }
 
   /** Festività cadute in giorni lavorativi: nell'intervallo o saltate nel calcolo della scadenza. */
@@ -169,8 +170,8 @@ export class CalcoloGiorniLavorativiPage {
     const r = this.range();
     if (r) {
       return this.i18n.t('wd.summary.between', {
-        start: formatDate(s),
-        end: formatDate(this.end()!),
+        start: formatDate(s, true, this.i18n.lang()),
+        end: formatDate(this.end()!, true, this.i18n.lang()),
         workdays: this.fmtNum(r.workdays),
         calendar: this.fmtNum(r.calendarDays),
       });
@@ -178,10 +179,10 @@ export class CalcoloGiorniLavorativiPage {
     const a = this.addResult();
     if (a?.res) {
       return this.i18n.t('wd.summary.add', {
-        start: formatDate(s),
+        start: formatDate(s, true, this.i18n.lang()),
         dir: this.i18n.t(this.dir() === 'sub' ? 'wd.summary.sub.sign' : 'wd.summary.add.sign'),
         n: this.fmtNum(a.n),
-        result: formatDate(a.res.result),
+        result: formatDate(a.res.result, true, this.i18n.lang()),
       });
     }
     return '';
@@ -194,7 +195,7 @@ export class CalcoloGiorniLavorativiPage {
     const year = fromDayNo(s).y;
     const e = easter(year);
     const d = toDayNo(year, e.m, e.d);
-    return `${this.i18n.t('wd.easter', { year })}: ${weekdayName(d)} ${e.d}/${e.m}`;
+    return `${this.i18n.t('wd.easter', { year })}: ${weekdayName(d, this.i18n.lang())} ${e.d}/${e.m}`;
   });
 
   /** Parametri per il riepilogo di stampa (al posto dei campi). */

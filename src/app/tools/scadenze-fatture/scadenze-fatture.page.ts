@@ -93,8 +93,8 @@ export class ScadenzeFatturePage {
     return s.map((r) => ({
       n: r.n,
       term: r.term,
-      theoretical: formatDate(r.theoretical),
-      due: formatDate(r.due),
+      theoretical: formatDate(r.theoretical, true, this.i18n.lang()),
+      due: formatDate(r.due, true, this.i18n.lang()),
       shifted: r.shifted,
       note: r.nonWorking ? (r.shifted ? this.i18n.t('scad.note.shifted', { r: this.reason(r.nonWorking) }) : this.i18n.t('scad.note.warn', { r: this.reason(r.nonWorking) })) : '',
       amount: r.cents === null ? '' : this.money(r.cents) + ' €',

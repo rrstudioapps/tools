@@ -27,6 +27,19 @@ const SAMPLE_A = `<?xml version="1.0"?>
   </libro>
 </catalogo>
 `;
+
+const SAMPLE_A_EN = `<?xml version="1.0"?>
+<catalogue updated="2026-11-01">
+  <book id="1" lang="en">
+    <title>Pride and Prejudice</title>
+    <price>12.90</price>
+  </book>
+  <book id="2" lang="en">
+    <title>The Name of the Rose</title>
+    <price>14.50</price>
+  </book>
+</catalogue>
+`;
 const SAMPLE_B = `<?xml version="1.0"?>
 <catalogo aggiornato="2026-11-19" versione="2">
   <libro id="0" lingua="it">
@@ -43,6 +56,24 @@ const SAMPLE_B = `<?xml version="1.0"?>
     <note>Edizione tascabile</note>
   </libro>
 </catalogo>
+`;
+
+const SAMPLE_B_EN = `<?xml version="1.0"?>
+<catalogue updated="2026-11-19" version="2">
+  <book id="0" lang="en">
+    <title>Emma</title>
+    <price>11.00</price>
+  </book>
+  <book id="1" lang="en">
+    <title>Pride and Prejudice</title>
+    <price>13.50</price>
+  </book>
+  <book id="2">
+    <title>The Name of the Rose</title>
+    <price>14.50</price>
+    <notes>Pocket edition</notes>
+  </book>
+</catalogue>
 `;
 
 type Side = 'a' | 'b';
@@ -106,8 +137,8 @@ export class XmlDiffPage {
 
   protected loadSample(): void {
     this.fileError.set('');
-    this.a.set(SAMPLE_A);
-    this.b.set(SAMPLE_B);
+    this.a.set(this.i18n.lang() === 'en' ? SAMPLE_A_EN : SAMPLE_A);
+    this.b.set(this.i18n.lang() === 'en' ? SAMPLE_B_EN : SAMPLE_B);
   }
 
   protected swap(): void {

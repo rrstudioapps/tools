@@ -52,7 +52,7 @@ export class ShamirSecretSharingPage {
   protected readonly splitError = signal('');
 
   protected readonly shares = computed<ShareView[]>(() =>
-    (this.raw() ?? []).map((s) => ({ index: s.index, text: formatShare(s, this.format()), fileName: `parte-${s.index}-di-${s.n}.txt` })),
+    (this.raw() ?? []).map((s) => ({ index: s.index, text: formatShare(s, this.format()), fileName: this.i18n.lang() === 'en' ? `part-${s.index}-of-${s.n}.txt` : `parte-${s.index}-di-${s.n}.txt` })),
   );
   protected readonly allText = computed(() => this.shares().map((s) => s.text).join('\n'));
   protected readonly secretBytes = computed(() => this.encoder.encode(this.secret()).length);

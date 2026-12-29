@@ -45,6 +45,29 @@ const SAMPLE = `<?xml version="1.0" encoding="UTF-8"?>
 </catalogo>
 `;
 
+const SAMPLE_EN = `<?xml version="1.0" encoding="UTF-8"?>
+<catalogue>
+  <book id="b1" lang="en">
+    <title>Pride and Prejudice</title>
+    <author>Jane Austen</author>
+    <year>1827</year>
+    <price currency="EUR">12.90</price>
+  </book>
+  <book id="b2" lang="en">
+    <title>The Name of the Rose</title>
+    <author>Umberto Eco</author>
+    <year>1980</year>
+    <price currency="EUR">14.50</price>
+  </book>
+  <book id="b3" lang="en">
+    <title>Invisible Cities</title>
+    <author>Italo Calvino</author>
+    <year>1972</year>
+    <price currency="USD">11.00</price>
+  </book>
+</catalogue>
+`;
+
 @Component({
   selector: 'app-xml-to-csv',
   imports: [ShareLink, Icon, IoPanel, PrivacyNote, FileDrop, CopyButton, SendTo],
@@ -163,7 +186,7 @@ export class XmlToCsvPage {
   protected loadSample(): void {
     this.fileError.set('');
     this.record.set('');
-    this.input.set(SAMPLE);
+    this.input.set(this.i18n.lang() === 'en' ? SAMPLE_EN : SAMPLE);
   }
 
   protected clear(): void {

@@ -31,7 +31,7 @@ export const DEFAULT_INPUT: RsyncInput = {
 };
 
 export type RsyncError = 'source' | 'dest' | 'host' | 'user' | 'port' | 'bwlimit' | 'excludes' | 'long' | 'nul';
-export type RsyncWarning = 'del' | 'dot' | 'remoteSpecial' | 'root';
+export type RsyncWarning = 'del' | 'dot' | 'remoteSpecial' | 'root' | 'looksRemote';
 
 export interface RsyncResult {
   ok: true;
@@ -135,6 +135,8 @@ export function buildRsync(input: RsyncInput): RsyncBuild {
 
   const tail = [...options, sourceArg, destArg].join(' ');
   const warnings: RsyncWarning[] = [];
+  // «utente@server:/percorso» in modalità locale diventa una cartella con quel nome (una sola lettera è un disco Windows)
+  if (!remote && [input.source, input.dest].some((p) => /^([\w.-]+@)?[\w.-]{2,}:/.test(p.trim()))) warnings.push('looksRemote');
   if (input.del) warnings.push('del');
   if (input.copy === 'folder' && /(^|\/)\.\.?$/.test(bare)) warnings.push('dot');
   if (remote && !input.protect && /[^A-Za-z0-9_./:=@,+%~-]/.test(srcRemote ? source : dest)) warnings.push('remoteSpecial');

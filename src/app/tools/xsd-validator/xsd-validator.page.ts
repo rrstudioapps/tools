@@ -44,6 +44,35 @@ const SAMPLE_XSD = `<?xml version="1.0" encoding="UTF-8"?>
   </xs:simpleType>
 </xs:schema>
 `;
+
+const SAMPLE_XSD_EN = `<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="order">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="customer" type="xs:string"/>
+        <xs:element name="line" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="product" type="xs:string"/>
+              <xs:element name="quantity" type="xs:positiveInteger"/>
+              <xs:element name="price" type="Amount"/>
+            </xs:sequence>
+            <xs:attribute name="code" type="Code" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="date" type="xs:date" use="required"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:simpleType name="Code">
+    <xs:restriction base="xs:string"><xs:pattern value="[A-Z]{2}\\d{3}"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Amount">
+    <xs:restriction base="xs:decimal"><xs:minInclusive value="0"/><xs:fractionDigits value="2"/></xs:restriction>
+  </xs:simpleType>
+</xs:schema>
+`;
 const SAMPLE_XML = `<?xml version="1.0" encoding="UTF-8"?>
 <ordine data="2026-13-01">
   <cliente>Mario Rossi</cliente>
@@ -59,6 +88,23 @@ const SAMPLE_XML = `<?xml version="1.0" encoding="UTF-8"?>
   </riga>
   <nota>da consegnare</nota>
 </ordine>
+`;
+
+const SAMPLE_XML_EN = `<?xml version="1.0" encoding="UTF-8"?>
+<order date="2026-13-01">
+  <customer>John Smith</customer>
+  <line code="AB123">
+    <product>Pen</product>
+    <quantity>10</quantity>
+    <price>1.20</price>
+  </line>
+  <line code="X9">
+    <product>Notebook</product>
+    <quantity>0</quantity>
+    <price>-2</price>
+  </line>
+  <note>to be delivered</note>
+</order>
 `;
 
 type Side = 'xsd' | 'xml';
@@ -128,8 +174,8 @@ export class XsdValidatorPage {
 
   protected loadSample(): void {
     this.fileError.set('');
-    this.xsd.set(SAMPLE_XSD);
-    this.xml.set(SAMPLE_XML);
+    this.xsd.set(this.i18n.lang() === 'en' ? SAMPLE_XSD_EN : SAMPLE_XSD);
+    this.xml.set(this.i18n.lang() === 'en' ? SAMPLE_XML_EN : SAMPLE_XML);
   }
 
   protected clear(): void {
