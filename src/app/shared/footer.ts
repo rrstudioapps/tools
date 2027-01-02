@@ -2,6 +2,7 @@
 // © 2026 rrstudio — rrstudio tools
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { BuildDay } from '../core/build-day';
 import { CHANGELOG_SLUG } from '../core/i18n/lang-routing';
 import { I18nService } from '../core/i18n/i18n.service';
 import { PwaService } from '../core/pwa/pwa.service';
@@ -20,6 +21,8 @@ import { feedbackUrl } from './tool-feedback-url';
 export class Footer {
   protected readonly i18n = inject(I18nService);
   protected readonly pwa = inject(PwaService);
+  /** Anno del copyright: quello della build, uguale nel prerender e nel browser. */
+  protected readonly year = inject(BuildDay).day.slice(0, 4);
   protected readonly kofi = KOFI_URL;
   protected readonly site = STUDIO_URL;
   protected readonly email = CONTACT_EMAIL;
